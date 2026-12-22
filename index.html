@@ -379,16 +379,19 @@ button { font: inherit; color: inherit; }
 .dlh em.y { background: #ffd21f; }
 .dlh em.p { background: #f77fc0; }
 .dlh b { color: #f77fc0; }
-.dr { display: grid; grid-template-columns: 1fr 42%; align-items: center; gap: 14px; width: 100%; margin: 0; padding: 22px 0; border: 0; border-top: 1px solid rgba(255,255,255,.1); background: none; color: #fff; text-align: left; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dr { display: grid; grid-template-columns: 1fr 38%; align-items: center; gap: 14px; width: 100%; margin: 0; padding: 24px 0; border: 0; border-top: 1px solid rgba(255,255,255,.1); background: none; color: #fff; text-align: left; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .dr + .dr { border-bottom: 1px solid rgba(255,255,255,.1); }
-.dr.rv { grid-template-columns: 42% 1fr; }
-.dtx { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.dr.rv { grid-template-columns: 38% 1fr; }
+.dtx { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
 .dn { font: 700 clamp(22px, 6.8vw, 27px)/1.05 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.045em; }
-.dc { font: 500 12.5px/1.45 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--muted); }
-.bt { display: grid; place-items: center; width: 42px; height: 42px; margin-top: 8px; border-radius: 50%; background: #fff; color: #111; transition: transform .2s ease, background .2s ease; }
-.dr:hover .bt, .dr:active .bt { transform: translateX(4px); background: #ffd21f; }
+.ey { font: 600 10.5px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.ds { font: 500 13px/1.4 'Plus Jakarta Sans', system-ui, sans-serif; color: rgba(255,255,255,.72); }
+.dc { display: flex; flex-wrap: wrap; gap: 5px; }
+.dc i { font-style: normal; font: 500 11px/1 'Plus Jakarta Sans', system-ui, sans-serif; padding: 7px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); color: rgba(255,255,255,.7); }
+.bt { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; margin-top: 6px; border-radius: 999px; background: #fff; color: #111; font: 700 13.5px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.01em; transition: background .2s ease; }
+.dr:hover .bt, .dr:active .bt { background: #ffd21f; }
 .dr.rv:hover .bt, .dr.rv:active .bt { background: #f77fc0; }
-.bt .ar { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.bt .ar { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .dp { display: block; aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
 .dp img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(1.12); }
 .dr:focus-visible { outline: 2px solid #ffd21f; outline-offset: 2px; }
@@ -453,12 +456,12 @@ button { font: inherit; color: inherit; }
     <div class="dl">
       <h3 class="dlh">Preciso de um <em class="y">baterista</em> ou quero <em class="p">aprender</em><b>.</b></h3>
       <button type="button" class="dr" id="show" data-open="dShow">
-        <span class="dtx"><span class="dn">Fechar show</span><span class="dc">Casamento · Show · Gravação · Festa</span><span class="bt"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        <span class="dtx"><span class="ey">Contratar baterista</span><span class="dn">Fechar show</span><span class="ds">Conte do evento e eu respondo com disponibilidade e valores.</span><span class="dc"><i>Casamento</i><i>Show</i><i>Gravação</i><i>Festa</i></span><span class="bt">Pedir orçamento <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         <span class="dp"><img src="img/hero.jpg" alt="" width="480" height="533" style="object-position:74% 30%"></span>
       </button>
       <button type="button" class="dr rv" id="aula" data-open="dAula">
         <span class="dp"><img src="img/aula-b2.jpg" alt="" width="480" height="552" style="object-position:60% 22%"></span>
-        <span class="dtx"><span class="dn">Quero ser aluno</span><span class="dc">Presencial · Online</span><span class="bt"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        <span class="dtx"><span class="ey">Aulas de bateria</span><span class="dn">Quero ser aluno</span><span class="ds">No Estúdio Everest, em Santo André, ou online.</span><span class="dc"><i>Presencial</i><i>Online</i></span><span class="bt">Quero começar <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
       </button>
     </div>
   </section>
