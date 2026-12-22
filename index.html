@@ -13,7 +13,7 @@
 <title>Fe Dutra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Anton&family=Caveat+Brush&family==Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <style>
@@ -183,6 +183,26 @@ button { font: inherit; color: inherit; }
 .tile.t2 .sub2 { display: block; margin: 0 0 18px; color: #8f9a94; font: 500 14px/1.3 var(--body); }
 .tile.t2 .bl { display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 99px; background: #86c274; color: #1b2420; font-size: 21px; letter-spacing: .01em; }
 
+/* cartões de anúncio: cores chapadas, título condensado e botão em pílula */
+.gt { background: linear-gradient(90deg, #ff2f92 0%, #ff8a1f 60%, #ffd21f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.scr { font: 400 26px/1 'Caveat Brush', 'Segoe Script', cursive; color: #ffd21f; transform: rotate(-4deg); display: inline-block; margin-bottom: 4px; }
+.brush { display: block; width: 130px; height: 6px; border-radius: 6px; background: #ffd21f; transform: rotate(-2deg); margin-top: 10px; }
+.ad { position: relative; display: block; width: 100%; min-height: 220px; padding: 22px 20px; border: 0; border-radius: 22px; overflow: hidden; isolation: isolate; text-align: left; cursor: pointer; transition: transform .25s ease; }
+.ad:hover { transform: translateY(-3px); }
+.ad1 { background: #ffb400; color: #15110a; }
+.ad2 { background: linear-gradient(135deg, #e0309f 0%, #9a2be0 55%, #5b24d8 100%); color: #fff; }
+.ad .ey { display: block; margin-bottom: 10px; font: 700 10.5px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
+.ad h3 { position: relative; z-index: 2; width: 58%; margin: 0; font-size: 50px; line-height: .92; letter-spacing: .005em; }
+.ad p { position: relative; z-index: 2; width: 48%; margin: 12px 0 18px; font: 500 13px/1.3 var(--body); opacity: .85; }
+.ad .pill2 { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 8px; background: #fff; color: #111; font: 700 13px/1 var(--body); }
+.ad1 .pill2 { background: #15110a; color: #fff; }
+.ad .pill2 .i { width: 15px; height: 15px; }
+.ad .ph3 { position: absolute; z-index: 1; right: 0; top: 0; bottom: 0; width: 55%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%); mask-image: linear-gradient(90deg, transparent, #000 40%); }
+.ad1 .ph3 { object-position: 60% 20%; }
+.ad2 .ph3 { object-position: 50% 30%; mix-blend-mode: luminosity; opacity: .9; }
+.ad .badge { position: absolute; z-index: 3; right: 16px; bottom: 16px; width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: #15110a; color: #fff; font: 400 15px/.95 'Anton', Impact, sans-serif; text-transform: uppercase; transform: rotate(-8deg); border: 2px solid #ffb400; }
+.ad .badge small { display: block; font: 700 8px/1 var(--body); letter-spacing: .08em; margin-top: 3px; opacity: .8; }
+
 /* cartões de redes e janelas de tela cheia */
 .tile.t3 { min-height: 210px; background: linear-gradient(135deg, #ff9ec2 0%, #b779e6 55%, #6f6df0 100%); text-align: left; color: #fff; }
 .tile.t4 { min-height: 210px; background: linear-gradient(135deg, #ff6a4a 0%, #e0283a 60%, #8b1d4a 100%); text-align: left; color: #fff; }
@@ -349,22 +369,22 @@ button { font: inherit; color: inherit; }
     </section>
 
   <section id="servicos" aria-labelledby="t-top">
-    <div class="sh big"><div><h2 id="t-top" class="an">Show e aula</h2><p>Contrate o Fe ou aprenda com ele.</p></div></div>
+    <div class="sh big"><div><span class="scr">bora tocar?</span><h2 id="t-top" class="an gt">Show e aula</h2><i class="brush"></i></div></div>
     <div class="tiles">
-      <button type="button" class="tile t1" id="show" data-open="dShow">
-        <span class="ey">Baterista de palco</span>
+      <button type="button" class="ad ad1" id="show" data-open="dShow">
+        <img class="ph3" src="img/hero.jpg" alt="" width="220" height="220" loading="lazy">
+        <span class="ey">Pro seu evento</span>
         <h3 class="an">Fechar<br>show</h3>
-        <img class="ph2" src="img/hero.jpg" alt="" width="420" height="260" loading="lazy">
-        <span class="bl"><span>Chamar o Fe</span><span class="pl2"><svg class="i"><use href="#i-arrow"/></svg></span></span>
+        <p>Culto, casamento, gravação ou evento.</p>
+        <span class="pill2">Chamar o Fe <svg class="i"><use href="#i-arrow"/></svg></span>
+        <span class="badge"><span>+40<small>artistas</small></span></span>
       </button>
-      <button type="button" class="tile t2" id="aula" data-open="dAula">
-        <span class="top2"><span class="giant an" aria-hidden="true">Aula</span><img class="ph2" src="img/aula-b2.jpg" alt="" width="200" height="170" loading="lazy"></span>
-        <span class="bot">
-          <span class="ey"><svg class="i"><use href="#i-star"/></svg>Estúdio Everest</span>
-          <h3 class="an">Aula de bateria</h3>
-          <p class="sub2">Presencial em Santo André ou online.</p>
-          <span class="bl an">Quero ser aluno</span>
-        </span>
+      <button type="button" class="ad ad2" id="aula" data-open="dAula">
+        <img class="ph3" src="img/aula-b2.jpg" alt="" width="220" height="220" loading="lazy">
+        <span class="ey">Estúdio Everest</span>
+        <h3 class="an">Aula de<br>bateria</h3>
+        <p>Presencial em Santo André ou online.</p>
+        <span class="pill2">Quero ser aluno <svg class="i"><use href="#i-arrow"/></svg></span>
       </button>
     </div>
   </section>
@@ -391,7 +411,6 @@ button { font: inherit; color: inherit; }
     <div class="strip" id="ytStrip" tabindex="0" aria-label="Vídeos do YouTube, role para o lado"></div>
   </section>
 
-  <p class="end">Fe Dutra · Santo André, SP</p>
   <div id="list" hidden><a id="rowDm" href="https://ig.me/m/ofedutra"></a></div>
 </main>
 
