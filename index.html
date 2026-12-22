@@ -161,7 +161,7 @@ button { font: inherit; color: inherit; }
 .photos img:nth-child(2) { right: 4%; top: 0; margin: 0; transform: rotate(5deg); }
 
 /* tiles de show e aula, como a tela de abertura da referência */
-.tiles { display: grid; gap: 12px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
 .tile { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 36px; overflow: hidden; isolation: isolate; cursor: pointer; text-align: center; transition: transform .25s ease; color: #1b2420; font-family: var(--body); }
 .tile:hover { transform: translateY(-3px); }
 .an { font-family: 'Anton', 'Archivo Narrow', Impact, sans-serif; font-weight: 400; text-transform: uppercase; }
@@ -360,7 +360,7 @@ button { font: inherit; color: inherit; }
 .cover .nm span:first-child { position: relative; }
 
 /* ===== cartões foto cheia (referência Ella Content Club) ===== */
-.rf { position: relative; display: block; width: 86%; margin-inline: auto; container-type: inline-size; aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 0; overflow: hidden; isolation: isolate; text-align: left; cursor: pointer; color: #fff; background: #222; font-family: 'Poppins', var(--body); }
+.rf { position: relative; display: block; width: 100%; margin: 0; container-type: inline-size; aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 0; overflow: hidden; isolation: isolate; text-align: left; cursor: pointer; color: #fff; background: #222; font-family: 'Poppins', var(--body); }
 .rf > img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
 .rf::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(0,0,0,.62) 0, rgba(0,0,0,.28) 55%, rgba(0,0,0,0) 80%), linear-gradient(180deg, rgba(0,0,0,.45) 0, rgba(0,0,0,0) 28%); }
 .rf .rtop { position: absolute; z-index: 3; top: 4.5%; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
@@ -369,19 +369,19 @@ button { font: inherit; color: inherit; }
 .rf .who small { display: block; font-weight: 500; text-transform: none; opacity: .8; font-size: 10.5px; }
 .rf .fol { height: 24px; padding: 0 20px; border-radius: 4px; background: #2d8cff; color: #fff; font: 500 11px/24px 'Poppins', sans-serif; }
 .rf .tx { position: absolute; z-index: 3; left: 9%; top: 24%; width: 66%; }
-.rf .sc { display: block; font: 400 clamp(30px, 12.5cqw, 44px)/.8 'Mrs Saint Delafield', 'Caveat Brush', cursive; transform: rotate(-4deg); transform-origin: left bottom; margin: 0 0 2px; }
-.rf .w { display: block; font: 600 clamp(17px, 6.8cqw, 24px)/1 'Poppins', sans-serif; letter-spacing: -.045em; }
-.rf .pk { display: block; margin: 0 0 6px -2px; font: 800 clamp(46px, 18.5cqw, 64px)/.84 'Poppins', sans-serif; letter-spacing: -.06em; color: #f77fc0; text-shadow: 0 2px 14px rgba(0,0,0,.18); }
-.rf .lk { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; font: 500 13px/1.15 'Poppins', sans-serif; letter-spacing: -.02em; }
+.rf .sc { display: block; font: 400 12.5cqw/.8 'Mrs Saint Delafield', 'Caveat Brush', cursive; transform: rotate(-4deg); transform-origin: left bottom; margin: 0 0 2px; }
+.rf .w { display: block; font: 600 6.8cqw/1 'Poppins', sans-serif; letter-spacing: -.045em; }
+.rf .pk { display: block; margin: 0 0 6px -2px; font: 800 18.5cqw/.84 'Poppins', sans-serif; letter-spacing: -.06em; color: #f77fc0; text-shadow: 0 2px 14px rgba(0,0,0,.18); }
+.rf .lk { display: inline-flex; align-items: center; gap: 3cqw; margin-top: 4.5cqw; font: 500 max(9px, 4.4cqw)/1.15 'Poppins', sans-serif; letter-spacing: -.02em; }
 .rf .lk u { text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .rf .lk b { font-weight: 700; }
-.rf .lk .i { width: 26px; height: 12px; stroke: #f77fc0; stroke-width: 1.6; }
-.rf .em { position: absolute; z-index: 4; font-size: 28px; line-height: 1; filter: drop-shadow(0 3px 5px rgba(0,0,0,.35)); }
+.rf .lk .i { width: 8cqw; height: 4cqw; stroke: #f77fc0; stroke-width: 1.6; }
+.rf .em { position: absolute; z-index: 4; font-size: 8cqw; line-height: 1; filter: drop-shadow(0 3px 5px rgba(0,0,0,.35)); }
 .rf .sel { position: absolute; z-index: 3; border: 1.5px solid #2d8cff; }
 .rf .sel i { position: absolute; width: 6px; height: 6px; background: #fff; border: 1px solid #2d8cff; }
 .rf .sel i:nth-child(1) { left: -4px; top: -4px; } .rf .sel i:nth-child(2) { right: -4px; top: -4px; } .rf .sel i:nth-child(3) { left: -4px; bottom: -4px; } .rf .sel i:nth-child(4) { right: -4px; bottom: -4px; }
-.rf .sel svg { position: absolute; left: 100%; top: 100%; width: 16px; height: 16px; margin: 6px 0 0 -10px; fill: #2d8cff; stroke: #2d8cff; }
-.rf .sel em { position: absolute; right: -12px; top: 100%; margin: 24px 0 0 0; padding: 4px 9px; background: #2d8cff; color: #fff; font: 500 11px/1.1 'Poppins', sans-serif; font-style: normal; white-space: nowrap; }
+.rf .sel svg { position: absolute; left: 100%; top: 100%; width: 4.4cqw; height: 4.4cqw; margin: 1.4cqw 0 0 -2.6cqw; fill: #2d8cff; stroke: #2d8cff; }
+.rf .sel em { position: absolute; right: -12px; top: 100%; margin: 6cqw 0 0 0; padding: .9cqw 2.2cqw; background: #2d8cff; color: #fff; font: 500 max(7px, 3.1cqw)/1.1 'Poppins', sans-serif; font-style: normal; white-space: nowrap; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -427,7 +427,7 @@ button { font: inherit; color: inherit; }
           <span class="w">pra fechar seu<br>show agora?</span>
           <span class="lk"><span><u>Chamar o</u> <b><u>Fe</u></b></span><svg class="i"><use href="#i-arrow"/></svg></span>
         </span>
-        <span class="em" style="left:41%;top:20%">👀</span><span class="em" style="left:6%;top:43%">🌸</span>
+        <span class="em" style="left:6%;top:43%">🌸</span>
         <span class="sel" style="left:50.5%;top:12.5%;width:27%;height:28%"><i></i><i></i><i></i><i></i><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.5L6.5 14z"/></svg><em>Fe Dutra · Sideman</em></span>
       </button>
       <button type="button" class="rf rf2" id="aula" data-open="dAula">
@@ -439,7 +439,7 @@ button { font: inherit; color: inherit; }
           <span class="w">comigo é na<br>prática.</span>
           <span class="lk"><span><u>Quero</u> <b><u>ser aluno</u></b></span><svg class="i"><use href="#i-arrow"/></svg></span>
         </span>
-        <span class="em" style="left:60%;top:24%">👀</span><span class="em" style="left:6%;top:41%">💬</span>
+        <span class="em" style="left:6%;top:41%">💬</span>
         <span class="sel" style="left:68%;top:27%;width:21%;height:16%"><i></i><i></i><i></i><i></i><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.5L6.5 14z"/></svg><em>Presencial ou online</em></span>
       </button>
     </div>
