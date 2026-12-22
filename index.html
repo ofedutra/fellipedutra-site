@@ -63,20 +63,28 @@ button { font: inherit; color: inherit; }
 .sh h2 span { font-weight: 400; color: var(--muted); }
 .sh a { font-size: 13px; color: var(--muted); }
 
-/* capa com a foto, como o story da referência: fundo laranja, foto tingida e nome gigante por cima */
-.cover { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: min(720px, 150vw); min-height: 560px; margin-top: 4px; padding: 0 18px 18px; border-radius: 28px; overflow: hidden; isolation: isolate; background: linear-gradient(170deg, #ffb13b 0%, #ff7a1f 50%, #e8430f 100%); }
-.cover > img { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 78%; object-fit: cover; object-position: 50% 20%; mix-blend-mode: luminosity; filter: contrast(1.15) brightness(1.05); opacity: .95; z-index: -1; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 62%, transparent 100%); }
-.cover .who { position: absolute; top: 14px; left: 16px; right: 16px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
-.cover .who img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1.5px solid #fff; }
-.cover .who small { margin-left: auto; font-weight: 500; opacity: .85; }
-.cover h1 { margin: 0; text-align: center; font-size: clamp(60px, 21vw, 96px); line-height: .84; letter-spacing: -.015em; text-shadow: 0 6px 30px rgba(120, 30, 0, .35); }
-.cover h1 span { display: block; }
-.cover .sub { margin: 10px 0 18px; text-align: center; font-size: 13px; color: rgba(255,255,255,.88); }
-.cover .row { display: flex; align-items: center; gap: 12px; }
-.cover .talk { flex: 1; display: flex; align-items: center; justify-content: space-between; height: 50px; padding: 0 20px; border-radius: 99px; border: 1px solid rgba(255,255,255,.85); font-size: 14px; background: rgba(0,0,0,.08); }
-.cover .talk .i { width: 22px; height: 22px; }
-.cover .ghost { flex: none; width: 36px; height: 36px; display: grid; place-items: center; }
-.cover .ghost .i { width: 26px; height: 26px; }
+/* capa como a referência Musical Profile: foto grande, nome condensado, carrossel de cartões e três botões em pílula */
+.cover { position: relative; margin-top: 2px; }
+.cover .photo { display: block; width: 100%; height: 420px; object-fit: cover; object-position: 50% 15%; border-radius: 28px 28px 0 0; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); filter: contrast(1.08); }
+.cover .nm { position: relative; margin: -120px 0 0; text-align: center; font-size: 78px; line-height: .86; font-stretch: 62%; font-variation-settings: "wdth" 62; letter-spacing: 0; text-shadow: 0 4px 24px rgba(0,0,0,.5); }
+.cover .nm span { display: block; }
+.flow { position: relative; overflow: hidden; height: 196px; margin-top: 20px; perspective: 900px; touch-action: pan-y; outline: none; }
+.flow .c { position: absolute; left: 50%; top: 22px; width: 150px; height: 150px; border-radius: 16px; overflow: hidden; transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .45s; will-change: transform; background: #111; }
+.flow .c img { width: 100%; height: 100%; object-fit: cover; }
+.flow .c .tint { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: .55; }
+.flow .c.on { box-shadow: 0 18px 40px -10px rgba(0,0,0,.8); }
+.flow .c.on .tint { opacity: 0; }
+.flow .c .pl { position: absolute; right: 8px; bottom: 8px; width: 30px; height: 30px; border-radius: 50%; display: none; place-items: center; background: rgba(0,0,0,.5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.flow .c.on .pl { display: grid; }
+.flow .c .pl .i { fill: #fff; stroke: none; width: 12px; height: 12px; }
+.ft { margin: 4px 0 2px; text-align: center; font: 700 19px/1.2 var(--body); }
+.fs { margin: 0 0 16px; text-align: center; font-size: 13px; color: var(--muted); }
+.pills { display: flex; gap: 8px; }
+.pills a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border-radius: 99px; background: #17181b; border: 1px solid var(--line); font: 700 13px/1 var(--body); white-space: nowrap; }
+.pills a.main { flex: 1.5; background: #fff; color: #000; border: 0; }
+.pills a .i { width: 18px; height: 18px; }
+.pills a.main .dot { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #000; color: #fff; }
+.pills a.main .dot .i { width: 12px; height: 12px; }
 
 /* artistas */
 .shorts { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
@@ -245,13 +253,15 @@ button { font: inherit; color: inherit; }
 
   <section id="inicio" aria-label="Fe Dutra">
     <div class="cover">
-      <img src="img/hero.jpg" alt="Fe Dutra tocando bateria no palco" width="460" height="560">
-      <div class="who"><img src="img/fe.jpg" alt="" width="30" height="30">ofedutra<small>Baterista de palco</small></div>
-      <h1 class="wd"><span>Fe</span><span>Dutra</span></h1>
-      <p class="sub">Bateria, fé e humor de um colérico · Santo André, SP</p>
-      <div class="row">
-        <a class="talk" id="ctaHero" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener">Chamar no WhatsApp <svg class="i"><use href="#i-send"/></svg></a>
-        <a class="ghost" href="https://instagram.com/ofedutra" target="_blank" rel="noopener" aria-label="Instagram do Fe"><svg class="i"><use href="#i-ig"/></svg></a>
+      <img class="photo" src="img/hero.jpg" alt="Fe Dutra tocando bateria no palco" width="460" height="420">
+      <h1 class="nm wd"><span>Fe</span><span>Dutra</span></h1>
+      <div class="flow" id="flow" tabindex="0" aria-label="Reels em destaque, deslize para o lado"></div>
+      <p class="ft" id="flowT"></p>
+      <p class="fs">Reel no Instagram · toque para abrir</p>
+      <div class="pills">
+        <a href="#aula"><svg class="i"><use href="#i-arrow"/></svg>Aula</a>
+        <a class="main" id="ctaHero" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener">Chamar no WhatsApp <span class="dot"><svg class="i"><use href="#i-send"/></svg></span></a>
+        <a href="https://instagram.com/ofedutra" target="_blank" rel="noopener"><svg class="i"><use href="#i-ig"/></svg>Insta</a>
       </div>
     </div>
     </section>
@@ -387,7 +397,7 @@ button { font: inherit; color: inherit; }
     $("#rowDm").href = hrefFor(hello);
     $("#barChat").href = hrefFor(hello);
     $("#ctaHero").href = hrefFor(hello);
-    $("#ctaHero").firstChild.nodeValue = hasWa() ? "Chamar no WhatsApp " : "Chamar no direct ";
+    $("#ctaHero").firstChild.nodeValue = hasWa() ? "WhatsApp " : "Direct ";
     $("#ctaShow").firstChild.nodeValue = hasWa() ? "Chamar no WhatsApp " : "Chamar no direct ";
     $("#noteShow").textContent = hasWa() ? "A mensagem já vai escrita, é só enviar." : "Vou abrir meu direct e copiar a mensagem. É só colar e enviar.";
   }
@@ -410,6 +420,36 @@ button { font: inherit; color: inherit; }
     });
   }
   scroller($("#strip"), "#prev", "#next", 180);
+
+  /* carrossel de capa */
+  var flow = $("#flow"), reels = Array.prototype.slice.call(document.querySelectorAll("#strip .reel")), fc = 0, cards = [];
+  var tints = ["#ff7a1f", "#b779e6", "#3a56d8", "#ee8f63", "#d62d4f"];
+  reels.forEach(function (r, i) {
+    var a = document.createElement("a"); a.className = "c"; a.href = r.href; a.target = "_blank"; a.rel = "noopener";
+    a.setAttribute("aria-label", r.getAttribute("aria-label"));
+    a.innerHTML = '<img alt="" width="150" height="150"><i class="tint"></i><span class="pl"><svg class="i"><use href="#i-play"/></svg></span>';
+    a.querySelector("img").src = r.querySelector("img").getAttribute("src");
+    a.querySelector(".tint").style.background = tints[i % tints.length];
+    a.addEventListener("click", function (e) { if (i !== fc) { e.preventDefault(); setFlow(i); } });
+    flow.appendChild(a); cards.push(a);
+  });
+  function setFlow(i) {
+    var n = cards.length; if (!n) return; fc = Math.max(0, Math.min(n - 1, i));
+    cards.forEach(function (c, k) {
+      var o = k - fc, ab = Math.abs(o), sg = o < 0 ? -1 : 1;
+      var x = o === 0 ? 0 : sg * (92 + (ab - 1) * 34), sc = o === 0 ? 1 : Math.max(.5, .78 - (ab - 1) * .08), ry = o === 0 ? 0 : -sg * 32;
+      c.style.transform = "translateX(calc(-50% + " + x + "px)) scale(" + sc + ") rotateY(" + ry + "deg)";
+      c.style.zIndex = 20 - ab; c.style.opacity = ab > 3 ? 0 : 1; c.style.pointerEvents = ab > 3 ? "none" : "auto";
+      c.classList.toggle("on", o === 0); c.tabIndex = o === 0 ? 0 : -1;
+    });
+    var t = (reels[fc].getAttribute("aria-label") || "").replace(/^Reel:\s*/, ""); $("#flowT").textContent = t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  var fx = null;
+  flow.addEventListener("pointerdown", function (e) { fx = e.clientX; });
+  flow.addEventListener("pointerup", function (e) { if (fx === null) return; var d = e.clientX - fx; fx = null; if (Math.abs(d) > 40) { setFlow(fc + (d < 0 ? 1 : -1)); } });
+  flow.addEventListener("click", function (e) { if (Math.abs(e.clientX - (flow._lx || e.clientX)) > 40) e.preventDefault(); });
+  flow.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); setFlow(fc + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); setFlow(fc - 1); } });
+  setFlow(0);
 
   /* artistas */
   var A = CONFIG.artistas || [];
