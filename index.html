@@ -13,7 +13,7 @@
 <title>Fe Dutra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Anton&family=Caveat+Brush&family==Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Anton&family=Caveat+Brush&family=Permanent+Marker&family==Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <style>
@@ -335,6 +335,32 @@ button { font: inherit; color: inherit; }
 .toast { position: fixed; z-index: 90; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 12px 18px; border-radius: 99px; background: #fff; color: #000; font-weight: 700; font-size: 14px; transition: .3s; max-width: 90vw; text-align: center; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* ===== rua: cores de fita e adesivo, inspirado na referência Mellow (apague este bloco para voltar) ===== */
+:root { --lime: #c9f31d; --pink: #ff3fa4; --orange2: #ff7a1a; }
+.gt { background: linear-gradient(90deg, var(--lime) 0%, var(--lime) 45%, var(--pink) 55%, var(--pink) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.scr { font-family: 'Permanent Marker', 'Caveat Brush', cursive; color: var(--lime); font-size: 22px; }
+.brush { background: var(--pink); height: 7px; width: 120px; border-radius: 3px 8px 4px 9px; transform: rotate(-1.5deg); }
+.ad1 { background: var(--lime); }
+.ad1 .badge { border-color: var(--lime); }
+.ad2 { background: var(--pink); color: #0b0b0c; }
+.ad2 .pill2 { background: #0b0b0c; color: #fff; }
+.ad2 .ph3 { mix-blend-mode: normal; opacity: 1; filter: grayscale(.15) contrast(1.05); }
+.ad .ey { opacity: .9; }
+.ad .stk { position: absolute; z-index: 3; top: 14px; right: 14px; padding: 7px 11px; border-radius: 3px; background: #0b0b0c; color: var(--lime); font: 400 13px/1 'Permanent Marker', cursive; transform: rotate(4deg); }
+.ad2 .stk { background: var(--lime); color: #0b0b0c; transform: rotate(-4deg); }
+.pills a.main { background: var(--lime); color: #0b0b0c; border-radius: 8px; }
+.pills a.main .dot { background: #0b0b0c; color: var(--lime); }
+.pills a { border-radius: 8px; }
+.tapes { position: relative; height: 92px; margin: 6px -16px 4px; overflow: hidden; }
+.tape { position: absolute; left: -10%; right: -10%; height: 40px; display: flex; align-items: center; white-space: nowrap; overflow: hidden; font: 400 22px/1 'Anton', Impact, sans-serif; text-transform: uppercase; letter-spacing: .04em; color: #0b0b0c; }
+.tape.a { top: 14px; background: var(--lime); transform: rotate(-3deg); }
+.tape.b { top: 40px; background: var(--pink); transform: rotate(2.5deg); }
+.tape span { flex: none; padding-right: 22px; animation: tp 18s linear infinite; }
+.tape.b span { animation-direction: reverse; }
+@keyframes tp { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+.crown { position: absolute; right: 14%; top: -34px; width: 54px; height: 40px; fill: none; stroke: #ffd21f; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transform: rotate(10deg); z-index: 2; }
+.cover .nm span:first-child { position: relative; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -356,7 +382,11 @@ button { font: inherit; color: inherit; }
   <section id="inicio" aria-label="Fe Dutra">
     <div class="cover">
       <img class="photo" src="img/hero.jpg" alt="Fe Dutra tocando bateria no palco" width="460" height="420">
-      <h1 class="nm wd"><span>Fe</span><span>Dutra</span></h1>
+      <h1 class="nm wd"><svg class="crown" viewBox="0 0 54 40" aria-hidden="true"><path d="M4 34L8 10l14 14L27 4l5 20L46 10l4 24z"/></svg><span>Fe</span><span>Dutra</span></h1>
+      <div class="tapes" aria-hidden="true">
+        <div class="tape a"><span>Bateria ✦ Fé ✦ Humor ✦ Palco ✦ Bateria ✦ Fé ✦ Humor ✦ Palco ✦&nbsp;</span><span>Bateria ✦ Fé ✦ Humor ✦ Palco ✦ Bateria ✦ Fé ✦ Humor ✦ Palco ✦&nbsp;</span></div>
+        <div class="tape b"><span>Fe Dutra ✦ Sideman ✦ Professor ✦ Fe Dutra ✦ Sideman ✦ Professor ✦&nbsp;</span><span>Fe Dutra ✦ Sideman ✦ Professor ✦ Fe Dutra ✦ Sideman ✦ Professor ✦&nbsp;</span></div>
+      </div>
       <div class="flow" id="flow" tabindex="0" aria-label="Artistas do palco, deslize para o lado"></div>
       <p class="ft" id="flowT"></p>
       <p class="fs">Artista do palco · toque para ver</p>
@@ -373,7 +403,7 @@ button { font: inherit; color: inherit; }
     <div class="tiles">
       <button type="button" class="ad ad1" id="show" data-open="dShow">
         <img class="ph3" src="img/hero.jpg" alt="" width="220" height="220" loading="lazy">
-        <span class="ey">Pro seu evento</span>
+        <span class="stk">bora?</span><span class="ey">Pro seu evento</span>
         <h3 class="an">Fechar<br>show</h3>
         <p>Culto, casamento, gravação ou evento.</p>
         <span class="pill2">Chamar o Fe <svg class="i"><use href="#i-arrow"/></svg></span>
@@ -381,7 +411,7 @@ button { font: inherit; color: inherit; }
       </button>
       <button type="button" class="ad ad2" id="aula" data-open="dAula">
         <img class="ph3" src="img/aula-b2.jpg" alt="" width="220" height="220" loading="lazy">
-        <span class="ey">Estúdio Everest</span>
+        <span class="stk">tá on</span><span class="ey">Estúdio Everest</span>
         <h3 class="an">Aula de<br>bateria</h3>
         <p>Presencial em Santo André ou online.</p>
         <span class="pill2">Quero ser aluno <svg class="i"><use href="#i-arrow"/></svg></span>
