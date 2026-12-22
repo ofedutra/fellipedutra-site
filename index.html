@@ -369,30 +369,11 @@ button { font: inherit; color: inherit; }
     </div>
   </section>
 
-  <section id="midia" aria-labelledby="t-midia">
-    <div class="sh big"><div><h2 id="t-midia" class="an">Nas redes</h2><p>Reels e vídeos do Fe.</p></div></div>
-    <div class="tiles">
-      <button type="button" class="tile t3" data-open="wInsta">
-        <h3 class="an">No Insta</h3>
-        <span class="col"><img src="img/reel-1.jpg" alt="" width="90" height="150" loading="lazy"><img src="img/reel-2.jpg" alt="" width="90" height="150" loading="lazy"><img src="img/reel-3.jpg" alt="" width="90" height="150" loading="lazy"></span>
-        <span class="bl2">Ver Reels <svg class="i"><use href="#i-arrow"/></svg></span>
-      </button>
-      <button type="button" class="tile t4" data-open="wYt" id="cardYt">
-        <h3 class="an">No YouTube</h3>
-        <span class="ycard"><img id="ycImg" alt="" width="200" height="112"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></span>
-        <span class="bl2">Ver vídeos <svg class="i"><use href="#i-arrow"/></svg></span>
-      </button>
+  <section id="insta" aria-labelledby="t-palco">
+    <div class="sh big"><div><h2 id="t-palco" class="an">No Insta</h2><p>Reels do meu Instagram.</p></div>
+      <div class="arrows"><button type="button" id="prev" aria-label="Reels anteriores"><svg class="i"><use href="#i-l"/></svg></button><button type="button" id="next" aria-label="Próximos Reels"><svg class="i"><use href="#i-r"/></svg></button></div>
     </div>
-  </section>
-
-  <p class="end">Fe Dutra · Santo André, SP</p>
-  <div id="list" hidden><a id="rowDm" href="https://ig.me/m/ofedutra"></a></div>
-</main>
-
-<div class="win" id="wInsta" role="dialog" aria-modal="true" aria-label="No Insta" hidden>
-  <div class="wh"><button type="button" class="back" data-close aria-label="Voltar"><svg class="i"><use href="#i-l"/></svg></button><h2 class="an">No Insta</h2></div>
-  <div class="wb"><p class="k">Reels do meu Instagram. Toque para abrir.</p>
-    <div class="gridr" id="strip">
+    <div class="strip" id="strip" tabindex="0" aria-label="Reels do Instagram, role para o lado">
       <a class="reel g1" href="https://www.instagram.com/reel/DVt92R8iQO_/" target="_blank" rel="noopener" aria-label="Reel: baterista puxando o bumbo"><img src="img/reel-1.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span><b class="wd">BATERISTA PUXANDO O BUMBO</b></a>
       <a class="reel g2" href="https://www.instagram.com/reel/Df-z2APhZHl/" target="_blank" rel="noopener" aria-label="Reel: você usa click?"><img src="img/reel-2.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span><b class="wd">VOCÊ USA CLICK?</b></a>
       <a class="reel g3" href="https://www.instagram.com/reel/Dexk2-FBXAx/" target="_blank" rel="noopener" aria-label="Reel: inimigo do click"><img src="img/reel-3.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span><b class="wd">INIMIGO DO CLICK</b></a>
@@ -401,17 +382,18 @@ button { font: inherit; color: inherit; }
       <a class="reel g2" href="https://www.instagram.com/reel/DdFkqWPxDVV/" target="_blank" rel="noopener" aria-label="Reel: produtor e a banda católica"><img src="img/reel-6.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span><b class="wd">PRODUTOR E A BANDA CATÓLICA</b></a>
       <a class="reel g1" href="https://www.instagram.com/reel/Dd6qkjfzrVg/" target="_blank" rel="noopener" aria-label="Reel: a cozinha para o baixista brilhar"><img src="img/reel-7.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span><b class="wd">A COZINHA PARA O BAIXISTA BRILHAR</b></a>
     </div>
-    <a class="alt" style="color:#8d9097" href="https://instagram.com/ofedutra" target="_blank" rel="noopener">Ver perfil no Instagram</a>
-  </div>
-</div>
+  </section>
 
-<div class="win" id="wYt" role="dialog" aria-modal="true" aria-label="No YouTube" hidden>
-  <div class="wh"><button type="button" class="back" data-close aria-label="Voltar"><svg class="i"><use href="#i-l"/></svg></button><h2 class="an">No YouTube</h2></div>
-  <div class="wb"><p class="k">Vídeos em destaque. Toque para assistir.</p>
-    <div class="gridy" id="ytStrip"></div>
-    <a class="alt" style="color:#8d9097" href="https://youtube.com/@ofedutra" target="_blank" rel="noopener">Ver canal no YouTube</a>
-  </div>
-</div>
+  <section id="youtube" aria-labelledby="t-yt" hidden>
+    <div class="sh big"><div><h2 id="t-yt" class="an">No YouTube</h2><p>Vídeos em destaque.</p></div>
+      <div class="arrows"><button type="button" id="ytPrev" aria-label="Vídeos anteriores"><svg class="i"><use href="#i-l"/></svg></button><button type="button" id="ytNext" aria-label="Próximos vídeos"><svg class="i"><use href="#i-r"/></svg></button></div>
+    </div>
+    <div class="strip" id="ytStrip" tabindex="0" aria-label="Vídeos do YouTube, role para o lado"></div>
+  </section>
+
+  <p class="end">Fe Dutra · Santo André, SP</p>
+  <div id="list" hidden><a id="rowDm" href="https://ig.me/m/ofedutra"></a></div>
+</main>
 
 <div class="dlg" id="dShow" role="dialog" aria-modal="true" aria-label="Fechar show" hidden>
   <div class="pic"><img src="img/hero.jpg" alt="" width="460" height="420"></div>
@@ -590,6 +572,8 @@ button { font: inherit; color: inherit; }
   sv.addEventListener("pointerup", function (e) { if (sx === null) return; var d = e.clientX - sx; sx = null; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); });
   sv.addEventListener("pointercancel", function () { sx = null; });
 
+  scroller($("#strip"), "#prev", "#next", 180);
+
   /* carrossel de capa: os artistas */
   var flow = $("#flow"), fc = 0, cards = [];
   A.forEach(function (ar, i) {
@@ -636,7 +620,8 @@ button { font: inherit; color: inherit; }
       a.setAttribute("aria-label", "Vídeo no YouTube" + (v.title ? ": " + v.title : ""));
       yt.appendChild(a);
     });
-    var f = list[0]; if (f && /^[\w-]{11}$/.test(f.id || "")) { $("#ycImg").src = "https://i.ytimg.com/vi/" + f.id + "/hqdefault.jpg"; }
+    scroller(yt, "#ytPrev", "#ytNext", 280);
+    $("#youtube").hidden = false;
   })();
   render();
 })();
