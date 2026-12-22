@@ -179,6 +179,21 @@ h2.big { margin: 2px 0 0; font: 400 76px/.9 var(--head); text-transform: upperca
 }
 .reel .play .i { width: 12px; height: 12px; fill: currentColor; stroke-width: 0; margin-left: 1px; }
 
+/* ---------- YouTube ---------- */
+.yt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.yt { display: block; min-width: 0; }
+.yt:first-child { grid-column: 1 / -1; }
+.yt .th { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--ink-2); border: 1px solid var(--line); }
+.yt .th img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.yt:hover .th img { transform: scale(1.04); }
+.yt .th .play {
+  position: absolute; left: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 10px;
+  display: grid; place-items: center; background: var(--red); color: var(--paper);
+}
+.yt .th .play .i { width: 14px; height: 14px; fill: currentColor; stroke-width: 0; margin-left: 1px; }
+.yt b { display: block; margin: 8px 2px 0; font: 700 14px/1.25 var(--body); }
+.yt:first-child b { font-size: 17px; }
+
 /* ---------- Links ---------- */
 .list { border-top: 1.5px solid var(--line); }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 17px 2px; border-bottom: 1.5px solid var(--line); transition: padding .15s; }
@@ -282,10 +297,20 @@ h2.big { margin: 2px 0 0; font: 400 76px/.9 var(--head); text-transform: upperca
     </div>
   </section>
 
+  <section id="youtube" aria-labelledby="t-yt" hidden>
+    <div class="sec-head">
+      <div><h2 id="t-yt">No YouTube</h2><p>Vídeos em destaque do canal.</p></div>
+    </div>
+    <div class="yt-grid" id="ytGrid"></div>
+  </section>
+
   <section id="links" aria-label="Links">
     <div class="list" id="list">
       <a class="row" href="https://www.instagram.com/ofedutra/" target="_blank" rel="noopener">
         <span class="tx"><b>Instagram</b><small>@ofedutra</small></span><svg class="i"><use href="#i-up"/></svg>
+      </a>
+      <a class="row" href="https://www.youtube.com/@ofedutra" target="_blank" rel="noopener">
+        <span class="tx"><b>YouTube</b><small>@ofedutra</small></span><svg class="i"><use href="#i-up"/></svg>
       </a>
       <a class="row" id="rowDm" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener">
         <span class="tx"><b>Mensagem direta</b><small>Shows, aulas e parcerias</small></span><svg class="i"><use href="#i-up"/></svg>
@@ -368,6 +393,22 @@ h2.big { margin: 2px 0 0; font: 400 76px/.9 var(--head); text-transform: upperca
     a.querySelector("small").textContent = l.sub || "";
     $("#list").appendChild(a);
   });
+  (function () {
+    var vids = (CONFIG.youtube || []).filter(function (v) { return v && /^[\w-]{11}$/.test(v.id || ""); });
+    if (!vids.length) return;
+    var grid = $("#ytGrid");
+    vids.forEach(function (v) {
+      var a = document.createElement("a");
+      a.className = "yt"; a.target = "_blank"; a.rel = "noopener";
+      a.href = "https://www.youtube.com/watch?v=" + v.id;
+      a.innerHTML = '<span class="th"><img alt="" loading="lazy" width="480" height="270"><span class="play"><svg class="i"><use href="#i-play"/></svg></span></span><b></b>';
+      a.querySelector("img").src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg";
+      a.querySelector("b").textContent = v.title || "Assistir no YouTube";
+      a.setAttribute("aria-label", "Vídeo no YouTube: " + (v.title || v.id));
+      grid.appendChild(a);
+    });
+    $("#youtube").hidden = false;
+  })();
   render();
 })();
 </script>
