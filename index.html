@@ -484,14 +484,14 @@ button { font: inherit; color: inherit; }
     <div class="in">
     <button type="button" class="xb" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
     <div class="hd2"><img class="fa" src="img/fe.jpg" alt="" width="46" height="46"><div><h2 class="dt">Fechar show</h2>
-    <p class="sub">Conte do evento e o Fe responde com disponibilidade e valores.</p></div></div>
+    <p class="sub">Conte do evento e o Fellipe responde com disponibilidade e valores.</p></div></div>
     <div class="gr">
       <div class="bx w2"><small>Tipo de evento</small><div class="opts" data-k="tipo"><button type="button" class="o">Casamento</button><button type="button" class="o">Show</button><button type="button" class="o">Gravação</button><button type="button" class="o">Festa</button></div></div>
       <label class="bx" for="sn"><small>Seu nome</small><input id="sn" type="text" autocomplete="name" placeholder="Como posso te chamar?"></label>
       <label class="bx" for="dt"><small>Data</small><input id="dt" type="date"></label>
       <label class="bx" for="ev"><small>Evento e cidade</small><input id="ev" type="text" autocomplete="off" placeholder="Ex.: São Bernardo"></label>
     </div>
-    <div class="pv"><small>Mensagem para o Fe</small><p id="pvShow"></p></div>
+    <div class="pv"><small>Mensagem para o Fellipe</small><p id="pvShow"></p></div>
     <div class="act"><button type="button" class="btn ghost back" data-close>Cancelar</button><a class="go" id="ctaShow" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener"><span class="ci"><svg class="i"><use href="#i-send"/></svg></span>Enviar</a></div>
     <p class="dnote" id="noteShow">A mensagem já vai escrita, é só enviar.</p>
   </div></div>
@@ -510,7 +510,7 @@ button { font: inherit; color: inherit; }
       <div class="bx"><small>Modalidade</small><div class="opts" data-k="mod"><button type="button" class="o">Presencial</button><button type="button" class="o">Online</button></div></div>
       <div class="bx"><small>Melhor horário</small><div class="opts" data-k="hor"><button type="button" class="o">Manhã</button><button type="button" class="o">Tarde</button><button type="button" class="o">Noite</button></div></div>
     </div>
-    <div class="pv"><small>Mensagem para o Fe</small><p id="pvAula"></p></div>
+    <div class="pv"><small>Mensagem para o Fellipe</small><p id="pvAula"></p></div>
     <div class="act"><button type="button" class="btn ghost back" data-close>Cancelar</button><a class="go r3" id="ctaAula" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener"><span class="ci"><svg class="i"><use href="#i-send"/></svg></span>Enviar</a></div>
     <a class="alt" href="https://forms.gle/8uKzD45VHvHHCQBCA" target="_blank" rel="noopener">Prefiro o formulário completo</a>
   </div></div>
@@ -519,14 +519,14 @@ button { font: inherit; color: inherit; }
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Artista" hidden>
   <div class="sv" id="sv">
     <div class="prog" id="prog"></div>
-    <div class="vh"><span class="av" id="vAv"></span><span id="vHandle"></span><small>no palco com o Fe</small><button type="button" id="vClose" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="vh"><span class="av" id="vAv"></span><span id="vHandle"></span><small>no palco com o Fellipe</small><button type="button" id="vClose" aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button></div>
     <button type="button" class="hit l" id="hitL" aria-label="Artista anterior"></button>
     <button type="button" class="hit r" id="hitR" aria-label="Próximo artista"></button>
     <div class="trio" id="trio"></div>
     <h3 class="vt wd" id="vName"></h3>
     <p class="vs" id="vSub"></p>
     <div class="msg">
-      <input id="vMsg" type="text" placeholder="Mandar mensagem" autocomplete="off" aria-label="Mensagem para o Fe">
+      <input id="vMsg" type="text" placeholder="Mandar mensagem" autocomplete="off" aria-label="Mensagem para o Fellipe">
       <button type="button" id="vLike" aria-label="Curtir"><svg class="i"><use href="#i-heart"/></svg></button>
       <a id="vSend" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener" aria-label="Enviar"><svg class="i"><use href="#i-send"/></svg></a>
     </div>
@@ -544,7 +544,7 @@ button { font: inherit; color: inherit; }
   function clean(s) { return (s || "").replace(/\s+/g, " ").trim(); }
   var sel = {};
   function showMsg() {
-    var m = "Olá, Fe! Vim pelo seu link e preciso de um baterista.";
+    var m = "Olá, Fellipe! Vim pelo seu link e preciso de um baterista.";
     var sn = clean($("#sn").value); if (sn) m += " Meu nome é " + sn + ".";
     var ev = clean($("#ev").value), dt = $("#dt").value;
     if (sel.tipo) m += " Tipo: " + sel.tipo + ".";
@@ -553,7 +553,7 @@ button { font: inherit; color: inherit; }
     return m + " Pode me passar disponibilidade e valores?";
   }
   function aulaMsg() {
-    var m = "Olá, Fe! Vim pelo seu link e quero ser aluno.", n = clean($("#an").value);
+    var m = "Olá, Fellipe! Vim pelo seu link e quero ser aluno.", n = clean($("#an").value);
     if (n) m += " Meu nome é " + n + ".";
     if (sel.nivel) m += " Nível: " + sel.nivel + ".";
     if (sel.mod) m += " Prefiro " + sel.mod.toLowerCase() + ".";
@@ -569,7 +569,7 @@ button { font: inherit; color: inherit; }
   function copy(t) { try { return navigator.clipboard.writeText(t); } catch (e) { return Promise.reject(e); } }
   (function () { var t = new Date(); var p = function (n) { return (n < 10 ? "0" : "") + n; }; var el = document.getElementById("dt"); if (el) el.min = t.getFullYear() + "-" + p(t.getMonth() + 1) + "-" + p(t.getDate()); })();
   function render() {
-    var hello = "Olá, Fe! Vim pelo seu link.";
+    var hello = "Olá, Fellipe! Vim pelo seu link.";
     $("#ctaShow").href = hrefFor(showMsg());
     $("#ctaAula").href = hrefFor(aulaMsg());
     $("#pvShow").textContent = showMsg();
@@ -656,7 +656,7 @@ button { font: inherit; color: inherit; }
     tr.appendChild(mini(a, cur, "c"));
     if (n > 2) tr.appendChild(mini(A[(cur + 1) % n], (cur + 1) % n, "s"));
     $("#vName").textContent = a.nome; $("#vSub").textContent = a.papel || "Artista católico";
-    $("#vLike").classList.remove("liked"); $("#vSend").href = hrefFor("Olá, Fe! Vi o " + a.nome + " no seu link."); $("#vMsg").value = "";
+    $("#vLike").classList.remove("liked"); $("#vSend").href = hrefFor("Olá, Fellipe! Vi o " + a.nome + " no seu link."); $("#vMsg").value = "";
   }
   function openV(i) { lastFocus = document.activeElement; V.hidden = false; V.classList.add("on"); document.body.style.overflow = "hidden"; show(i); $("#vClose").focus(); }
   function closeV() { V.classList.remove("on"); V.hidden = true; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
@@ -664,7 +664,7 @@ button { font: inherit; color: inherit; }
   $("#hitL").addEventListener("click", function () { show(cur - 1); });
   $("#hitR").addEventListener("click", function () { show(cur + 1); });
   $("#vLike").addEventListener("click", function () { this.classList.toggle("liked"); });
-  $("#vMsg").addEventListener("input", function () { var m = clean(this.value) || ("Olá, Fe! Vi o " + A[cur].nome + " no seu link."); $("#vSend").href = hrefFor(m); });
+  $("#vMsg").addEventListener("input", function () { var m = clean(this.value) || ("Olá, Fellipe! Vi o " + A[cur].nome + " no seu link."); $("#vSend").href = hrefFor(m); });
   document.addEventListener("keydown", function (e) {
     if (V.hidden) return;
     if (e.key === "Escape") closeV();
