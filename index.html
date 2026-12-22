@@ -180,19 +180,16 @@ h2.big { margin: 2px 0 0; font: 400 76px/.9 var(--head); text-transform: upperca
 .reel .play .i { width: 12px; height: 12px; fill: currentColor; stroke-width: 0; margin-left: 1px; }
 
 /* ---------- YouTube ---------- */
-.yt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
-.yt { display: block; min-width: 0; }
-.yt:first-child { grid-column: 1 / -1; }
-.yt .th { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--ink-2); border: 1px solid var(--line); }
+.yt { position: relative; flex: none; width: 252px; display: block; scroll-snap-align: start; }
+.yt .th { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--ink-2); border: 1px solid var(--line); }
 .yt .th img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
 .yt:hover .th img { transform: scale(1.04); }
 .yt .th .play {
-  position: absolute; left: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 10px;
-  display: grid; place-items: center; background: var(--red); color: var(--paper);
+  position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(14, 10, 8, .62); color: var(--text);
 }
-.yt .th .play .i { width: 14px; height: 14px; fill: currentColor; stroke-width: 0; margin-left: 1px; }
+.yt .th .play .i { width: 12px; height: 12px; fill: currentColor; stroke-width: 0; margin-left: 1px; }
 .yt b { display: block; margin: 8px 2px 0; font: 700 14px/1.25 var(--body); }
-.yt:first-child b { font-size: 17px; }
 
 /* ---------- Links ---------- */
 .list { border-top: 1.5px solid var(--line); }
@@ -299,9 +296,13 @@ h2.big { margin: 2px 0 0; font: 400 76px/.9 var(--head); text-transform: upperca
 
   <section id="youtube" aria-labelledby="t-yt" hidden>
     <div class="sec-head">
-      <div><h2 id="t-yt">No YouTube</h2><p>Vídeos em destaque do canal.</p></div>
+      <div><h2 id="t-yt">No YouTube</h2><p>Vídeos do meu canal.</p></div>
+      <div class="arrows">
+        <button type="button" id="ytPrev" aria-label="Vídeos anteriores"><svg class="i"><use href="#i-l"/></svg></button>
+        <button type="button" id="ytNext" aria-label="Próximos vídeos"><svg class="i"><use href="#i-r"/></svg></button>
+      </div>
     </div>
-    <div class="yt-grid" id="ytGrid"></div>
+    <div class="strip" id="ytStrip" tabindex="0" aria-label="Vídeos do YouTube, role para o lado"></div>
   </section>
 
   <section id="links" aria-label="Links">
@@ -396,7 +397,7 @@ h2.big { margin: 2px 0 0; font: 400 76px/.9 var(--head); text-transform: upperca
   (function () {
     var vids = (CONFIG.youtube || []).filter(function (v) { return v && /^[\w-]{11}$/.test(v.id || ""); });
     if (!vids.length) return;
-    var grid = $("#ytGrid");
+    var yt = $("#ytStrip");
     vids.forEach(function (v) {
       var a = document.createElement("a");
       a.className = "yt"; a.target = "_blank"; a.rel = "noopener";
@@ -405,7 +406,14 @@ h2.big { margin: 2px 0 0; font: 400 76px/.9 var(--head); text-transform: upperca
       a.querySelector("img").src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg";
       a.querySelector("b").textContent = v.title || "Assistir no YouTube";
       a.setAttribute("aria-label", "Vídeo no YouTube: " + (v.title || v.id));
-      grid.appendChild(a);
+      yt.appendChild(a);
+    });
+    function ystep(dir) { yt.scrollBy({ left: dir * 270, behavior: "smooth" }); }
+    $("#ytPrev").addEventListener("click", function () { ystep(-1); });
+    $("#ytNext").addEventListener("click", function () { ystep(1); });
+    yt.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); ystep(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); ystep(-1); }
     });
     $("#youtube").hidden = false;
   })();
