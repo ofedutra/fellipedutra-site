@@ -382,6 +382,19 @@ button { font: inherit; color: inherit; }
 .rf .sel i:nth-child(1) { left: -4px; top: -4px; } .rf .sel i:nth-child(2) { right: -4px; top: -4px; } .rf .sel i:nth-child(3) { left: -4px; bottom: -4px; } .rf .sel i:nth-child(4) { right: -4px; bottom: -4px; }
 .rf .sel svg { position: absolute; left: 100%; top: 100%; width: 4.4cqw; height: 4.4cqw; margin: 1.4cqw 0 0 -2.6cqw; fill: #2d8cff; stroke: #2d8cff; }
 .rf .sel em { position: absolute; right: -12px; top: 100%; margin: 6cqw 0 0 0; padding: .9cqw 2.2cqw; background: #2d8cff; color: #fff; font: 500 max(7px, 3.1cqw)/1.1 'Poppins', sans-serif; font-style: normal; white-space: nowrap; }
+/* ===== cartões 3 e 4: estilo "eu vou te convencer" (cinza claro, letra preta gigante) ===== */
+.rl { position: relative; display: block; width: 100%; margin: 0; container-type: inline-size; aspect-ratio: 4 / 5; padding: 0; border: 0; overflow: hidden; isolation: isolate; text-align: left; cursor: pointer; color: #111; background: #e5e3e2 radial-gradient(rgba(0,0,0,.09) 1px, transparent 1.4px) 0 0 / 5px 5px; font-family: 'Poppins', var(--body); }
+.rl .cap { position: absolute; z-index: 4; top: 4.5%; left: 7%; right: 7%; display: flex; justify-content: space-between; font: 500 max(6.5px, 3.1cqw)/1 'Poppins', sans-serif; }
+.rl .red { position: absolute; z-index: 4; left: 6%; top: 12%; width: 62%; font: 400 6.2cqw/.95 'Caveat Brush', cursive; color: #e0301e; transform: rotate(-7deg); transform-origin: left top; text-transform: uppercase; }
+.rl .big { position: absolute; z-index: 3; left: 5%; right: 2%; top: 27%; font: 800 31cqw/.78 'Poppins', sans-serif; letter-spacing: -.075em; color: #0d0d0d; text-align: left; white-space: nowrap; }
+.rl .big span { display: block; }
+.rl .ph { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 66%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 34%); mask-image: linear-gradient(180deg, transparent 0, #000 34%); }
+.rl .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rl .nt { position: absolute; z-index: 4; left: 7%; right: 7%; bottom: 6%; padding: 3cqw 4cqw 3.5cqw; border-radius: 3.2cqw; background: rgba(240,240,240,.88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.rl .nt small { display: flex; justify-content: space-between; align-items: center; font: 500 max(6px, 2.7cqw)/1 'Poppins', sans-serif; color: #666; text-transform: uppercase; margin-bottom: 2.4cqw; }
+.rl .nt small i { display: inline-block; width: 4.6cqw; height: 4.6cqw; margin-right: 1.6cqw; vertical-align: -1cqw; border-radius: 1.2cqw; background: #f06a6a; }
+.rl .nt b { display: block; font: 500 max(8px, 4.5cqw)/1.15 'Poppins', sans-serif; letter-spacing: -.045em; text-align: center; text-decoration: underline; text-decoration-thickness: .35cqw; text-underline-offset: .9cqw; }
+.rl .nt b em { font-style: normal; font-weight: 800; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -439,6 +452,20 @@ button { font: inherit; color: inherit; }
         </span>
         <span class="em" style="left:6%;top:41%">💬</span>
         <span class="sel" style="left:68%;top:27%;width:21%;height:16%"><i></i><i></i><i></i><i></i><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.5L6.5 14z"/></svg><em>Presencial ou online</em></span>
+      </button>
+      <button type="button" class="rl rl1" data-open="dShow">
+        <span class="cap"><span>@ofedutra</span><span>baterista &amp; sideman</span></span>
+        <span class="red">se precisa de baterista,</span>
+        <span class="big"><span>eu vou</span><span>tocar</span></span>
+        <span class="ph"><img src="img/hero.jpg" alt="" width="480" height="533" style="object-position:62% 12%"></span>
+        <span class="nt"><small><span><i></i>Mensagens</span><span>agora</span></small><b>que seu show precisa de<br><em>groove, fé e humor</em></b></span>
+      </button>
+      <button type="button" class="rl rl2" data-open="dAula">
+        <span class="cap"><span>Estúdio Everest</span><span>aulas de bateria</span></span>
+        <span class="red">se quer aprender bateria,</span>
+        <span class="big" style="font-size:19cqw;top:28%"><span>eu vou te</span><span style="font-size:1.28em">ensinar</span></span>
+        <span class="ph"><img src="img/aula-b2.jpg" alt="" width="480" height="552" style="object-position:55% 14%"></span>
+        <span class="nt"><small><span><i></i>Mensagens</span><span>agora</span></small><b>que você dá conta de aprender<br><em>comigo, na prática</em></b></span>
       </button>
     </div>
   </section>
