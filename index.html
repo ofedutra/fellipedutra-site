@@ -106,6 +106,52 @@ button { font: inherit; color: inherit; }
 .photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
 .photos img:nth-child(2) { margin-top: 20px; }
 
+/* blocos grandes em degradê */
+.blk.big { position: relative; overflow: hidden; border: 0; isolation: isolate; }
+.blk.big.g1 { background: var(--orange); } .blk.big.g2 { background: var(--pink); }
+.blk.big .hd, .blk.big .quote { text-shadow: 0 2px 16px rgba(0,0,0,.18); }
+.blk.big .lead { color: rgba(255,255,255,.92); }
+.blk.big .f > span { color: rgba(255,255,255,.9); }
+.blk.big .f input { background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.4); color: #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.blk.big .f input::placeholder { color: rgba(255,255,255,.75); }
+.blk.big .f input:focus { background: rgba(255,255,255,.32); border-color: #fff; }
+.blk.big .note { color: rgba(255,255,255,.85); }
+.btn.white { background: #fff; color: #111; box-shadow: 0 12px 28px -12px rgba(0,0,0,.5); }
+.btn.white .ic { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #111; color: #fff; }
+.btn.white .ic .i { width: 14px; height: 14px; }
+.top { position: relative; min-height: 150px; margin-bottom: 14px; }
+.top .rays { position: absolute; right: -10px; top: -26px; width: 190px; height: 190px; border-radius: 50%; background: repeating-conic-gradient(rgba(255,255,255,.5) 0 3deg, transparent 3deg 12deg); -webkit-mask-image: radial-gradient(circle, transparent 38%, #000 40%, #000 62%, transparent 64%); mask-image: radial-gradient(circle, transparent 38%, #000 40%, #000 62%, transparent 64%); z-index: -1; }
+.top .ph { position: absolute; right: -20px; top: -20px; width: 52%; height: 190px; object-fit: cover; object-position: 50% 8%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%, #000 80%, transparent); mask-image: linear-gradient(90deg, transparent, #000 40%, #000 80%, transparent); z-index: -1; }
+.top .hd { position: relative; width: 62%; margin: 0; padding-top: 18px; }
+.top .lead { position: relative; width: 60%; margin: 10px 0 0; font-size: 13px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip { padding: 8px 14px; border-radius: 99px; border: 1px solid rgba(255,255,255,.5); background: rgba(255,255,255,.14); color: #fff; font: 700 12px/1 var(--body); cursor: pointer; transition: background .2s, color .2s; }
+.chip:hover, .chip.on { background: #fff; color: #111; }
+.chips.static .chip { cursor: default; }
+.chips.static .chip:hover { background: rgba(255,255,255,.14); color: #fff; }
+.photos { position: relative; height: 210px; margin: 6px 0 18px; display: block; }
+.photos img { position: absolute; width: 52%; aspect-ratio: 4 / 5; height: auto; border-radius: 20px; object-fit: cover; border: 3px solid #fff; box-shadow: 0 14px 30px -10px rgba(0,0,0,.5); }
+.photos img:nth-child(1) { left: 4%; top: 6px; transform: rotate(-6deg); }
+.photos img:nth-child(2) { right: 4%; top: 0; margin: 0; transform: rotate(5deg); }
+
+/* faixas que rolam para o lado */
+.sh .arrows { display: flex; gap: 8px; }
+.sh .arrows button { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: #17181b; border: 1px solid var(--line); }
+.strip { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+.strip::-webkit-scrollbar { display: none; }
+.reel { position: relative; flex: none; width: 168px; aspect-ratio: 9 / 15; border-radius: 22px; overflow: hidden; scroll-snap-align: start; isolation: isolate; display: flex; align-items: flex-end; padding: 14px; transition: transform .25s ease; }
+.reel:hover { transform: translateY(-4px); }
+.reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: luminosity; opacity: .9; z-index: -2; }
+.reel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.2), transparent 35%, rgba(0,0,0,.65)); }
+.reel b { font-size: 13px; line-height: 1.05; }
+.reel .pl { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.22); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.reel .pl .i { fill: #fff; stroke: none; width: 14px; height: 14px; }
+.yt { position: relative; flex: none; width: 270px; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; scroll-snap-align: start; display: grid; place-items: center; isolation: isolate; transition: transform .25s ease; background: #111; }
+.yt:hover { transform: translateY(-4px); }
+.yt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.yt .pl { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.45); border: 1.5px solid rgba(255,255,255,.8); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.yt .pl .i { fill: #fff; stroke: none; width: 18px; height: 18px; }
+
 /* pilha de cartões largos */
 .stack { display: grid; gap: 6px; }
 .wide { position: relative; display: grid; place-items: center; height: 96px; border-radius: 18px; overflow: hidden; isolation: isolate; text-align: center; padding: 0 22px; transition: transform .25s ease; }
@@ -168,6 +214,8 @@ button { font: inherit; color: inherit; }
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-5 4v-4H4z"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".6"/></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.500A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
@@ -202,45 +250,56 @@ button { font: inherit; color: inherit; }
 
   <section id="show" aria-labelledby="t-show">
     <div class="sh"><h2 id="t-show">Fechar <span>show</span></h2></div>
-    <div class="blk">
-      <h3 class="hd wd">Precisa de<br>baterista?</h3>
-      <p class="lead">Me conta o evento e a data que eu te respondo.</p>
+    <div class="blk big g1">
+      <div class="top">
+        <i class="rays"></i><img class="ph" src="img/hero.jpg" alt="" width="200" height="190">
+        <h3 class="hd wd">Precisa de<br>baterista?</h3>
+        <p class="lead">Me conta o evento e a data que eu te respondo.</p>
+      </div>
+      <div class="chips" id="chips" aria-label="Tipo de evento">
+        <button type="button" class="chip">Culto</button><button type="button" class="chip">Casamento</button><button type="button" class="chip">Show</button><button type="button" class="chip">Gravação</button>
+      </div>
       <label class="f" for="ev"><span>Evento e cidade</span><input id="ev" type="text" autocomplete="off" placeholder="Ex.: culto de jovens, São Bernardo"></label>
       <label class="f" for="dt"><span>Data</span><input id="dt" type="date"></label>
-      <a class="btn wd" id="ctaShow" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener">Chamar no direct <svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="btn white wd" id="ctaShow" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener">Chamar no direct <span class="ic"><svg class="i"><use href="#i-arrow"/></svg></span></a>
       <p class="note" id="noteShow">A mensagem já vai escrita, é só enviar.</p>
     </div>
   </section>
 
   <section id="aula" aria-labelledby="t-aula">
     <div class="sh"><h2 id="t-aula">Aula <span>de bateria</span></h2></div>
-    <div class="blk">
+    <div class="blk big g2">
       <p class="quote wd">Vai dar conta de aprender a tocar bateria ou vou ter que te ensinar?</p>
       <div class="photos">
         <img src="img/aula-a.jpg" alt="Aula de bateria no Estúdio Everest" width="240" height="300" loading="lazy">
         <img src="img/aula-b2.jpg" alt="Fe sorrindo diante da bateria" width="240" height="300" loading="lazy">
       </div>
+      <div class="chips static"><span class="chip">Estúdio Everest</span><span class="chip">Santo André</span><span class="chip">Online</span></div>
       <p class="lead">Aulas de bateria no Estúdio Everest, em Santo André, ou online.</p>
-      <a class="btn wd" id="ctaAula" href="https://forms.gle/8uKzD45VHvHHCQBCA" target="_blank" rel="noopener">Quero ser aluno <svg class="i"><use href="#i-arrow"/></svg></a>
+      <a class="btn white wd" id="ctaAula" href="https://forms.gle/8uKzD45VHvHHCQBCA" target="_blank" rel="noopener">Quero ser aluno <span class="ic"><svg class="i"><use href="#i-arrow"/></svg></span></a>
     </div>
   </section>
 
   <section id="insta" aria-labelledby="t-palco">
-    <div class="sh"><h2 id="t-palco">No <span>Insta</span></h2><a href="https://instagram.com/ofedutra" target="_blank" rel="noopener">Ver perfil</a></div>
-    <div class="stack" id="strip">
-      <a class="wide g1" href="https://www.instagram.com/reel/DVt92R8iQO_/" target="_blank" rel="noopener" aria-label="Reel: baterista puxando o bumbo"><img src="img/reel-1.jpg" alt="" width="460" height="96" loading="lazy"><b class="wd">BATERISTA PUXANDO O BUMBO</b></a>
-      <a class="wide g2" href="https://www.instagram.com/reel/Df-z2APhZHl/" target="_blank" rel="noopener" aria-label="Reel: você usa click?"><img src="img/reel-2.jpg" alt="" width="460" height="96" loading="lazy"><b class="wd">VOCÊ USA CLICK?</b></a>
-      <a class="wide g3" href="https://www.instagram.com/reel/Dexk2-FBXAx/" target="_blank" rel="noopener" aria-label="Reel: inimigo do click"><img src="img/reel-3.jpg" alt="" width="460" height="96" loading="lazy"><b class="wd">INIMIGO DO CLICK</b></a>
-      <a class="wide g4" href="https://www.instagram.com/reel/Ddr2D9BuCqN/" target="_blank" rel="noopener" aria-label="Reel: bateria na missa"><img src="img/reel-4.jpg" alt="" width="460" height="96" loading="lazy"><b class="wd">BATERIA NA MISSA</b></a>
-      <a class="wide g5" href="https://www.instagram.com/reel/DfZ_V0FhPhG/" target="_blank" rel="noopener" aria-label="Reel: passando o som com o Frei"><img src="img/reel-5.jpg" alt="" width="460" height="96" loading="lazy"><b class="wd">PASSANDO O SOM COM O FREI</b></a>
-      <a class="wide g2" href="https://www.instagram.com/reel/DdFkqWPxDVV/" target="_blank" rel="noopener" aria-label="Reel: produtor e a banda católica"><img src="img/reel-6.jpg" alt="" width="460" height="96" loading="lazy"><b class="wd">PRODUTOR E A BANDA CATÓLICA</b></a>
-      <a class="wide g1" href="https://www.instagram.com/reel/Dd6qkjfzrVg/" target="_blank" rel="noopener" aria-label="Reel: a cozinha para o baixista brilhar"><img src="img/reel-7.jpg" alt="" width="460" height="96" loading="lazy"><b class="wd">A COZINHA PARA O BAIXISTA BRILHAR</b></a>
+    <div class="sh"><h2 id="t-palco">No <span>Insta</span></h2>
+      <div class="arrows"><button type="button" id="prev" aria-label="Reels anteriores"><svg class="i"><use href="#i-l"/></svg></button><button type="button" id="next" aria-label="Próximos Reels"><svg class="i"><use href="#i-r"/></svg></button></div>
+    </div>
+    <div class="strip" id="strip" tabindex="0" aria-label="Reels do Instagram, role para o lado">
+      <a class="reel g1" href="https://www.instagram.com/reel/DVt92R8iQO_/" target="_blank" rel="noopener" aria-label="Reel: baterista puxando o bumbo"><img src="img/reel-1.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span><b class="wd">BATERISTA PUXANDO O BUMBO</b></a>
+      <a class="reel g2" href="https://www.instagram.com/reel/Df-z2APhZHl/" target="_blank" rel="noopener" aria-label="Reel: você usa click?"><img src="img/reel-2.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span><b class="wd">VOCÊ USA CLICK?</b></a>
+      <a class="reel g3" href="https://www.instagram.com/reel/Dexk2-FBXAx/" target="_blank" rel="noopener" aria-label="Reel: inimigo do click"><img src="img/reel-3.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span><b class="wd">INIMIGO DO CLICK</b></a>
+      <a class="reel g4" href="https://www.instagram.com/reel/Ddr2D9BuCqN/" target="_blank" rel="noopener" aria-label="Reel: bateria na missa"><img src="img/reel-4.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span><b class="wd">BATERIA NA MISSA</b></a>
+      <a class="reel g5" href="https://www.instagram.com/reel/DfZ_V0FhPhG/" target="_blank" rel="noopener" aria-label="Reel: passando o som com o Frei"><img src="img/reel-5.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span><b class="wd">PASSANDO O SOM COM O FREI</b></a>
+      <a class="reel g2" href="https://www.instagram.com/reel/DdFkqWPxDVV/" target="_blank" rel="noopener" aria-label="Reel: produtor e a banda católica"><img src="img/reel-6.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span><b class="wd">PRODUTOR E A BANDA CATÓLICA</b></a>
+      <a class="reel g1" href="https://www.instagram.com/reel/Dd6qkjfzrVg/" target="_blank" rel="noopener" aria-label="Reel: a cozinha para o baixista brilhar"><img src="img/reel-7.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span><b class="wd">A COZINHA PARA O BAIXISTA BRILHAR</b></a>
     </div>
   </section>
 
   <section id="youtube" aria-labelledby="t-yt" hidden>
-    <div class="sh"><h2 id="t-yt">No <span>YouTube</span></h2><a href="https://youtube.com/@ofedutra" target="_blank" rel="noopener">Ver canal</a></div>
-    <div class="stack" id="ytStrip"></div>
+    <div class="sh"><h2 id="t-yt">No <span>YouTube</span></h2>
+      <div class="arrows"><button type="button" id="ytPrev" aria-label="Vídeos anteriores"><svg class="i"><use href="#i-l"/></svg></button><button type="button" id="ytNext" aria-label="Próximos vídeos"><svg class="i"><use href="#i-r"/></svg></button></div>
+    </div>
+    <div class="strip" id="ytStrip" tabindex="0" aria-label="Vídeos do YouTube, role para o lado"></div>
   </section>
 
   <section id="contato" aria-labelledby="t-links">
@@ -304,6 +363,23 @@ button { font: inherit; color: inherit; }
   }
   ["#ev", "#dt"].forEach(function (s) { $(s).addEventListener("input", render); $(s).addEventListener("change", render); });
   $("#ctaShow").addEventListener("click", function () { if (!hasWa()) copy(showMsg()).then(function () { toast("Mensagem copiada. Cole na conversa."); }, function () {}); });
+
+  $("#chips").addEventListener("click", function (e) {
+    var c = e.target.closest(".chip"); if (!c) return;
+    Array.prototype.forEach.call(this.children, function (x) { x.classList.toggle("on", x === c); });
+    var v = clean($("#ev").value).replace(/^(Culto|Casamento|Show|Gravação)\b[ ,:-]*/i, "");
+    $("#ev").value = c.textContent + (v ? " " + v : " "); $("#ev").focus(); render();
+  });
+  function scroller(el, prev, next, w) {
+    function st(d) { el.scrollBy({ left: d * w, behavior: "smooth" }); }
+    $(prev).addEventListener("click", function () { st(-1); });
+    $(next).addEventListener("click", function () { st(1); });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); st(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); st(-1); }
+    });
+  }
+  scroller($("#strip"), "#prev", "#next", 180);
 
   /* artistas */
   var A = CONFIG.artistas || [];
@@ -372,18 +448,18 @@ button { font: inherit; color: inherit; }
 
   (function () {
     var list = CONFIG.youtube || []; if (!list.length) return;
-    var yt = $("#ytStrip"), cls = ["g3", "g2", "g4", "g1"], k = 0;
+    var yt = $("#ytStrip");
     list.forEach(function (v) {
       if (!v || !/^[\w-]{11}$/.test(v.id || "")) return;
-      var a = document.createElement("a"); a.className = "wide yt " + cls[k++ % 4]; a.href = "https://www.youtube.com/watch?v=" + v.id; a.target = "_blank"; a.rel = "noopener";
-      a.innerHTML = '<img alt="" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span>';
+      var a = document.createElement("a"); a.className = "yt"; a.href = "https://www.youtube.com/watch?v=" + v.id; a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = '<img alt="" loading="lazy" width="270" height="152"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span>';
       var im = a.querySelector("img"), base = "https://i.ytimg.com/vi/" + v.id + "/";
       im.onerror = im.onload = function () { if (this.dataset.fb || (this.complete && this.naturalWidth > 200)) return; this.dataset.fb = "1"; this.src = base + "hqdefault.jpg"; };
       im.src = base + "maxresdefault.jpg";
-      if (v.title) { var b = document.createElement("b"); b.className = "wd"; b.textContent = v.title; a.appendChild(b); }
       a.setAttribute("aria-label", "Vídeo no YouTube" + (v.title ? ": " + v.title : ""));
       yt.appendChild(a);
     });
+    scroller(yt, "#ytPrev", "#ytNext", 280);
     $("#youtube").hidden = false;
   })();
   render();
