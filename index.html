@@ -13,7 +13,7 @@
 <title>Fe Dutra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Anton&family=Caveat+Brush&family=Permanent+Marker&family==Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Anton&family=Caveat+Brush&family=Permanent+Marker&family=Poppins:wght@500;600;800&family=Mrs+Saint+Delafield&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <style>
@@ -359,27 +359,29 @@ button { font: inherit; color: inherit; }
 .crown { position: absolute; right: 10%; top: -30px; width: 54px; height: 40px; fill: none; stroke: #ffd21f; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transform: rotate(10deg); z-index: 2; }
 .cover .nm span:first-child { position: relative; }
 
-/* ===== cartões colagem (papel, rabisco, marca-texto) ===== */
-.pp { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; width: 100%; padding: 20px 16px 84px; border: 0; border-radius: 6px; overflow: hidden; isolation: isolate; text-align: left; cursor: pointer; color: #141414; transition: transform .25s ease; }
-.pp:hover { transform: translateY(-3px) rotate(-.3deg); }
-.pp::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: multiply; opacity: .45; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .35 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
-.pp1 { background: #efe8d8; min-height: 530px; }
-.pp2 { background: radial-gradient(60% 30% at 20% 12%, #e9f4fb 0, transparent 70%), radial-gradient(55% 28% at 85% 40%, #dcedf8 0, transparent 70%), #a9d2ef; min-height: 610px; }
-.pp .hd { position: relative; z-index: 2; display: block; white-space: nowrap; font: 400 min(19vw, 80px)/.88 'Anton', Impact, sans-serif; text-transform: uppercase; letter-spacing: .003em; color: #141414; }
-.pp .hd.s { font-size: min(17vw, 70px); }
-.pp .hand { position: relative; z-index: 3; display: inline-block; font: 400 17px/1.15 'Permanent Marker', 'Caveat Brush', cursive; color: #141414; }
-.pp .tag { display: inline-block; padding: 4px 10px; background: #c9f31d; transform: rotate(-3deg); margin: 0 0 10px; }
-.pp .scr1 { position: absolute; z-index: 3; left: 2px; top: 124px; width: 98%; height: 92px; fill: none; stroke: #c9f31d; stroke-width: 9; stroke-linecap: round; opacity: .95; mix-blend-mode: multiply; }
-.pp .ink { position: absolute; z-index: 3; fill: none; stroke: #141414; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.pp .ph { position: absolute; z-index: 2; right: 12px; bottom: 74px; width: 42%; padding: 6px 6px 22px; background: #fbfaf5; box-shadow: 0 14px 24px -10px rgba(0,0,0,.55); transform: rotate(4deg); }
-.pp .ph img { display: block; width: 100%; aspect-ratio: 1/1; object-fit: cover; }
-.pp1 .ph img { filter: grayscale(1) contrast(1.1); object-position: 60% 25%; }
-.pp .ph i { position: absolute; top: -10px; left: 30%; width: 70px; height: 20px; background: rgba(201,243,29,.9); transform: rotate(-6deg); }
-.pp2 .ph i { background: rgba(255,63,164,.85); }
-.pp .meta { position: absolute; z-index: 3; left: 16px; bottom: 84px; width: 46%; font: 500 11px/1.35 var(--body); letter-spacing: .02em; color: #141414; }
-.pp .meta b { display: block; font-weight: 700; }
-.pp .btn { position: absolute; z-index: 4; left: 16px; right: auto; width: max-content; bottom: 18px; display: inline-flex; align-items: center; gap: 28px; height: 46px; padding: 0 16px; background: #ff9fcf; color: #141414; font: 500 12px/1 var(--body); text-transform: uppercase; letter-spacing: .06em; }
-.pp .btn .i { width: 22px; height: 14px; stroke-width: 1.6; }
+/* ===== cartões foto cheia (referência Ella Content Club) ===== */
+.rf { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 0; overflow: hidden; isolation: isolate; text-align: left; cursor: pointer; color: #fff; background: #222; font-family: 'Poppins', var(--body); }
+.rf > img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
+.rf::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(0,0,0,.62) 0, rgba(0,0,0,.28) 55%, rgba(0,0,0,0) 80%), linear-gradient(180deg, rgba(0,0,0,.45) 0, rgba(0,0,0,0) 28%); }
+.rf .rtop { position: absolute; z-index: 3; top: 4.5%; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.rf .av { position: static; width: 38px; height: 38px; border-radius: 50%; object-fit: cover; background: #000; }
+.rf .who { font: 600 11px/1.25 'Poppins', sans-serif; letter-spacing: .01em; text-transform: uppercase; }
+.rf .who small { display: block; font-weight: 500; text-transform: none; opacity: .8; font-size: 10.5px; }
+.rf .fol { height: 24px; padding: 0 20px; border-radius: 4px; background: #2d8cff; color: #fff; font: 500 11px/24px 'Poppins', sans-serif; }
+.rf .tx { position: absolute; z-index: 3; left: 9%; top: 24%; width: 66%; }
+.rf .sc { display: block; font: 400 clamp(34px, 11vw, 46px)/.8 'Mrs Saint Delafield', 'Caveat Brush', cursive; transform: rotate(-4deg); transform-origin: left bottom; margin: 0 0 2px; }
+.rf .w { display: block; font: 600 clamp(20px, 6.2vw, 26px)/1 'Poppins', sans-serif; letter-spacing: -.045em; }
+.rf .pk { display: block; margin: 0 0 6px -2px; font: 800 clamp(52px, 17vw, 68px)/.84 'Poppins', sans-serif; letter-spacing: -.06em; color: #f77fc0; text-shadow: 0 2px 14px rgba(0,0,0,.18); }
+.rf .lk { display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; font: 500 14px/1.15 'Poppins', sans-serif; letter-spacing: -.02em; }
+.rf .lk u { text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.rf .lk b { font-weight: 700; }
+.rf .lk .i { width: 26px; height: 12px; stroke: #f77fc0; stroke-width: 1.6; }
+.rf .em { position: absolute; z-index: 4; font-size: 28px; line-height: 1; filter: drop-shadow(0 3px 5px rgba(0,0,0,.35)); }
+.rf .sel { position: absolute; z-index: 3; border: 1.5px solid #2d8cff; }
+.rf .sel i { position: absolute; width: 6px; height: 6px; background: #fff; border: 1px solid #2d8cff; }
+.rf .sel i:nth-child(1) { left: -4px; top: -4px; } .rf .sel i:nth-child(2) { right: -4px; top: -4px; } .rf .sel i:nth-child(3) { left: -4px; bottom: -4px; } .rf .sel i:nth-child(4) { right: -4px; bottom: -4px; }
+.rf .sel svg { position: absolute; left: 100%; top: 100%; width: 16px; height: 16px; margin: 6px 0 0 -10px; fill: #2d8cff; stroke: #2d8cff; }
+.rf .sel em { position: absolute; right: -12px; top: 100%; margin: 24px 0 0 0; padding: 4px 9px; background: #2d8cff; color: #fff; font: 500 11px/1.1 'Poppins', sans-serif; font-style: normal; white-space: nowrap; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -416,24 +418,31 @@ button { font: inherit; color: inherit; }
   <section id="servicos" aria-labelledby="t-top">
     <div class="sh big"><div><span class="scr">bora tocar?</span><h2 id="t-top" class="an gt">Show e aula</h2><i class="brush"></i></div></div>
     <div class="tiles">
-      <button type="button" class="pp pp1" id="show" data-open="dShow">
-        <span class="hand tag">show, culto, evento</span>
-        <span class="hd">Precisa de</span>
-        <span class="hd">baterista?</span>
-        <svg class="scr1" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true"><path d="M30 70 C 20 20, 230 6, 300 48 C 330 80, 200 112, 90 96 C 10 84, 20 40, 130 30"/></svg>
-        <svg class="ink" style="right:18px;top:16px;width:46px;height:60px" viewBox="0 0 46 60" aria-hidden="true"><path d="M22 58C6 50 4 30 18 22 14 14 22 6 26 2 28 14 40 22 38 38 36 50 30 56 22 58Z"/></svg>
-        <span class="ph"><i></i><img src="img/hero.jpg" alt="" width="200" height="200" loading="lazy"></span>
-        <span class="meta"><b>Fe Dutra</b>baterista e sideman<br>Santo André, SP<br>disponível pra fechar</span>
-        <span class="btn">Chamar o Fe <svg class="i"><use href="#i-arrow"/></svg></span>
+      <button type="button" class="rf rf1" id="show" data-open="dShow">
+        <img src="img/hero.jpg" alt="" width="480" height="533" style="object-position:72% 30%">
+        <span class="rtop"><img class="av" src="img/fe.jpg" alt="" width="38" height="38"><span class="who">Fe Dutra<small>@ofedutra</small></span><span class="fol">Chamar</span></span>
+        <span class="tx">
+          <span class="sc">Ei...</span>
+          <span class="w">Precisa de</span>
+          <span class="pk">bate<br>rista?</span>
+          <span class="w">pra fechar seu<br>show agora?</span>
+          <span class="lk"><span><u>Chamar o</u> <b><u>Fe</u></b></span><svg class="i"><use href="#i-arrow"/></svg></span>
+        </span>
+        <span class="em" style="left:46%;top:24%">👀</span><span class="em" style="left:6%;top:43%">🌸</span>
+        <span class="sel" style="left:54%;top:20%;width:25%;height:20%"><i></i><i></i><i></i><i></i><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.5L6.5 14z"/></svg><em>Fe Dutra · Sideman</em></span>
       </button>
-      <button type="button" class="pp pp2" id="aula" data-open="dAula">
-        <span class="hand">Estúdio Everest ✦ online</span>
-        <span class="hd s">Vai dar<br>conta de<br>aprender<br>bateria?</span>
-        <svg class="ink" style="left:6px;top:206px;width:230px;height:96px" viewBox="0 0 230 96" aria-hidden="true"><ellipse cx="115" cy="48" rx="108" ry="40" transform="rotate(-8 75 64)" stroke="#fff" stroke-width="5" opacity=".9"/></svg>
-        <svg class="ink" style="right:20px;top:14px;width:54px;height:54px" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 4l5 15 16 1-12 10 4 16-13-9-13 9 4-16L6 20l16-1z"/></svg>
-        <span class="ph"><i></i><img src="img/aula-b2.jpg" alt="" width="200" height="200" loading="lazy"></span>
-        <span class="meta"><b>Comigo é na prática</b>presencial em Santo André<br>ou online, no seu ritmo</span>
-        <span class="btn">Quero ser aluno <svg class="i"><use href="#i-arrow"/></svg></span>
+      <button type="button" class="rf rf2" id="aula" data-open="dAula">
+        <img src="img/aula-b2.jpg" alt="" width="480" height="552" style="transform:scale(1.5);transform-origin:0 20%">
+        <span class="rtop"><img class="av" src="img/fe.jpg" alt="" width="38" height="38"><span class="who">Estúdio Everest<small>aulas de bateria</small></span><span class="fol">Matricular</span></span>
+        <span class="tx">
+          <span class="sc">Wait...</span>
+          <span class="w">Você dá conta<br>de aprender</span>
+          <span class="pk">bate<br>ria?</span>
+          <span class="w">comigo é na<br>prática.</span>
+          <span class="lk"><span><u>Quero</u> <b><u>ser aluno</u></b></span><svg class="i"><use href="#i-arrow"/></svg></span>
+        </span>
+        <span class="em" style="left:60%;top:24%">👀</span><span class="em" style="left:6%;top:41%">💬</span>
+        <span class="sel" style="left:68%;top:27%;width:21%;height:16%"><i></i><i></i><i></i><i></i><svg viewBox="0 0 16 16"><path d="M2 1l11 6-5 1.5L6.5 14z"/></svg><em>Presencial ou online</em></span>
       </button>
     </div>
   </section>
