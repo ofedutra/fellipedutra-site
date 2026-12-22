@@ -373,33 +373,25 @@ button { font: inherit; color: inherit; }
 .cover .nm span:first-child { position: relative; }
 
 /* ===== cartões foto cheia (referência Ella Content Club) ===== */
-.dl { padding: 4px 0 8px; }
-.dlh { margin: 0 0 22px; max-width: 330px; font: 800 30px/1.08 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.045em; color: #fff; text-wrap: balance; }
-.dlh em { font-style: normal; display: inline-block; padding: 0 .3em .06em; border-radius: 999px; color: #111; }
+.dl { padding: 2px 0 6px; }
+.dlh { margin: 0 0 26px; max-width: 320px; font: 700 26px/1.14 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.04em; color: #fff; text-wrap: balance; }
+.dlh em { font-style: normal; display: inline-block; padding: 0 .28em .05em; border-radius: 999px; color: #111; }
 .dlh em.y { background: #ffd21f; }
 .dlh em.p { background: #f77fc0; }
 .dlh b { color: #f77fc0; }
-.dr { display: grid; grid-template-columns: 1fr 46%; align-items: center; gap: 10px; width: 100%; margin: 0 0 30px; padding: 0; border: 0; background: none; color: #fff; text-align: left; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .18s ease; }
-.dr.rv { grid-template-columns: 46% 1fr; }
-.dr.rv .dtx { padding-left: 4px; }
-.dr:active { transform: scale(.98); }
-.dtx { display: flex; flex-direction: column; gap: 13px; min-width: 0; }
-.dn { font: 800 clamp(26px, 8.4vw, 34px)/.98 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.05em; }
-.dc { display: flex; flex-wrap: wrap; gap: 6px; }
-.dc i { font-style: normal; font: 500 11.5px/1 'Plus Jakarta Sans', system-ui, sans-serif; padding: 8px 11px; border-radius: 999px; background: #1c1c1e; color: rgba(255,255,255,.78); }
-.dp { position: relative; display: block; aspect-ratio: 1; border-radius: 50%; padding: 5px; }
-.dp img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-.stk { position: absolute; left: -14%; top: 2%; z-index: 2; transform: rotate(-9deg); padding: 5px 9px 6px; border-radius: 10px; border: 1.5px solid #fff; background: #000; font: 800 12px/1.02 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.01em; text-transform: uppercase; text-align: center; color: #fff; }
-.ey { font: 600 11px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: -6px; }
-.bt { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; padding: 10px 14px; border-radius: 999px; font: 800 13px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.01em; color: #111; }
-.bt.y { background: #ffd21f; }
-.bt.p { background: #f77fc0; }
-.bt .ar { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
-.dr:hover .ar { transform: translateX(3px); }
-.dp { box-shadow: 0 0 0 1.5px rgba(255,210,31,.7), 0 14px 40px -12px rgba(255,210,31,.35); }
-.pk2 .dp { box-shadow: 0 0 0 1.5px rgba(247,127,192,.75), 0 14px 40px -12px rgba(247,127,192,.4); }
-.dp img { filter: brightness(1.14) saturate(1.06); }
-.dr:focus-visible { outline: 2px solid #ffd21f; outline-offset: 4px; border-radius: 16px; }
+.dr { display: grid; grid-template-columns: 1fr 42%; align-items: center; gap: 14px; width: 100%; margin: 0; padding: 22px 0; border: 0; border-top: 1px solid rgba(255,255,255,.1); background: none; color: #fff; text-align: left; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.dr + .dr { border-bottom: 1px solid rgba(255,255,255,.1); }
+.dr.rv { grid-template-columns: 42% 1fr; }
+.dtx { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.dn { font: 700 clamp(22px, 6.8vw, 27px)/1.05 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.045em; }
+.dc { font: 500 12.5px/1.45 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--muted); }
+.bt { display: grid; place-items: center; width: 42px; height: 42px; margin-top: 8px; border-radius: 50%; background: #fff; color: #111; transition: transform .2s ease, background .2s ease; }
+.dr:hover .bt, .dr:active .bt { transform: translateX(4px); background: #ffd21f; }
+.dr.rv:hover .bt, .dr.rv:active .bt { background: #f77fc0; }
+.bt .ar { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.dp { display: block; aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+.dp img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(1.12); }
+.dr:focus-visible { outline: 2px solid #ffd21f; outline-offset: 2px; }
 .rf { position: relative; display: block; width: 100%; margin: 0; container-type: inline-size; aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 0; overflow: hidden; isolation: isolate; text-align: left; cursor: pointer; color: #fff; background: #222; font-family: 'Poppins', var(--body); }
 .rf > img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
 .rf::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(0,0,0,.62) 0, rgba(0,0,0,.28) 55%, rgba(0,0,0,0) 80%), linear-gradient(180deg, rgba(0,0,0,.45) 0, rgba(0,0,0,0) 28%); }
@@ -461,12 +453,12 @@ button { font: inherit; color: inherit; }
     <div class="dl">
       <h3 class="dlh">Preciso de um <em class="y">baterista</em> ou quero <em class="p">aprender</em><b>.</b></h3>
       <button type="button" class="dr" id="show" data-open="dShow">
-        <span class="dtx"><span class="ey">Contratar baterista</span><span class="dn">Fechar<br>show</span><span class="dc"><i>Casamento</i><i>Show</i><i>Gravação</i><i>Festa</i></span><span class="bt y">Pedir orçamento <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-        <span class="dp"><img src="img/hero.jpg" alt="" width="480" height="533" style="object-position:74% 30%"><b class="stk">Bora<br>fechar?</b></span>
+        <span class="dtx"><span class="dn">Fechar show</span><span class="dc">Casamento · Show · Gravação · Festa</span><span class="bt"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        <span class="dp"><img src="img/hero.jpg" alt="" width="480" height="533" style="object-position:74% 30%"></span>
       </button>
-      <button type="button" class="dr rv pk2" id="aula" data-open="dAula">
+      <button type="button" class="dr rv" id="aula" data-open="dAula">
         <span class="dp"><img src="img/aula-b2.jpg" alt="" width="480" height="552" style="object-position:60% 22%"></span>
-        <span class="dtx"><span class="ey">Aulas de bateria</span><span class="dn">Quero ser<br>aluno</span><span class="dc"><i>Presencial</i><i>Online</i></span><span class="bt p">Quero começar <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        <span class="dtx"><span class="dn">Quero ser aluno</span><span class="dc">Presencial · Online</span><span class="bt"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
       </button>
     </div>
   </section>
