@@ -192,24 +192,24 @@ h2.big { margin: 2px 0 0; font: 400 76px/.9 var(--head); text-transform: upperca
 .yt b { display: block; margin: 8px 2px 0; font: 700 14px/1.25 var(--body); }
 
 /* ---------- Links: etiquetas no mesmo idioma dos botões ---------- */
-.list { display: grid; gap: 14px; }
+.list { display: grid; gap: 10px; }
 .row {
-  display: grid; grid-template-columns: 48px minmax(0, 1fr) 22px; align-items: center; gap: 14px;
-  padding: 12px 18px 12px 12px; border-radius: 14px;
+  display: grid; grid-template-columns: 36px minmax(0, 1fr) 18px; align-items: center; gap: 12px;
+  padding: 8px 14px 8px 8px; border-radius: 12px;
   background: var(--paper); color: var(--ink);
-  box-shadow: 5px 5px 0 var(--red);
+  box-shadow: 4px 4px 0 var(--red);
   transition: transform .15s, box-shadow .15s;
 }
-.row:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--red); }
-.row .ic { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--ink); color: var(--paper); }
-.row .ic .i { width: 24px; height: 24px; stroke-width: 2.2; }
-.row .ic .i.fill { fill: currentColor; stroke-width: 0; margin-left: 2px; }
+.row:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--red); }
+.row .ic { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: var(--ink); color: var(--paper); }
+.row .ic .i { width: 18px; height: 18px; stroke-width: 2.2; }
+.row .ic .i.fill { fill: currentColor; stroke-width: 0; margin-left: 1px; }
 .row .tx { min-width: 0; }
-.row b { display: block; font: 400 26px/1 var(--head); letter-spacing: .05em; text-transform: uppercase; }
-.row small { display: block; margin-top: 4px; color: rgba(14, 10, 8, .62); font: 600 13px/1.3 var(--body); }
-.row > .i { color: var(--red); width: 22px; height: 22px; stroke-width: 2.6; }
-#rowDm { background: var(--red); color: var(--paper); box-shadow: 5px 5px 0 var(--paper); }
-#rowDm:hover { box-shadow: 3px 3px 0 var(--paper); }
+.row b { display: block; font: 400 20px/1 var(--head); letter-spacing: .05em; text-transform: uppercase; }
+.row small { display: block; margin-top: 2px; color: rgba(14, 10, 8, .62); font: 600 12px/1.25 var(--body); }
+.row > .i { color: var(--red); width: 18px; height: 18px; stroke-width: 2.6; }
+#rowDm { background: var(--red); color: var(--paper); box-shadow: 4px 4px 0 var(--paper); }
+#rowDm:hover { box-shadow: 2px 2px 0 var(--paper); }
 #rowDm small { color: rgba(239, 230, 214, .88); }
 #rowDm > .i { color: var(--paper); }
 .end { margin: 22px 2px 0; font-size: 12.5px; color: var(--muted); }
