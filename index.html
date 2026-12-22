@@ -63,6 +63,19 @@ button { font: inherit; color: inherit; }
 .sh h2 span { font-weight: 400; color: var(--muted); }
 .sh a { font-size: 13px; color: var(--muted); }
 
+/* capa com a foto */
+.cover { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 600px; margin-top: 4px; padding: 22px 20px 20px; border-radius: 30px; overflow: hidden; isolation: isolate; }
+.cover > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; z-index: -2; }
+.cover::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.1) 20%, rgba(0,0,0,.35) 50%, rgba(0,0,0,.9) 100%); }
+.cover .role { align-self: flex-start; margin-bottom: 12px; padding: 7px 13px; border-radius: 99px; background: #fff; color: #000; font: 700 12px/1 var(--body); }
+.cover h1 { margin: 0; font-size: clamp(54px, 18vw, 82px); line-height: .88; letter-spacing: -.02em; }
+.cover h1 span { display: block; color: transparent; -webkit-text-stroke: 2px #fff; }
+.cover p { margin: 14px 0 18px; max-width: 30ch; color: #e8e9ec; }
+.cover .row { display: flex; gap: 10px; }
+.cover .btn { width: auto; flex: 1; min-height: 52px; font-size: 13px; }
+.cover .ghost { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.cover .scrollhint { margin: 14px 0 0; text-align: center; font-size: 12px; color: rgba(255,255,255,.7); }
+
 /* artistas */
 .shorts { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
 .shorts::-webkit-scrollbar { display: none; }
@@ -224,12 +237,26 @@ button { font: inherit; color: inherit; }
 <main class="wrap">
   <header class="bar">
     <a class="round" id="barChat" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener" aria-label="Chamar o Fe"><svg class="i"><use href="#i-chat"/></svg></a>
-    <a class="logo wd" href="#" aria-label="Fe Dutra">fe dutra</a>
+    <a class="logo wd" href="#inicio" aria-label="Fe Dutra">fe dutra</a>
     <a class="me" href="https://instagram.com/ofedutra" target="_blank" rel="noopener" aria-label="Instagram do Fe"><img src="img/fe.jpg" alt="" width="40" height="40"></a>
   </header>
 
+  <section id="inicio" aria-label="Fe Dutra">
+    <div class="cover">
+      <img src="img/hero.jpg" alt="Fe Dutra tocando bateria no palco" width="460" height="600">
+      <span class="role">Baterista · Sideman · Professor</span>
+      <h1 class="wd">Fe<span>Dutra</span></h1>
+      <p>Bateria, fé e humor de um colérico. Santo André, SP.</p>
+      <div class="row">
+        <a class="btn white wd" id="ctaHero" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener">Chamar no WhatsApp <span class="ic"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+        <a class="ghost" href="https://instagram.com/ofedutra" target="_blank" rel="noopener" aria-label="Instagram do Fe"><svg class="i"><use href="#i-ig"/></svg></a>
+      </div>
+      <p class="scrollhint">Role para ver artistas, show e aula</p>
+    </div>
+  </section>
+
   <section id="artistas" aria-labelledby="t-art">
-    <div class="sh" style="margin-top:14px"><h2 id="t-art">Artistas <span>do palco</span></h2></div>
+    <div class="sh"><h2 id="t-art">Artistas <span>do palco</span></h2></div>
     <div class="shorts" id="artists"></div>
   </section>
 
@@ -358,6 +385,8 @@ button { font: inherit; color: inherit; }
     $("#ctaShow").href = hrefFor(showMsg());
     $("#rowDm").href = hrefFor(hello);
     $("#barChat").href = hrefFor(hello);
+    $("#ctaHero").href = hrefFor(hello);
+    $("#ctaHero").firstChild.nodeValue = hasWa() ? "Chamar no WhatsApp " : "Chamar no direct ";
     $("#ctaShow").firstChild.nodeValue = hasWa() ? "Chamar no WhatsApp " : "Chamar no direct ";
     $("#noteShow").textContent = hasWa() ? "A mensagem já vai escrita, é só enviar." : "Vou abrir meu direct e copiar a mensagem. É só colar e enviar.";
   }
