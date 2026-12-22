@@ -243,8 +243,16 @@ button { font: inherit; color: inherit; }
 @keyframes dsheet { from { transform: translateY(100%); } to { transform: none; } }
 .sheet .grab { position: absolute; top: 8px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 3px; background: color-mix(in srgb, var(--dt) 22%, transparent); }
 .sheet .in { max-width: 520px; margin: 0 auto; }
-.sheet .dt { margin: 0; font: 650 22px/1.1 inherit; font-family: inherit; letter-spacing: -.02em; text-wrap: balance; }
+.sheet .dt { margin: 0; font: 650 21px/1.1 inherit; font-family: inherit; letter-spacing: -.02em; text-wrap: balance; }
 .sheet .sub { margin: 6px 0 0; font: 400 14px/1.35 inherit; font-family: inherit; color: var(--dm); }
+.hd2 { display: flex; align-items: center; gap: 12px; padding-right: 48px; }
+.hd2 .fa { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex: none; background: var(--df); }
+.hd2 .sub { margin-top: 3px; }
+.xb { position: absolute; top: 18px; right: max(14px, env(safe-area-inset-right, 0px)); z-index: 3; width: 34px; height: 34px; border: 0; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--dt) 9%, transparent); color: var(--dm); cursor: pointer; }
+.xb .i { width: 16px; height: 16px; stroke-width: 2.4; }
+.pv { margin-top: 16px; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--db) 9%, var(--dbg)); box-shadow: inset 0 0 0 .5px color-mix(in srgb, var(--db) 30%, transparent); }
+.pv small { display: block; margin-bottom: 5px; font: 600 11px/1 inherit; font-family: inherit; letter-spacing: .04em; text-transform: uppercase; color: var(--db); }
+.pv p { margin: 0; font: 400 14px/1.4 inherit; font-family: inherit; color: var(--dt); }
 .gr { display: block; margin-top: 2px; }
 .bx { display: block; min-width: 0; margin-top: 14px; padding: 0; background: none; border: 0; }
 .bx > small { display: block; margin: 0 0 6px 6px; font: 500 13px/1.1 inherit; font-family: inherit; color: var(--dm); }
@@ -474,13 +482,16 @@ button { font: inherit; color: inherit; }
   <div class="scrim" data-close></div>
   <div class="sheet"><i class="grab"></i>
     <div class="in">
-    <h2 class="dt">Fechar show</h2>
-    <p class="sub">Conte do evento e o Fe responde com disponibilidade e valores.</p>
+    <button type="button" class="xb" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="hd2"><img class="fa" src="img/fe.jpg" alt="" width="46" height="46"><div><h2 class="dt">Fechar show</h2>
+    <p class="sub">Conte do evento e o Fe responde com disponibilidade e valores.</p></div></div>
     <div class="gr">
       <div class="bx w2"><small>Tipo de evento</small><div class="opts" data-k="tipo"><button type="button" class="o">Casamento</button><button type="button" class="o">Show</button><button type="button" class="o">Gravação</button><button type="button" class="o">Festa</button></div></div>
+      <label class="bx" for="sn"><small>Seu nome</small><input id="sn" type="text" autocomplete="name" placeholder="Como posso te chamar?"></label>
       <label class="bx" for="dt"><small>Data</small><input id="dt" type="date"></label>
       <label class="bx" for="ev"><small>Evento e cidade</small><input id="ev" type="text" autocomplete="off" placeholder="Ex.: São Bernardo"></label>
     </div>
+    <div class="pv"><small>Mensagem para o Fe</small><p id="pvShow"></p></div>
     <div class="act"><button type="button" class="btn ghost back" data-close>Cancelar</button><a class="go" id="ctaShow" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener"><span class="ci"><svg class="i"><use href="#i-send"/></svg></span>Enviar</a></div>
     <p class="dnote" id="noteShow">A mensagem já vai escrita, é só enviar.</p>
   </div></div>
@@ -490,14 +501,16 @@ button { font: inherit; color: inherit; }
   <div class="scrim" data-close></div>
   <div class="sheet"><i class="grab"></i>
     <div class="in">
-    <h2 class="dt">Quero ser aluno</h2>
-    <p class="sub">Aulas de bateria no Estúdio Everest, em Santo André, ou online.</p>
+    <button type="button" class="xb" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="hd2"><img class="fa" src="img/fe.jpg" alt="" width="46" height="46"><div><h2 class="dt">Quero ser aluno</h2>
+    <p class="sub">Aulas de bateria no Estúdio Everest, em Santo André, ou online.</p></div></div>
     <div class="gr">
       <label class="bx w2" for="an"><small>Seu nome</small><input id="an" type="text" autocomplete="name" placeholder="Como posso te chamar?"></label>
       <div class="bx w2"><small>Seu nível</small><div class="opts" data-k="nivel"><button type="button" class="o">Nunca toquei</button><button type="button" class="o">Iniciante</button><button type="button" class="o">Intermediário</button><button type="button" class="o">Avançado</button></div></div>
       <div class="bx"><small>Modalidade</small><div class="opts" data-k="mod"><button type="button" class="o">Presencial</button><button type="button" class="o">Online</button></div></div>
       <div class="bx"><small>Melhor horário</small><div class="opts" data-k="hor"><button type="button" class="o">Manhã</button><button type="button" class="o">Tarde</button><button type="button" class="o">Noite</button></div></div>
     </div>
+    <div class="pv"><small>Mensagem para o Fe</small><p id="pvAula"></p></div>
     <div class="act"><button type="button" class="btn ghost back" data-close>Cancelar</button><a class="go r3" id="ctaAula" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener"><span class="ci"><svg class="i"><use href="#i-send"/></svg></span>Enviar</a></div>
     <a class="alt" href="https://forms.gle/8uKzD45VHvHHCQBCA" target="_blank" rel="noopener">Prefiro o formulário completo</a>
   </div></div>
@@ -532,6 +545,7 @@ button { font: inherit; color: inherit; }
   var sel = {};
   function showMsg() {
     var m = "Olá, Fe! Vim pelo seu link e preciso de um baterista.";
+    var sn = clean($("#sn").value); if (sn) m += " Meu nome é " + sn + ".";
     var ev = clean($("#ev").value), dt = $("#dt").value;
     if (sel.tipo) m += " Tipo: " + sel.tipo + ".";
     if (ev) m += " Evento/cidade: " + ev + ".";
@@ -553,16 +567,19 @@ button { font: inherit; color: inherit; }
   var toastEl = $("#toast"), toastT;
   function toast(t) { toastEl.textContent = t; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove("show"); }, 2800); }
   function copy(t) { try { return navigator.clipboard.writeText(t); } catch (e) { return Promise.reject(e); } }
+  (function () { var t = new Date(); var p = function (n) { return (n < 10 ? "0" : "") + n; }; var el = document.getElementById("dt"); if (el) el.min = t.getFullYear() + "-" + p(t.getMonth() + 1) + "-" + p(t.getDate()); })();
   function render() {
     var hello = "Olá, Fe! Vim pelo seu link.";
     $("#ctaShow").href = hrefFor(showMsg());
     $("#ctaAula").href = hrefFor(aulaMsg());
+    $("#pvShow").textContent = showMsg();
+    $("#pvAula").textContent = aulaMsg();
     $("#rowDm").href = hrefFor(hello);
     $("#ctaHero").href = hrefFor(hello);
     $("#ctaHero").firstChild.nodeValue = hasWa() ? "WhatsApp " : "Direct ";
     $("#noteShow").textContent = hasWa() ? "A mensagem já vai escrita, é só enviar." : "Vou abrir meu direct e copiar a mensagem. É só colar e enviar.";
   }
-  ["#ev", "#dt", "#an"].forEach(function (s) { $(s).addEventListener("input", render); $(s).addEventListener("change", render); });
+  ["#ev", "#dt", "#an", "#sn"].forEach(function (s) { $(s).addEventListener("input", render); $(s).addEventListener("change", render); });
   $("#ctaShow").addEventListener("click", function () { if (!hasWa()) copy(showMsg()).then(function () { toast("Mensagem copiada. Cole na conversa."); }, function () {}); });
   $("#ctaAula").addEventListener("click", function () { if (!hasWa()) copy(aulaMsg()).then(function () { toast("Mensagem copiada. Cole na conversa."); }, function () {}); });
   Array.prototype.forEach.call(document.querySelectorAll(".opts"), function (g) {
