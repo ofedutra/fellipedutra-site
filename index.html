@@ -234,6 +234,62 @@ h2.big { margin: 2px 0 0; font: 400 76px/.9 var(--head); text-transform: upperca
   h2.big { font-size: 64px; }
   .scribble { font-size: 30px; top: 300px; }
 }
+
+/* ================= WOW v2: camada de movimento e acabamento (apague este bloco para voltar à versão anterior) ================= */
+body {
+  background:
+    radial-gradient(120% 46% at 50% -8%, rgba(226, 58, 34, .22), rgba(226, 58, 34, 0) 62%),
+    var(--ink);
+}
+@keyframes kb { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.09) translate3d(-1.5%, -1%, 0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(46%); } to { opacity: 1; transform: none; } }
+@keyframes beat { 0% { box-shadow: 0 0 0 0 rgba(226, 58, 34, .85); } 70%, 100% { box-shadow: 0 0 0 10px rgba(226, 58, 34, 0); } }
+@keyframes tick { to { transform: translateX(-50%); } }
+@keyframes rise-in { from { opacity: .4; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+.hero { background: #2a0f0b; }
+.hero::before {
+  content: ""; position: absolute; inset: -5%; z-index: -2;
+  background: url("img/hero.jpg") 78% 0 / cover no-repeat;
+  animation: kb 24s ease-in-out infinite alternate;
+}
+.name h1 span { animation: rise .95s cubic-bezier(.2, .8, .2, 1) both; }
+.name h1 span:last-child {
+  animation-delay: .14s; color: transparent;
+  -webkit-text-stroke: 2.5px var(--text); paint-order: stroke fill; text-shadow: none;
+}
+.role { display: flex; align-items: center; animation: rise .9s .3s cubic-bezier(.2, .8, .2, 1) both; }
+.beat { flex: none; width: 9px; height: 9px; margin-right: 10px; border-radius: 50%; background: var(--red); animation: beat .5s ease-out infinite; }
+.scribble { animation: rise 1s .5s cubic-bezier(.2, .8, .2, 1) both; }
+
+.ticker {
+  position: relative; z-index: 1; margin: -6px 0 -4px; overflow: hidden;
+  background: var(--red); color: var(--ink); border-radius: 10px;
+  transform: rotate(-1.6deg); box-shadow: 0 10px 24px rgba(226, 58, 34, .25);
+}
+.ticker-in { display: flex; width: max-content; padding: 9px 0; animation: tick 20s linear infinite; }
+.ticker-in span { display: flex; align-items: center; font: 400 23px/1 var(--head); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.ticker-in span::after { content: ""; width: 9px; height: 9px; margin: 0 20px; background: var(--ink); transform: rotate(45deg); }
+.ticker + .paper { margin-top: 2px; }
+
+.reel { transition: transform .25s, box-shadow .25s; }
+.reel::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(14, 10, 8, 0) 58%, rgba(14, 10, 8, .72)); }
+.reel:hover { transform: translateY(-5px); box-shadow: 0 14px 28px rgba(226, 58, 34, .3); }
+.yt .th { transition: transform .25s, box-shadow .25s; }
+.yt:hover .th { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(226, 58, 34, .3); }
+.btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--red); }
+.sec-head h2 { letter-spacing: .005em; }
+.sec-head h2::after { content: ""; display: inline-block; width: 10px; height: 10px; margin-left: 10px; background: var(--red); border-radius: 50%; vertical-align: 6px; }
+
+@supports (animation-timeline: view()) {
+  .paper, .class, #palco, #youtube, #links {
+    animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% entry 38%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .name h1 span, .role, .scribble, .beat, .ticker-in, .paper, .class, #palco, #youtube, #links { animation: none !important; }
+  .reel, .yt .th { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -258,9 +314,12 @@ h2.big { margin: 2px 0 0; font: 400 76px/.9 var(--head); text-transform: upperca
     <span class="scribble" aria-hidden="true">bateria de palco</span>
     <div class="name">
       <h1><span>Fe</span><span>Dutra</span></h1>
-      <p class="role">Baterista · Sideman · Professor</p>
+      <p class="role"><i class="beat" aria-hidden="true"></i>Baterista · Sideman · Professor</p>
     </div>
   </header>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-in"><span>Bateria</span><span>Fé</span><span>Humor</span><span>Palco</span><span>Bateria</span><span>Fé</span><span>Humor</span><span>Palco</span><span>Bateria</span><span>Fé</span><span>Humor</span><span>Palco</span><span>Bateria</span><span>Fé</span><span>Humor</span><span>Palco</span><span>Bateria</span><span>Fé</span><span>Humor</span><span>Palco</span><span>Bateria</span><span>Fé</span><span>Humor</span><span>Palco</span><span>Bateria</span><span>Fé</span><span>Humor</span><span>Palco</span><span>Bateria</span><span>Fé</span><span>Humor</span><span>Palco</span></div></div>
+
 
   <section class="paper" id="show" aria-labelledby="t-show">
     <figure class="polaroid"><img src="img/fe.jpg" alt="Fe Dutra sorrindo, com as mãos atrás da cabeça" width="300" height="300"><figcaption>Fe</figcaption></figure>
