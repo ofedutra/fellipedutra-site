@@ -348,11 +348,6 @@ button { font: inherit; color: inherit; }
     </div>
     </section>
 
-  <section id="artistas" aria-labelledby="t-art">
-    <div class="sh"><h2 id="t-art">Artistas <span>do palco</span></h2></div>
-    <div class="shorts" id="artists"></div>
-  </section>
-
   <section id="servicos" aria-labelledby="t-top">
     <div class="sh big"><div><h2 id="t-top" class="an">Show e aula</h2><p>Contrate o Fe ou aprenda com ele.</p></div></div>
     <div class="tiles">
@@ -554,7 +549,7 @@ button { font: inherit; color: inherit; }
     d.style.background = "var(" + grads[i % grads.length] + ")";
     return d;
   }
-  var row = $("#artists");
+  var row = $("#artists") || document.createElement("div");
   A.forEach(function (a, i) {
     var b = document.createElement("button"); b.type = "button"; b.className = "sq"; b.setAttribute("aria-label", "Ver " + a.nome);
     b.appendChild(face(a, i));
