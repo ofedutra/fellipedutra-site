@@ -64,9 +64,9 @@ button { font: inherit; color: inherit; }
 .sh a { font-size: 13px; color: var(--muted); }
 
 /* capa como a referência Musical Profile: foto grande, nome condensado, carrossel de cartões e três botões em pílula */
-.cover { position: relative; margin-top: 2px; }
-.cover .photo { display: block; width: 100%; height: 420px; object-fit: cover; object-position: 50% 15%; border-radius: 28px 28px 0 0; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); filter: contrast(1.08); }
-.cover .nm { position: relative; margin: -120px 0 0; text-align: center; font-size: 78px; line-height: .86; font-stretch: 62%; font-variation-settings: "wdth" 62; letter-spacing: 0; text-shadow: 0 4px 24px rgba(0,0,0,.5); }
+.cover { position: relative; margin-top: 0; }
+.cover .photo { display: block; width: calc(100% + 32px); max-width: none; margin: 0 -16px; height: 500px; object-fit: cover; object-position: 50% 12%; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); filter: contrast(1.08); }
+.cover .nm { position: relative; margin: -130px 0 0; text-align: center; font-size: 78px; line-height: .86; font-stretch: 62%; font-variation-settings: "wdth" 62; letter-spacing: 0; text-shadow: 0 4px 24px rgba(0,0,0,.5); }
 .cover .nm span { display: block; }
 .flow { position: relative; overflow: hidden; height: 196px; margin-top: 20px; perspective: 900px; touch-action: pan-y; outline: none; }
 .flow .c { padding: 0; border: 0; cursor: pointer; position: absolute; left: 50%; top: 22px; width: 150px; height: 150px; border-radius: 16px; overflow: hidden; transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .45s; will-change: transform; background: #111; }
@@ -286,11 +286,6 @@ button { font: inherit; color: inherit; }
 </svg>
 
 <main class="wrap">
-  <header class="bar">
-    <a class="round" id="barChat" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener" aria-label="Chamar o Fe"><svg class="i"><use href="#i-chat"/></svg></a>
-    <a class="logo wd" href="#inicio" aria-label="Fe Dutra">fe dutra</a>
-    <a class="me" href="https://instagram.com/ofedutra" target="_blank" rel="noopener" aria-label="Instagram do Fe"><img src="img/fe.jpg" alt="" width="40" height="40"></a>
-  </header>
 
   <section id="inicio" aria-label="Fe Dutra">
     <div class="cover">
@@ -447,7 +442,6 @@ button { font: inherit; color: inherit; }
     $("#ctaShow").href = hrefFor(showMsg());
     $("#ctaAula").href = hrefFor(aulaMsg());
     $("#rowDm").href = hrefFor(hello);
-    $("#barChat").href = hrefFor(hello);
     $("#ctaHero").href = hrefFor(hello);
     $("#ctaHero").firstChild.nodeValue = hasWa() ? "WhatsApp " : "Direct ";
     $("#noteShow").textContent = hasWa() ? "A mensagem já vai escrita, é só enviar." : "Vou abrir meu direct e copiar a mensagem. É só colar e enviar.";
