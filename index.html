@@ -84,6 +84,10 @@ button { font: inherit; color: inherit; }
 .pills a.main .dot { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #000; color: #fff; }
 .pills a.main .dot .i { width: 12px; height: 12px; }
 
+.sh.big { align-items: flex-end; margin: 34px 0 14px; }
+.sh.big h2 { font-family: 'Anton', 'Archivo Narrow', Impact, sans-serif; font-weight: 400; font-size: 58px; line-height: .9; letter-spacing: .005em; text-transform: uppercase; }
+.sh.big p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+
 /* artistas */
 .shorts { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
 .shorts::-webkit-scrollbar { display: none; }
@@ -343,7 +347,7 @@ button { font: inherit; color: inherit; }
   </section>
 
   <section id="insta" aria-labelledby="t-palco">
-    <div class="sh"><h2 id="t-palco">No <span>Insta</span></h2>
+    <div class="sh big"><div><h2 id="t-palco" class="an">No Insta</h2><p>Reels do meu Instagram.</p></div>
       <div class="arrows"><button type="button" id="prev" aria-label="Reels anteriores"><svg class="i"><use href="#i-l"/></svg></button><button type="button" id="next" aria-label="Próximos Reels"><svg class="i"><use href="#i-r"/></svg></button></div>
     </div>
     <div class="strip" id="strip" tabindex="0" aria-label="Reels do Instagram, role para o lado">
@@ -358,7 +362,7 @@ button { font: inherit; color: inherit; }
   </section>
 
   <section id="youtube" aria-labelledby="t-yt" hidden>
-    <div class="sh"><h2 id="t-yt">No <span>YouTube</span></h2>
+    <div class="sh big"><div><h2 id="t-yt" class="an">No YouTube</h2><p>Vídeos em destaque.</p></div>
       <div class="arrows"><button type="button" id="ytPrev" aria-label="Vídeos anteriores"><svg class="i"><use href="#i-l"/></svg></button><button type="button" id="ytNext" aria-label="Próximos vídeos"><svg class="i"><use href="#i-r"/></svg></button></div>
     </div>
     <div class="strip" id="ytStrip" tabindex="0" aria-label="Vídeos do YouTube, role para o lado"></div>
