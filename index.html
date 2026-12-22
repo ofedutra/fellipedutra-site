@@ -285,8 +285,7 @@ h2.big { margin: 2px 0 0; font: 400 76px/.9 var(--head); text-transform: upperca
       <img src="img/aula-a.jpg" alt="Fe Dutra tocando bateria, visto de costas" width="480" height="552">
       <img src="img/aula-b2.jpg" alt="Fe Dutra sorrindo e tocando bateria" width="480" height="552">
     </div>
-    <label class="f" for="ap"><span>O que você quer aprender?</span><input id="ap" type="text" autocomplete="off" placeholder="Ex.: tocar na igreja, ler partitura"></label>
-    <a class="btn light" id="ctaAula" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener">Chamar pra aula <svg class="i"><use href="#i-arrow"/></svg></a>
+    <a class="btn light" id="ctaAula" href="https://forms.gle/8uKzD45VHvHHCQBCA" target="_blank" rel="noopener">Quero ser aluno <svg class="i"><use href="#i-arrow"/></svg></a>
   </section>
 
   <section id="palco" aria-labelledby="t-palco">
@@ -354,12 +353,6 @@ h2.big { margin: 2px 0 0; font: 400 76px/.9 var(--head); text-transform: upperca
     if (dt) m += " Data: " + fmtDate(dt) + ".";
     return m + " Pode me passar disponibilidade e valores?";
   }
-  function aulaMsg() {
-    var m = "Olá, Fe! Vim pelo seu link e quero saber das aulas de bateria (no Estúdio Everest ou online).";
-    var ap = clean($("#ap").value);
-    if (ap) m += " Quero aprender: " + ap + ".";
-    return m;
-  }
   function hrefFor(msg) {
     if (hasWa()) return "https://wa.me/" + CONFIG.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
     return "https://ig.me/m/" + CONFIG.instagram;
@@ -373,22 +366,19 @@ h2.big { margin: 2px 0 0; font: 400 76px/.9 var(--head); text-transform: upperca
 
   function render() {
     $("#ctaShow").href = hrefFor(showMsg());
-    $("#ctaAula").href = hrefFor(aulaMsg());
     $("#rowDm").href = hrefFor("Olá, Fe! Vim pelo seu link.");
     $("#ctaShow").firstChild.nodeValue = hasWa() ? "Chamar no WhatsApp " : "Chamar no direct ";
-    $("#ctaAula").firstChild.nodeValue = hasWa() ? "Chamar no WhatsApp " : "Chamar pra aula ";
     $("#noteShow").textContent = hasWa()
       ? "A mensagem já vai escrita, é só enviar."
       : "Vou abrir meu direct e copiar a mensagem. É só colar e enviar.";
   }
-  ["#ev", "#dt", "#ap"].forEach(function (s) { $(s).addEventListener("input", render); $(s).addEventListener("change", render); });
+  ["#ev", "#dt"].forEach(function (s) { $(s).addEventListener("input", render); $(s).addEventListener("change", render); });
   function go(fn) {
     return function () {
       if (!hasWa()) copy(fn()).then(function () { toast("Mensagem copiada. Cole na conversa."); }, function () {});
     };
   }
   $("#ctaShow").addEventListener("click", go(showMsg));
-  $("#ctaAula").addEventListener("click", go(aulaMsg));
 
   var strip = $("#strip");
   function step(dir) { strip.scrollBy({ left: dir * 320, behavior: "smooth" }); }
