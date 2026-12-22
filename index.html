@@ -81,11 +81,11 @@ button { font: inherit; color: inherit; }
 /* artistas */
 .shorts { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
 .shorts::-webkit-scrollbar { display: none; }
-.sq { position: relative; flex: none; width: 84px; height: 104px; border: 0; padding: 0; border-radius: 18px; overflow: hidden; cursor: pointer; transition: transform .25s ease; }
+.sq { position: relative; flex: none; width: 108px; height: 136px; border: 0; padding: 0; border-radius: 18px; overflow: hidden; cursor: pointer; transition: transform .25s ease; }
 .sq:hover { transform: translateY(-3px); }
 .sq img { width: 100%; height: 100%; object-fit: cover; }
-.ini { width: 100%; height: 100%; display: grid; place-items: center; color: rgba(255,255,255,.95); font-size: 30px; }
-.tag { position: absolute; left: 6px; bottom: 6px; max-width: calc(100% - 12px); padding: 4px 9px; border-radius: 99px; background: #fff; color: #000; font: 700 11px/1.2 var(--body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ini { width: 100%; height: 100%; display: grid; place-items: center; color: rgba(255,255,255,.95); font-size: 38px; }
+.tag { position: absolute; left: 7px; bottom: 7px; max-width: calc(100% - 14px); padding: 6px 12px; border-radius: 99px; background: #fff; color: #000; font: 800 14px/1.2 var(--body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sq.more { background: #17181b; border: 1px dashed var(--line); cursor: default; display: grid; place-items: center; font-size: 22px; }
 .sq.more:hover { transform: none; }
 
@@ -99,8 +99,8 @@ button { font: inherit; color: inherit; }
 .card:hover { transform: translateY(-3px); }
 .card.lg { width: 262px; height: 146px; }
 .card.md { width: 200px; padding-left: 34px; height: 132px; }
-.card h3 { position: relative; z-index: 2; margin: 0; font-size: 19px; line-height: .98; }
-.card p { position: relative; z-index: 2; margin: 5px 0 0; font-size: 12px; opacity: .85; }
+.card h3 { position: relative; z-index: 2; margin: 0; font-size: 23px; line-height: .98; }
+.card p { position: relative; z-index: 2; margin: 6px 0 0; font-size: 13px; font-weight: 600; opacity: .85; }
 .card .ph { position: absolute; right: -6px; bottom: 0; top: 0; width: 55%; object-fit: cover; object-position: 50% 10%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
 .card .rays { position: absolute; right: 4px; top: -20px; width: 150px; height: 150px; border-radius: 50%; background: repeating-conic-gradient(rgba(255,255,255,.55) 0 3deg, transparent 3deg 12deg); -webkit-mask-image: radial-gradient(circle, transparent 38%, #000 40%, #000 62%, transparent 64%); mask-image: radial-gradient(circle, transparent 38%, #000 40%, #000 62%, transparent 64%); }
 .g1 { background: var(--orange); } .g2 { background: var(--pink); } .g3 { background: var(--blue); } .g4 { background: var(--peach); } .g5 { background: var(--red); }
@@ -158,7 +158,7 @@ button { font: inherit; color: inherit; }
 .reel:hover { transform: translateY(-4px); }
 .reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: luminosity; opacity: .9; z-index: -2; }
 .reel::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.2), transparent 35%, rgba(0,0,0,.65)); }
-.reel b { font-size: 13px; line-height: 1.05; }
+.reel b { font-size: 16px; line-height: 1.05; }
 .reel .pl { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.22); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .reel .pl .i { fill: #fff; stroke: none; width: 14px; height: 14px; }
 .yt { position: relative; flex: none; width: 270px; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; scroll-snap-align: start; display: grid; place-items: center; isolation: isolate; transition: transform .25s ease; background: #111; }
@@ -179,7 +179,7 @@ button { font: inherit; color: inherit; }
 
 /* círculos de contato */
 .circ { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; }
-.circ a { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; }
+.circ a { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
 .circ i { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-style: normal; }
 .circ .i { width: 28px; height: 28px; }
 .end { margin: 36px 0 0; text-align: center; color: var(--muted); font-size: 13px; }
