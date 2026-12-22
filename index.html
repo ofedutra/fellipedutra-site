@@ -158,13 +158,15 @@ button { font: inherit; color: inherit; }
 
 /* tiles de show e aula, como a tela de abertura da referência */
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 3 / 4.6; padding: 14px; border: 0; border-radius: 26px; overflow: hidden; isolation: isolate; cursor: pointer; text-align: left; color: #fff; transition: transform .25s ease; }
+.tile { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 3 / 4.4; padding: 8px; border: 0; border-radius: 34px 34px 34px 10px; overflow: hidden; isolation: isolate; cursor: pointer; text-align: left; color: #0b0b0c; transition: transform .25s ease; }
+.tile:nth-child(2) { border-radius: 34px 34px 10px 34px; margin-top: 18px; }
 .tile:hover { transform: translateY(-3px); }
-.tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.tile::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.72) 100%); }
-.tile .star { width: 30px; height: 30px; margin-bottom: 10px; fill: #fff; }
-.tile h3 { margin: 0 0 14px; font: 800 33px/.98 var(--body); letter-spacing: -.035em; }
-.tile .pillw { display: flex; align-items: center; justify-content: center; height: 42px; border-radius: 99px; background: #fff; color: #000; font: 700 13px/1 var(--body); }
+.tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.tile .lab { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 8px 12px 16px; border-radius: 26px; background: #fff; box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); }
+.tile .lab h3 { margin: 0; font: 800 19px/1 var(--body); letter-spacing: -.03em; }
+.tile .lab h3 small { display: block; margin-top: 5px; font: 600 11px/1 var(--body); letter-spacing: 0; color: #6a6d73; }
+.tile .go2 { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #c6f432; color: #0b0b0c; }
+.tile .go2 .i { width: 18px; height: 18px; }
 
 /* janela de preenchimento, como a tela de produto da referência */
 .dlg { position: fixed; inset: 0; z-index: 70; background: #000; display: none; }
@@ -189,7 +191,7 @@ button { font: inherit; color: inherit; }
 .bx:focus-within { border-color: #000; }
 .opts { display: flex; flex-wrap: wrap; gap: 6px; }
 .o { height: 32px; padding: 0 12px; border-radius: 10px; border: 0; background: #f0f1f3; color: #0b0b0c; font: 700 12px/1 var(--body); cursor: pointer; transition: background .2s, color .2s; }
-.o.on { background: #ff6a1f; color: #fff; }
+.o.on { background: #c6f432; color: #0b0b0c; }
 .go { grid-column: 3; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; border-radius: 22px; background: #000; color: #fff; font: 700 13px/1 var(--body); min-height: 130px; }
 .go .ci { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #000; }
 .go .ci .i { width: 15px; height: 15px; }
@@ -311,14 +313,12 @@ button { font: inherit; color: inherit; }
     <div class="sh"><h2 id="t-top">Show <span>e aula</span></h2></div>
     <div class="tiles">
       <button type="button" class="tile" id="show" data-open="dShow">
-        <img src="img/hero.jpg" alt="" width="230" height="350" loading="lazy">
-        <svg class="star" viewBox="0 0 24 24"><use href="#i-star"/></svg>
-        <h3>Fechar<br>show</h3><span class="pillw">Chamar o Fe</span>
+        <img src="img/hero.jpg" alt="" width="230" height="340" loading="lazy">
+        <span class="lab"><h3>Fechar<br>show<small>Chamar o Fe</small></h3><span class="go2"><svg class="i"><use href="#i-arrow"/></svg></span></span>
       </button>
       <button type="button" class="tile" id="aula" data-open="dAula">
-        <img src="img/aula-b2.jpg" alt="" width="230" height="350" loading="lazy">
-        <svg class="star" viewBox="0 0 24 24"><use href="#i-star"/></svg>
-        <h3>Aula de<br>bateria</h3><span class="pillw">Quero ser aluno</span>
+        <img src="img/aula-b2.jpg" alt="" width="230" height="340" loading="lazy">
+        <span class="lab"><h3>Aula de<br>bateria<small>Quero ser aluno</small></h3><span class="go2"><svg class="i"><use href="#i-arrow"/></svg></span></span>
       </button>
     </div>
   </section>
