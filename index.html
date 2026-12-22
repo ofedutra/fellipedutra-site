@@ -338,9 +338,6 @@ button { font: inherit; color: inherit; }
 
 /* ===== rua: cores de fita e adesivo, inspirado na referência Mellow (apague este bloco para voltar) ===== */
 :root { --lime: #c9f31d; --pink: #ff3fa4; --orange2: #ff7a1a; }
-.gt { background: linear-gradient(90deg, var(--lime) 0%, var(--lime) 45%, var(--pink) 55%, var(--pink) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
-.scr { font-family: 'Permanent Marker', 'Caveat Brush', cursive; color: var(--lime); font-size: 22px; }
-.brush { background: var(--pink); height: 7px; width: 120px; border-radius: 3px 8px 4px 9px; transform: rotate(-1.5deg); }
 .ad1 { background: var(--lime); }
 .ad1 .badge { border-color: var(--lime); }
 .ad2 { background: var(--pink); color: #0b0b0c; }
@@ -361,6 +358,29 @@ button { font: inherit; color: inherit; }
 @keyframes tp { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 .crown { position: absolute; right: 14%; top: -34px; width: 54px; height: 40px; fill: none; stroke: #ffd21f; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transform: rotate(10deg); z-index: 2; }
 .cover .nm span:first-child { position: relative; }
+
+/* ===== cartões de post: etiquetas de texto, papel rasgado e rabiscos ===== */
+.pk { position: relative; display: block; width: 100%; min-height: 360px; padding: 22px 18px 86px; border: 0; border-radius: 20px; overflow: hidden; isolation: isolate; text-align: left; cursor: pointer; color: #fff; transition: transform .25s ease; }
+.pk:hover { transform: translateY(-3px); }
+.pk1 { background: #0b0b0c; border: 1px solid rgba(255,255,255,.12); }
+.pk2 { background: #2338ff; min-height: 420px; }
+.pk .ln { display: block; }
+.pk .t { display: block; font: 400 36px/1.04 'Anton', Impact, sans-serif; text-transform: uppercase; letter-spacing: .005em; position: relative; z-index: 2; }
+.pk .hl { display: inline-block; padding: 3px 10px 0; margin: 3px 0 5px; font: 400 36px/1.08 'Anton', Impact, sans-serif; text-transform: uppercase; color: #0b0b0c; transform: rotate(-2deg); position: relative; z-index: 2; }
+.pk .hl.lime { background: #c9f31d; } .pk .hl.pink { background: #ff3fa4; } .pk .hl.white { background: #fff; }
+.pk .hl.sm { font-size: 24px; transform: rotate(1.5deg); }
+.pk .squig { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; fill: none; stroke: #c9f31d; stroke-width: 9; stroke-linecap: round; opacity: .95; }
+.pk2 .squig { stroke: #c9f31d; }
+.pk .note { position: relative; z-index: 2; display: block; width: 58%; margin: 18px 0 0 4px; padding: 12px 14px 14px; background: #f1efe6; color: #111; font: 400 15px/1.25 'Permanent Marker', cursive; transform: rotate(-2deg); box-shadow: 0 10px 20px -8px rgba(0,0,0,.6); clip-path: polygon(0 4%, 6% 0, 14% 3%, 24% 0, 36% 3%, 48% 0, 60% 3%, 72% 0, 84% 3%, 94% 0, 100% 4%, 100% 96%, 92% 100%, 80% 97%, 66% 100%, 52% 97%, 38% 100%, 24% 97%, 10% 100%, 0 96%); }
+.pk .note .cr { display: inline-block; padding: 0 6px; border: 2px solid #ff3fa4; border-radius: 50%; }
+.pk .note s { text-decoration-color: #ff3fa4; text-decoration-thickness: 2px; }
+.pk .ph4 { position: absolute; z-index: 1; right: 14px; bottom: 80px; width: 38%; height: 40%; object-fit: cover; border-radius: 6px; transform: rotate(3deg); box-shadow: 0 14px 26px -10px rgba(0,0,0,.7); }
+.pk1 .ph4 { object-position: 55% 20%; filter: grayscale(1) contrast(1.15); }
+.pk .tp { position: absolute; z-index: 3; right: 30%; bottom: calc(80px + 40% - 8px); width: 74px; height: 22px; background: rgba(201,243,29,.92); transform: rotate(-8deg); }
+.pk2 .tp { display: none; }
+.pk .go3 { position: absolute; z-index: 3; left: 18px; right: 18px; bottom: 18px; display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 16px; border-radius: 4px; background: #c9f31d; color: #0b0b0c; font: 400 18px/1 'Anton', Impact, sans-serif; text-transform: uppercase; letter-spacing: .03em; }
+.pk .go3 .i { width: 18px; height: 18px; stroke-width: 2.4; }
+.pk .at { position: absolute; z-index: 3; top: 14px; right: 16px; font: 600 11px/1 var(--body); opacity: .75; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -389,7 +409,7 @@ button { font: inherit; color: inherit; }
       </div>
       <div class="flow" id="flow" tabindex="0" aria-label="Artistas do palco, deslize para o lado"></div>
       <p class="ft" id="flowT"></p>
-      <p class="fs">Vai dar conta de aprender a tocar bateria ou vou ter que te ensinar?</p>
+      <p class="fs">Bateria, fé e humor de um colérico</p>
       <a id="ctaHero" href="https://ig.me/m/ofedutra" hidden>WhatsApp </a>
     </div>
     </section>
@@ -397,20 +417,24 @@ button { font: inherit; color: inherit; }
   <section id="servicos" aria-labelledby="t-top">
     <div class="sh big"><div><span class="scr">bora tocar?</span><h2 id="t-top" class="an gt">Show e aula</h2><i class="brush"></i></div></div>
     <div class="tiles">
-      <button type="button" class="ad ad1" id="show" data-open="dShow">
-        <img class="ph3" src="img/hero.jpg" alt="" width="220" height="220" loading="lazy">
-        <span class="stk">bora?</span><span class="ey">Pro seu evento</span>
-        <h3 class="an">Fechar<br>show</h3>
-        <p>Culto, casamento, gravação ou evento.</p>
-        <span class="pill2">Chamar o Fe <svg class="i"><use href="#i-arrow"/></svg></span>
-        <span class="badge"><span>+40<small>artistas</small></span></span>
+      <button type="button" class="pk pk1" id="show" data-open="dShow">
+        <svg class="squig" viewBox="0 0 320 340" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 250 C 50 170, 90 300, 160 210 S 260 120, 340 190"/></svg>
+        <span class="at">@ofedutra</span>
+        <span class="t ln">Precisa de</span>
+        <span class="ln"><span class="hl lime">baterista?</span></span>
+        <span class="note">Culto, <span class="cr">casamento</span>, gravação ou evento. <s>sem stress</s></span>
+        <img class="ph4" src="img/hero.jpg" alt="" width="150" height="150" loading="lazy"><i class="tp"></i>
+        <span class="go3">Chamar o Fe <svg class="i"><use href="#i-arrow"/></svg></span>
       </button>
-      <button type="button" class="ad ad2" id="aula" data-open="dAula">
-        <img class="ph3" src="img/aula-b2.jpg" alt="" width="220" height="220" loading="lazy">
-        <span class="stk">tá on</span><span class="ey">Estúdio Everest</span>
-        <h3 class="an">Aula de<br>bateria</h3>
-        <p>Presencial em Santo André ou online.</p>
-        <span class="pill2">Quero ser aluno <svg class="i"><use href="#i-arrow"/></svg></span>
+      <button type="button" class="pk pk2" id="aula" data-open="dAula">
+        <svg class="squig" viewBox="0 0 320 340" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 120 C 60 40, 110 160, 170 90 S 270 30, 340 80"/></svg>
+        <span class="at">Estúdio Everest</span>
+        <span class="ln"><span class="hl pink">Vai dar conta</span></span>
+        <span class="t ln">de aprender<br>bateria?</span>
+        <span class="ln"><span class="hl lime sm">comigo é na prática</span></span>
+        <span class="note">Presencial em <span class="cr">Santo André</span> ou online.</span>
+        <img class="ph4" src="img/aula-b2.jpg" alt="" width="150" height="150" loading="lazy"><i class="tp"></i>
+        <span class="go3">Quero ser aluno <svg class="i"><use href="#i-arrow"/></svg></span>
       </button>
     </div>
   </section>
