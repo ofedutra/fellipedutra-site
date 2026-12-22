@@ -76,7 +76,7 @@ button { font: inherit; color: inherit; }
 .flow .c.on .pl { display: grid; }
 .flow .c .pl .i { fill: #fff; stroke: none; width: 12px; height: 12px; }
 .ft { margin: 4px 0 2px; text-align: center; font: 700 19px/1.2 var(--body); }
-.fs { margin: 6px auto 4px; max-width: 320px; text-align: center; font: 600 15px/1.3 var(--body); color: #fff; position: relative; z-index: 2; }
+.fs { margin: 2px auto 18px; max-width: 320px; text-align: center; font: 500 13px/1.3 var(--body); color: rgba(255,255,255,.78); position: relative; z-index: 2; }
 .pills { display: flex; gap: 8px; }
 .pills a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border-radius: 99px; background: #17181b; border: 1px solid var(--line); font: 700 13px/1 var(--body); white-space: nowrap; }
 .pills a.main { flex: 1.5; background: #fff; color: #000; border: 0; }
@@ -359,28 +359,27 @@ button { font: inherit; color: inherit; }
 .crown { position: absolute; right: 10%; top: -30px; width: 54px; height: 40px; fill: none; stroke: #ffd21f; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transform: rotate(10deg); z-index: 2; }
 .cover .nm span:first-child { position: relative; }
 
-/* ===== cartões de post: etiquetas de texto, papel rasgado e rabiscos ===== */
-.pk { position: relative; display: block; width: 100%; min-height: 360px; padding: 22px 18px 86px; border: 0; border-radius: 20px; overflow: hidden; isolation: isolate; text-align: left; cursor: pointer; color: #fff; transition: transform .25s ease; }
-.pk:hover { transform: translateY(-3px); }
-.pk1 { background: #0b0b0c; border: 1px solid rgba(255,255,255,.12); }
-.pk2 { background: #2338ff; min-height: 420px; }
-.pk .ln { display: block; }
-.pk .t { display: block; font: 400 36px/1.04 'Anton', Impact, sans-serif; text-transform: uppercase; letter-spacing: .005em; position: relative; z-index: 2; }
-.pk .hl { display: inline-block; padding: 3px 10px 0; margin: 3px 0 5px; font: 400 36px/1.08 'Anton', Impact, sans-serif; text-transform: uppercase; color: #0b0b0c; transform: rotate(-2deg); position: relative; z-index: 2; }
-.pk .hl.lime { background: #c9f31d; } .pk .hl.pink { background: #ff3fa4; } .pk .hl.white { background: #fff; }
-.pk .hl.sm { font-size: 24px; transform: rotate(1.5deg); }
-.pk .squig { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; fill: none; stroke: #c9f31d; stroke-width: 9; stroke-linecap: round; opacity: .95; }
-.pk2 .squig { stroke: #c9f31d; }
-.pk .note { position: relative; z-index: 2; display: block; width: 58%; margin: 18px 0 0 4px; padding: 12px 14px 14px; background: #f1efe6; color: #111; font: 400 15px/1.25 'Permanent Marker', cursive; transform: rotate(-2deg); box-shadow: 0 10px 20px -8px rgba(0,0,0,.6); clip-path: polygon(0 4%, 6% 0, 14% 3%, 24% 0, 36% 3%, 48% 0, 60% 3%, 72% 0, 84% 3%, 94% 0, 100% 4%, 100% 96%, 92% 100%, 80% 97%, 66% 100%, 52% 97%, 38% 100%, 24% 97%, 10% 100%, 0 96%); }
-.pk .note .cr { display: inline-block; padding: 0 6px; border: 2px solid #ff3fa4; border-radius: 50%; }
-.pk .note s { text-decoration-color: #ff3fa4; text-decoration-thickness: 2px; }
-.pk .ph4 { position: absolute; z-index: 1; right: 14px; bottom: 80px; width: 38%; height: 40%; object-fit: cover; border-radius: 6px; transform: rotate(3deg); box-shadow: 0 14px 26px -10px rgba(0,0,0,.7); }
-.pk1 .ph4 { object-position: 55% 20%; filter: grayscale(1) contrast(1.15); }
-.pk .tp { position: absolute; z-index: 3; right: 30%; bottom: calc(80px + 40% - 8px); width: 74px; height: 22px; background: rgba(201,243,29,.92); transform: rotate(-8deg); }
-.pk2 .tp { display: none; }
-.pk .go3 { position: absolute; z-index: 3; left: 18px; right: 18px; bottom: 18px; display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 16px; border-radius: 4px; background: #c9f31d; color: #0b0b0c; font: 400 18px/1 'Anton', Impact, sans-serif; text-transform: uppercase; letter-spacing: .03em; }
-.pk .go3 .i { width: 18px; height: 18px; stroke-width: 2.4; }
-.pk .at { position: absolute; z-index: 3; top: 14px; right: 16px; font: 600 11px/1 var(--body); opacity: .75; }
+/* ===== cartões colagem (papel, rabisco, marca-texto) ===== */
+.pp { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; width: 100%; padding: 20px 16px 84px; border: 0; border-radius: 6px; overflow: hidden; isolation: isolate; text-align: left; cursor: pointer; color: #141414; transition: transform .25s ease; }
+.pp:hover { transform: translateY(-3px) rotate(-.3deg); }
+.pp::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: multiply; opacity: .45; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .35 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.pp1 { background: #efe8d8; min-height: 530px; }
+.pp2 { background: radial-gradient(60% 30% at 20% 12%, #e9f4fb 0, transparent 70%), radial-gradient(55% 28% at 85% 40%, #dcedf8 0, transparent 70%), #a9d2ef; min-height: 610px; }
+.pp .hd { position: relative; z-index: 2; display: block; white-space: nowrap; font: 400 min(19vw, 80px)/.88 'Anton', Impact, sans-serif; text-transform: uppercase; letter-spacing: .003em; color: #141414; }
+.pp .hd.s { font-size: min(17vw, 70px); }
+.pp .hand { position: relative; z-index: 3; display: inline-block; font: 400 17px/1.15 'Permanent Marker', 'Caveat Brush', cursive; color: #141414; }
+.pp .tag { display: inline-block; padding: 4px 10px; background: #c9f31d; transform: rotate(-3deg); margin: 0 0 10px; }
+.pp .scr1 { position: absolute; z-index: 3; left: 2px; top: 124px; width: 98%; height: 92px; fill: none; stroke: #c9f31d; stroke-width: 9; stroke-linecap: round; opacity: .95; mix-blend-mode: multiply; }
+.pp .ink { position: absolute; z-index: 3; fill: none; stroke: #141414; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pp .ph { position: absolute; z-index: 2; right: 12px; bottom: 74px; width: 42%; padding: 6px 6px 22px; background: #fbfaf5; box-shadow: 0 14px 24px -10px rgba(0,0,0,.55); transform: rotate(4deg); }
+.pp .ph img { display: block; width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+.pp1 .ph img { filter: grayscale(1) contrast(1.1); object-position: 60% 25%; }
+.pp .ph i { position: absolute; top: -10px; left: 30%; width: 70px; height: 20px; background: rgba(201,243,29,.9); transform: rotate(-6deg); }
+.pp2 .ph i { background: rgba(255,63,164,.85); }
+.pp .meta { position: absolute; z-index: 3; left: 16px; bottom: 84px; width: 46%; font: 500 11px/1.35 var(--body); letter-spacing: .02em; color: #141414; }
+.pp .meta b { display: block; font-weight: 700; }
+.pp .btn { position: absolute; z-index: 4; left: 16px; right: auto; width: max-content; bottom: 18px; display: inline-flex; align-items: center; gap: 28px; height: 46px; padding: 0 16px; background: #ff9fcf; color: #141414; font: 500 12px/1 var(--body); text-transform: uppercase; letter-spacing: .06em; }
+.pp .btn .i { width: 22px; height: 14px; stroke-width: 1.6; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -403,9 +402,9 @@ button { font: inherit; color: inherit; }
     <div class="cover">
       <img class="photo" src="img/hero.jpg" alt="Fe Dutra tocando bateria no palco" width="460" height="420">
       <h1 class="nm wd"><svg class="crown" viewBox="0 0 54 40" aria-hidden="true"><path d="M4 34L8 10l14 14L27 4l5 20L46 10l4 24z"/></svg><span>Fe</span><span>Dutra</span></h1>
-      <p class="fs">No palco com + de 40 artistas católicos</p>
       <div class="flow" id="flow" tabindex="0" aria-label="Artistas do palco, deslize para o lado"></div>
       <p class="ft" id="flowT"></p>
+      <p class="fs">No palco com + de 40 artistas católicos</p>
       <div class="tapes" aria-hidden="true">
         <div class="tape a"><span>Bateria ✦ Fé ✦ Humor ✦ Palco ✦ Bateria ✦ Fé ✦ Humor ✦ Palco ✦&nbsp;</span><span>Bateria ✦ Fé ✦ Humor ✦ Palco ✦ Bateria ✦ Fé ✦ Humor ✦ Palco ✦&nbsp;</span></div>
         <div class="tape b"><span>Fe Dutra ✦ Sideman ✦ Professor ✦ Fe Dutra ✦ Sideman ✦ Professor ✦&nbsp;</span><span>Fe Dutra ✦ Sideman ✦ Professor ✦ Fe Dutra ✦ Sideman ✦ Professor ✦&nbsp;</span></div>
@@ -417,24 +416,24 @@ button { font: inherit; color: inherit; }
   <section id="servicos" aria-labelledby="t-top">
     <div class="sh big"><div><span class="scr">bora tocar?</span><h2 id="t-top" class="an gt">Show e aula</h2><i class="brush"></i></div></div>
     <div class="tiles">
-      <button type="button" class="pk pk1" id="show" data-open="dShow">
-        <svg class="squig" viewBox="0 0 320 340" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 250 C 50 170, 90 300, 160 210 S 260 120, 340 190"/></svg>
-        <span class="at">@ofedutra</span>
-        <span class="t ln">Precisa de</span>
-        <span class="ln"><span class="hl lime">baterista?</span></span>
-        <span class="note">Culto, <span class="cr">casamento</span>, gravação ou evento. <s>sem stress</s></span>
-        <img class="ph4" src="img/hero.jpg" alt="" width="150" height="150" loading="lazy"><i class="tp"></i>
-        <span class="go3">Chamar o Fe <svg class="i"><use href="#i-arrow"/></svg></span>
+      <button type="button" class="pp pp1" id="show" data-open="dShow">
+        <span class="hand tag">show, culto, evento</span>
+        <span class="hd">Precisa de</span>
+        <span class="hd">baterista?</span>
+        <svg class="scr1" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true"><path d="M30 70 C 20 20, 230 6, 300 48 C 330 80, 200 112, 90 96 C 10 84, 20 40, 130 30"/></svg>
+        <svg class="ink" style="right:18px;top:16px;width:46px;height:60px" viewBox="0 0 46 60" aria-hidden="true"><path d="M22 58C6 50 4 30 18 22 14 14 22 6 26 2 28 14 40 22 38 38 36 50 30 56 22 58Z"/></svg>
+        <span class="ph"><i></i><img src="img/hero.jpg" alt="" width="200" height="200" loading="lazy"></span>
+        <span class="meta"><b>Fe Dutra</b>baterista e sideman<br>Santo André, SP<br>disponível pra fechar</span>
+        <span class="btn">Chamar o Fe <svg class="i"><use href="#i-arrow"/></svg></span>
       </button>
-      <button type="button" class="pk pk2" id="aula" data-open="dAula">
-        <svg class="squig" viewBox="0 0 320 340" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 120 C 60 40, 110 160, 170 90 S 270 30, 340 80"/></svg>
-        <span class="at">Estúdio Everest</span>
-        <span class="ln"><span class="hl pink">Vai dar conta</span></span>
-        <span class="t ln">de aprender<br>bateria?</span>
-        <span class="ln"><span class="hl lime sm">comigo é na prática</span></span>
-        <span class="note">Presencial em <span class="cr">Santo André</span> ou online.</span>
-        <img class="ph4" src="img/aula-b2.jpg" alt="" width="150" height="150" loading="lazy"><i class="tp"></i>
-        <span class="go3">Quero ser aluno <svg class="i"><use href="#i-arrow"/></svg></span>
+      <button type="button" class="pp pp2" id="aula" data-open="dAula">
+        <span class="hand">Estúdio Everest ✦ online</span>
+        <span class="hd s">Vai dar<br>conta de<br>aprender<br>bateria?</span>
+        <svg class="ink" style="left:6px;top:206px;width:230px;height:96px" viewBox="0 0 230 96" aria-hidden="true"><ellipse cx="115" cy="48" rx="108" ry="40" transform="rotate(-8 75 64)" stroke="#fff" stroke-width="5" opacity=".9"/></svg>
+        <svg class="ink" style="right:20px;top:14px;width:54px;height:54px" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 4l5 15 16 1-12 10 4 16-13-9-13 9 4-16L6 20l16-1z"/></svg>
+        <span class="ph"><i></i><img src="img/aula-b2.jpg" alt="" width="200" height="200" loading="lazy"></span>
+        <span class="meta"><b>Comigo é na prática</b>presencial em Santo André<br>ou online, no seu ritmo</span>
+        <span class="btn">Quero ser aluno <svg class="i"><use href="#i-arrow"/></svg></span>
       </button>
     </div>
   </section>
