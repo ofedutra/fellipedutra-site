@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Y+QiCwtIyNw4X6t4EZoyt0s6qvO48OpsyoxZggI2h9w=' 'sha256-kbKR/C/bSh82cxxpR8MOi9tI/KEjCIVOCrz+4Jj7L3U='; style-src 'self' 'sha256-avt+ms1/Oxi3I/azhdsRYqp6JT/+eV31HkNw29AT3X4='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co; media-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Y+QiCwtIyNw4X6t4EZoyt0s6qvO48OpsyoxZggI2h9w=' 'sha256-kbKR/C/bSh82cxxpR8MOi9tI/KEjCIVOCrz+4Jj7L3U='; style-src 'self' 'sha256-zWH6GC7N+qT7wAIa9p8Sm17Appb+77zjM95l/y5zdZc='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co; media-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -766,6 +766,22 @@ html.dp .wrap { transform: none; }
 .det .plstack > ul { grid-area: 1 / 1; min-width: 0; }
 .det .plstack > ul.off { visibility: hidden; }
 #detAula .dsheet { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important; }
+
+/* cartão do plano escuro */
+.det .plc .plh { min-height: 98px; }
+@media (max-width: 345px) { .det .plc .plh { min-height: 112px; } .det .plc .plp b { font-size: 32px; } }
+.det .plc { position: relative; overflow: hidden; border-radius: 24px; padding: 18px 18px 8px; background: radial-gradient(120% 90% at 100% 0%, rgba(10,132,255,.34), rgba(10,132,255,0) 58%), linear-gradient(180deg, #1b1e25, #0c0d10); box-shadow: 0 0 0 .5px rgba(255,255,255,.14) inset, 0 14px 30px -18px rgba(0,0,0,.6); color: #fff; }
+.det .plc .pln { color: #fff; font-size: 22px; }
+.det .plc .pln i { background: linear-gradient(135deg, #3aa0ff, #0a6cff); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 5px 9px; box-shadow: 0 4px 12px -4px rgba(10,132,255,.8); }
+.det .plc .plt { color: rgba(255,255,255,.62); font-size: 13.5px; }
+.det .plc .plp { color: #fff; }
+.det .plc .plp b { font-size: 36px; letter-spacing: -.04em; }
+.det .plc .plp span, .det .plc .plp small { color: rgba(255,255,255,.62); }
+.det .plc .pli { border-top: .5px solid rgba(255,255,255,.16); padding-top: 10px; }
+.det .plc .pli li { color: rgba(255,255,255,.94); gap: 11px; min-height: 31px; }
+.det .plc .pli li svg { box-sizing: content-box; width: 11px; height: 11px; padding: 3.5px; border-radius: 50%; background: rgba(58,160,255,.2); stroke: #5db0ff; stroke-width: 3; }
+.det .plc .pli li.inh { align-self: flex-start; display: inline-flex; margin: 0 0 6px; min-height: 0; padding: 6px 11px; border-radius: 99px; background: rgba(255,255,255,.1); box-shadow: 0 0 0 .5px rgba(255,255,255,.18) inset; font-size: 13px; font-weight: 600; color: #fff; }
+.det .plc .pli { display: flex; flex-direction: column; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
