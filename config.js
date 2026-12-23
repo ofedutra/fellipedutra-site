@@ -372,7 +372,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Dunga",
-      "foto": "",
+      "foto": "img/artistas/dunga.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
