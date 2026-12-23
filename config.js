@@ -74,7 +74,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Colo de Deus",
-      "foto": "",
+      "foto": "img/artistas/colo-de-deus.jpg",
       "foco": "",
       "papel": "Artista católico",
       "insta": ""
