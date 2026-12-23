@@ -766,6 +766,14 @@ html.dp .wrap { transform: none; }
 
 .det .plc .pli li.inh { margin: 2px 0 8px; padding: 8px 14px 8px 12px; gap: 8px; background: linear-gradient(135deg, rgba(58,160,255,.38), rgba(10,108,255,.22)); box-shadow: 0 0 0 1px rgba(93,176,255,.55) inset, 0 6px 16px -8px rgba(10,132,255,.9); font-size: 14.5px; font-weight: 700; color: #fff; letter-spacing: -.015em; }
 .det .plc .pli li.inh::before { content: "+"; flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #fff; color: #0a6cff; font-size: 15px; font-weight: 800; line-height: 1; padding-bottom: 1px; }
+
+.faces { display: flex; align-items: center; margin: 4px 0 16px; padding-left: 8px; }
+.faces img { width: 44px; height: 44px; margin-left: -8px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2.5px var(--bg); background: #222; }
+.faces span { margin-left: 10px; padding: 8px 13px; border-radius: 99px; background: rgba(255,255,255,.1); box-shadow: 0 0 0 .5px rgba(255,255,255,.22) inset; font: 700 13px/1 var(--body); letter-spacing: -.01em; white-space: nowrap; }
+@media (max-width: 345px) { .faces img:nth-child(n+6) { display: none; } .faces span { padding: 7px 10px; font-size: 12px; } }
+#stream .sh .scr { margin-bottom: 6px; }
+.eu { display: inline-block; margin-top: 8px; padding: 2px 14px 0 12px; border-radius: 8px; background: var(--lime); color: #000; -webkit-text-fill-color: #000; transform: rotate(-2.5deg); transform-origin: left center; box-shadow: 0 14px 28px -14px rgba(190,255,0,.7); }
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -786,10 +794,11 @@ html.dp .wrap { transform: none; }
 <script>(function () {
   var h = document.documentElement;
   if (/nointro/.test(location.hash)) { h.classList.add("ni"); return; }
+  try { var sv = +localStorage.getItem("fdintro"); if (sv && Date.now() - sv < 2592000000) { h.classList.add("ni"); return; } } catch (e) {}
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   h.classList.add("ii");
   var done = false, it = null;
-  function finish() { if (done) return; done = true; h.classList.add("io"); h.classList.remove("ii"); if (it && it.parentNode) it.parentNode.removeChild(it); }
+  function finish() { if (done) return; done = true; try { localStorage.setItem("fdintro", String(Date.now())); } catch (e) {} h.classList.add("io"); h.classList.remove("ii"); if (it && it.parentNode) it.parentNode.removeChild(it); }
   document.addEventListener("DOMContentLoaded", function () {
     it = document.querySelector(".intro"); var il = it.querySelector(".il"), v = document.querySelector(".cover .cvid"), started = false;
     function move() {
@@ -868,7 +877,8 @@ html.dp .wrap { transform: none; }
   </section>
 
   <section id="stream" aria-labelledby="t-st" hidden>
-    <div class="sh big"><div><span class="scr">ouça</span><h2 id="t-st" class="an gt">No streaming</h2><i class="brush"></i></div></div>
+    <div class="sh big"><div><span class="scr">você já me ouviu...</span><h2 id="t-st" class="an gt">Só não sabia<br><mark class="eu">que era eu!</mark></h2></div></div>
+    <div class="faces" id="faces" role="img" aria-label="Mais de 40 artistas já tocaram comigo"></div>
     <div class="stp" id="stPlayer">
       <iframe id="stFrame" title="Player do Spotify" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     </div>
@@ -1039,6 +1049,18 @@ html.dp .wrap { transform: none; }
     var det = document.getElementById("detAula"); if (det && window.MutationObserver) new MutationObserver(function () { if (det.hidden) { step(1); } }).observe(det, { attributes: true, attributeFilter: ["hidden"] });
     var ig = $("#aulaIg"); if (ig) ig.addEventListener("click", function () { copy(msg()).then(function () { toast("Mensagem copiada. Cole na conversa."); }, function () {}); });
     draw(); upForm();
+  })();
+  (function () {
+    function ev(n) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: n, title: n, event: true }); } catch (e) {} }
+    document.addEventListener("click", function (e) {
+      var t = e.target; if (!t || !t.closest) return; var a;
+      if ((a = t.closest("[data-det]"))) return ev("abrir-" + (a.getAttribute("data-det") === "detAula" ? "quero-ser-aluno" : "agendamento"));
+      if ((a = t.closest("#plSeg button"))) return ev("plano-" + a.textContent.trim().toLowerCase());
+      if (t.closest("#plNext")) return ev("plano-quero-esse");
+      if (t.closest("#detForm")) return ev("formulario-aberto");
+      if (t.closest("#ctaWa, #aulaWa")) return ev("whatsapp");
+      if (t.closest("#ctaIg, #aulaIg")) return ev("instagram");
+    }, true);
   })();
   Array.prototype.forEach.call(document.querySelectorAll(".opts"), function (g) {
     g.addEventListener("click", function (e) {
@@ -1341,6 +1363,11 @@ html.dp .wrap { transform: none; }
     });
     if (st.firstChild) pick(st.firstChild);
     $("#stream").hidden = false;
+  })();
+  (function () {
+    var fc = $("#faces"); if (!fc) return;
+    (CONFIG.artistas || []).filter(function (a) { return a.foto; }).slice(0, 7).forEach(function (a) { var im = document.createElement("img"); im.src = a.foto; im.alt = ""; im.width = 44; im.height = 44; im.loading = "lazy"; if (a.foco) im.style.objectPosition = a.foco; fc.appendChild(im); });
+    var mo = document.createElement("span"); mo.textContent = "+40 artistas"; fc.appendChild(mo);
   })();
   render();
 })();
