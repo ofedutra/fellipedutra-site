@@ -180,8 +180,8 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Marília Mello",
-      "foto": "",
-      "foco": "",
+      "foto": "img/artistas/marilia-mello.jpg",
+      "foco": "28% 20%",
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
