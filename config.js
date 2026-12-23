@@ -164,7 +164,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Irmã Ana Paula",
-      "foto": "",
+      "foto": "img/artistas/irma-ana-paula.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
