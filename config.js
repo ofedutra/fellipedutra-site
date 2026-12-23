@@ -6,6 +6,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Flávio Vitor Jr.",
       "foto": "img/artistas/flavio-vitor-jr.jpg",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -13,6 +14,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Juninho Cassimiro",
       "foto": "img/artistas/juninho-cassimiro.jpg",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -20,6 +22,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Davidson Silva",
       "foto": "img/artistas/davidson-silva.jpg",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -27,6 +30,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Frei Gleison CMES",
       "foto": "img/artistas/frei-gleison-cmes.jpg",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -34,6 +38,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Adoração e Vida",
       "foto": "img/artistas/adoracao-e-vida.jpg",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -41,6 +46,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Adrielly Lopes",
       "foto": "img/artistas/adrielly-lopes.jpg",
       "foco": "34% 20%",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -48,6 +54,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Amor e Adoração",
       "foto": "img/artistas/amor-e-adoracao.jpg",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -55,6 +62,7 @@ window.LINKBIO_CONFIG = {
       "nome": "André Leite",
       "foto": "img/artistas/andre-leite.jpg",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -62,6 +70,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Anjos de Resgate",
       "foto": "img/artistas/anjos-de-resgate.jpg",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -69,6 +78,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Aviva Worship",
       "foto": "img/artistas/aviva-worship.jpg",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -76,6 +86,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Colo de Deus",
       "foto": "img/artistas/colo-de-deus.jpg",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -83,6 +94,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Diego Fernandes",
       "foto": "img/artistas/diego-fernandes.jpg",
       "foco": "70% 20%",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -90,6 +102,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Fátima Souza",
       "foto": "img/artistas/fatima-souza.jpg",
       "foco": "62% 20%",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -97,6 +110,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Fraternidade São João Paulo II",
       "foto": "img/artistas/fraternidade-sao-joao-paulo-ii.jpg",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -104,6 +118,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Gabriela de Sá",
       "foto": "img/artistas/gabriela-de-sa.jpg",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -111,13 +126,15 @@ window.LINKBIO_CONFIG = {
       "nome": "Gil Monteiro",
       "foto": "img/artistas/gil-monteiro.jpg",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
     {
       "nome": "GBA Worship",
-      "foto": "",
+      "foto": "img/artistas/gba-worship.jpg",
       "foco": "",
+      "fococ": "50% 3%",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -125,6 +142,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Hugo Santos",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -132,6 +150,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Alpha (Colo de Deus)",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -139,6 +158,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Igor Felix",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -146,6 +166,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Irmã Ana Paula",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -153,6 +174,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Jake Trevisan",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -160,6 +182,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Marília Mello",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -167,6 +190,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Missionário Shalom",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -174,6 +198,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Olívia Ferreira",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -181,6 +206,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Padre Diogo Albuquerque",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -188,6 +214,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Padre Rodrigo Natal",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -195,6 +222,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Ramon e Rafael",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -202,6 +230,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Suely Façanha",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -209,6 +238,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Thatá Rodrigues",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -216,6 +246,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Thiago Tomé",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -223,6 +254,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Tony Allysson",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -230,6 +262,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Ziza Fernandes",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -237,6 +270,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Junho Chu",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -244,6 +278,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Clayra Coutinho",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -251,6 +286,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Herrison Pontes",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -258,6 +294,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Frei Gabriel CMES",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -265,6 +302,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Cassiano Meirelles",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -272,6 +310,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Pierre Antônio",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -279,6 +318,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Padre Adriano Zandoná",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -286,6 +326,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Aline Brasil",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -293,6 +334,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Fabiano Ramos",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -300,6 +342,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Cleiton Saraiva",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -307,6 +350,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Frei Renan",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -314,6 +358,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Yuri Costa",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -321,6 +366,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Gabriel Kzam",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -328,6 +374,7 @@ window.LINKBIO_CONFIG = {
       "nome": "Dunga",
       "foto": "",
       "foco": "",
+      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     }
