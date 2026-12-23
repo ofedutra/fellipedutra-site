@@ -22,7 +22,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Frei Gleison CMES",
-      "foto": "",
+      "foto": "img/artistas/frei-gleison-cmes.jpg",
       "papel": "Artista católico",
       "insta": ""
     },
