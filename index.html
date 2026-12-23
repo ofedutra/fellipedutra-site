@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Y+QiCwtIyNw4X6t4EZoyt0s6qvO48OpsyoxZggI2h9w=' 'sha256-A03uGYX/2WPlJTD6o2SSFcXaJ3djAl5pmeqrWZAonh8='; style-src 'self' 'sha256-i6JFhqTzfWQz78bqfO2GMRmfhJQxSz4DTpvcoBBA9+k='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co; media-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-Y+QiCwtIyNw4X6t4EZoyt0s6qvO48OpsyoxZggI2h9w=' 'sha256-+17HfWztsRox2GqDaZ4PPVDJ9jmAL3XBuDvzbt9Be5s='; style-src 'self' 'sha256-i6JFhqTzfWQz78bqfO2GMRmfhJQxSz4DTpvcoBBA9+k='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -1075,6 +1075,18 @@ html.dp .wrap { transform: none; }
     var ig = $("#aulaIg"); if (ig) ig.addEventListener("click", function () { copy(msg()).then(function () { toast("Mensagem copiada. Cole na conversa."); }, function () {}); });
     draw(); upForm();
   })();
+  (function () {
+    function ev(n) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: n, title: n, event: true }); } catch (e) {} }
+    document.addEventListener("click", function (e) {
+      var t = e.target; if (!t || !t.closest) return; var a;
+      if ((a = t.closest("[data-det]"))) return ev("abrir-" + (a.getAttribute("data-det") === "detAula" ? "quero-ser-aluno" : "agendamento"));
+      if ((a = t.closest("#plSeg button"))) return ev("plano-" + a.textContent.trim().toLowerCase());
+      if (t.closest("#plNext")) return ev("plano-quero-esse");
+      if (t.closest("#detForm")) return ev("formulario-aberto");
+      if (t.closest("#ctaWa, #aulaWa")) return ev("whatsapp");
+      if (t.closest("#ctaIg, #aulaIg")) return ev("instagram");
+    }, true);
+  })();
   Array.prototype.forEach.call(document.querySelectorAll(".opts"), function (g) {
     g.addEventListener("click", function (e) {
       var o = e.target.closest(".o"); if (!o) return; var k = g.getAttribute("data-k");
@@ -1382,3 +1394,4 @@ html.dp .wrap { transform: none; }
 </script>
 </body>
 </html>
+<script data-goatcounter="https://fellipedutra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
