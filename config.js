@@ -88,8 +88,8 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Fátima Souza",
-      "foto": "",
-      "foco": "",
+      "foto": "img/artistas/fatima-souza.jpg",
+      "foco": "62% 20%",
       "papel": "Artista católico",
       "insta": ""
     },
