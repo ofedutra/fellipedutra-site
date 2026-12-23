@@ -325,9 +325,6 @@ html.ii .tlogo { opacity: 0; transition: none; }
 .alb.on .cv { box-shadow: 0 0 0 2px var(--lime), 0 16px 30px -18px rgba(0,0,0,.9); }
 .stp { margin: 14px 16px 0; }
 .stp iframe { display: block; width: 100%; height: 152px; border: 0; border-radius: 14px; background: #000; }
-.stph { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 6px 0; }
-.stph a, .stph button { padding: 4px 0; border: 0; background: none; font: 600 12.5px/1 inherit; font-family: inherit; color: rgba(255,255,255,.62); text-decoration: none; cursor: pointer; }
-.stph a { color: var(--lime); }
 @media (min-width: 700px) { .stp { max-width: 560px; margin-left: auto; margin-right: auto; } }
 
 /* pilha de cartões largos */
@@ -816,7 +813,6 @@ html.dp .wrap { transform: none; }
     <div class="strip" id="stStrip" tabindex="0" aria-label="Álbuns e faixas, role para o lado"></div>
     <div class="stp" id="stPlayer" hidden>
       <iframe id="stFrame" title="Player do Spotify" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-      <div class="stph"><a id="stAlt" href="#" target="_blank" rel="noopener">Ouvir em outra plataforma</a><button type="button" id="stX">Fechar</button></div>
     </div>
   </section>
 
@@ -1186,12 +1182,10 @@ html.dp .wrap { transform: none; }
       if (cur === a) { closePl(); return; }
       if (cur) cur.classList.remove("on"); cur = a; a.classList.add("on");
       var id = a.getAttribute("data-id");
-      $("#stAlt").href = "https://album.link/s/" + id;
       fr.src = "https://open.spotify.com/embed/album/" + id + "?theme=0";
       pl.hidden = false;
       setTimeout(function () { try { pl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (x) { pl.scrollIntoView(); } }, 60);
     });
-    $("#stX").addEventListener("click", closePl);
     scroller(st, "#stPrev", "#stNext", 190);
     $("#stream").hidden = false;
   })();
