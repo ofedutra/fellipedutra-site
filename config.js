@@ -204,9 +204,9 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Padre Diogo Albuquerque",
-      "foto": "",
-      "foco": "",
-      "fococ": "",
+      "foto": "img/artistas/padre-diogo-albuquerque.jpg",
+      "foco": "60% 0%",
+      "fococ": "66% 0%",
       "papel": "Artista católico",
       "insta": ""
     },
