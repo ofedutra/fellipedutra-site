@@ -374,27 +374,34 @@ button { font: inherit; color: inherit; }
 
 /* ===== cartões foto cheia (referência Ella Content Club) ===== */
 .dl { padding: 2px 0 6px; }
-.dlh { margin: 0 0 26px; max-width: 320px; font: 700 26px/1.14 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.04em; color: #fff; text-wrap: balance; }
+.dlh { margin: 0 0 24px; max-width: 320px; font: 700 26px/1.14 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.04em; color: #fff; text-wrap: balance; }
 .dlh em { font-style: normal; display: inline-block; padding: 0 .28em .05em; border-radius: 999px; color: #111; }
 .dlh em.y { background: #ffd21f; }
 .dlh em.p { background: #f77fc0; }
 .dlh b { color: #f77fc0; }
-.dr { display: grid; grid-template-columns: 1fr 38%; align-items: center; gap: 14px; width: 100%; margin: 0; padding: 24px 0; border: 0; border-top: 1px solid rgba(255,255,255,.1); background: none; color: #fff; text-align: left; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.dr + .dr { border-bottom: 1px solid rgba(255,255,255,.1); }
-.dr.rv { grid-template-columns: 38% 1fr; }
-.dtx { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
-.dn { font: 700 clamp(22px, 6.8vw, 27px)/1.05 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.045em; }
-.ey { font: 600 10.5px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
-.ds { font: 500 13px/1.4 'Plus Jakarta Sans', system-ui, sans-serif; color: rgba(255,255,255,.72); }
-.dc { display: flex; flex-wrap: wrap; gap: 5px; }
-.dc i { font-style: normal; font: 500 11px/1 'Plus Jakarta Sans', system-ui, sans-serif; padding: 7px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); color: rgba(255,255,255,.7); }
-.bt { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; margin-top: 6px; border-radius: 999px; background: #fff; color: #111; font: 700 13.5px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.01em; transition: background .2s ease; }
-.dr:hover .bt, .dr:active .bt { background: #ffd21f; }
-.dr.rv:hover .bt, .dr.rv:active .bt { background: #f77fc0; }
-.bt .ar { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.dp { display: block; aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
-.dp img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(1.12); }
-.dr:focus-visible { outline: 2px solid #ffd21f; outline-offset: 2px; }
+.dsec { margin: 22px 0 12px; }
+.dsec h4 { margin: 0; font: 700 16px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.02em; color: #fff; }
+.tg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tl { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; aspect-ratio: 1.12; padding: 8px 4px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: #131313; color: #fff; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .15s ease, border-color .2s ease, background .2s ease; }
+.tl span { font: 600 12px/1.1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.01em; }
+.tl .ti { width: 26px; height: 26px; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; stroke: #ffd21f; color: #ffd21f; }
+.tl.p .ti { stroke: #f77fc0; color: #f77fc0; }
+.tl:hover, .tl:active { transform: scale(.97); border-color: rgba(255,210,31,.55); background: #191919; }
+.tl.p:hover, .tl.p:active { border-color: rgba(247,127,192,.6); }
+.oc { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+.oc::-webkit-scrollbar { display: none; }
+.of { position: relative; flex: 0 0 86%; scroll-snap-align: start; display: block; min-height: 188px; padding: 0; border: 0; border-radius: 22px; overflow: hidden; text-align: left; color: #111; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.o1 { background: linear-gradient(135deg, #ffd21f 0%, #ff9a1f 100%); }
+.o2 { background: linear-gradient(135deg, #f77fc0 0%, #ff4fa0 100%); }
+.of img { position: absolute; right: 0; top: 0; width: 52%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%); mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
+.ot { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 62%; padding: 18px 0 18px 16px; }
+.ot small { font: 700 10px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.ot b { font: 800 22px/1.02 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.045em; }
+.ot em { font: 500 12px/1.35 'Plus Jakarta Sans', system-ui, sans-serif; font-style: normal; opacity: .8; }
+.ob { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; height: 34px; padding: 0 8px 0 14px; border-radius: 999px; background: #0b0b0b; color: #fff; font: 700 12px/1 'Plus Jakarta Sans', system-ui, sans-serif; }
+.ob .ar { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.of:active { transform: scale(.985); }
+.tl:focus-visible, .of:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .rf { position: relative; display: block; width: 100%; margin: 0; container-type: inline-size; aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 0; overflow: hidden; isolation: isolate; text-align: left; cursor: pointer; color: #fff; background: #222; font-family: 'Poppins', var(--body); }
 .rf > img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
 .rf::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(0,0,0,.62) 0, rgba(0,0,0,.28) 55%, rgba(0,0,0,0) 80%), linear-gradient(180deg, rgba(0,0,0,.45) 0, rgba(0,0,0,0) 28%); }
@@ -455,14 +462,19 @@ button { font: inherit; color: inherit; }
     <div class="sh big"><div><span class="scr">bora tocar?</span><h2 id="t-top" class="an gt">Show e aula</h2><i class="brush"></i></div></div>
     <div class="dl">
       <h3 class="dlh">Preciso de um <em class="y">baterista</em> ou quero <em class="p">aprender</em><b>.</b></h3>
-      <button type="button" class="dr" id="show" data-open="dShow">
-        <span class="dtx"><span class="ey">Contratar baterista</span><span class="dn">Fechar show</span><span class="ds">Conte do evento e eu respondo com disponibilidade e valores.</span><span class="dc"><i>Casamento</i><i>Show</i><i>Gravação</i><i>Festa</i></span><span class="bt">Pedir orçamento <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-        <span class="dp"><img src="img/hero.jpg" alt="" width="480" height="533" style="object-position:74% 30%"></span>
-      </button>
-      <button type="button" class="dr rv" id="aula" data-open="dAula">
-        <span class="dp"><img src="img/aula-b2.jpg" alt="" width="480" height="552" style="object-position:60% 22%"></span>
-        <span class="dtx"><span class="ey">Aulas de bateria</span><span class="dn">Quero ser aluno</span><span class="ds">No Estúdio Everest, em Santo André, ou online.</span><span class="dc"><i>Presencial</i><i>Online</i></span><span class="bt">Quero começar <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-      </button>
+      <div class="dsec"><h4>Atalhos</h4></div>
+      <div class="tg"><button type="button" class="tl y" data-open="dShow" data-pick="Casamento"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="14" r="4.5"/><circle cx="15" cy="14" r="4.5"/><path d="M9 6.5l1.5-2h3L15 6.5"/></svg><span>Casamento</span></button><button type="button" class="tl y" data-open="dShow" data-pick="Show"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21M8.5 21h7"/></svg><span>Show</span></button><button type="button" class="tl y" data-open="dShow" data-pick="Gravação"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><span>Gravação</span></button><button type="button" class="tl y" data-open="dShow" data-pick="Festa"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3 5.3 2.2-5.3 2.2L12 18l-2.2-5.3L4.5 10.5l5.3-2.2z"/><path d="M19 17l.8 1.7L21.5 19.5l-1.7.8L19 22l-.8-1.7-1.7-.8 1.7-.8z"/></svg><span>Festa</span></button><button type="button" class="tl p" data-open="dAula"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 00-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Presencial</span></button><button type="button" class="tl p" data-open="dAula"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Online</span></button></div>
+      <div class="dsec"><h4>Pra você</h4></div>
+      <div class="oc" id="oc" tabindex="0" aria-label="Ofertas, role para o lado">
+        <button type="button" class="of o1" id="show" data-open="dShow">
+          <span class="ot"><small>Contratar baterista</small><b>Fechar show</b><em>Conte do evento e receba disponibilidade e valores.</em><span class="ob">Pedir orçamento <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span>
+          <img src="img/hero.jpg" alt="" width="480" height="533" style="object-position:76% 30%">
+        </button>
+        <button type="button" class="of o2" id="aula" data-open="dAula">
+          <span class="ot"><small>Aulas de bateria</small><b>Quero ser aluno</b><em>No Estúdio Everest, em Santo André, ou online.</em><span class="ob">Quero começar <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span>
+          <img src="img/aula-b2.jpg" alt="" width="480" height="552" style="object-position:62% 22%">
+        </button>
+      </div>
     </div>
   </section>
 
@@ -590,6 +602,7 @@ button { font: inherit; color: inherit; }
   function openDlg(id) { var d = document.getElementById(id); lastD = document.activeElement; d.hidden = false; d.classList.add("on"); document.body.style.overflow = "hidden"; openD = d; d.querySelector(".back").focus(); }
   function closeDlg() { if (!openD) return; openD.classList.remove("on"); openD.hidden = true; openD = null; document.body.style.overflow = ""; if (lastD) lastD.focus(); }
   Array.prototype.forEach.call(document.querySelectorAll("[data-open]"), function (b) { b.addEventListener("click", function (e) { e.preventDefault(); openDlg(b.getAttribute("data-open")); }); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"), function (t) { t.addEventListener("click", function () { var v = t.getAttribute("data-pick"); Array.prototype.forEach.call(document.querySelectorAll("#dShow .opts[data-k=\"tipo\"] .o"), function (c) { if (c.textContent.trim() === v && !c.classList.contains("on")) c.click(); }); }); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function (b) { b.addEventListener("click", closeDlg); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDlg(); });
 
