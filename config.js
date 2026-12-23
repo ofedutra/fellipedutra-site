@@ -292,7 +292,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Frei Gabriel CMES",
-      "foto": "",
+      "foto": "img/artistas/frei-gabriel-cmes.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
