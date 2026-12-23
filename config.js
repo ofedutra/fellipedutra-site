@@ -448,7 +448,7 @@ window.LINKBIO_CONFIG = {
       "rotulo": "Standard",
       "nome": "Standard",
       "form": "PLANO STANDARD",
-      "tag": "para começar",
+      "tag": "Bateria do Zero",
       "destaque": false,
       "opcoes": [
         {
@@ -492,7 +492,7 @@ window.LINKBIO_CONFIG = {
       "rotulo": "Super",
       "nome": "Super",
       "form": "PLANO SUPER",
-      "tag": "para evoluir",
+      "tag": "Expandindo seu vocabulário",
       "destaque": true,
       "opcoes": [
         {
@@ -544,7 +544,7 @@ window.LINKBIO_CONFIG = {
       "rotulo": "Pro",
       "nome": "Pro",
       "form": "PLANO PRO",
-      "tag": "para palco",
+      "tag": "Tocando com criatividade",
       "destaque": false,
       "opcoes": [
         {
