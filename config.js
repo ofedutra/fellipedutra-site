@@ -664,23 +664,23 @@ window.LINKBIO_CONFIG = {
       ],
       "itens": [
         [
-          "Encontros online de direção",
+          "Plano de 90 dias, 6 encontros online",
+          2
+        ],
+        [
+          "Mês 1, diagnóstico: vejo você tocar, descubro o que te trava e definimos sua meta",
           1
         ],
         [
-          "Plano de evolução de 90 dias",
+          "Mês 2, construção: repertório, click e treino de palco, com feedback dos seus vídeos",
           1
         ],
         [
-          "Preparação para palco e passagem de som",
+          "Mês 3, palco: simulação de show completo e revisão do que evoluiu",
           1
         ],
         [
-          "Repertório e feedback de vídeo tocando",
-          1
-        ],
-        [
-          "Carreira, contatos, redes e equipamento",
+          "Um encontro a cada 15 dias, com acompanhamento no WhatsApp",
           1
         ]
       ]
