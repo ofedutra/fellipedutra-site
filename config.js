@@ -109,7 +109,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Gil Monteiro",
-      "foto": "",
+      "foto": "img/artistas/gil-monteiro.jpg",
       "foco": "",
       "papel": "Artista católico",
       "insta": ""
