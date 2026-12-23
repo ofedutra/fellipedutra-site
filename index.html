@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-Y+QiCwtIyNw4X6t4EZoyt0s6qvO48OpsyoxZggI2h9w=' 'sha256-n6Y8lbmbt36cIzt9ZMg/deVw+cqnian/Xcs9BcT6S9Y='; style-src 'self' 'sha256-hPB+JQaDqZOiFEHQPG1eHJsll2YkXeAxUwBm/cLGuZo='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-Y+QiCwtIyNw4X6t4EZoyt0s6qvO48OpsyoxZggI2h9w=' 'sha256-n6Y8lbmbt36cIzt9ZMg/deVw+cqnian/Xcs9BcT6S9Y='; style-src 'self' 'sha256-1Iq4cNc4MVO9U+3XE1OU840W0tvWW+wAcUMbdzuIR4c='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -805,6 +805,8 @@ html.dp .wrap { transform: none; }
 .faces img { width: 44px; height: 44px; margin-left: -8px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2.5px var(--bg); background: #222; }
 .faces span { margin-left: 10px; padding: 8px 13px; border-radius: 99px; background: rgba(255,255,255,.1); box-shadow: 0 0 0 .5px rgba(255,255,255,.22) inset; font: 700 13px/1 var(--body); letter-spacing: -.01em; white-space: nowrap; }
 @media (max-width: 345px) { .faces img:nth-child(n+6) { display: none; } .faces span { padding: 7px 10px; font-size: 12px; } }
+#stream .sh .scr { margin-bottom: 6px; }
+.eu { display: inline-block; margin-top: 8px; padding: 2px 14px 0 12px; border-radius: 8px; background: var(--lime); color: #000; -webkit-text-fill-color: #000; transform: rotate(-2.5deg); transform-origin: left center; box-shadow: 0 14px 28px -14px rgba(190,255,0,.7); }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -907,7 +909,7 @@ html.dp .wrap { transform: none; }
   </section>
 
   <section id="stream" aria-labelledby="t-st" hidden>
-    <div class="sh big"><div><span class="scr">você já me ouviu...</span><h2 id="t-st" class="an gt">Só não sabia que era eu!</h2><i class="brush"></i></div></div>
+    <div class="sh big"><div><span class="scr">você já me ouviu...</span><h2 id="t-st" class="an gt">Só não sabia<br><mark class="eu">que era eu!</mark></h2></div></div>
     <div class="faces" id="faces" role="img" aria-label="Mais de 40 artistas já tocaram comigo"></div>
     <div class="stp" id="stPlayer">
       <iframe id="stFrame" title="Player do Spotify" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
