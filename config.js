@@ -308,7 +308,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Pierre Antônio",
-      "foto": "",
+      "foto": "img/artistas/pierre-antonio.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
