@@ -610,13 +610,13 @@ window.LINKBIO_CONFIG = {
       "opcoes": [
         {
           "titulo": "Presencial",
-          "preco": 90,
+          "preco": 99,
           "formato": "PRESENCIAL",
           "prazo": ""
         },
         {
           "titulo": "Online",
-          "preco": 90,
+          "preco": 99,
           "formato": "ONLINE",
           "prazo": ""
         }
