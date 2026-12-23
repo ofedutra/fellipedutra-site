@@ -493,15 +493,15 @@ html.ni .flow { animation-delay: .35s; }
 
 .offer { position: relative; margin: 6px 0 0; height: 236px; border-radius: 22px; overflow: hidden; background: #111; color: #fff; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
 .offer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.offer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.62) 42%, rgba(0,0,0,0) 78%); }
-.offer.o2 { margin-top: 12px; }
+.offer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.7) 50%, rgba(0,0,0,0) 86%); }
+.offer.o2 { margin-top: 12px; height: 320px; }
 .offer:focus-visible { box-shadow: 0 0 0 2px #fff; }
 .opill { position: absolute; z-index: 3; top: 14px; right: 14px; padding: 6px 11px; border-radius: 999px; font: 600 11px/1 'Plus Jakarta Sans', system-ui, sans-serif; color: #fff; background: rgba(0,0,0,.32); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.18); }
-.ot { position: absolute; z-index: 3; left: 18px; top: 18px; bottom: 18px; display: flex; flex-direction: column; align-items: flex-start; }
+.ot { position: absolute; z-index: 3; left: 18px; right: 34%; top: 18px; bottom: 18px; display: flex; flex-direction: column; align-items: flex-start; }
 .ol { font: 600 10px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.78); }
 .oh { margin-top: 10px; font: 800 33px/.98 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.045em; }
 .oh i { font-style: normal; color: rgba(255,255,255,.55); }
-.op1 { margin-top: 9px; font: 700 13px/1.25 'Plus Jakarta Sans', system-ui, sans-serif; color: #fff; }
+.op1 { margin-top: 0; font: 800 33px/.98 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.045em; color: rgba(255,255,255,.55); }
 .op { margin-top: 3px; font: 500 12px/1.3 'Plus Jakarta Sans', system-ui, sans-serif; color: rgba(255,255,255,.8); }
 .oa { margin-top: auto; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; }
 .oa .i { width: 16px; height: 16px; stroke-width: 2.2; }
@@ -599,9 +599,9 @@ html.ni .flow { animation-delay: .35s; }
         <span class="ot"><span class="ol">Contato</span><b class="oh">Vamos<br><i>tocar juntos</i></b><span class="op1">Quando?</span><span class="op">Conte o que você precisa.</span><span class="oa"><svg class="i"><use href="#i-arrow"/></svg></span></span>
       </div>
       <div class="offer o2" role="button" tabindex="0" data-det="detAula" aria-label="Aula e mentorias">
-        <img src="img/aula-hd.jpg" alt="" width="480" height="552" loading="lazy" style="object-position:70% 34%">
-        <span class="opill">Estúdio Everest</span>
-        <span class="ot"><span class="ol">Aula e mentorias</span><b class="oh">Vai dar<br><i>de aprender</i></b><span class="op1">ou vou ter que te ensinar?</span><span class="op">Presencial ou online</span><span class="oa"><svg class="i"><use href="#i-arrow"/></svg></span></span>
+        <img src="img/aula-wide.jpg" alt="" width="1488" height="1104" loading="lazy" style="object-position:25% 30%">
+        <span class="opill">Presencial ou online</span>
+        <span class="ot"><span class="ol">Aula e mentorias</span><b class="oh">Vai dar<br><i>de aprender</i></b><span class="op1">ou vou ter que te ensinar?</span><span class="oa"><svg class="i"><use href="#i-arrow"/></svg></span></span>
       </div>
       </div>
     </div>
@@ -664,7 +664,7 @@ html.ni .flow { animation-delay: .35s; }
 </div>
 
 <div class="det" id="detAula" role="dialog" aria-modal="true" aria-label="Quero ser aluno" hidden>
-  <div class="dhero"><img src="img/aula-hd.jpg" alt="" style="object-position:62% 18%"><div class="dtl"><h2>Quero ser <em>aluno</em></h2><p>Aulas de bateria no Estúdio Everest, em Santo André, ou online.</p></div><button type="button" class="dback" data-detclose aria-label="Voltar"><svg class="i"><use href="#i-l"/></svg></button></div>
+  <div class="dhero"><img src="img/aula-wide.jpg" alt="" style="object-position:84% 24%"><div class="dtl"><h2>Quero ser <em>aluno</em></h2><p>Aulas de bateria no Estúdio Everest, em Santo André, ou online.</p></div><button type="button" class="dback" data-detclose aria-label="Voltar"><svg class="i"><use href="#i-l"/></svg></button></div>
   <div class="dsheet">
     <div class="fcard"><div class="dinfo"><span class="di"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 00-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Presencial no Estúdio Everest</span><span class="di"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Ou online, de onde você estiver</span><span class="di"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Formulário com seus dados e nível</span></div></div>
     <p class="ddesc2">Preencha o formulário com seus dados e seu nível. Eu respondo com horários e valores.</p>
