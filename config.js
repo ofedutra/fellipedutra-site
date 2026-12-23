@@ -67,7 +67,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Aviva Worship",
-      "foto": "",
+      "foto": "img/artistas/aviva-worship.jpg",
       "foco": "",
       "papel": "Artista católico",
       "insta": ""
