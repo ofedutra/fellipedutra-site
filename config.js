@@ -60,7 +60,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Anjos de Resgate",
-      "foto": "",
+      "foto": "img/artistas/anjos-de-resgate.jpg",
       "foco": "",
       "papel": "Artista católico",
       "insta": ""
