@@ -277,6 +277,12 @@ window.LINKBIO_CONFIG = {
       "foto": "",
       "papel": "Artista católico",
       "insta": ""
+    },
+    {
+      "nome": "Dunga",
+      "foto": "",
+      "papel": "Artista católico",
+      "insta": ""
     }
   ],
   "youtube": [
