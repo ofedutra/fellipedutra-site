@@ -188,7 +188,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Missionário Shalom",
-      "foto": "",
+      "foto": "img/artistas/missionario-shalom.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
