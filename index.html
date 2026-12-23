@@ -69,8 +69,8 @@ button { font: inherit; color: inherit; }
 html.ii .tlogo { opacity: 0; transition: none; }
 .tlogo { position: absolute; z-index: 3; top: calc(max(14px, env(safe-area-inset-top, 0px)) + 26px); left: 50%; translate: -50% 0; width: 160px; height: auto; opacity: .95; filter: drop-shadow(0 2px 8px rgba(0,0,0,.55)); pointer-events: none; }
 @media (min-width: 700px) { .tlogo { width: 190px; } }
-@media (max-height: 700px) { html .cover .photo { object-position: 50% 88%; } }
-.cover .photo { display: block; position: absolute; top: 0; left: -16px; z-index: 0; width: calc(100% + 32px); max-width: none; margin: 0; height: 100%; object-fit: cover; object-position: 50% 62%; -webkit-mask-image: linear-gradient(180deg, #000 82%, rgba(0,0,0,.5) 100%); mask-image: linear-gradient(180deg, #000 82%, rgba(0,0,0,.5) 100%); filter: contrast(1.06) brightness(1.18); }
+@media (max-height: 700px) { html .cover .photo { --p: .88; } }
+.cover .photo { display: block; position: absolute; top: 0; left: -16px; z-index: 0; width: calc(100% + 32px); max-width: none; margin: 0; --p: .62; height: min(calc(var(--pt) + 296px), max(calc(var(--pt) + 120px), calc((1 - var(--p)) * 149.83vw + var(--p) * (var(--pt) + 120px)))); object-fit: cover; object-position: 50% 100%; -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, #000 88%, transparent 100%); filter: contrast(1.06) brightness(1.18); }
 .srh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .cover .nm { position: absolute; z-index: 3; top: 18px; left: 0; right: 0; margin: 0; text-align: center; font-family: 'Anton', Impact, 'Archivo Narrow', sans-serif; font-weight: 400; font-stretch: 100%; font-variation-settings: normal; font-size: min(24.5vw, 118px); line-height: .9; letter-spacing: .005em; white-space: nowrap; text-shadow: 0 6px 30px rgba(0,0,0,.55); pointer-events: none; }
 .cover .nm span { display: inline-block; animation: nmdrop .95s cubic-bezier(.2, 1.25, .4, 1) both; }
