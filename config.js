@@ -519,16 +519,12 @@ window.LINKBIO_CONFIG = {
       ],
       "itens": [
         [
-          "4 aulas por mês",
-          1
+          "Tudo do plano Standard, mais:",
+          3
         ],
         [
-          "Duração de 1h15",
+          "Aulas de 1h15, em vez de 1h",
           1
-        ],
-        [
-          "Bônus",
-          2
         ],
         [
           "Aulas de leitura rítmica",
@@ -575,19 +571,11 @@ window.LINKBIO_CONFIG = {
       ],
       "itens": [
         [
-          "4 aulas por mês",
-          1
+          "Tudo do plano Super, mais:",
+          3
         ],
         [
-          "Duração de 1h30",
-          1
-        ],
-        [
-          "Bônus",
-          2
-        ],
-        [
-          "1 vídeo por mês para redes sociais",
+          "Aulas de 1h30",
           1
         ],
         [
