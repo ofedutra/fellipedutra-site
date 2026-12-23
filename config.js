@@ -46,7 +46,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Amor e Adoração",
-      "foto": "",
+      "foto": "img/artistas/amor-e-adoracao.jpg",
       "foco": "",
       "papel": "Artista católico",
       "insta": ""
