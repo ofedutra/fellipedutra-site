@@ -531,10 +531,6 @@ window.LINKBIO_CONFIG = {
           3
         ],
         [
-          "Aulas de 1h15, em vez de 1h",
-          1
-        ],
-        [
           "Aulas de leitura rítmica",
           1
         ],
@@ -581,10 +577,6 @@ window.LINKBIO_CONFIG = {
         [
           "Tudo do plano Super, mais:",
           3
-        ],
-        [
-          "Aulas de 1h30",
-          1
         ],
         [
           "1 mentoria a cada semestre, com conteúdo escolhido pelo aluno",
