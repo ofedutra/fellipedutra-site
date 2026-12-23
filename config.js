@@ -212,8 +212,8 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Padre Rodrigo Natal",
-      "foto": "",
-      "foco": "",
+      "foto": "img/artistas/padre-rodrigo-natal.jpg",
+      "foco": "58% 20%",
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
