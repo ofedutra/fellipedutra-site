@@ -228,7 +228,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Suely Façanha",
-      "foto": "",
+      "foto": "img/artistas/suely-facanha.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
