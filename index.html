@@ -66,6 +66,7 @@ button { font: inherit; color: inherit; }
 /* capa como a referência Musical Profile: foto grande, nome condensado, carrossel de cartões e três botões em pílula */
 .cover { position: relative; margin-top: 0; }
 .cover .photo { display: block; width: calc(100% + 32px); max-width: none; margin: 0 -16px; height: 360px; object-fit: cover; object-position: 50% 0%; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%); filter: contrast(1.06); }
+.srh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .cover .nm { position: absolute; z-index: 3; top: 18px; left: 0; right: 0; margin: 0; text-align: center; font-family: 'Anton', Impact, 'Archivo Narrow', sans-serif; font-weight: 400; font-stretch: 100%; font-variation-settings: normal; font-size: min(24.5vw, 118px); line-height: .9; letter-spacing: .005em; white-space: nowrap; text-shadow: 0 6px 30px rgba(0,0,0,.55); pointer-events: none; }
 .cover .nm span { display: inline-block; animation: nmdrop .95s cubic-bezier(.2, 1.25, .4, 1) both; }
 .cover .nm .d2 { animation-delay: .16s; }
@@ -449,7 +450,7 @@ button { font: inherit; color: inherit; }
   <section id="inicio" aria-label="Fe Dutra">
     <div class="cover">
       <img class="photo" src="img/cover.jpg" alt="Fellipe Dutra sorrindo atrás da bateria" width="460" height="420">
-      <h1 class="nm wd"><svg class="crown" viewBox="0 0 54 40" aria-hidden="true"><path d="M4 34L8 10l14 14L27 4l5 20L46 10l4 24z"/></svg><span class="d1">Fe</span> <span class="d2">Dutra</span></h1>
+      <h1 class="srh">Fellipe Dutra, baterista</h1>
       <div class="flow" id="flow" tabindex="0" aria-label="Artistas do palco, deslize para o lado"></div>
       <p class="ft" id="flowT"></p>
       <p class="fs">No palco com + de 40 artistas católicos</p>
