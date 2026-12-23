@@ -325,7 +325,7 @@ button { font: inherit; color: inherit; }
 .end { margin: 36px 0 0; text-align: center; color: var(--muted); font-size: 13px; }
 
 /* visualizador estilo story */
-.det { --dbg: #ffffff; --df: #f2f2f7; --dt: #121214; --dm: #6a6a70; --dl: rgba(60,60,67,.16); --db: #2f66d6; position: fixed; inset: 0; z-index: 65; overflow-y: auto; overscroll-behavior: contain; background: transparent; --hh: 54vh; scrollbar-width: none; transition: background .45s ease; }
+.det { --dbg: #ffffff; --df: #f2f2f7; --dt: #121214; --dm: #6a6a70; --dl: rgba(60,60,67,.16); --db: #2f66d6; position: fixed; inset: 0; z-index: 65; overflow-y: auto; overscroll-behavior: contain; background: transparent; --hh: 54vh; scrollbar-width: none; transition: background .18s ease; }
 .det::-webkit-scrollbar { display: none; }
 @media (prefers-color-scheme: dark) { .det { --dbg: #1c1c1e; --df: #2c2c2e; --dt: #f6f5f1; --dm: #9a9aa1; --dl: rgba(84,84,88,.5); --db: #0a84ff; } }
 .det.open { background: #000; }
@@ -356,6 +356,7 @@ button { font: inherit; color: inherit; }
 .dcta:active { transform: scale(.98); }
 .dback:focus-visible, .dcta:focus-visible { outline: 2px solid #ffd21f; outline-offset: 2px; }
 .dgh { position: fixed; z-index: 66; overflow: hidden; background: #111; will-change: top, left, width, height; transition: top .55s cubic-bezier(.32,.72,0,1), left .55s cubic-bezier(.32,.72,0,1), width .55s cubic-bezier(.32,.72,0,1), height .55s cubic-bezier(.32,.72,0,1), border-radius .55s cubic-bezier(.32,.72,0,1); }
+.dgh .gx { position: absolute; inset: 0; transition: opacity .3s ease; }
 .dgh img { width: 100%; height: 100%; object-fit: cover; display: block; transition: object-position .55s cubic-bezier(.32,.72,0,1); }
 @media (prefers-reduced-motion: reduce) { .dgh { transition-duration: .01s; } .dsheet { transition: none; } }
 .viewer { position: fixed; inset: 0; z-index: 60; background: #000; padding: max(10px, env(safe-area-inset-top, 0px)) 10px max(12px, env(safe-area-inset-bottom, 0px)); }
@@ -503,6 +504,41 @@ html.ni .flow { animation-delay: .35s; }
 .op { margin-top: 8px; font: 500 12px/1.3 'Plus Jakarta Sans', system-ui, sans-serif; color: rgba(255,255,255,.8); }
 .oa { margin-top: auto; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; }
 .oa .i { width: 16px; height: 16px; stroke-width: 2.2; }
+
+/* tela de dialogo "Fechar show" em pagina inteira */
+#dShow .scrim, #dShow .grab { display: none; }
+#dShow .sheet { inset: 0; max-width: none; max-height: none; margin: 0; border-radius: 0; border: 0; padding: 0; box-shadow: none; background: var(--dbg); }
+#dShow .pgh { position: absolute; left: 0; right: 0; top: 0; height: 440px; }
+#dShow .pgh img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#dShow .pgh::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.2) 42%, var(--dbg) 100%); }
+#dShow .in { position: relative; z-index: 1; max-width: 520px; margin: 0 auto; padding: 0 max(18px, env(safe-area-inset-right, 0px)) calc(30px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); }
+#dShow .pgt { padding-top: calc(max(16px, env(safe-area-inset-top, 0px)) + 72px); }
+#dShow .dt { font: 800 38px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.045em; color: #fff; }
+#dShow .dt em { font-style: normal; color: #ffd21f; }
+#dShow .sub { max-width: 280px; margin-top: 10px; font: 500 14px/1.4 'Plus Jakarta Sans', system-ui, sans-serif; color: rgba(255,255,255,.82); }
+#dShow .fcard { margin-top: 86px; padding: 6px 14px 16px; border-radius: 26px; background: color-mix(in srgb, var(--dbg) 74%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 22px 46px -20px rgba(0,0,0,.4), inset 0 0 0 .5px var(--dl); }
+#dShow .bx { margin-top: 10px; }
+#dShow .bx.w2 > small { margin: 6px 0 8px 4px; }
+#dShow .o { min-height: 38px; border-radius: 999px; font-size: 14px; background: var(--df); }
+#dShow .o.on { background: var(--db); color: #fff; }
+#dShow .fi { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 18px; background: var(--dbg); box-shadow: 0 8px 20px -12px rgba(0,0,0,.32), inset 0 0 0 .5px var(--dl); }
+#dShow .fi:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--db) 65%, transparent); }
+#dShow .fi > svg { flex: none; width: 20px; height: 20px; color: var(--dm); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#dShow .fi > span { flex: 1; min-width: 0; display: block; }
+#dShow .fi small { margin: 0 0 2px; font-size: 11px; }
+#dShow .fi input { min-height: 26px; padding: 0; border-radius: 0; background: none; font-size: 16px; }
+#dShow .fi input:focus { box-shadow: none; }
+#dShow .pv { margin-top: 14px; }
+#dShow .go.pill { position: relative; width: 100%; min-height: 58px; margin-top: 18px; padding: 0 66px 0 22px; border-radius: 999px; background: var(--db); color: #fff; font: 700 16px/1 'Plus Jakarta Sans', system-ui, sans-serif; box-shadow: 0 16px 32px -14px color-mix(in srgb, var(--db) 80%, transparent); text-decoration: none; }
+#dShow .ca { position: absolute; right: 7px; top: 7px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; }
+#dShow .ca .i { width: 20px; height: 20px; stroke-width: 2.2; }
+#dShow .or { display: flex; align-items: center; gap: 14px; margin: 22px 0 14px; color: var(--dm); font: 600 12px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .14em; }
+#dShow .or::before, #dShow .or::after { content: ""; flex: 1; height: 1px; background: var(--dl); }
+#dShow .alts { display: flex; gap: 10px; }
+#dShow .alt2 { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; width: auto; transform: none; border-radius: 18px; background: var(--dbg); color: var(--dt); font: 600 14px/1 'Plus Jakarta Sans', system-ui, sans-serif; text-decoration: none; box-shadow: 0 8px 22px -12px rgba(0,0,0,.35), inset 0 0 0 .5px var(--dl); }
+#dShow .alt2[hidden] { display: none; }
+#dShow .alt2 .i { width: 18px; height: 18px; }
+.det:not(.open) .dback { opacity: 0; transition: opacity .12s; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -583,22 +619,25 @@ html.ni .flow { animation-delay: .35s; }
 
 <footer class="lgf"><img src="img/logo.png" alt="Fellipe Dutra" width="1000" height="408" loading="lazy"></footer>
 
-<div class="dlg" id="dShow" role="dialog" aria-modal="true" aria-label="Fechar show" hidden>
+<div class="dlg pg" id="dShow" role="dialog" aria-modal="true" aria-label="Fechar show" hidden>
   <div class="scrim" data-close></div>
   <div class="sheet"><i class="grab"></i>
+    <div class="pgh"><img src="img/hero.jpg" alt="" style="object-position:76% 16%"></div>
     <div class="in">
-    <button type="button" class="xb" data-close aria-label="Fechar"><svg class="i"><use href="#i-x"/></svg></button>
-    <div class="hd2"><img class="fa" src="img/fe.jpg" alt="" width="46" height="46"><div><h2 class="dt">Fechar show</h2>
-    <p class="sub">Conte do evento e o Fellipe responde com disponibilidade e valores.</p></div></div>
-    <div class="gr">
+    <button type="button" class="dback back" data-close aria-label="Voltar"><svg class="i"><use href="#i-l"/></svg></button>
+    <div class="pgt"><h2 class="dt">Fechar <em>show</em></h2>
+    <p class="sub">Conte do evento e eu respondo com disponibilidade e valores.</p></div>
+    <div class="fcard">
       <div class="bx w2"><small>Tipo de evento</small><div class="opts" data-k="tipo"><button type="button" class="o">Casamento</button><button type="button" class="o">Show</button><button type="button" class="o">Gravação</button><button type="button" class="o">Festa</button></div></div>
-      <label class="bx" for="sn"><small>Seu nome</small><input id="sn" type="text" autocomplete="name" placeholder="Como posso te chamar?"></label>
-      <label class="bx" for="dt"><small>Data</small><input id="dt" type="date"></label>
-      <label class="bx" for="ev"><small>Evento e cidade</small><input id="ev" type="text" autocomplete="off" placeholder="Ex.: São Bernardo"></label>
+      <label class="bx fi" for="sn"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span><small>Seu nome</small><input id="sn" type="text" autocomplete="name" placeholder="Como posso te chamar?"></span></label>
+      <label class="bx fi" for="dt"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><small>Data</small><input id="dt" type="date"></span></label>
+      <label class="bx fi" for="ev"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 00-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small>Evento e cidade</small><input id="ev" type="text" autocomplete="off" placeholder="Ex.: São Bernardo"></span></label>
     </div>
     <div class="pv"><small>Mensagem para o Fellipe</small><p id="pvShow"></p></div>
-    <div class="act"><button type="button" class="btn ghost back" data-close>Cancelar</button><a class="go" id="ctaShow" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener"><span class="ci"><svg class="i"><use href="#i-send"/></svg></span>Enviar</a></div>
+    <a class="go pill" id="ctaShow" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener"><span id="ctaLbl">Enviar mensagem</span><span class="ca"><svg class="i"><use href="#i-arrow"/></svg></span></a>
     <p class="dnote" id="noteShow">A mensagem já vai escrita, é só enviar.</p>
+    <div class="or"><span>OU</span></div>
+    <div class="alts"><a class="alt2" id="altWa" href="#" target="_blank" rel="noopener" hidden><svg class="i"><use href="#i-chat"/></svg>WhatsApp</a><a class="alt2" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener"><svg class="i"><use href="#i-ig"/></svg>Instagram</a></div>
   </div></div>
 </div>
 
@@ -690,6 +729,8 @@ html.ni .flow { animation-delay: .35s; }
     $("#rowDm").href = hrefFor(hello);
     $("#ctaHero").href = hrefFor(hello);
     $("#ctaHero").firstChild.nodeValue = hasWa() ? "WhatsApp " : "Direct ";
+    $("#ctaLbl").textContent = hasWa() ? "Enviar pelo WhatsApp" : "Enviar no direct";
+    var wd = (CONFIG.whatsapp || "").replace(/\D/g, ""); var aw = $("#altWa"); if (wd) { aw.href = "https://wa.me/" + wd; aw.hidden = false; } else { aw.hidden = true; }
     $("#noteShow").textContent = hasWa() ? "A mensagem já vai escrita, é só enviar." : "Vou abrir meu direct e copiar a mensagem. É só colar e enviar.";
   }
   ["#ev", "#dt", "#sn"].forEach(function (s) { $(s).addEventListener("input", render); $(s).addEventListener("change", render); });
@@ -714,24 +755,24 @@ html.ni .flow { animation-delay: .35s; }
     if (box) { (CONFIG.artistas || []).forEach(function (a, i) { var p = String(a.nome || "").split(/\s+/).filter(Boolean); var t = (p[0] ? p[0][0] : "") + (p[1] ? p[1][0] : ""); var s = document.createElement("span"); s.className = "av2"; s.style.background = cols[i % cols.length]; s.textContent = t.toUpperCase(); box.insertBefore(s, box.querySelector(".dtxt")); }); }
   })();
   function heroRect(d) { var h = Math.round(Math.min(window.innerHeight * .54, 480)); d.style.setProperty("--hh", h + "px"); return { top: 0, left: 0, width: d.clientWidth || window.innerWidth, height: h }; }
-  function mkGhost(src, r, rad) { var g = document.createElement("div"); g.className = "dgh"; g.innerHTML = '<img alt="">'; g.firstChild.src = src; place(g, r, rad); document.body.appendChild(g); return g; }
+  function mkGhost(src, r, rad, card, show) { var g = document.createElement("div"); g.className = "dgh"; g.innerHTML = '<img alt="">'; g.firstChild.src = src; var x = document.createElement("div"); x.className = "gx"; x.style.opacity = show ? "1" : "0"; x.style.backgroundImage = getComputedStyle(card, "::after").backgroundImage; Array.prototype.forEach.call(card.children, function (ch) { if (ch.tagName !== "IMG") x.appendChild(ch.cloneNode(true)); }); g.appendChild(x); place(g, r, rad); document.body.appendChild(g); return g; }
   function place(g, r, rad) { g.style.top = r.top + "px"; g.style.left = r.left + "px"; g.style.width = r.width + "px"; g.style.height = r.height + "px"; g.style.borderRadius = rad; }
   function openDet(id, card) {
     if (detBusy || detOpen) return; var d = document.getElementById(id); if (!d) return;
     detBusy = true; detSrc = card; var c = card.getBoundingClientRect(); var hero = d.querySelector(".dhero");
     d.hidden = false; d.scrollTop = 0; var hr = heroRect(d); hero.classList.add("gh");
-    var g = mkGhost(card.querySelector("img").src, { top: c.top, left: c.left, width: c.width, height: c.height }, "24px");
+    var cr = getComputedStyle(card).borderRadius || "24px"; var g = mkGhost(card.querySelector("img").src, { top: c.top, left: c.left, width: c.width, height: c.height }, cr, card, true);
     var fi = g.firstChild; fi.style.objectPosition = card.querySelector("img").style.objectPosition;
     document.body.style.overflow = "hidden"; lastD = document.activeElement;
-    requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("open"); place(g, hr, "0 0 0 0"); fi.style.objectPosition = d.querySelector(".dhero img").style.objectPosition; }); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("open"); g.querySelector(".gx").style.opacity = "0"; place(g, hr, "0 0 0 0"); fi.style.objectPosition = d.querySelector(".dhero img").style.objectPosition; }); });
     var done = false; function fin() { if (done) return; done = true; hero.classList.remove("gh"); g.remove(); detOpen = d; detBusy = false; var b = d.querySelector(".dback"); if (b) b.focus({ preventScroll: true }); }
     g.addEventListener("transitionend", function (e) { if (e.propertyName === "height") fin(); }); setTimeout(fin, 800);
   }
   function closeDet() {
     if (!detOpen || detBusy) return; var d = detOpen; detBusy = true; var hero = d.querySelector(".dhero"); var hr = heroRect(d);
-    var c = detSrc.getBoundingClientRect(); var g = mkGhost(hero.querySelector("img").src, hr, "0 0 0 0"); g.firstChild.style.objectPosition = hero.querySelector("img").style.objectPosition;
+    var c = detSrc.getBoundingClientRect(); var cr = getComputedStyle(detSrc).borderRadius || "24px"; var g = mkGhost(hero.querySelector("img").src, hr, "0 0 0 0", detSrc, false); g.firstChild.style.objectPosition = hero.querySelector("img").style.objectPosition;
     hero.classList.add("gh"); d.classList.remove("open"); d.style.overflow = "hidden";
-    requestAnimationFrame(function () { requestAnimationFrame(function () { place(g, { top: c.top, left: c.left, width: c.width, height: c.height }, "24px"); g.firstChild.style.objectPosition = detSrc.querySelector("img").style.objectPosition; }); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { var gx = g.querySelector(".gx"); gx.style.transitionDelay = ".3s"; gx.style.opacity = "1"; place(g, { top: c.top, left: c.left, width: c.width, height: c.height }, cr); g.firstChild.style.objectPosition = detSrc.querySelector("img").style.objectPosition; }); });
     var done = false; function fin() { if (done) return; done = true; g.remove(); d.hidden = true; d.style.overflow = ""; hero.classList.remove("gh"); document.body.style.overflow = ""; detOpen = null; detBusy = false; if (detSrc) detSrc.focus({ preventScroll: true }); }
     g.addEventListener("transitionend", function (e) { if (e.propertyName === "height") fin(); }); setTimeout(fin, 800);
   }
