@@ -51,6 +51,14 @@ window.LINKBIO_CONFIG = {
       "insta": ""
     },
     {
+      "nome": "Junho Chu",
+      "foto": "img/artistas/junho-chu.jpg",
+      "foco": "40% 10%",
+      "fococ": "32% 0%",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
       "nome": "Juninho Cassimiro",
       "foto": "img/artistas/juninho-cassimiro.jpg",
       "foco": "",
@@ -303,14 +311,6 @@ window.LINKBIO_CONFIG = {
       "foto": "img/artistas/tony-allysson.jpg",
       "foco": "",
       "fococ": "50% 6%",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Junho Chu",
-      "foto": "img/artistas/junho-chu.jpg",
-      "foco": "40% 10%",
-      "fococ": "32% 0%",
       "papel": "Artista católico",
       "insta": ""
     },
