@@ -324,8 +324,8 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Aline Brasil",
-      "foto": "",
-      "foco": "",
+      "foto": "img/artistas/aline-brasil.jpg",
+      "foco": "90% 20%",
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
