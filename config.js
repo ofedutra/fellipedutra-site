@@ -16,7 +16,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Davidson Silva",
-      "foto": "",
+      "foto": "img/artistas/davidson-silva.jpg",
       "papel": "Artista católico",
       "insta": ""
     },
