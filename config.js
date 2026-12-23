@@ -276,9 +276,9 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Clayra Coutinho",
-      "foto": "",
+      "foto": "img/artistas/clayra-coutinho.jpg",
       "foco": "",
-      "fococ": "",
+      "fococ": "50% 3%",
       "papel": "Artista católico",
       "insta": ""
     },
