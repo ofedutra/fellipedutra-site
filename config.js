@@ -10,7 +10,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Juninho Cassimiro",
-      "foto": "",
+      "foto": "img/artistas/juninho-cassimiro.jpg",
       "papel": "Artista católico",
       "insta": ""
     },
