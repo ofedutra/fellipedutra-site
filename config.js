@@ -220,8 +220,8 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Ramon e Rafael",
-      "foto": "",
-      "foco": "",
+      "foto": "img/artistas/ramon-e-rafael.jpg",
+      "foco": "12% 20%",
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
