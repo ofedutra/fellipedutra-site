@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-Y+QiCwtIyNw4X6t4EZoyt0s6qvO48OpsyoxZggI2h9w=' 'sha256-n6Y8lbmbt36cIzt9ZMg/deVw+cqnian/Xcs9BcT6S9Y='; style-src 'self' 'sha256-1Iq4cNc4MVO9U+3XE1OU840W0tvWW+wAcUMbdzuIR4c='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-Y+QiCwtIyNw4X6t4EZoyt0s6qvO48OpsyoxZggI2h9w=' 'sha256-f4fP5sa/XOnNN+WJTZRSH0OknNp1HyzSJ5jP5aenDX8='; style-src 'self' 'sha256-samgqo3vArfc+jzyLRIyBQUOyb/ocJSNHe6kFWjWxBg='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -807,11 +807,24 @@ html.dp .wrap { transform: none; }
 @media (max-width: 345px) { .faces img:nth-child(n+6) { display: none; } .faces span { padding: 7px 10px; font-size: 12px; } }
 #stream .sh .scr { margin-bottom: 6px; }
 .eu { display: inline-block; margin-top: 8px; padding: 2px 14px 0 12px; border-radius: 8px; background: var(--lime); color: #000; -webkit-text-fill-color: #000; transform: rotate(-2.5deg); transform-origin: left center; box-shadow: 0 14px 28px -14px rgba(190,255,0,.7); }
+
+.vc { display: flex; justify-content: center; padding: 30px 24px 0; }
+.vcb { display: inline-flex; align-items: center; gap: 9px; padding: 13px 20px; border-radius: 99px; background: rgba(255,255,255,.08); box-shadow: 0 0 0 .5px rgba(255,255,255,.26) inset; color: #fff; text-decoration: none; font: 700 14px/1 var(--body); letter-spacing: -.01em; -webkit-tap-highlight-color: transparent; transition: background .2s; }
+.vcb:hover, .vcb:active { background: rgba(255,255,255,.16); }
+.vcb .i { width: 18px; height: 18px; }
+.det .pqlink { display: block; margin: 10px auto 0; padding: 6px 10px; border: 0; background: none; color: var(--db); font: 600 15px/1.2 inherit; font-family: inherit; letter-spacing: -.015em; cursor: pointer; }
+.det .pqh { margin: 2px 4px 12px; font: 800 24px/1.1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.035em; color: var(--dt); }
+.det .pqg .row.pq { width: 100%; min-height: 62px; border: 0; background: none; text-align: left; cursor: pointer; font-family: inherit; color: #fff; gap: 10px; }
+.det .pqg .pot { flex: 1; min-width: 0; font-size: 16px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
+.det .pqg .pot small { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; color: rgba(255,255,255,.58); }
+.det .pqg .row.pq > .i { flex: none; width: 18px; height: 18px; fill: none; stroke: rgba(255,255,255,.5); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.det .pqg .row.pq:active { background: rgba(255,255,255,.08); }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-5 4v-4H4z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.7-4 3.7-6 7.5-6s6.8 2 7.5 6"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".6"/></symbol>
   <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -920,6 +933,7 @@ html.dp .wrap { transform: none; }
   <div id="list" hidden><a id="rowDm" href="https://ig.me/m/ofedutra"></a></div>
 </main>
 
+<div class="vc"><a class="vcb" id="vcf" href="fellipe-dutra.vcf" download="Fellipe Dutra.vcf"><svg class="i"><use href="#i-user"/></svg>Salvar meu contato</a></div>
 <footer class="lgf"><p class="fq">O talento não é suficiente se ninguém souber que você existe.</p><img src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340" loading="lazy"></footer>
 
 <div class="dlg" id="dAula" role="dialog" aria-modal="true" aria-label="Quero ser aluno" hidden>
@@ -962,6 +976,12 @@ html.dp .wrap { transform: none; }
       </div>
       <button type="button" class="go pill" id="plNext"><span>Quero esse</span></button>
       <div class="alts"><a class="alt2 altwa" id="aulaWa" href="#" target="_blank" rel="noopener noreferrer" hidden><svg class="i"><use href="#i-chat"/></svg>WhatsApp</a><a class="alt2" id="aulaIg" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-ig"/></svg>Instagram</a></div>
+      <button type="button" class="pqlink" id="plHelp">Não sei qual escolher</button>
+    </div>
+    <div id="plStep3" class="off" aria-hidden="true">
+      <button type="button" class="plback" id="plBack3"><svg class="i"><use href="#i-l"/></svg><span>Escolher plano</span></button>
+      <h3 class="pqh">Como você está hoje?</h3>
+      <div class="grp pqg" id="plQz"></div>
     </div>
     <div id="plStep2" class="off" aria-hidden="true">
       <button type="button" class="plback" id="plBack"><svg class="i"><use href="#i-l"/></svg><span id="plBk"></span></button>
@@ -1075,7 +1095,12 @@ html.dp .wrap { transform: none; }
       var em = ($("#fem").value || "").trim(); if (em && F.email) q.push(F.email + "=" + enc(em));
       a.href = F.url + (F.url.indexOf("?") < 0 ? "?" : "&") + "usp=pp_url" + (q.length ? "&" + q.join("&") : "");
     }
-    function step(n) { s1.classList.toggle("off", n !== 1); s2.classList.toggle("off", n !== 2); s1.setAttribute("aria-hidden", n !== 1 ? "true" : "false"); s2.setAttribute("aria-hidden", n !== 2 ? "true" : "false"); if (n === 2) { drawOpts(); upForm(); } refit(); }
+    function step(n) { s1.classList.toggle("off", n !== 1); s2.classList.toggle("off", n !== 2); s3.classList.toggle("off", n !== 3); s1.setAttribute("aria-hidden", n !== 1 ? "true" : "false"); s2.setAttribute("aria-hidden", n !== 2 ? "true" : "false"); s3.setAttribute("aria-hidden", n !== 3 ? "true" : "false"); if (n === 2) { drawOpts(); upForm(); } refit(); }
+    var s3 = $("#plStep3"), QZ = [["Estou começando do zero", "Nunca toquei ou toco pouco", "PLANO STANDARD"], ["Já toco e quero evoluir", "Mais vocabulário, leitura e repertório", "PLANO SUPER"], ["Toco em palco e quero ir além", "Criatividade, partitura e carreira", "PLANO PRO"], ["Só quero experimentar", "Uma aula, sem compromisso", "AULA AVULSA"]];
+    QZ.forEach(function (q) { var r = document.createElement("button"); r.type = "button"; r.className = "row pq"; r.innerHTML = '<span class="pot"></span><svg class="i" aria-hidden="true"><use href="#i-r"/></svg>'; var t = r.querySelector(".pot"); t.textContent = q[0]; var sm = document.createElement("small"); sm.textContent = q[1]; t.appendChild(sm);
+      r.addEventListener("click", function () { P.forEach(function (p, k) { if (p.form === q[2]) { cur = k; opt = 0; } }); draw(); step(1); try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "quiz-" + q[2].toLowerCase().replace(/\s+/g, "-"), title: "quiz", event: true }); } catch (e) {} }); $("#plQz").appendChild(r); });
+    $("#plHelp").addEventListener("click", function () { step(3); });
+    $("#plBack3").addEventListener("click", function () { step(1); });
     $("#plNext").addEventListener("click", function () { step(2); });
     $("#plBack").addEventListener("click", function () { step(1); });
     ["fnm", "fwa", "fem"].forEach(function (id) { $("#" + id).addEventListener("input", upForm); });
@@ -1090,6 +1115,8 @@ html.dp .wrap { transform: none; }
       if ((a = t.closest("[data-det]"))) return ev("abrir-" + (a.getAttribute("data-det") === "detAula" ? "quero-ser-aluno" : "agendamento"));
       if ((a = t.closest("#plSeg button"))) return ev("plano-" + a.textContent.trim().toLowerCase());
       if (t.closest("#plNext")) return ev("plano-quero-esse");
+      if (t.closest("#plHelp")) return ev("plano-nao-sei");
+      if (t.closest("#vcf")) return ev("salvar-contato");
       if (t.closest("#detForm")) return ev("formulario-aberto");
       if (t.closest("#ctaWa, #aulaWa")) return ev("whatsapp");
       if (t.closest("#ctaIg, #aulaIg")) return ev("instagram");
