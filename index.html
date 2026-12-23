@@ -581,6 +581,28 @@ html.ni .flow { animation-delay: .35s; }
 .det .fcard .dinfo { margin: 0; padding: 10px 6px 6px; border: 0; }
 .det .ddesc2 { margin: 14px 4px 0; font: 500 14px/1.45 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--dm); }
 
+/* cartões detalhados: tudo cabe na tela, sem rolagem */
+.det .dsheet > * { zoom: var(--z, 1); }
+@media (max-width: 600px) {
+  .det .dtl { top: calc(max(12px, env(safe-area-inset-top, 0px)) + 58px); }
+  .det .dtl h2 { font-size: 34px; }
+  .det .dtl p { margin-top: 8px; }
+  .det .fcard { padding: 2px 12px 10px; border-radius: 22px; }
+  .det .fcard .dinfo { padding: 8px 6px 4px; }
+  .det .bx { margin-top: 8px; }
+  .det .bx.w2 > small { margin: 5px 0 6px 4px; }
+  .det .fi { padding: 7px 12px; }
+  .det .pv { margin-top: 10px; padding: 9px 12px; }
+  .det .pv p { font-size: 13.5px; line-height: 1.32; }
+  .det .ddesc2 { margin: 10px 4px 0; font-size: 13.5px; }
+  .det .go.pill { min-height: 52px; margin-top: 12px; }
+  .det .ca { top: 4px; width: 44px; height: 44px; }
+  .det .or { margin: 14px 0 10px; }
+  .det .alt2 { height: 46px; }
+  .det .dnote { margin-top: 8px; }
+  .det .dsheet { padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+}
+
 .det.open { transition: background .2s ease; }
 .det .dsheet { transform: none; transition: opacity .25s ease .2s; }
 
@@ -835,15 +857,27 @@ html.dp .wrap { transform: none; }
   function heroRect(d) { var h = Math.round(Math.min(window.innerHeight * .54, 480)); d.style.setProperty("--hh", h + "px"); return { top: 0, left: 0, width: d.clientWidth || window.innerWidth, height: h }; }
   function mkGhost(src, r, rad, card, show) { var g = document.createElement("div"); g.className = "dgh"; g.innerHTML = '<img alt="">'; g.firstChild.src = src; var x = document.createElement("div"); x.className = "gx"; x.style.opacity = show ? "1" : "0"; x.style.backgroundImage = getComputedStyle(card, "::after").backgroundImage; Array.prototype.forEach.call(card.children, function (ch) { if (ch.tagName !== "IMG") x.appendChild(ch.cloneNode(true)); }); g.appendChild(x); place(g, r, rad); document.body.appendChild(g); return g; }
   function place(g, r, rad) { g.style.top = r.top + "px"; g.style.left = r.left + "px"; g.style.width = r.width + "px"; g.style.height = r.height + "px"; g.style.borderRadius = rad; }
+  function fitDet(d) {
+    var s = d.querySelector(".dsheet"), t = d.querySelector(".dtl"); if (!s || !t || d.hidden) return;
+    d.style.setProperty("--z", 1); s.style.marginTop = "";
+    var top = Math.round(t.getBoundingClientRect().bottom - d.getBoundingClientRect().top + d.scrollTop + 16); s.style.marginTop = top + "px";
+    var z = 1;
+    for (var i = 0; i < 4; i++) {
+      var need = d.scrollHeight - d.clientHeight; if (need <= 1) break;
+      var avail = Math.max(120, d.clientHeight - top); z = Math.max(.62, z * avail / (avail + need)); d.style.setProperty("--z", z.toFixed(3));
+    }
+  }
+  window.addEventListener("resize", function () { if (detOpen) fitDet(detOpen); });
+  Array.prototype.forEach.call(document.querySelectorAll(".det"), function (d) { d.addEventListener("input", function () { fitDet(d); }); d.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".o")) setTimeout(function () { fitDet(d); }, 0); }); });
   function openDet(id, card) {
     if (detBusy || detOpen) return; var d = document.getElementById(id); if (!d) return;
     detBusy = true; detSrc = card; var ci = card.querySelector("img"); card.style.transition = "none"; ci.style.transition = "none"; card.classList.remove("prs"); void card.offsetWidth; var c = card.getBoundingClientRect(); card.style.transition = ""; ci.style.transition = ""; var hero = d.querySelector(".dhero");
-    d.hidden = false; d.scrollTop = 0; var hr = heroRect(d); hero.classList.add("gh");
+    d.hidden = false; d.scrollTop = 0; fitDet(d); var hr = heroRect(d); hero.classList.add("gh");
     var cr = getComputedStyle(card).borderRadius || "24px"; var g = mkGhost(card.querySelector("img").src, { top: c.top, left: c.left, width: c.width, height: c.height }, cr, card, true);
     var fi = g.firstChild; fi.style.objectPosition = card.querySelector("img").style.objectPosition;
     document.body.style.overflow = "hidden"; lastD = document.activeElement;
     requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("open"); g.querySelector(".gx").style.opacity = "0"; place(g, hr, "0 0 0 0"); fi.style.objectPosition = d.querySelector(".dhero img").style.objectPosition; }); });
-    var done = false; function fin() { if (done) return; done = true; hero.classList.remove("gh"); detOpen = d; var b = d.querySelector(".dback"); if (b) b.focus({ preventScroll: true }); g.style.transition = "opacity .25s ease"; g.style.opacity = "0"; setTimeout(function () { g.remove(); detBusy = false; }, 270); }
+    var done = false; function fin() { if (done) return; done = true; hero.classList.remove("gh"); detOpen = d; fitDet(d); var b = d.querySelector(".dback"); if (b) b.focus({ preventScroll: true }); g.style.transition = "opacity .25s ease"; g.style.opacity = "0"; setTimeout(function () { g.remove(); detBusy = false; }, 270); }
     g.addEventListener("transitionend", function (e) { if (e.propertyName === "height") fin(); }); setTimeout(fin, 700);
   }
   function closeDet() {
