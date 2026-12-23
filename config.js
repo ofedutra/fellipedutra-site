@@ -377,6 +377,14 @@ window.LINKBIO_CONFIG = {
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
+    },
+    {
+      "nome": "Ana Lucia CN",
+      "foto": "img/artistas/ana-lucia-cn.jpg",
+      "foco": "60% 0%",
+      "fococ": "67% 0%",
+      "papel": "Artista católico",
+      "insta": ""
     }
   ],
   "youtube": [
