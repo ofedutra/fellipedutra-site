@@ -253,6 +253,12 @@ window.LINKBIO_CONFIG = {
       "foto": "",
       "papel": "Artista católico",
       "insta": ""
+    },
+    {
+      "nome": "Cleiton Saraiva",
+      "foto": "",
+      "papel": "Artista católico",
+      "insta": ""
     }
   ],
   "youtube": [
