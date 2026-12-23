@@ -340,9 +340,9 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Cleiton Saraiva",
-      "foto": "",
-      "foco": "",
-      "fococ": "",
+      "foto": "img/artistas/cleiton-saraiva.jpg",
+      "foco": "51% 0%",
+      "fococ": "52% 0%",
       "papel": "Artista católico",
       "insta": ""
     },
