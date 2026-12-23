@@ -445,112 +445,211 @@ window.LINKBIO_CONFIG = {
   ],
   "planos": [
     {
+      "rotulo": "Standard",
       "nome": "Standard",
-      "preco": "359",
-      "periodo": "/mês",
+      "form": "PLANO STANDARD",
+      "tag": "para começar",
       "destaque": false,
+      "opcoes": [
+        {
+          "titulo": "Presencial",
+          "sub": "sem fidelidade",
+          "preco": 299,
+          "formato": "PRESENCIAL",
+          "prazo": "MENSAL, SEM FIDELIDADE"
+        },
+        {
+          "titulo": "Presencial",
+          "sub": "plano de 12 meses",
+          "preco": 269,
+          "formato": "PRESENCIAL",
+          "prazo": "PLANO DE 12 MESES (COM DESCONTO)"
+        },
+        {
+          "titulo": "Online",
+          "sub": "plano de 12 meses",
+          "preco": 219,
+          "formato": "ONLINE",
+          "prazo": "PLANO DE 12 MESES (COM DESCONTO)"
+        }
+      ],
       "itens": [
         [
-          "Aula individual",
+          "4 aulas por mês",
           1
         ],
         [
-          "4 aulas de 1h por mês",
+          "Duração de 1h",
           1
         ],
         [
-          "1 vídeo editado para redes sociais",
+          "Material de estudo e exercícios da semana",
           1
-        ],
-        [
-          "1 reposição por mês",
-          1
-        ],
-        [
-          "Curso de partitura de bateria",
-          0
-        ],
-        [
-          "Marketing musical",
-          0
-        ],
-        [
-          "Mentoria Pro",
-          0
         ]
       ]
     },
     {
+      "rotulo": "Super",
       "nome": "Super",
-      "preco": "439",
-      "periodo": "/mês",
+      "form": "PLANO SUPER",
+      "tag": "para evoluir",
       "destaque": true,
+      "opcoes": [
+        {
+          "titulo": "Presencial",
+          "sub": "sem fidelidade",
+          "preco": 360,
+          "formato": "PRESENCIAL",
+          "prazo": "MENSAL, SEM FIDELIDADE"
+        },
+        {
+          "titulo": "Presencial",
+          "sub": "plano de 12 meses",
+          "preco": 335,
+          "formato": "PRESENCIAL",
+          "prazo": "PLANO DE 12 MESES (COM DESCONTO)"
+        },
+        {
+          "titulo": "Online",
+          "sub": "plano de 12 meses",
+          "preco": 285,
+          "formato": "ONLINE",
+          "prazo": "PLANO DE 12 MESES (COM DESCONTO)"
+        }
+      ],
       "itens": [
         [
-          "Aula individual",
+          "4 aulas por mês",
           1
         ],
         [
-          "4 aulas de 1h10 por mês",
+          "Duração de 1h15",
           1
         ],
         [
-          "1 vídeo editado em 4K para redes sociais",
+          "Bônus",
+          2
+        ],
+        [
+          "Aulas de leitura rítmica",
           1
         ],
         [
-          "1 reposição por mês",
+          "1 vídeo por mês para redes sociais",
           1
         ],
         [
-          "Curso de partitura de bateria",
+          "Página do aluno no app Drive: exercícios, áudios, vídeos e playalongs",
           1
-        ],
-        [
-          "Marketing musical",
-          0
-        ],
-        [
-          "Mentoria Pro",
-          0
         ]
       ]
     },
     {
+      "rotulo": "Pro",
       "nome": "Pro",
-      "preco": "519",
-      "periodo": "/mês",
+      "form": "PLANO PRO",
+      "tag": "para palco",
       "destaque": false,
+      "opcoes": [
+        {
+          "titulo": "Presencial",
+          "sub": "sem fidelidade",
+          "preco": 405,
+          "formato": "PRESENCIAL",
+          "prazo": "MENSAL, SEM FIDELIDADE"
+        },
+        {
+          "titulo": "Presencial",
+          "sub": "plano de 12 meses",
+          "preco": 360,
+          "formato": "PRESENCIAL",
+          "prazo": "PLANO DE 12 MESES (COM DESCONTO)"
+        },
+        {
+          "titulo": "Online",
+          "sub": "plano de 12 meses",
+          "preco": 329,
+          "formato": "ONLINE",
+          "prazo": "PLANO DE 12 MESES (COM DESCONTO)"
+        }
+      ],
       "itens": [
         [
-          "Aula individual",
+          "4 aulas por mês",
           1
         ],
         [
-          "4 aulas de 1h20 por mês",
+          "Duração de 1h30",
           1
         ],
         [
-          "1 vídeo editado em 4K para redes sociais",
+          "Bônus",
+          2
+        ],
+        [
+          "1 vídeo por mês para redes sociais",
           1
         ],
         [
-          "1 reposição por mês",
+          "1 mentoria a cada dois meses, com conteúdo escolhido pelo aluno",
           1
         ],
         [
-          "Curso de partitura de bateria",
+          "Aulas de partitura e teoria musical",
           1
         ],
         [
           "Marketing musical",
           1
+        ]
+      ]
+    },
+    {
+      "rotulo": "Avulsa",
+      "nome": "Aula avulsa",
+      "form": "AULA AVULSA",
+      "tag": "sem compromisso de plano",
+      "avulsa": true,
+      "destaque": false,
+      "opcoes": [
+        {
+          "titulo": "Presencial",
+          "preco": 90,
+          "formato": "PRESENCIAL",
+          "prazo": ""
+        },
+        {
+          "titulo": "Online",
+          "preco": 90,
+          "formato": "ONLINE",
+          "prazo": ""
+        }
+      ],
+      "itens": [
+        [
+          "1 aula de 1h",
+          1
         ],
         [
-          "Mentoria Pro",
+          "Presencial ou online",
+          1
+        ],
+        [
+          "Sem compromisso de plano",
           1
         ]
       ]
     }
-  ]
+  ],
+  "formulario": {
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLSfYbEe1VG2hPBus6mBWX_GDHPwkQU4GKqABeQQ6wjT2OSJ_Kg/viewform",
+    "campos": {
+      "nome": "entry.1673307593",
+      "whatsapp": "entry.1879297890",
+      "plano": "entry.31430109",
+      "prazo": "entry.311763192",
+      "formato": "entry.2003606073"
+    },
+    "email": "emailAddress"
+  }
 };
