@@ -1,5 +1,5 @@
-import re,json,subprocess,os
-repo=os.environ.get('SITE_REPO','/home/claude/fellipedutra-site/')
+import re,json,subprocess
+repo='/home/claude/fellipedutra-site/'
 old=subprocess.check_output(['git','-C',repo,'show','ae4a9e2:index.html']).decode()
 strip=re.search(r'<div class="strip" id="strip"[^>]*>\n(.*?)\n    </div>',old,re.S).group(1)
 cl=['g1','g2','g3','g4','g5','g2','g1']
@@ -29,7 +29,7 @@ body=body.replace('CONFIG_FALLBACK',json.dumps(cfg_obj,ensure_ascii=False))
 fonts='<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Anton&family=Caveat+Brush&family=Permanent+Marker&family=Poppins:wght@300;500;600;800&family=Mrs+Saint+Delafield&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n'
 search='Página de links de um baterista de palco em visual de aplicativo preto: logo largo no topo, fileira de artistas com etiqueta de nome que abre em tela cheia estilo story, cartões coloridos em degradê, pedido de show e de aula com mensagem pronta, pilha de cartões com Reels e vídeos.'
 open('artifact.html','w').write('<title>Fe Dutra</title>\n<meta name="claude:search" content="%s">\n<meta name="claude:viewport-fit-sides" content="cover">\n'%search+fonts+body)
-import head; fl='<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="fonts/fonts.css">\n'; h=head.make(old)+fl+'</head>\n<body>\n'+body.rstrip()+'\n</body>\n</html>\n'
+import head; fl='<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="img/capa-poster.jpg" as="image" fetchpriority="high">\n<link rel="stylesheet" href="fonts/fonts.css">\n'; h=head.make(old)+fl+'</head>\n<body>\n'+body.rstrip()+'\n</body>\n</html>\n'
 i=h.rfind('<script>'); h=h[:i]+'<script src="config.js"></script>\n'+h[i:]
 import csp; h,_ns,_nt=csp.add(h); print('CSP: scripts',_ns,'styles',_nt)
 open('repo_index.html','w').write(h)

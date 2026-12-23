@@ -496,6 +496,7 @@ html.ni .flow { animation-delay: .35s; }
 .lgf::before { content: ""; display: block; height: 1px; margin: 0 auto 22px; background: linear-gradient(90deg, transparent, var(--line), transparent); }
 .lgf img { width: min(46%, 190px); height: auto; display: block; margin: 0 auto; }
 .lgf p { margin: 18px 0 0; color: var(--muted); font: 600 12px/1.6 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.lgf p.fq { max-width: 300px; margin: 22px auto 0; color: var(--text); opacity: .86; font: 600 16px/1.4 var(--body); letter-spacing: -.01em; text-transform: none; text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) { .intro { display: none; } .cover .photo, .cover .cvid { animation-delay: 0s; } .flow { animation-delay: 0s; } }
 
 .offer { position: relative; margin: 6px 0 0; height: 172px; border-radius: 22px; overflow: hidden; background: #111; color: #fff; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
@@ -597,6 +598,7 @@ html.ni .flow { animation-delay: .35s; }
 .dhero::after { background: linear-gradient(180deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,.36) 34%, rgba(0,0,0,.06) 58%, var(--dg) 100%); }
 .det .dtl h2 { font-family: inherit; font-weight: 700; font-size: 34px; line-height: 1.06; letter-spacing: -.024em; }
 .det .dtl p, #detAula .dtl p, #detShow .dtl p { font-family: inherit; font-weight: 400; letter-spacing: -.01em; }
+#detAula .dtl p { font-size: 23px; line-height: 1.2; font-weight: 600; letter-spacing: -.022em; margin-top: 12px; }
 .det .dsheet { font-family: inherit; color: var(--dt); padding-top: 18px; border-radius: 28px 28px 0 0; background: var(--dg); box-shadow: 0 -1px 0 var(--dl), 0 -18px 40px -24px rgba(0,0,0,.45); }
 .det .dback { width: 44px; height: 44px; background: rgba(255,255,255,.2); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.38), 0 4px 14px rgba(0,0,0,.2); }
 .dback:focus-visible { outline: 2px solid var(--db); outline-offset: 2px; }
@@ -678,8 +680,10 @@ html.dp .wrap { transform: none; }
   .reel { width: 250px; }
 }
 
-.cover .cvid { object-position: 50% 32%; filter: brightness(1.04); opacity: 0; transition: opacity 1s ease; pointer-events: none; background: transparent; }
-.cover .cvid.on { opacity: 1; }
+.cover .cvid { object-position: 50% 32%; filter: brightness(1.04); opacity: 1; transition: opacity .7s ease; pointer-events: none; background: transparent; }
+.cover .cvid.hq { opacity: 0; }
+.cover .cvid.hq.on { opacity: 1; }
+.cover .cvid.lo.off { opacity: 0; }
 .cover { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .flow img { -webkit-user-drag: none; pointer-events: none; }
 
@@ -731,7 +735,8 @@ html.dp .wrap { transform: none; }
   <section id="inicio" aria-label="Fe Dutra">
     <div class="cover">
       <img class="tlogo" src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340">
-      <video class="cvid" src="img/capa.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      <video class="cvid lo" src="img/capa-fast.mp4" poster="img/capa-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      <video class="cvid hq" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <h1 class="srh">Fellipe Dutra, baterista</h1>
       <div class="flow" id="flow" tabindex="0" aria-label="Artistas do palco, deslize para o lado"></div>
       <p class="ft" id="flowT"></p>
@@ -795,7 +800,7 @@ html.dp .wrap { transform: none; }
   <div id="list" hidden><a id="rowDm" href="https://ig.me/m/ofedutra"></a></div>
 </main>
 
-<footer class="lgf"><img src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340" loading="lazy"></footer>
+<footer class="lgf"><img src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340" loading="lazy"><p class="fq">O talento não é suficiente se ninguém souber que você existe.</p></footer>
 
 <div class="dlg" id="dAula" role="dialog" aria-modal="true" aria-label="Quero ser aluno" hidden>
   <div class="scrim" data-close></div>
@@ -826,7 +831,7 @@ html.dp .wrap { transform: none; }
 </div>
 
 <div class="det" id="detAula" role="dialog" aria-modal="true" aria-label="Quero ser aluno" hidden>
-  <div class="dhero"><img src="img/card-aula2.jpg" alt="" style="object-position:50% 78%"><div class="dtl"><h2>Quero ser <em>aluno</em></h2><p>Sou Fellipe Dutra, baterista católico com shows no palco ao lado de mais de 40 artistas.<br>Aqui você começa do zero ou expande seu vocabulário musical e aprende a tocar com criatividade.</p></div><button type="button" class="dback" data-detclose aria-label="Voltar"><svg class="i"><use href="#i-l"/></svg></button></div>
+  <div class="dhero"><img src="img/card-aula2.jpg" alt="" style="object-position:50% 78%"><div class="dtl"><h2>Quero ser <em>aluno</em></h2><p>Vamos construir a maior comunidade baterística do Brasil juntos!</p></div><button type="button" class="dback" data-detclose aria-label="Voltar"><svg class="i"><use href="#i-l"/></svg></button></div>
   <div class="dsheet">
     <div class="grp"><div class="row li"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="tx">Aulas presenciais ou online</span></div><div class="row li"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span class="tx">3 planos e valores para escolher</span></div><div class="row li"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></span><span class="tx">Bônus e descontos para planos semestrais ou anuais</span></div></div>
     <p class="ddesc2">Preencha o formulário de inscrição com seus dados e seu nível.</p>
@@ -949,20 +954,44 @@ html.dp .wrap { transform: none; }
   Array.prototype.forEach.call(document.querySelectorAll("[data-detgo]"), function (b) { b.addEventListener("click", function () { openDlg(b.getAttribute("data-detgo")); }); });
 
   (function () {
-    var v = document.querySelector(".cover .cvid"); if (!v) return;
-    v.muted = true; v.defaultMuted = true;
-    function on() { v.classList.add("on"); }
-    v.addEventListener("playing", on); if (!v.paused && v.readyState >= 3) on();
-    function tryPlay() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-    tryPlay(); v.addEventListener("canplay", tryPlay, { once: true });
-    document.addEventListener("visibilitychange", function () { if (!document.hidden && v.paused) tryPlay(); });
+    var lo = document.querySelector(".cover .cvid.lo"), hq = document.querySelector(".cover .cvid.hq"); if (!lo) return;
+    var swapped = false;
+    lo.muted = true; lo.defaultMuted = true;
+    function on() { lo.classList.add("on"); }
+    lo.addEventListener("playing", on); if (!lo.paused && lo.readyState >= 3) on();
+    var pst = lo.getAttribute("poster"); if (pst) { var im = new Image(); im.onload = on; im.src = pst; }
+    function cur() { return swapped && hq ? hq : lo; }
+    function tryPlay() { var v = cur(), p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    tryPlay(); lo.addEventListener("canplay", tryPlay, { once: true });
+    document.addEventListener("visibilitychange", function () { var v = cur(); if (!document.hidden && v.paused) tryPlay(); });
+    ["touchstart", "pointerdown"].forEach(function (n) { document.addEventListener(n, function () { if (cur().paused) tryPlay(); }, { once: true, passive: true }); });
+    if (!hq || !window.fetch || !window.URL || !window.Promise) return;
+    var started = false;
+    function upgrade() {
+      if (started) return; started = true;
+      fetch("img/capa.mp4", { priority: "low" }).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+        hq.muted = true; hq.defaultMuted = true;
+        hq.addEventListener("loadeddata", function () {
+          try { var d = hq.duration || 0, t = lo.currentTime || 0; hq.currentTime = d ? t % d : 0; } catch (e) {}
+          var p = hq.play(); if (p && p.catch) p.catch(function () {});
+        }, { once: true });
+        hq.addEventListener("playing", function () {
+          hq.classList.add("on"); swapped = true;
+          setTimeout(function () { lo.classList.add("off"); setTimeout(function () { try { lo.pause(); } catch (e) {} }, 800); }, 750);
+        }, { once: true });
+        hq.src = URL.createObjectURL(b); hq.load();
+      }).catch(function () {});
+    }
+    function kick() { setTimeout(upgrade, 400); }
+    function ready() { if (document.readyState === "complete") kick(); else window.addEventListener("load", kick, { once: true }); }
+    if (!lo.paused && lo.readyState >= 3) ready(); else lo.addEventListener("playing", ready, { once: true });
   })();
 
   (function () {
-    var ph = document.querySelector(".cover .cvid"); if (!ph) return;
+    var ph = Array.prototype.slice.call(document.querySelectorAll(".cover .cvid")); if (!ph.length) return;
     if (window.matchMedia && (window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
     var tk = false;
-    function par() { tk = false; var y = window.pageYOffset || 0; ph.style.translate = y < 700 ? "0 " + (-y * .32).toFixed(1) + "px" : "0 -224px"; }
+    function par() { tk = false; var y = window.pageYOffset || 0; var tv = y < 700 ? "0 " + (-y * .32).toFixed(1) + "px" : "0 -224px"; ph.forEach(function (e) { e.style.translate = tv; }); }
     window.addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(par); } }, { passive: true });
   })();
 

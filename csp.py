@@ -7,7 +7,7 @@ def add(html):
        "script-src 'self' "+' '.join(_h(x) for x in sc)+"; "
        "style-src 'self' "+' '.join(_h(x) for x in st)+"; style-src-attr 'unsafe-inline'; "
        "img-src 'self' data: https://i.ytimg.com https://i.scdn.co; "
-       "media-src 'self'; font-src 'self'; connect-src 'self'; "
+       "media-src 'self' blob:; font-src 'self'; connect-src 'self'; "
        "frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; "
        "manifest-src 'self'; upgrade-insecure-requests")
     tag='<meta http-equiv="Content-Security-Policy" content="%s">\n<meta name="referrer" content="strict-origin-when-cross-origin">\n'%p
