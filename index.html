@@ -392,18 +392,18 @@ button { font: inherit; color: inherit; }
 .tl.p .ti { stroke: #f77fc0; color: #f77fc0; }
 .tl:hover, .tl:active { transform: scale(.97); border-color: rgba(255,210,31,.55); background: #191919; }
 .tl.p:hover, .tl.p:active { border-color: rgba(247,127,192,.6); }
-.pf { display: flex; align-items: center; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 4px -16px 0; padding: 18px 15% 22px; scroll-padding: 0 15%; }
+.pf { display: flex; align-items: center; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 4px -16px 0; padding: 16px 9% 20px; scroll-padding: 0 9%; }
 .pf::-webkit-scrollbar { display: none; }
-.pc { position: relative; flex: 0 0 70%; aspect-ratio: 3 / 4.2; scroll-snap-align: center; border-radius: 26px; overflow: hidden; background: #111; color: #fff; cursor: pointer; outline: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s; will-change: transform; box-shadow: 0 24px 50px -20px rgba(0,0,0,.9); -webkit-tap-highlight-color: transparent; }
+.pc { position: relative; flex: 0 0 82%; aspect-ratio: 3 / 4.15; scroll-snap-align: center; border-radius: 26px; overflow: hidden; background: #111; color: #fff; cursor: pointer; outline: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s; will-change: transform; box-shadow: 0 24px 50px -20px rgba(0,0,0,.9); -webkit-tap-highlight-color: transparent; }
 .pc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 44%, rgba(24,12,4,.82) 74%, rgba(34,17,6,.94) 100%); }
 .pchip, .pgo { position: absolute; z-index: 3; top: 14px; display: grid; place-items: center; height: 40px; border-radius: 999px; background: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
 .pchip { left: 14px; padding: 0 16px; font: 700 12.5px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .02em; }
 .pgo { right: 14px; width: 40px; }
 .pgo .i { width: 18px; height: 18px; stroke: #fff; stroke-width: 2.2; fill: none; }
-.pin { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 0 14px 22px; text-align: center; }
+.pin { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 0 16px 24px; text-align: center; }
 .pin small { font: 500 12px/1 'Plus Jakarta Sans', system-ui, sans-serif; color: rgba(255,255,255,.82); }
-.pin b { margin: 2px 0 4px; font: 400 33px/1 'Instrument Serif', Georgia, 'Times New Roman', serif; letter-spacing: -.01em; }
+.pin b { margin: 2px 0 4px; font: 400 40px/1 'Instrument Serif', Georgia, 'Times New Roman', serif; letter-spacing: -.01em; }
 .pm { display: inline-flex; align-items: center; gap: 8px; font: 500 12.5px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; color: rgba(255,255,255,.78); }
 .pm .mi { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .pc:focus-visible { box-shadow: 0 0 0 2px #fff; }
@@ -473,7 +473,6 @@ button { font: inherit; color: inherit; }
           <span class="pchip">Show</span>
           <span class="pgo"><svg class="i"><use href="#i-up"/></svg></span>
           <span class="pin">
-            <small>No palco com + de 40 artistas</small>
             <b>Fechar show</b>
             <span class="pm"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Casamento, show, gravação e festa</span>
             <span class="pm"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 00-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Santo André, SP</span>
