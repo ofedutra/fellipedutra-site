@@ -587,11 +587,11 @@ window.LINKBIO_CONFIG = {
           1
         ],
         [
-          "1 mentoria a cada dois meses, com conteúdo escolhido pelo aluno",
+          "1 mentoria a cada semestre, com conteúdo escolhido pelo aluno",
           1
         ],
         [
-          "Aulas de partitura e teoria musical",
+          "Aulas de teoria musical e partitura",
           1
         ],
         [
