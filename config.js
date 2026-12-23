@@ -3,9 +3,57 @@ window.LINKBIO_CONFIG = {
   "instagram": "ofedutra",
   "artistas": [
     {
-      "nome": "Padre Adriano Zandoná",
-      "foto": "img/artistas/padre-adriano-zandona.jpg",
-      "foco": "30% 20%",
+      "nome": "Flávio Vitor Jr.",
+      "foto": "img/artistas/flavio-vitor-jr.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Adoração e Vida",
+      "foto": "img/artistas/adoracao-e-vida.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Ramon e Rafael",
+      "foto": "img/artistas/ramon-e-rafael.jpg",
+      "foco": "12% 20%",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Missionário Shalom",
+      "foto": "img/artistas/missionario-shalom.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Fraternidade São João Paulo II",
+      "foto": "img/artistas/fraternidade-sao-joao-paulo-ii.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Colo de Deus",
+      "foto": "img/artistas/colo-de-deus.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Juninho Cassimiro",
+      "foto": "img/artistas/juninho-cassimiro.jpg",
+      "foco": "",
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
@@ -19,8 +67,8 @@ window.LINKBIO_CONFIG = {
       "insta": ""
     },
     {
-      "nome": "Davidson Silva",
-      "foto": "img/artistas/davidson-silva.jpg",
+      "nome": "Anjos de Resgate",
+      "foto": "img/artistas/anjos-de-resgate.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
@@ -35,16 +83,32 @@ window.LINKBIO_CONFIG = {
       "insta": ""
     },
     {
-      "nome": "Missionário Shalom",
-      "foto": "img/artistas/missionario-shalom.jpg",
+      "nome": "Dunga",
+      "foto": "img/artistas/dunga.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
     {
-      "nome": "Colo de Deus",
-      "foto": "img/artistas/colo-de-deus.jpg",
+      "nome": "GBA Worship",
+      "foto": "img/artistas/gba-worship.jpg",
+      "foco": "",
+      "fococ": "50% 3%",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Padre Adriano Zandoná",
+      "foto": "img/artistas/padre-adriano-zandona.jpg",
+      "foco": "30% 20%",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Davidson Silva",
+      "foto": "img/artistas/davidson-silva.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
@@ -62,22 +126,6 @@ window.LINKBIO_CONFIG = {
       "nome": "Diego Fernandes",
       "foto": "img/artistas/diego-fernandes.jpg",
       "foco": "70% 20%",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Fraternidade São João Paulo II",
-      "foto": "img/artistas/fraternidade-sao-joao-paulo-ii.jpg",
-      "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Anjos de Resgate",
-      "foto": "img/artistas/anjos-de-resgate.jpg",
-      "foco": "",
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
@@ -123,32 +171,8 @@ window.LINKBIO_CONFIG = {
       "insta": ""
     },
     {
-      "nome": "Juninho Cassimiro",
-      "foto": "img/artistas/juninho-cassimiro.jpg",
-      "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Flávio Vitor Jr.",
-      "foto": "img/artistas/flavio-vitor-jr.jpg",
-      "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
       "nome": "Jake Trevisan",
       "foto": "img/artistas/jake-trevisan.jpg",
-      "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Adoração e Vida",
-      "foto": "img/artistas/adoracao-e-vida.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
@@ -174,14 +198,6 @@ window.LINKBIO_CONFIG = {
       "nome": "Marília Mello",
       "foto": "img/artistas/marilia-mello.jpg",
       "foco": "28% 20%",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Dunga",
-      "foto": "img/artistas/dunga.jpg",
-      "foco": "",
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
@@ -243,14 +259,6 @@ window.LINKBIO_CONFIG = {
       "insta": ""
     },
     {
-      "nome": "GBA Worship",
-      "foto": "img/artistas/gba-worship.jpg",
-      "foco": "",
-      "fococ": "50% 3%",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
       "nome": "Hugo Santos",
       "foto": "img/artistas/hugo-santos.jpg",
       "foco": "",
@@ -278,14 +286,6 @@ window.LINKBIO_CONFIG = {
       "nome": "Olívia Ferreira",
       "foto": "img/artistas/olivia-ferreira.jpg",
       "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Ramon e Rafael",
-      "foto": "img/artistas/ramon-e-rafael.jpg",
-      "foco": "12% 20%",
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
