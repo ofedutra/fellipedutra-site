@@ -1,0 +1,35 @@
+name: Vigia do site
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Conferir site no ar
+        run: |
+          set -euo pipefail
+          B=https://fellipedutra.com
+          fail() { echo "::error::$1"; exit 1; }
+          curl -fsS --max-time 20 "$B/" | grep -q "Fellipe Dutra" || fail "Página inicial fora do ar ou diferente do esperado"
+          for f in config.js img/logo.png img/compartilhar.jpg fonts/fonts.css favicon.ico; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$B/$f")
+            [ "$code" = "200" ] || fail "$f respondeu $code"
+          done
+          size=$(curl -sI --max-time 20 "$B/img/capa.mp4" | tr -d '\r' | awk 'tolower($1)=="content-length:"{print $2}')
+          [ "${size:-0}" -gt 1000000 ] || fail "Vídeo da capa ausente ou pequeno demais"
+          http=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "http://fellipedutra.com/")
+          [ "$http" = "301" ] || fail "HTTP não redireciona para HTTPS (resposta $http)"
+      - name: Conferir validade do certificado
+        run: |
+          set -euo pipefail
+          end=$(echo | openssl s_client -servername fellipedutra.com -connect fellipedutra.com:443 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          left=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
+          echo "Certificado vence em $left dias"
+          [ "$left" -gt 14 ] || { echo "::error::Certificado vence em $left dias"; exit 1; }

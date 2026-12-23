@@ -1,0 +1,45 @@
+name: Checar repositório
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Procurar segredos
+        run: |
+          if grep -rIn -E 'AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|xox[baprs]-[A-Za-z0-9-]{10,}|sk-[A-Za-z0-9]{32,}|AIza[0-9A-Za-z_-]{35}' --exclude-dir=.git --exclude-dir=fonts .; then
+            echo "::error::Possível segredo encontrado"; exit 1
+          fi
+      - name: Conferir página
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re,json,sys,os
+          h=open('index.html',encoding='utf-8').read()
+          ok=True
+          def chk(c,m):
+              global ok
+              if not c: print('::error::'+m); ok=False
+          chk('http-equiv="Content-Security-Policy"' in h,'Falta a política de conteúdo (CSP)')
+          chk(not re.search(r'<script[^>]+src="https?://',h),'Script externo na página')
+          chk(not re.search(r'(?i)<script[^>]+src="https?://',h),'Script externo na página')
+          alvos=re.findall(r'<a [^>]*target="_blank"[^>]*>',h)
+          chk(all('noopener' in a for a in alvos),'Link com target=_blank sem noopener')
+          m=re.search(r'<script type="application/ld\+json">(.*?)</script>',h,re.S)
+          chk(bool(m),'Faltam os dados estruturados')
+          if m: json.loads(m.group(1))
+          for f in ['config.js','img/capa.mp4','img/compartilhar.jpg','img/logo.png','favicon.ico','fonts/fonts.css','.well-known/security.txt','404.html','CNAME']:
+              chk(os.path.exists(f),'Arquivo ausente: '+f)
+          sys.exit(0 if ok else 1)
+          PY

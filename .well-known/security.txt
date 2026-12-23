@@ -1,0 +1,4 @@
+Contact: https://www.instagram.com/ofedutra
+Expires: 2027-12-23T00:00:00.000Z
+Preferred-Languages: pt, en
+Canonical: https://fellipedutra.com/.well-known/security.txt
