@@ -252,9 +252,9 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Tony Allysson",
-      "foto": "",
+      "foto": "img/artistas/tony-allysson.jpg",
       "foco": "",
-      "fococ": "",
+      "fococ": "50% 6%",
       "papel": "Artista católico",
       "insta": ""
     },
