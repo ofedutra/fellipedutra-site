@@ -332,9 +332,9 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Fabiano Ramos",
-      "foto": "",
-      "foco": "",
-      "fococ": "",
+      "foto": "img/artistas/fabiano-ramos.jpg",
+      "foco": "50% 30%",
+      "fococ": "50% 38%",
       "papel": "Artista católico",
       "insta": ""
     },
