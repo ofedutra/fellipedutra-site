@@ -13,7 +13,7 @@
 <title>Fe Dutra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Anton&family=Caveat+Brush&family=Permanent+Marker&family=Poppins:wght@300;500;600;800&family=Mrs+Saint+Delafield&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Anton&family=Caveat+Brush&family=Permanent+Marker&family=Poppins:wght@300;500;600;800&family=Mrs+Saint+Delafield&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif&display=swap" rel="stylesheet">
 </head>
 <body>
 <style>
@@ -392,20 +392,21 @@ button { font: inherit; color: inherit; }
 .tl.p .ti { stroke: #f77fc0; color: #f77fc0; }
 .tl:hover, .tl:active { transform: scale(.97); border-color: rgba(255,210,31,.55); background: #191919; }
 .tl.p:hover, .tl.p:active { border-color: rgba(247,127,192,.6); }
-.oc { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
-.oc::-webkit-scrollbar { display: none; }
-.of { position: relative; flex: 0 0 86%; scroll-snap-align: start; display: block; min-height: 188px; padding: 0; border: 0; border-radius: 22px; overflow: hidden; text-align: left; color: #111; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.o1 { background: linear-gradient(135deg, #ffd21f 0%, #ff9a1f 100%); }
-.o2 { background: linear-gradient(135deg, #f77fc0 0%, #ff4fa0 100%); }
-.of img { position: absolute; right: 0; top: 0; width: 52%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%); mask-image: linear-gradient(90deg, transparent 0, #000 42%); }
-.ot { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 62%; padding: 18px 0 18px 16px; }
-.ot small { font: 700 10px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
-.ot b { font: 800 22px/1.02 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.045em; }
-.ot em { font: 500 12px/1.35 'Plus Jakarta Sans', system-ui, sans-serif; font-style: normal; opacity: .8; }
-.ob { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; height: 34px; padding: 0 8px 0 14px; border-radius: 999px; background: #0b0b0b; color: #fff; font: 700 12px/1 'Plus Jakarta Sans', system-ui, sans-serif; }
-.ob .ar { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.of:active { transform: scale(.985); }
-.tl:focus-visible, .of:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.pf { display: flex; align-items: center; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 4px -16px 0; padding: 18px 15% 22px; scroll-padding: 0 15%; }
+.pf::-webkit-scrollbar { display: none; }
+.pc { position: relative; flex: 0 0 70%; aspect-ratio: 3 / 4.2; scroll-snap-align: center; border-radius: 26px; overflow: hidden; background: #111; color: #fff; cursor: pointer; outline: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s; will-change: transform; box-shadow: 0 24px 50px -20px rgba(0,0,0,.9); -webkit-tap-highlight-color: transparent; }
+.pc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.28) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 44%, rgba(24,12,4,.82) 74%, rgba(34,17,6,.94) 100%); }
+.pchip, .pgo { position: absolute; z-index: 3; top: 14px; display: grid; place-items: center; height: 40px; border-radius: 999px; background: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+.pchip { left: 14px; padding: 0 16px; font: 700 12.5px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .02em; }
+.pgo { right: 14px; width: 40px; }
+.pgo .i { width: 18px; height: 18px; stroke: #fff; stroke-width: 2.2; fill: none; }
+.pin { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 0 14px 22px; text-align: center; }
+.pin small { font: 500 12px/1 'Plus Jakarta Sans', system-ui, sans-serif; color: rgba(255,255,255,.82); }
+.pin b { margin: 2px 0 4px; font: 400 33px/1 'Instrument Serif', Georgia, 'Times New Roman', serif; letter-spacing: -.01em; }
+.pm { display: inline-flex; align-items: center; gap: 8px; font: 500 12.5px/1.2 'Plus Jakarta Sans', system-ui, sans-serif; color: rgba(255,255,255,.78); }
+.pm .mi { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pc:focus-visible { box-shadow: 0 0 0 2px #fff; }
 .rf { position: relative; display: block; width: 100%; margin: 0; container-type: inline-size; aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 0; overflow: hidden; isolation: isolate; text-align: left; cursor: pointer; color: #fff; background: #222; font-family: 'Poppins', var(--body); }
 .rf > img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
 .rf::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(0,0,0,.62) 0, rgba(0,0,0,.28) 55%, rgba(0,0,0,0) 80%), linear-gradient(180deg, rgba(0,0,0,.45) 0, rgba(0,0,0,0) 28%); }
@@ -466,15 +467,29 @@ button { font: inherit; color: inherit; }
     <div class="sh big"><div><span class="scr">bora tocar?</span><h2 id="t-top" class="an gt">Show e aula</h2><i class="brush"></i></div></div>
     <div class="dl">
       <h3 class="dlh">Preciso de um <em class="y">baterista</em> ou quero <em class="p">aprender</em><b>.</b></h3>
-      <div class="oc" id="oc" tabindex="0" aria-label="Ofertas, role para o lado">
-        <button type="button" class="of o1" id="show" data-open="dShow">
-          <span class="ot"><small>Contratar baterista</small><b>Fechar show</b><em>Conte do evento e receba disponibilidade e valores.</em><span class="ob">Pedir orçamento <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span>
-          <img src="img/hero.jpg" alt="" width="480" height="533" style="object-position:76% 30%">
-        </button>
-        <button type="button" class="of o2" id="aula" data-open="dAula">
-          <span class="ot"><small>Aulas de bateria</small><b>Quero ser aluno</b><em>No Estúdio Everest, em Santo André, ou online.</em><span class="ob">Quero começar <svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></span>
-          <img src="img/aula-b2.jpg" alt="" width="480" height="552" style="object-position:62% 22%">
-        </button>
+      <div class="pf" id="pf" tabindex="0" aria-label="Show e aula, deslize para o lado">
+        <div class="pc p1" role="button" tabindex="0" data-dlg="dShow" aria-label="Fechar show">
+          <img src="img/hero.jpg" alt="" width="480" height="552" style="object-position:76% 30%">
+          <span class="pchip">Show</span>
+          <span class="pgo"><svg class="i"><use href="#i-up"/></svg></span>
+          <span class="pin">
+            <small>No palco com + de 40 artistas</small>
+            <b>Fechar show</b>
+            <span class="pm"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Casamento, show, gravação e festa</span>
+            <span class="pm"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 00-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Santo André, SP</span>
+          </span>
+        </div>
+        <div class="pc p2" role="button" tabindex="0" data-dlg="dAula" aria-label="Quero ser aluno">
+          <img src="img/aula-hd.jpg" alt="" width="480" height="552" style="object-position:62% 20%">
+          <span class="pchip">Aula</span>
+          <span class="pgo"><svg class="i"><use href="#i-up"/></svg></span>
+          <span class="pin">
+            <small>Aulas presenciais ou online</small>
+            <b>Quero ser aluno</b>
+            <span class="pm"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Estúdio Everest</span>
+            <span class="pm"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 00-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Santo André, SP</span>
+          </span>
+        </div>
       </div>
     </div>
   </section>
@@ -601,6 +616,28 @@ button { font: inherit; color: inherit; }
   });
   var openD = null, lastD = null;
   function openDlg(id) { var d = document.getElementById(id); lastD = document.activeElement; d.hidden = false; d.classList.add("on"); document.body.style.overflow = "hidden"; openD = d; d.querySelector(".back").focus(); }
+
+  (function () {
+    var pf = document.getElementById("pf"); if (!pf) return;
+    var cs = Array.prototype.slice.call(pf.querySelectorAll(".pc"));
+    function fx() {
+      var c = pf.scrollLeft + pf.clientWidth / 2;
+      cs.forEach(function (el) {
+        var d = (el.offsetLeft + el.offsetWidth / 2 - c) / el.offsetWidth, a = Math.min(Math.abs(d), 1);
+        el.style.transform = "scale(" + (1 - .1 * a).toFixed(3) + ") rotate(" + (d * 4).toFixed(2) + "deg)";
+        el.style.opacity = (1 - .4 * a).toFixed(2);
+        el.classList.toggle("act", Math.abs(d) < .35);
+      });
+    }
+    pf.addEventListener("scroll", function () { requestAnimationFrame(fx); }, { passive: true });
+    window.addEventListener("resize", fx);
+    cs.forEach(function (el) {
+      function go() { if (el.classList.contains("act")) openDlg(el.getAttribute("data-dlg")); else el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); }
+      el.addEventListener("click", go);
+      el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+    fx(); setTimeout(fx, 300);
+  })();
   function closeDlg() { if (!openD) return; openD.classList.remove("on"); openD.hidden = true; openD = null; document.body.style.overflow = ""; if (lastD) lastD.focus(); }
   Array.prototype.forEach.call(document.querySelectorAll("[data-open]"), function (b) { b.addEventListener("click", function (e) { e.preventDefault(); openDlg(b.getAttribute("data-open")); }); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"), function (t) { t.addEventListener("click", function () { var v = t.getAttribute("data-pick"); Array.prototype.forEach.call(document.querySelectorAll("#dShow .opts[data-k=\"tipo\"] .o"), function (c) { if (c.textContent.trim() === v && !c.classList.contains("on")) c.click(); }); }); });
