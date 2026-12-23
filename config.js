@@ -316,8 +316,8 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Padre Adriano Zandoná",
-      "foto": "",
-      "foco": "",
+      "foto": "img/artistas/padre-adriano-zandona.jpg",
+      "foco": "30% 20%",
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
