@@ -443,6 +443,11 @@ window.LINKBIO_CONFIG = {
       "capa": "ab67616d0000b273c46cf62632e5e6de8ddc3c2c"
     }
   ],
+  "depoimentos": [
+    {
+      "texto": "Oie, não poderia deixar de passar aqui. Que Deus continue te abençoando e te usando. Te ouvir tocar é incrível, é nítido ver a presença do Espírito Santo em você... Que Deus te abençoe sempre."
+    }
+  ],
   "planos": [
     {
       "rotulo": "Standard",
