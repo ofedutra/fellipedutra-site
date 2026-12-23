@@ -4,7 +4,7 @@ window.LINKBIO_CONFIG = {
   "artistas": [
     {
       "nome": "Flávio Vitor Jr.",
-      "foto": "",
+      "foto": "img/artistas/flavio-vitor-jr.jpg",
       "papel": "Artista católico",
       "insta": ""
     },
