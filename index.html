@@ -66,8 +66,8 @@ button { font: inherit; color: inherit; }
 /* capa como a referência Musical Profile: foto grande, nome condensado, carrossel de cartões e três botões em pílula */
 .cover { --pt: clamp(150px, calc(100vh - 296px), 640px); position: relative; margin-top: 0; padding-top: var(--pt); }
 @supports (height: 100svh) { .cover { --pt: clamp(150px, calc(100svh - 296px), 640px); } }
-html.ii .tlogo { opacity: 0; }
-.tlogo { position: absolute; z-index: 3; top: calc(max(14px, env(safe-area-inset-top, 0px)) + 10px); left: 50%; translate: -50% 0; width: 138px; height: auto; opacity: .95; filter: drop-shadow(0 2px 8px rgba(0,0,0,.55)); transition: opacity .5s ease .2s; pointer-events: none; }
+html.ii .tlogo { opacity: 0; transition: none; }
+.tlogo { position: absolute; z-index: 3; top: calc(max(14px, env(safe-area-inset-top, 0px)) + 10px); left: 50%; translate: -50% 0; width: 138px; height: auto; opacity: .95; filter: drop-shadow(0 2px 8px rgba(0,0,0,.55)); pointer-events: none; }
 @media (min-width: 700px) { .tlogo { width: 170px; } }
 @media (max-height: 700px) { html .cover .photo { object-position: 50% 88%; } }
 .cover .photo { display: block; position: absolute; top: 0; left: -16px; z-index: 0; width: calc(100% + 32px); max-width: none; margin: 0; height: calc(var(--pt) + 120px); object-fit: cover; object-position: 50% 62%; -webkit-mask-image: linear-gradient(180deg, #000 94%, transparent 100%); mask-image: linear-gradient(180deg, #000 94%, transparent 100%); filter: contrast(1.06) brightness(1.18); }
@@ -485,7 +485,7 @@ html.ii .tlogo { opacity: 0; }
 .intro.go .ip { animation: ipin 1s cubic-bezier(.16,.84,.3,1) forwards; }
 .intro .il { position: absolute; left: 50%; bottom: 11vh; translate: -50% 0; width: min(58vw, 300px); height: auto; opacity: 0; filter: blur(12px); }
 .intro.go .il { animation: intrologo .7s cubic-bezier(.16,.84,.3,1) .3s forwards; }
-.intro.mv .il { animation: ilout .5s ease forwards; }
+.intro.mv .il { animation: none; opacity: 1; filter: none; transition: left .9s cubic-bezier(.65,0,.25,1), top .9s cubic-bezier(.65,0,.25,1), width .9s cubic-bezier(.65,0,.25,1); }
 @keyframes ipin { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
 @keyframes intrologo { to { opacity: 1; filter: blur(0); } }
 @keyframes ilout { from { opacity: 1; filter: blur(0); } to { opacity: 0; filter: blur(6px); } }
@@ -634,7 +634,7 @@ html.dp .wrap { transform: none; }
       if (done) return; window.scrollTo(0, 0);
       var r = ph.getBoundingClientRect(), op = getComputedStyle(ph).objectPosition;
       ip.style.left = r.left + "px"; ip.style.top = r.top + "px"; ip.style.width = r.width + "px"; ip.style.height = r.height + "px"; ip.style.objectPosition = op;
-      h.classList.add("fl"); it.classList.add("mv"); setTimeout(finish, 1000);
+      h.classList.add("fl"); var il = it.querySelector(".il"), tl = document.querySelector(".tlogo"); if (il && tl) { var a = il.getBoundingClientRect(); il.style.cssText += ";position:fixed;bottom:auto;translate:none;left:" + a.left + "px;top:" + a.top + "px;width:" + a.width + "px"; void il.offsetWidth; } it.classList.add("mv"); if (il && tl) { var t = tl.getBoundingClientRect(); il.style.left = t.left + "px"; il.style.top = t.top + "px"; il.style.width = t.width + "px"; } setTimeout(finish, 1000);
     }
     function start() { if (started || done) return; started = true; it.classList.add("go"); setTimeout(move, 1500); }
     if (ip.complete && ip.naturalWidth) start(); else { ip.addEventListener("load", start); ip.addEventListener("error", finish); }
