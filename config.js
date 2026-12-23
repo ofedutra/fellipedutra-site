@@ -236,7 +236,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Thatá Rodrigues",
-      "foto": "",
+      "foto": "img/artistas/thata-rodrigues.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
