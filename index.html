@@ -466,6 +466,27 @@ button { font: inherit; color: inherit; }
 .rf .sel i:nth-child(1) { left: -4px; top: -4px; } .rf .sel i:nth-child(2) { right: -4px; top: -4px; } .rf .sel i:nth-child(3) { left: -4px; bottom: -4px; } .rf .sel i:nth-child(4) { right: -4px; bottom: -4px; }
 .rf .sel svg { position: absolute; left: 100%; top: 100%; width: 4.4cqw; height: 4.4cqw; margin: 1.4cqw 0 0 -2.6cqw; fill: #2d8cff; stroke: #2d8cff; }
 .rf .sel em { position: absolute; right: -12px; top: 100%; margin: 6cqw 0 0 0; padding: .9cqw 2.2cqw; background: #2d8cff; color: #fff; font: 500 max(7px, 3.1cqw)/1.1 'Poppins', sans-serif; font-style: normal; white-space: nowrap; }
+
+/* abertura com o logo + rodapé */
+.intro { position: fixed; inset: 0; z-index: 200; background: #000; display: grid; place-items: center; overflow: hidden;
+  animation: introout .85s cubic-bezier(.76,0,.24,1) 1.95s forwards; }
+.intro::before { content: ""; position: absolute; width: 120vmax; height: 120vmax; left: 50%; top: 50%; translate: -50% -50%;
+  background: radial-gradient(closest-side, rgba(201,243,29,.10), rgba(255,63,164,.05) 45%, transparent 70%); opacity: 0; animation: introglow 1.6s ease .1s forwards; }
+.intro img { position: relative; width: min(76vw, 380px); height: auto; opacity: 0; transform: translateY(16px); filter: blur(12px);
+  animation: intrologo 1.1s cubic-bezier(.16,.84,.3,1) .2s forwards; }
+@keyframes intrologo { to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes introglow { to { opacity: 1; } }
+@keyframes introout { 0% { transform: none; visibility: visible; } 99% { visibility: visible; } 100% { transform: translateY(-100%); visibility: hidden; } }
+.cover .photo { animation-delay: 2.15s; }
+.flow { animation-delay: 2.5s; }
+html.ni .intro { display: none; }
+html.ni .cover .photo { animation-delay: 0s; }
+html.ni .flow { animation-delay: .35s; }
+.lgf { max-width: 460px; margin: 0 auto; padding: 56px 24px 72px; text-align: center; }
+.lgf::before { content: ""; display: block; height: 1px; margin: 0 auto 40px; background: linear-gradient(90deg, transparent, var(--line), transparent); }
+.lgf img { width: min(72%, 300px); height: auto; display: block; margin: 0 auto; }
+.lgf p { margin: 18px 0 0; color: var(--muted); font: 600 12px/1.6 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) { .intro { display: none; } .cover .photo { animation-delay: 0s; } .flow { animation-delay: 0s; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -482,6 +503,8 @@ button { font: inherit; color: inherit; }
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
 </svg>
 
+<div class="intro" aria-hidden="true"><img src="img/logo.png" alt="" width="1000" height="408"></div>
+<script>if(/nointro/.test(location.hash))document.documentElement.classList.add("ni");</script>
 <main class="wrap">
 
   <section id="inicio" aria-label="Fe Dutra">
@@ -541,6 +564,8 @@ button { font: inherit; color: inherit; }
 
   <div id="list" hidden><a id="rowDm" href="https://ig.me/m/ofedutra"></a></div>
 </main>
+
+<footer class="lgf"><img src="img/logo.png" alt="Fellipe Dutra" width="1000" height="408" loading="lazy"><p>Baterista &middot; Sideman &middot; Professor<br>Santo André, SP</p></footer>
 
 <div class="dlg" id="dShow" role="dialog" aria-modal="true" aria-label="Fechar show" hidden>
   <div class="scrim" data-close></div>
