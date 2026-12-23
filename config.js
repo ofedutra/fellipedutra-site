@@ -446,6 +446,14 @@ window.LINKBIO_CONFIG = {
   "depoimentos": [
     {
       "texto": "Oie, não poderia deixar de passar aqui. Que Deus continue te abençoando e te usando. Te ouvir tocar é incrível, é nítido ver a presença do Espírito Santo em você... Que Deus te abençoe sempre."
+    },
+    {
+      "texto": "Sou muito detalhista e não poderia deixar de falar o quanto é admirável vê-lo de joelhos, orando com fervor diante seu instrumento, o entregando para que te conduzisse durante o show. Que permaneça entregando seus caminhos para Ele. Parabéns pelo seu dom e principalmente por fazê-lo para Deus.",
+      "autor": "Joyce Oliveira",
+      "origem": "Instagram"
+    },
+    {
+      "texto": "O que eu iria partilhar era: Sim, pessoas precisam da sua arte e do seu dom. É incrível que a gente sente que você nasceu pra encantar as pessoas com o dom que Deus te deu."
     }
   ],
   "planos": [
