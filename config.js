@@ -442,5 +442,115 @@ window.LINKBIO_CONFIG = {
       "ano": "2025",
       "capa": "ab67616d0000b273c46cf62632e5e6de8ddc3c2c"
     }
+  ],
+  "planos": [
+    {
+      "nome": "Standard",
+      "preco": "359",
+      "periodo": "/mês",
+      "destaque": false,
+      "itens": [
+        [
+          "Aula individual",
+          1
+        ],
+        [
+          "4 aulas de 1h por mês",
+          1
+        ],
+        [
+          "1 vídeo editado para redes sociais",
+          1
+        ],
+        [
+          "1 reposição por mês",
+          1
+        ],
+        [
+          "Curso de partitura de bateria",
+          0
+        ],
+        [
+          "Marketing musical",
+          0
+        ],
+        [
+          "Mentoria Pro",
+          0
+        ]
+      ]
+    },
+    {
+      "nome": "Super",
+      "preco": "439",
+      "periodo": "/mês",
+      "destaque": true,
+      "itens": [
+        [
+          "Aula individual",
+          1
+        ],
+        [
+          "4 aulas de 1h10 por mês",
+          1
+        ],
+        [
+          "1 vídeo editado em 4K para redes sociais",
+          1
+        ],
+        [
+          "1 reposição por mês",
+          1
+        ],
+        [
+          "Curso de partitura de bateria",
+          1
+        ],
+        [
+          "Marketing musical",
+          0
+        ],
+        [
+          "Mentoria Pro",
+          0
+        ]
+      ]
+    },
+    {
+      "nome": "Pro",
+      "preco": "519",
+      "periodo": "/mês",
+      "destaque": false,
+      "itens": [
+        [
+          "Aula individual",
+          1
+        ],
+        [
+          "4 aulas de 1h20 por mês",
+          1
+        ],
+        [
+          "1 vídeo editado em 4K para redes sociais",
+          1
+        ],
+        [
+          "1 reposição por mês",
+          1
+        ],
+        [
+          "Curso de partitura de bateria",
+          1
+        ],
+        [
+          "Marketing musical",
+          1
+        ],
+        [
+          "Mentoria Pro",
+          1
+        ]
+      ]
+    }
   ]
 };
