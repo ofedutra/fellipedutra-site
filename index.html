@@ -579,6 +579,25 @@ html.ni .flow { animation-delay: .35s; }
 .wrap { transition: transform .55s cubic-bezier(.32,.72,0,1); }
 html.dp .wrap { transform: none; }
 @media (prefers-reduced-motion: reduce) { .offer, .offer img, .ot, .wrap { transition: none; } html.dp .wrap { transform: none; } }
+
+/* ===== Desktop: capa fixa à esquerda, conteúdo à direita ===== */
+@media (min-width: 1000px) {
+  body { padding-left: 40px; padding-right: 40px; }
+  .wrap { max-width: 1160px; display: grid; grid-template-columns: 460px minmax(0, 1fr); column-gap: 72px; align-items: start; }
+  #inicio { grid-column: 1; grid-row: 1 / span 4; position: sticky; top: 0; align-self: start; }
+  #servicos, #insta, #youtube, #list { grid-column: 2; min-width: 0; }
+  #servicos { padding-top: 24px; }
+  .cover .photo { width: 100%; margin: 0; }
+  .tapes { margin-left: 0; margin-right: 0; }
+  .dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .dl .dlh { grid-column: 1 / -1; }
+  .dl .offer, .dl .offer.o2 { margin: 0; height: 220px; }
+  .dl .oh { font-size: 27px; }
+  .strip { margin-right: 0; padding-right: 0; }
+  .reel { width: 190px; }
+  .lgf { max-width: 1160px; }
+}
+@media (min-width: 1000px) and (max-height: 700px) { #inicio { position: static; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -822,7 +841,7 @@ html.dp .wrap { transform: none; }
 
   (function () {
     var ph = document.querySelector(".cover .photo"); if (!ph) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia && (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(min-width: 1000px)").matches)) return;
     var tk = false;
     function par() { tk = false; var y = window.pageYOffset || 0; ph.style.translate = y < 700 ? "0 " + (-y * .32).toFixed(1) + "px" : "0 -224px"; }
     window.addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(par); } }, { passive: true });
