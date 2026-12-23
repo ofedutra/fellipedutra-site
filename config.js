@@ -632,7 +632,7 @@ window.LINKBIO_CONFIG = {
       "rotulo": "Mentoria",
       "nome": "Mentoria",
       "form": "",
-      "tag": "para quem já toca e quer visibilidade",
+      "tag": "para quem já toca e quer palco",
       "mentoria": true,
       "un": "/encontro",
       "destaque": false,
@@ -640,7 +640,7 @@ window.LINKBIO_CONFIG = {
         {
           "titulo": "Mentoria avulsa",
           "sub": "1 encontro online de 1h",
-          "preco": 250,
+          "preco": 199,
           "un": "/encontro",
           "formato": "ONLINE",
           "prazo": ""
@@ -655,7 +655,7 @@ window.LINKBIO_CONFIG = {
         },
         {
           "titulo": "Mentoria trimestral",
-          "sub": "3 meses com plano de 90 dias",
+          "sub": "6 encontros em 3 meses, com plano de 90 dias",
           "preco": 499,
           "un": "/mês",
           "formato": "ONLINE",
@@ -664,7 +664,11 @@ window.LINKBIO_CONFIG = {
       ],
       "itens": [
         [
-          "Plano de 90 dias, 6 encontros online",
+          "Encontros online de direção com o Fe Dutra, baterista que já esteve no palco com mais de 40 artistas católicos.",
+          4
+        ],
+        [
+          "Plano de 90 dias",
           2
         ],
         [
@@ -680,7 +684,11 @@ window.LINKBIO_CONFIG = {
           1
         ],
         [
-          "Um encontro a cada 15 dias, com acompanhamento no WhatsApp",
+          "O que trabalhamos",
+          2
+        ],
+        [
+          "Palco e passagem de som, repertório de igreja e eventos, feedback de vídeo, carreira e contatos, redes sociais e equipamento",
           1
         ]
       ]
