@@ -356,9 +356,9 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Yuri Costa",
-      "foto": "",
+      "foto": "img/artistas/yuri-costa.jpg",
       "foco": "",
-      "fococ": "",
+      "fococ": "50% 8%",
       "papel": "Artista católico",
       "insta": ""
     },
