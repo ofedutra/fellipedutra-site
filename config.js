@@ -259,6 +259,24 @@ window.LINKBIO_CONFIG = {
       "foto": "",
       "papel": "Artista católico",
       "insta": ""
+    },
+    {
+      "nome": "Frei Renan",
+      "foto": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Yuri Costa",
+      "foto": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Gabriel Kzam",
+      "foto": "",
+      "papel": "Artista católico",
+      "insta": ""
     }
   ],
   "youtube": [
