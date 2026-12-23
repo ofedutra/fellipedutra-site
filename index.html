@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-Y+QiCwtIyNw4X6t4EZoyt0s6qvO48OpsyoxZggI2h9w=' 'sha256-srx3VAm131HLFCr8dviNNXpQRYS0dtx7V9rVkhKieGk='; style-src 'self' 'sha256-5MBVe1YB9ghiDX5K5iLry7gdH/HpYPmBAAYAUyffoBM='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-Y+QiCwtIyNw4X6t4EZoyt0s6qvO48OpsyoxZggI2h9w=' 'sha256-n6Y8lbmbt36cIzt9ZMg/deVw+cqnian/Xcs9BcT6S9Y='; style-src 'self' 'sha256-8128FdeRCcaqgzkjd1kI5akE7pfOOTEn/aMrmBNTus4='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -808,16 +808,11 @@ html.dp .wrap { transform: none; }
 #stream .sh .scr { margin-bottom: 6px; }
 .eu { display: inline-block; margin-top: 8px; padding: 2px 14px 0 12px; border-radius: 8px; background: var(--lime); color: #000; -webkit-text-fill-color: #000; transform: rotate(-2.5deg); transform-origin: left center; box-shadow: 0 14px 28px -14px rgba(190,255,0,.7); }
 
-.vc { display: flex; justify-content: center; padding: 30px 24px 0; }
-.vcb { display: inline-flex; align-items: center; gap: 9px; padding: 13px 20px; border-radius: 99px; background: rgba(255,255,255,.08); box-shadow: 0 0 0 .5px rgba(255,255,255,.26) inset; color: #fff; text-decoration: none; font: 700 14px/1 var(--body); letter-spacing: -.01em; -webkit-tap-highlight-color: transparent; transition: background .2s; }
-.vcb:hover, .vcb:active { background: rgba(255,255,255,.16); }
-.vcb .i { width: 18px; height: 18px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-5 4v-4H4z"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.7-4 3.7-6 7.5-6s6.8 2 7.5 6"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".6"/></symbol>
   <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -926,7 +921,6 @@ html.dp .wrap { transform: none; }
   <div id="list" hidden><a id="rowDm" href="https://ig.me/m/ofedutra"></a></div>
 </main>
 
-<div class="vc"><a class="vcb" id="vcf" href="fellipe-dutra.vcf" download="Fellipe Dutra.vcf"><svg class="i"><use href="#i-user"/></svg>Salvar meu contato</a></div>
 <footer class="lgf"><p class="fq">O talento não é suficiente se ninguém souber que você existe.</p><img src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340" loading="lazy"></footer>
 
 <div class="dlg" id="dAula" role="dialog" aria-modal="true" aria-label="Quero ser aluno" hidden>
@@ -1097,7 +1091,6 @@ html.dp .wrap { transform: none; }
       if ((a = t.closest("[data-det]"))) return ev("abrir-" + (a.getAttribute("data-det") === "detAula" ? "quero-ser-aluno" : "agendamento"));
       if ((a = t.closest("#plSeg button"))) return ev("plano-" + a.textContent.trim().toLowerCase());
       if (t.closest("#plNext")) return ev("plano-quero-esse");
-      if (t.closest("#vcf")) return ev("salvar-contato");
       if (t.closest("#detForm")) return ev("formulario-aberto");
       if (t.closest("#ctaWa, #aulaWa")) return ev("whatsapp");
       if (t.closest("#ctaIg, #aulaIg")) return ev("instagram");
