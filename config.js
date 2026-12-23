@@ -260,7 +260,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Ziza Fernandes",
-      "foto": "",
+      "foto": "img/artistas/ziza-fernandes.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
