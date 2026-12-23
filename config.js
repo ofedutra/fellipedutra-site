@@ -95,7 +95,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Fraternidade São João Paulo II",
-      "foto": "",
+      "foto": "img/artistas/fraternidade-sao-joao-paulo-ii.jpg",
       "foco": "",
       "papel": "Artista católico",
       "insta": ""
