@@ -355,9 +355,9 @@ button { font: inherit; color: inherit; }
 .dcta { flex: 1; max-width: 220px; height: 52px; display: grid; place-items: center; border: 0; border-radius: 16px; background: var(--db); color: #fff; font: 700 15px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.01em; cursor: pointer; text-decoration: none; }
 .dcta:active { transform: scale(.98); }
 .dback:focus-visible, .dcta:focus-visible { outline: 2px solid #ffd21f; outline-offset: 2px; }
-.dgh { position: fixed; z-index: 66; overflow: hidden; background: #111; will-change: top, left, width, height; transition: top .55s cubic-bezier(.32,.72,0,1), left .55s cubic-bezier(.32,.72,0,1), width .55s cubic-bezier(.32,.72,0,1), height .55s cubic-bezier(.32,.72,0,1), border-radius .55s cubic-bezier(.32,.72,0,1); }
+.dgh { position: fixed; z-index: 66; overflow: hidden; background: #111; will-change: top, left, width, height; transition: top .45s cubic-bezier(.32,.72,0,1), left .45s cubic-bezier(.32,.72,0,1), width .45s cubic-bezier(.32,.72,0,1), height .45s cubic-bezier(.32,.72,0,1), border-radius .45s cubic-bezier(.32,.72,0,1); }
 .dgh .gx { position: absolute; inset: 0; transition: opacity .3s ease; }
-.dgh img { width: 100%; height: 100%; object-fit: cover; display: block; transition: object-position .55s cubic-bezier(.32,.72,0,1); }
+.dgh img { width: 100%; height: 100%; object-fit: cover; display: block; transition: object-position .45s cubic-bezier(.32,.72,0,1); }
 @media (prefers-reduced-motion: reduce) { .dgh { transition-duration: .01s; } .dsheet { transition: none; } }
 .viewer { position: fixed; inset: 0; z-index: 60; background: #000; padding: max(10px, env(safe-area-inset-top, 0px)) 10px max(12px, env(safe-area-inset-bottom, 0px)); }
 .viewer.on { animation: vin .35s cubic-bezier(.2, .8, .2, 1); }
@@ -517,7 +517,7 @@ html.ni .flow { animation-delay: .35s; }
 .det .dt { font: 800 38px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.045em; color: #fff; }
 .det .dt em { font-style: normal; color: #ffd21f; }
 .det .sub { max-width: 280px; margin-top: 10px; font: 500 14px/1.4 'Plus Jakarta Sans', system-ui, sans-serif; color: rgba(255,255,255,.82); }
-.det .fcard { margin-top: 86px; padding: 6px 14px 16px; border-radius: 26px; background: color-mix(in srgb, var(--dbg) 74%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 22px 46px -20px rgba(0,0,0,.4), inset 0 0 0 .5px var(--dl); }
+.det .fcard { margin-top: 86px; padding: 6px 14px 16px; border-radius: 26px; background: color-mix(in srgb, var(--dbg) 90%, transparent); box-shadow: 0 22px 46px -20px rgba(0,0,0,.4), inset 0 0 0 .5px var(--dl); }
 .det .bx { margin-top: 10px; }
 .det .bx.w2 > small { margin: 6px 0 8px 4px; }
 .det .o { min-height: 38px; border-radius: 999px; font-size: 14px; background: var(--df); }
@@ -544,9 +544,9 @@ html.ni .flow { animation-delay: .35s; }
 /* detalhe no estilo da referencia: foto que desce para o fundo, titulo sobre a foto, cartao de vidro */
 .det.open { background: var(--dbg); }
 .dhero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.74) 0%, rgba(0,0,0,.42) 32%, rgba(0,0,0,.1) 56%, var(--dbg) 100%); opacity: 0; transition: opacity .15s; }
-.det.open .dhero::after { opacity: 1; transition: opacity .4s ease .15s; }
+.det.open .dhero::after { opacity: 1; transition: opacity .25s ease .2s; }
 .det .dtl { position: absolute; z-index: 2; left: max(20px, env(safe-area-inset-left, 0px)); right: 20px; top: calc(max(16px, env(safe-area-inset-top, 0px)) + 72px); opacity: 0; transition: opacity .12s; }
-.det.open .dtl { opacity: 1; transition: opacity .35s ease .3s; }
+.det.open .dtl { opacity: 1; transition: opacity .25s ease .2s; }
 .det .dtl h2 { margin: 0; font: 800 38px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.045em; color: #fff; }
 .det .dtl h2 em { font-style: normal; color: #ffd21f; }
 .det .dtl p { max-width: 280px; margin: 10px 0 0; font: 500 14px/1.4 'Plus Jakarta Sans', system-ui, sans-serif; color: rgba(255,255,255,.84); }
@@ -555,8 +555,8 @@ html.ni .flow { animation-delay: .35s; }
 .det .fcard .dinfo { margin: 0; padding: 10px 6px 6px; border: 0; }
 .det .ddesc2 { margin: 14px 4px 0; font: 500 14px/1.45 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--dm); }
 
-.det.open { transition: background .3s ease; }
-.det .dsheet { transition: opacity .3s ease .25s, transform .5s cubic-bezier(.2,.8,.2,1) .25s; }
+.det.open { transition: background .2s ease; }
+.det .dsheet { transform: none; transition: opacity .25s ease .2s; }
 
 /* profundidade ao tocar nos cards */
 .offer { box-shadow: 0 22px 40px -22px rgba(0,0,0,.9); transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; will-change: transform; }
@@ -567,7 +567,7 @@ html.ni .flow { animation-delay: .35s; }
 .offer:focus-visible { box-shadow: 0 0 0 2px #fff; }
 .ot { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
 .wrap { transition: transform .55s cubic-bezier(.32,.72,0,1); }
-html.dp .wrap { transform: scale(.92); }
+html.dp .wrap { transform: none; }
 @media (prefers-reduced-motion: reduce) { .offer, .offer img, .ot, .wrap { transition: none; } html.dp .wrap { transform: none; } }
 </style>
 
@@ -609,12 +609,12 @@ html.dp .wrap { transform: scale(.92); }
     <div class="dl">
       <h3 class="dlh">Precisa de um <em class="y">baterista</em> ou quer <em class="p">aprender</em><b>?</b></h3>
       <div class="offer" role="button" tabindex="0" data-det="detShow" aria-label="Contato: vamos tocar juntos">
-        <img src="img/hero.jpg" alt="" width="480" height="552" loading="lazy" style="object-position:78% 14%">
+        <img src="img/hero.jpg" alt="" width="480" height="552" decoding="async" style="object-position:78% 14%">
         <span class="opill">Santo André, SP</span>
         <span class="ot"><span class="ol">Contato</span><b class="oh">Vamos<br><i>tocar juntos</i></b><span class="op1">Quando?</span></span>
       </div>
       <div class="offer o2" role="button" tabindex="0" data-det="detAula" aria-label="Aula e mentorias">
-        <img src="img/aula-wide.jpg" alt="" width="1920" height="1104" loading="lazy" style="object-position:50% 30%">
+        <img src="img/aula-wide.jpg" alt="" width="1920" height="1104" decoding="async" style="object-position:50% 30%">
         <span class="opill">Presencial ou online</span>
         <span class="ot"><span class="ol">Aula e mentorias</span><b class="oh">Vai dar conta<br><i>ou vou ter<br>que te ensinar</i></b></span>
       </div>
@@ -775,10 +775,10 @@ html.dp .wrap { transform: scale(.92); }
     d.hidden = false; d.scrollTop = 0; var hr = heroRect(d); hero.classList.add("gh");
     var cr = getComputedStyle(card).borderRadius || "24px"; var g = mkGhost(card.querySelector("img").src, { top: c.top, left: c.left, width: c.width, height: c.height }, cr, card, true);
     var fi = g.firstChild; fi.style.objectPosition = card.querySelector("img").style.objectPosition;
-    var wr = document.querySelector(".wrap"); wr.style.transformOrigin = "50% " + Math.round((window.pageYOffset || 0) + window.innerHeight / 2) + "px"; document.documentElement.classList.add("dp"); document.body.style.overflow = "hidden"; lastD = document.activeElement;
+    document.body.style.overflow = "hidden"; lastD = document.activeElement;
     requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("open"); g.querySelector(".gx").style.opacity = "0"; place(g, hr, "0 0 0 0"); fi.style.objectPosition = d.querySelector(".dhero img").style.objectPosition; }); });
-    var done = false; function fin() { if (done) return; done = true; hero.classList.remove("gh"); detOpen = d; var b = d.querySelector(".dback"); if (b) b.focus({ preventScroll: true }); g.style.transition = "opacity .32s ease"; g.style.opacity = "0"; setTimeout(function () { g.remove(); detBusy = false; }, 340); }
-    g.addEventListener("transitionend", function (e) { if (e.propertyName === "height") fin(); }); setTimeout(fin, 800);
+    var done = false; function fin() { if (done) return; done = true; hero.classList.remove("gh"); detOpen = d; var b = d.querySelector(".dback"); if (b) b.focus({ preventScroll: true }); g.style.transition = "opacity .25s ease"; g.style.opacity = "0"; setTimeout(function () { g.remove(); detBusy = false; }, 270); }
+    g.addEventListener("transitionend", function (e) { if (e.propertyName === "height") fin(); }); setTimeout(fin, 700);
   }
   function closeDet() {
     if (!detOpen || detBusy) return; var d = detOpen; detBusy = true; var hero = d.querySelector(".dhero"); var hr = heroRect(d);
@@ -786,7 +786,7 @@ html.dp .wrap { transform: scale(.92); }
     hero.classList.add("gh"); d.classList.remove("open"); d.style.overflow = "hidden";
     requestAnimationFrame(function () { requestAnimationFrame(function () { var gx = g.querySelector(".gx"); gx.style.transitionDelay = ".3s"; gx.style.opacity = "1"; place(g, { top: c.top, left: c.left, width: c.width, height: c.height }, cr); g.firstChild.style.objectPosition = detSrc.querySelector("img").style.objectPosition; }); });
     var done = false; function fin() { if (done) return; done = true; g.remove(); d.hidden = true; d.style.overflow = ""; hero.classList.remove("gh"); document.body.style.overflow = ""; document.documentElement.classList.remove("dp"); detOpen = null; detBusy = false; if (detSrc) detSrc.focus({ preventScroll: true }); }
-    g.addEventListener("transitionend", function (e) { if (e.propertyName === "height") fin(); }); setTimeout(fin, 800);
+    g.addEventListener("transitionend", function (e) { if (e.propertyName === "height") fin(); }); setTimeout(fin, 700);
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-detclose]"), function (b) { b.addEventListener("click", closeDet); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-detgo]"), function (b) { b.addEventListener("click", function () { openDlg(b.getAttribute("data-detgo")); }); });
