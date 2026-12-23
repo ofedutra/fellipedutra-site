@@ -66,6 +66,9 @@ button { font: inherit; color: inherit; }
 /* capa como a referência Musical Profile: foto grande, nome condensado, carrossel de cartões e três botões em pílula */
 .cover { --pt: clamp(150px, calc(100vh - 296px), 640px); position: relative; margin-top: 0; padding-top: var(--pt); }
 @supports (height: 100svh) { .cover { --pt: clamp(150px, calc(100svh - 296px), 640px); } }
+html.ii .tlogo { opacity: 0; }
+.tlogo { position: absolute; z-index: 3; top: calc(max(14px, env(safe-area-inset-top, 0px)) + 6px); left: 50%; translate: -50% 0; width: 92px; height: auto; opacity: .95; filter: drop-shadow(0 2px 8px rgba(0,0,0,.55)); transition: opacity .5s ease .2s; pointer-events: none; }
+@media (min-width: 700px) { .tlogo { width: 120px; } }
 @media (max-height: 700px) { html .cover .photo { object-position: 50% 88%; } }
 .cover .photo { display: block; position: absolute; top: 0; left: -16px; z-index: 0; width: calc(100% + 32px); max-width: none; margin: 0; height: calc(var(--pt) + 120px); object-fit: cover; object-position: 50% 62%; -webkit-mask-image: linear-gradient(180deg, #000 94%, transparent 100%); mask-image: linear-gradient(180deg, #000 94%, transparent 100%); filter: contrast(1.06) brightness(1.18); }
 .srh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -642,6 +645,7 @@ html.dp .wrap { transform: none; }
 
   <section id="inicio" aria-label="Fe Dutra">
     <div class="cover">
+      <img class="tlogo" src="img/logo.png" alt="Fellipe Dutra" width="1000" height="408">
       <img class="photo" src="img/cover2.jpg" alt="Fellipe Dutra tocando bateria" width="460" height="420">
       <h1 class="srh">Fellipe Dutra, baterista</h1>
       <div class="flow" id="flow" tabindex="0" aria-label="Artistas do palco, deslize para o lado"></div>
