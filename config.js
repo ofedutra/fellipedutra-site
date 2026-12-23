@@ -364,9 +364,9 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Gabriel Kzam",
-      "foto": "",
+      "foto": "img/artistas/gabriel-kzam.jpg",
       "foco": "",
-      "fococ": "",
+      "fococ": "50% 6%",
       "papel": "Artista católico",
       "insta": ""
     },
