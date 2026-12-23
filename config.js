@@ -172,7 +172,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Jake Trevisan",
-      "foto": "",
+      "foto": "img/artistas/jake-trevisan.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
