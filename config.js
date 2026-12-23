@@ -629,10 +629,10 @@ window.LINKBIO_CONFIG = {
       ]
     },
     {
-      "rotulo": "Mentoria",
-      "nome": "Mentoria",
+      "rotulo": "Avulsa",
+      "nome": "Mentoria avulsa",
       "form": "",
-      "tag": "para quem já toca e quer palco",
+      "tag": "1 encontro online de 1h",
       "mentoria": true,
       "un": "/encontro",
       "destaque": false,
@@ -644,7 +644,36 @@ window.LINKBIO_CONFIG = {
           "un": "/encontro",
           "formato": "ONLINE",
           "prazo": ""
-        },
+        }
+      ],
+      "itens": [
+        [
+          "Palco e passagem de som",
+          1
+        ],
+        [
+          "Repertório de igreja e eventos",
+          1
+        ],
+        [
+          "Feedback de vídeo tocando",
+          1
+        ],
+        [
+          "Carreira, contatos, redes e equipamento",
+          1
+        ]
+      ]
+    },
+    {
+      "rotulo": "Mensal",
+      "nome": "Mentoria mensal",
+      "form": "",
+      "tag": "2 encontros por mês",
+      "mentoria": true,
+      "un": "/mês",
+      "destaque": false,
+      "opcoes": [
         {
           "titulo": "Mentoria mensal",
           "sub": "2 encontros por mês + WhatsApp",
@@ -652,7 +681,36 @@ window.LINKBIO_CONFIG = {
           "un": "/mês",
           "formato": "ONLINE",
           "prazo": ""
-        },
+        }
+      ],
+      "itens": [
+        [
+          "2 encontros online por mês",
+          1
+        ],
+        [
+          "Acompanhamento no WhatsApp",
+          1
+        ],
+        [
+          "Palco, repertório e feedback de vídeo",
+          1
+        ],
+        [
+          "Carreira, contatos, redes e equipamento",
+          1
+        ]
+      ]
+    },
+    {
+      "rotulo": "Trimestral",
+      "nome": "Mentoria trimestral",
+      "form": "",
+      "tag": "Plano de 90 dias",
+      "mentoria": true,
+      "un": "/mês",
+      "destaque": false,
+      "opcoes": [
         {
           "titulo": "Mentoria trimestral",
           "sub": "6 encontros em 3 meses, com plano de 90 dias",
@@ -664,27 +722,19 @@ window.LINKBIO_CONFIG = {
       ],
       "itens": [
         [
-          "Plano de 90 dias",
-          2
-        ],
-        [
-          "Mês 1, diagnóstico: vejo você tocar, descubro o que te trava e definimos sua meta",
+          "6 encontros em 3 meses, com WhatsApp",
           1
         ],
         [
-          "Mês 2, construção: repertório, click e treino de palco, com feedback dos seus vídeos",
+          "Mês 1, diagnóstico: vejo você tocar e definimos sua meta",
           1
         ],
         [
-          "Mês 3, palco: simulação de show completo e revisão do que evoluiu",
+          "Mês 2, construção: repertório, click e treino de palco",
           1
         ],
         [
-          "O que trabalhamos",
-          2
-        ],
-        [
-          "Palco e passagem de som, repertório de igreja e eventos, feedback de vídeo, carreira e contatos, redes sociais e equipamento",
+          "Mês 3, palco: simulação de show completo e revisão",
           1
         ]
       ]
