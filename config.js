@@ -405,5 +405,42 @@ window.LINKBIO_CONFIG = {
       "title": ""
     }
   ],
-  "links": []
+  "links": [],
+  "streaming": [
+    {
+      "id": "61PiZkJXZCwqEkbRERmpbQ",
+      "titulo": "GBA Stage (Ao Vivo)",
+      "artista": "GBA Stage",
+      "ano": "2025",
+      "capa": "ab67616d0000b27375c932ddde8f6ce8012e71aa"
+    },
+    {
+      "id": "64kpNbUcegrJWXP8OsoOln",
+      "titulo": "Geração Apaixonada",
+      "artista": "Jovens Sarados",
+      "ano": "2019",
+      "capa": "ab67616d0000b2732896d0a08762d2c2cb14c167"
+    },
+    {
+      "id": "0s5EYyEkInaqErXugmli2K",
+      "titulo": "O Leão Se Levantou",
+      "artista": "Jovens Sarados",
+      "ano": "2018",
+      "capa": "ab67616d0000b2737aa359755e474282192fdeb4"
+    },
+    {
+      "id": "03BXxsrBwM2FSLFinuNhON",
+      "titulo": "Apaixona-Nos",
+      "artista": "Jovens Sarados",
+      "ano": "2018",
+      "capa": "ab67616d0000b273bba09d46575a546f9d5e931a"
+    },
+    {
+      "id": "2ypkpwoo6x5mk743bIZc7U",
+      "titulo": "Ouça Pra Te Adorar",
+      "artista": "Anjos de Resgate",
+      "ano": "2025",
+      "capa": "ab67616d0000b273c46cf62632e5e6de8ddc3c2c"
+    }
+  ]
 };
