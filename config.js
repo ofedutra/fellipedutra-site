@@ -196,7 +196,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Olívia Ferreira",
-      "foto": "",
+      "foto": "img/artistas/olivia-ferreira.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
