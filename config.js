@@ -627,6 +627,63 @@ window.LINKBIO_CONFIG = {
           1
         ]
       ]
+    },
+    {
+      "rotulo": "Mentoria",
+      "nome": "Mentoria",
+      "form": "",
+      "tag": "para quem já toca e quer visibilidade",
+      "mentoria": true,
+      "un": "/encontro",
+      "destaque": false,
+      "opcoes": [
+        {
+          "titulo": "Mentoria avulsa",
+          "sub": "1 encontro online de 1h",
+          "preco": 199,
+          "un": "/encontro",
+          "formato": "ONLINE",
+          "prazo": ""
+        },
+        {
+          "titulo": "Mentoria mensal",
+          "sub": "2 encontros por mês + WhatsApp",
+          "preco": 597,
+          "un": "/mês",
+          "formato": "ONLINE",
+          "prazo": ""
+        },
+        {
+          "titulo": "Mentoria trimestral",
+          "sub": "3 meses com plano de 90 dias",
+          "preco": 499,
+          "un": "/mês",
+          "formato": "ONLINE",
+          "prazo": ""
+        }
+      ],
+      "itens": [
+        [
+          "Encontros online de direção",
+          1
+        ],
+        [
+          "Plano de evolução de 90 dias",
+          1
+        ],
+        [
+          "Preparação para palco e passagem de som",
+          1
+        ],
+        [
+          "Repertório e feedback de vídeo tocando",
+          1
+        ],
+        [
+          "Carreira, contatos, redes e equipamento",
+          1
+        ]
+      ]
     }
   ],
   "formulario": {
