@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-UvkkbsZ9IGps4GoCuN8zKVlYFSf+KVJM87zLMWuitKg='; style-src 'self' 'sha256-GGd+tlN0qABymCKqZZ+MINOnT72VzW2roFHo4zMurcM='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-CtkU1aE4r2oPZDb1vXUPDFt6V8TQYsPOZEg0l6GVv9Y='; style-src 'self' 'sha256-3V3q0n73Ml4xNLGkmVQMiK8FD5mBqlAj1bUxMFh5oqM='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -830,7 +830,25 @@ html.dp .wrap { transform: none; }
 .det .seg .o { font-size: 15px; }
 .det .plper { font-size: 15px; }
 #detAula .dtl p { display: none; }
-#detAula #plNext { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 3; box-shadow: 0 10px 24px -8px rgba(10,108,255,.55), 0 0 0 6px var(--ds0, var(--df, #f2f2f7)); }
+.det .pltrack { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; margin: 0 -18px; padding: 2px 18px 8px; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.det .pltrack::-webkit-scrollbar { display: none; }
+.det .pcard { flex: 0 0 88%; min-width: 0; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; min-height: var(--ph, 0); }
+.det .pcard.gone { display: none; }
+.det .pcard .plh { display: block; height: auto; min-height: 0; }
+.det .pcard .plp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; margin-top: 12px; text-align: left; }
+.det .pcard .plp small { width: 100%; margin-bottom: 2px; }
+.det .pcard .plp b { font-size: 38px; }
+.det .pcard .plt { -webkit-line-clamp: 3; }
+.det .pltrack.meas .pcard { display: flex !important; align-self: flex-start; min-height: 0; }
+.det .pcard .pcb { margin: 14px 0 14px; width: 100%; }
+.det .pcard:not(.hl) .pcb { background: rgba(255,255,255,.14); color: #fff; box-shadow: none; }
+.det .pcl { margin: 0 0 2px; padding-top: 12px; border-top: .5px solid rgba(255,255,255,.16); font-size: 12.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.det .plc .pcl + .pli { border-top: 0; padding-top: 4px; }
+.det .pldots { display: flex; justify-content: center; gap: 7px; min-height: 8px; margin: 4px 0 2px; }
+.det .pldots i { width: 7px; height: 7px; border-radius: 50%; background: var(--dl); transition: width .2s, background .2s; }
+.det .pldots i.on { width: 20px; border-radius: 4px; background: var(--db); }
+@media (prefers-reduced-motion: reduce) { .det .pldots i { transition: none; } }
+#detAula #plNextX { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 3; box-shadow: 0 10px 24px -8px rgba(10,108,255,.55), 0 0 0 6px var(--ds0, var(--df, #f2f2f7)); }
 #detAula #plBack { position: relative; }
 .det .plc .pln { font-size: 23px; }
 @media (max-width: 345px) { .det .plc .pli li { font-size: 16px; min-height: 32px; } .det .seg .o { font-size: 13.5px; } .det .plper { font-size: 14px; } .det .plc .pln { font-size: 22px; } }
@@ -990,13 +1008,9 @@ html.dp .wrap { transform: none; }
    <div class="plsteps">
     <div id="plStep1">
       <div class="seg pls plk" id="plKind" role="tablist" aria-label="Aula ou mentoria"><button type="button" class="o on" role="tab" data-k="aula">Aula</button><button type="button" class="o" role="tab" data-k="mentoria">Mentoria</button></div>
-      <div class="seg pls" id="plSeg" role="tablist" aria-label="Escolher plano"></div>
       <div class="plper" id="plPer"><span id="perA"></span><button type="button" id="perSw" role="switch" aria-checked="false" aria-label="Alternar período"><i></i></button><span id="perB"></span><em id="perOff"></em></div>
-      <div class="grp plc" id="plCard" role="tabpanel" aria-live="polite">
-        <div class="plh"><div class="pl1"><div class="pln"><span id="plNm"></span><i id="plBd" hidden>Mais escolhido</i></div><p class="plt" id="plTg"></p></div><div class="plp"><small id="plFr"></small><b id="plPr"></b><span id="plPe"></span></div></div>
-        <div class="plstack" id="plLi"></div>
-      </div>
-      <button type="button" class="go pill" id="plNext"><span>Quero esse</span></button>
+      <div class="pltrack" id="plTrack" role="list" aria-label="Planos"></div>
+      <div class="pldots" id="plDots" aria-hidden="true"></div>
     </div>
     <div id="plStep2" class="off" aria-hidden="true">
       <button type="button" class="plback" id="plBack"><svg class="i"><use href="#i-l"/></svg><span id="plBk"></span></button>
@@ -1072,34 +1086,53 @@ html.dp .wrap { transform: none; }
 
   (function () {
     var P = (CONFIG.planos || []).filter(function (p) { return p && p.nome && p.itens && p.itens.length; });
-    var F = CONFIG.formulario || {}, seg = $("#plSeg"), card = $("#plCard"), s1 = $("#plStep1"), s2 = $("#plStep2"); if (!P.length || !seg || !card) { if (card) card.hidden = true; return; }
+    var F = CONFIG.formulario || {}, track = $("#plTrack"), dots = $("#plDots"), s1 = $("#plStep1"), s2 = $("#plStep2"); if (!P.length || !track) { if (track) track.hidden = true; return; }
     var cur = 0, opt = 0; P.forEach(function (p, i) { if (p.destaque && !cur) cur = i; });
     var OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     function brl(n) { return "R$ " + n; }
     function minPreco(p) { var m = 1e9; (p.opcoes || []).forEach(function (o) { if (o.preco < m) m = o.preco; }); return m; }
-    var kind = P[cur].mentoria ? "mentoria" : "aula", per = 0;
+    var kind = P[cur].mentoria ? "mentoria" : "aula", per = 0, cards = [];
     function swOn(p) { return p.mentoria ? !!p.grupo : !p.avulsa; }
-    function variant(p) { if (!p.grupo) return P.indexOf(p); for (var j = 0; j < P.length; j++) if (P[j].grupo === p.grupo && P[j].periodo === per) return j; return P.indexOf(p); }
     function startOpt(p) { return (!p.mentoria && !p.avulsa) ? per : 0; }
-    function buildTabs() { seg.innerHTML = ""; P.forEach(function (p, i) { if (!!p.mentoria !== (kind === "mentoria") || (p.grupo && p.periodo === 1)) return; var b = document.createElement("button"); b.type = "button"; b.className = "o"; b.setAttribute("role", "tab"); b.setAttribute("data-i", i); var nm = p.grupo || p.rotulo || p.nome; b.setAttribute("data-ev", "plano-" + (p.mentoria ? "mentoria-" : "") + nm.toLowerCase()); b.textContent = nm; b.addEventListener("click", function () { cur = variant(p); opt = startOpt(P[cur]); draw(); }); seg.appendChild(b); }); }
-    buildTabs();
-    Array.prototype.forEach.call(document.querySelectorAll("#plKind .o"), function (kb) { kb.addEventListener("click", function () { var k = kb.getAttribute("data-k"); if (k === kind) return; kind = k; cur = -1; for (var j = 0; j < P.length; j++) { if (!!P[j].mentoria !== (k === "mentoria")) continue; if (cur < 0 || P[j].destaque) cur = j; } if (P[cur].grupo) cur = variant(P[cur]); opt = startOpt(P[cur]); buildTabs(); draw(); }); });
-    $("#perSw").addEventListener("click", function () { per = per ? 0 : 1; var p = P[cur]; if (p.grupo) cur = variant(p); opt = startOpt(P[cur]); draw(); });
-    function msg() { var p = P[cur]; return p.mentoria ? "Olá, Fellipe! Tenho interesse na mentoria." : "Olá, Fellipe! Quero ser aluno e tenho interesse no " + (p.avulsa ? "plano: aula avulsa" : "plano " + (p.rotulo || p.nome)) + "."; }
-    function refit() { var d = document.getElementById("detAula"); if (d && !d.hidden && typeof fitDet === "function") setTimeout(function () { fitDet(d); }, 0); }
-    P.forEach(function (p) { var ul = document.createElement("ul"); ul.className = "pli off"; p.itens.forEach(function (it) { var li = document.createElement("li"); if (it[1] === 2) li.className = "hd"; else if (it[1] === 3) li.className = "inh"; else if (it[1] === 4) li.className = "pp"; li.innerHTML = it[1] === 4 ? "" : OK; var t = document.createElement("span"); t.textContent = it[0]; li.appendChild(t); ul.appendChild(li); }); $("#plLi").appendChild(ul); });
+    function shown(p) { return !!p.mentoria === (kind === "mentoria") && !(p.grupo && p.periodo !== per); }
+    function vis() { return cards.filter(function (c) { return !c.classList.contains("gone"); }); }
+    function refit() { var d = document.getElementById("detAula"); if (d && !d.hidden) { sizeCards(); setDots(); if (typeof fitDet === "function") setTimeout(function () { fitDet(d); }, 0); } }
+    function sizeCards() { var m = 0; track.classList.add("meas"); cards.forEach(function (c) { if (!!P[+c.getAttribute("data-i")].mentoria === (kind === "mentoria")) m = Math.max(m, parseFloat(getComputedStyle(c).height) || 0); }); track.classList.remove("meas"); track.style.setProperty("--ph", m ? m + "px" : "0px"); }
+    P.forEach(function (p, i) {
+      var c = document.createElement("div"); c.className = "pcard grp plc" + (p.destaque ? " hl" : ""); c.setAttribute("role", "listitem"); c.setAttribute("data-i", i);
+      c.innerHTML = '<div class="plh"><div class="pl1"><div class="pln"><span></span><i>Mais escolhido</i></div><p class="plt"></p></div><div class="plp"><small></small><b></b><span></span></div></div><button type="button" class="go pill pcb"><span>Quero esse</span></button><p class="pcl">Itens incluídos</p><ul class="pli"></ul>';
+      c.querySelector(".pln span").textContent = (p.avulsa || p.mentoria) ? p.nome : "Plano " + (p.rotulo || p.nome); c.querySelector(".pln i").hidden = !p.destaque; c.querySelector(".plt").textContent = p.tag || "";
+      c.querySelector(".plp small").textContent = (p.avulsa || p.mentoria) ? "\u00a0" : "presencial"; c.querySelector(".plp span").textContent = p.un || (p.avulsa ? "/aula" : "/mês");
+      var ul = c.querySelector(".pli"); p.itens.forEach(function (it) { var li = document.createElement("li"); if (it[1] === 2) li.className = "hd"; else if (it[1] === 3) li.className = "inh"; else if (it[1] === 4) li.className = "pp"; li.innerHTML = it[1] === 4 ? "" : OK; var t = document.createElement("span"); t.textContent = it[0]; li.appendChild(t); ul.appendChild(li); });
+      c.querySelector(".pcb").setAttribute("data-ev", "plano-" + (p.mentoria ? "mentoria-" : "") + (p.grupo || p.rotulo || p.nome).toLowerCase());
+      c.querySelector(".pcb").addEventListener("click", function () { cur = +c.getAttribute("data-i"); opt = startOpt(P[cur]); step(2); });
+      track.appendChild(c); cards.push(c);
+    });
+    function setDots() {
+      var v = vis(); if (!v.length) return; var tl = track.getBoundingClientRect().left, best = 0, bd = 1e9;
+      v.forEach(function (c, k) { var dd = Math.abs(c.getBoundingClientRect().left - tl); if (dd < bd) { bd = dd; best = k; } });
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 3) best = v.length - 1;
+      Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle("on", k === best); });
+    }
+    var raf = 0; track.addEventListener("scroll", function () { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; setDots(); }); });
     function draw() {
-      var p = P[cur];
-      Array.prototype.forEach.call(seg.children, function (b) { var bi = P[+b.getAttribute("data-i")], on = bi.grupo ? P[cur].grupo === bi.grupo : +b.getAttribute("data-i") === cur; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
       Array.prototype.forEach.call(document.querySelectorAll("#plKind .o"), function (kb) { var on = kb.getAttribute("data-k") === kind; kb.classList.toggle("on", on); kb.setAttribute("aria-selected", on ? "true" : "false"); });
-      $("#plNm").textContent = (p.avulsa || p.mentoria) ? p.nome : "Plano " + (p.rotulo || p.nome); $("#plBd").hidden = !p.destaque; $("#plTg").textContent = p.tag || "";
-      var sw = swOn(p), pp = !p.mentoria && !p.avulsa; $("#plFr").textContent = (p.avulsa || p.mentoria) ? "\u00a0" : "presencial"; $("#plPr").textContent = brl(pp ? p.opcoes[per].preco : minPreco(p));
-      $("#plPer").classList.toggle("hid", !sw); $("#perSw").setAttribute("aria-checked", per ? "true" : "false"); $("#perA").textContent = p.mentoria ? "Mensal" : "Sem fidelidade"; $("#perB").textContent = p.mentoria ? "3 meses" : "12 meses"; $("#perA").classList.toggle("on", !per); $("#perB").classList.toggle("on", !!per);
-      var oft = ""; if (sw) { var a0 = 0, b0 = 0; if (pp) { a0 = p.opcoes[0].preco; b0 = p.opcoes[1].preco; } else P.forEach(function (q) { if (q.grupo === p.grupo) { if (q.periodo === 0) a0 = q.opcoes[0].preco; else b0 = q.opcoes[0].preco; } }); if (a0 && b0 && b0 < a0) oft = Math.round((1 - b0 / a0) * 100) + "% off"; } $("#perOff").textContent = oft; $("#plPe").textContent = p.un || (p.avulsa ? "/aula" : "/mês");
-      Array.prototype.forEach.call($("#plLi").children, function (u, k) { u.classList.toggle("off", k !== cur); u.setAttribute("aria-hidden", k !== cur ? "true" : "false"); });
-      var wa = $("#aulaWa"), wd = (CONFIG.whatsapp || "").replace(/\D/g, ""); if (wa) { if (wd) { wa.href = "https://wa.me/" + wd + "?text=" + encodeURIComponent(msg()); wa.hidden = false; } else wa.hidden = true; }
+      var mx = 0, a0 = 0, b0 = 0;
+      cards.forEach(function (c) {
+        var p = P[+c.getAttribute("data-i")], pp = !p.mentoria && !p.avulsa; c.classList.toggle("gone", !shown(p));
+        c.querySelector(".plp b").textContent = brl(pp ? p.opcoes[per].preco : minPreco(p));
+        if (pp) mx = Math.max(mx, Math.round((1 - p.opcoes[1].preco / p.opcoes[0].preco) * 100));
+        if (p.grupo) { if (p.periodo === 0) a0 = p.opcoes[0].preco; else b0 = p.opcoes[0].preco; }
+      });
+      if (kind === "mentoria" && a0 && b0) mx = Math.round((1 - b0 / a0) * 100);
+      $("#perSw").setAttribute("aria-checked", per ? "true" : "false"); $("#perA").textContent = kind === "mentoria" ? "Mensal" : "Sem fidelidade"; $("#perB").textContent = kind === "mentoria" ? "3 meses" : "12 meses"; $("#perA").classList.toggle("on", !per); $("#perB").classList.toggle("on", !!per);
+      $("#perOff").textContent = mx > 0 ? (kind === "mentoria" ? "" : "até ") + mx + "% off" : "";
+      dots.innerHTML = ""; vis().forEach(function () { dots.appendChild(document.createElement("i")); }); setDots();
       refit();
     }
+    Array.prototype.forEach.call(document.querySelectorAll("#plKind .o"), function (kb) { kb.addEventListener("click", function () { var k = kb.getAttribute("data-k"); if (k === kind) return; kind = k; draw(); track.scrollLeft = 0; setDots(); }); });
+    $("#perSw").addEventListener("click", function () { per = per ? 0 : 1; draw(); });
+    window.addEventListener("resize", function () { refit(); });
     function drawOpts() {
       var p = P[cur], box = $("#plOpt"); box.innerHTML = ""; $("#plBk").textContent = (p.avulsa || p.mentoria) ? p.nome : "Plano " + (p.rotulo || p.nome); var nt = $("#plNote"); if (nt) nt.textContent = p.mentoria ? "Encontros 100% online. A conversa e o pagamento seguem pelo WhatsApp." : "Seus dados vão só para o formulário do Google. Reposição mensal para falta avisada. Aula online só no plano de 12 meses.";
       p.opcoes.forEach(function (o, i) {
@@ -1123,11 +1156,9 @@ html.dp .wrap { transform: none; }
       a.href = F.url + (F.url.indexOf("?") < 0 ? "?" : "&") + "usp=pp_url" + (q.length ? "&" + q.join("&") : "");
     }
     function step(n) { s1.classList.toggle("off", n !== 1); s2.classList.toggle("off", n !== 2); s1.setAttribute("aria-hidden", n !== 1 ? "true" : "false"); s2.setAttribute("aria-hidden", n !== 2 ? "true" : "false"); if (n === 2) { drawOpts(); upForm(); } refit(); }
-    $("#plNext").addEventListener("click", function () { step(2); });
     $("#plBack").addEventListener("click", function () { step(1); });
     ["fnm", "fwa", "fem"].forEach(function (id) { $("#" + id).addEventListener("input", upForm); });
-    var det = document.getElementById("detAula"); if (det && window.MutationObserver) new MutationObserver(function () { if (det.hidden) { step(1); } }).observe(det, { attributes: true, attributeFilter: ["hidden"] });
-    var ig = $("#aulaIg"); if (ig) ig.addEventListener("click", function () { copy(msg()).then(function () { toast("Mensagem copiada. Cole na conversa."); }, function () {}); });
+    var det = document.getElementById("detAula"); if (det && window.MutationObserver) new MutationObserver(function () { if (det.hidden) { step(1); } else { refit(); } }).observe(det, { attributes: true, attributeFilter: ["hidden"] });
     draw(); upForm();
   })();
   (function () {
@@ -1135,9 +1166,8 @@ html.dp .wrap { transform: none; }
     document.addEventListener("click", function (e) {
       var t = e.target; if (!t || !t.closest) return; var a;
       if ((a = t.closest("[data-det]"))) return ev("abrir-" + (a.getAttribute("data-det") === "detAula" ? "quero-ser-aluno" : "agendamento"));
-      if ((a = t.closest("#plSeg button"))) return ev(a.getAttribute("data-ev") || ("plano-" + a.textContent.trim().toLowerCase()));
+      if ((a = t.closest(".pcb"))) return ev(a.getAttribute("data-ev") || "plano-quero-esse");
       if ((a = t.closest("#plKind button"))) return ev("tipo-" + a.getAttribute("data-k"));
-      if (t.closest("#plNext")) return ev("plano-quero-esse");
       if (t.closest("#detForm")) return ev("formulario-aberto");
       if (t.closest("#ctaWa, #aulaWa")) return ev("whatsapp");
       if (t.closest("#ctaIg, #aulaIg")) return ev("instagram");
@@ -1171,7 +1201,7 @@ html.dp .wrap { transform: none; }
     d.style.setProperty("--z", 1); s.style.marginTop = "";
     var top = Math.round(t.getBoundingClientRect().bottom - d.getBoundingClientRect().top + d.scrollTop + 14); s.style.marginTop = top + "px";
     var z = 1;
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < 4 && d.id !== "detAula"; i++) {
       var need = d.scrollHeight - d.clientHeight; if (need <= 0) break;
       var avail = Math.max(120, d.clientHeight - top); z = Math.max(d.id === "detAula" ? .84 : .62, z * avail / (avail + need + 2)); d.style.setProperty("--z", z.toFixed(3));
     }
