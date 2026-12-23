@@ -557,6 +557,17 @@ html.ni .flow { animation-delay: .35s; }
 
 .det.open { transition: background .3s ease; }
 .det .dsheet { transition: opacity .3s ease .25s, transform .5s cubic-bezier(.2,.8,.2,1) .25s; }
+
+/* profundidade ao tocar nos cards */
+.offer { box-shadow: 0 22px 40px -22px rgba(0,0,0,.9); transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; will-change: transform; }
+.offer img { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.offer:active { transform: scale(.955) translateY(2px); box-shadow: 0 8px 18px -10px rgba(0,0,0,.9); transition-duration: .14s; }
+.offer:active img { transform: scale(1.08); transition-duration: .35s; }
+.offer:active .ot { transform: translateX(3px); }
+.ot { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.wrap { transition: transform .55s cubic-bezier(.32,.72,0,1); }
+html.dp .wrap { transform: scale(.92); }
+@media (prefers-reduced-motion: reduce) { .offer, .offer img, .ot, .wrap { transition: none; } html.dp .wrap { transform: none; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -753,6 +764,7 @@ html.ni .flow { animation-delay: .35s; }
     var box = document.getElementById("dart");
     if (box) { (CONFIG.artistas || []).forEach(function (a, i) { var p = String(a.nome || "").split(/\s+/).filter(Boolean); var t = (p[0] ? p[0][0] : "") + (p[1] ? p[1][0] : ""); var s = document.createElement("span"); s.className = "av2"; s.style.background = cols[i % cols.length]; s.textContent = t.toUpperCase(); box.insertBefore(s, box.querySelector(".dtxt")); }); }
   })();
+  document.addEventListener("touchstart", function () {}, { passive: true });
   function heroRect(d) { var h = Math.round(Math.min(window.innerHeight * .54, 480)); d.style.setProperty("--hh", h + "px"); return { top: 0, left: 0, width: d.clientWidth || window.innerWidth, height: h }; }
   function mkGhost(src, r, rad, card, show) { var g = document.createElement("div"); g.className = "dgh"; g.innerHTML = '<img alt="">'; g.firstChild.src = src; var x = document.createElement("div"); x.className = "gx"; x.style.opacity = show ? "1" : "0"; x.style.backgroundImage = getComputedStyle(card, "::after").backgroundImage; Array.prototype.forEach.call(card.children, function (ch) { if (ch.tagName !== "IMG") x.appendChild(ch.cloneNode(true)); }); g.appendChild(x); place(g, r, rad); document.body.appendChild(g); return g; }
   function place(g, r, rad) { g.style.top = r.top + "px"; g.style.left = r.left + "px"; g.style.width = r.width + "px"; g.style.height = r.height + "px"; g.style.borderRadius = rad; }
@@ -762,17 +774,17 @@ html.ni .flow { animation-delay: .35s; }
     d.hidden = false; d.scrollTop = 0; var hr = heroRect(d); hero.classList.add("gh");
     var cr = getComputedStyle(card).borderRadius || "24px"; var g = mkGhost(card.querySelector("img").src, { top: c.top, left: c.left, width: c.width, height: c.height }, cr, card, true);
     var fi = g.firstChild; fi.style.objectPosition = card.querySelector("img").style.objectPosition;
-    document.body.style.overflow = "hidden"; lastD = document.activeElement;
+    var wr = document.querySelector(".wrap"); wr.style.transformOrigin = "50% " + Math.round((window.pageYOffset || 0) + window.innerHeight / 2) + "px"; document.documentElement.classList.add("dp"); document.body.style.overflow = "hidden"; lastD = document.activeElement;
     requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("open"); g.querySelector(".gx").style.opacity = "0"; place(g, hr, "0 0 0 0"); fi.style.objectPosition = d.querySelector(".dhero img").style.objectPosition; }); });
     var done = false; function fin() { if (done) return; done = true; hero.classList.remove("gh"); detOpen = d; var b = d.querySelector(".dback"); if (b) b.focus({ preventScroll: true }); g.style.transition = "opacity .32s ease"; g.style.opacity = "0"; setTimeout(function () { g.remove(); detBusy = false; }, 340); }
     g.addEventListener("transitionend", function (e) { if (e.propertyName === "height") fin(); }); setTimeout(fin, 800);
   }
   function closeDet() {
     if (!detOpen || detBusy) return; var d = detOpen; detBusy = true; var hero = d.querySelector(".dhero"); var hr = heroRect(d);
-    var c = detSrc.getBoundingClientRect(); var cr = getComputedStyle(detSrc).borderRadius || "24px"; var g = mkGhost(hero.querySelector("img").src, hr, "0 0 0 0", detSrc, false); g.firstChild.style.objectPosition = hero.querySelector("img").style.objectPosition;
+    var c = detSrc.getBoundingClientRect(); var wr = document.querySelector(".wrap"); if (document.documentElement.classList.contains("dp")) { var wb = wr.getBoundingClientRect(), ox = wb.left + wb.width / 2, oy = parseFloat((wr.style.transformOrigin || "").split(" ")[1]) - (window.pageYOffset || 0), k = 1 / .92; c = { top: oy + (c.top - oy) * k, left: ox + (c.left - ox) * k, width: c.width * k, height: c.height * k }; document.documentElement.classList.remove("dp"); } var cr = getComputedStyle(detSrc).borderRadius || "24px"; var g = mkGhost(hero.querySelector("img").src, hr, "0 0 0 0", detSrc, false); g.firstChild.style.objectPosition = hero.querySelector("img").style.objectPosition;
     hero.classList.add("gh"); d.classList.remove("open"); d.style.overflow = "hidden";
     requestAnimationFrame(function () { requestAnimationFrame(function () { var gx = g.querySelector(".gx"); gx.style.transitionDelay = ".3s"; gx.style.opacity = "1"; place(g, { top: c.top, left: c.left, width: c.width, height: c.height }, cr); g.firstChild.style.objectPosition = detSrc.querySelector("img").style.objectPosition; }); });
-    var done = false; function fin() { if (done) return; done = true; g.remove(); d.hidden = true; d.style.overflow = ""; hero.classList.remove("gh"); document.body.style.overflow = ""; detOpen = null; detBusy = false; if (detSrc) detSrc.focus({ preventScroll: true }); }
+    var done = false; function fin() { if (done) return; done = true; g.remove(); d.hidden = true; d.style.overflow = ""; hero.classList.remove("gh"); document.body.style.overflow = ""; document.documentElement.classList.remove("dp"); detOpen = null; detBusy = false; if (detSrc) detSrc.focus({ preventScroll: true }); }
     g.addEventListener("transitionend", function (e) { if (e.propertyName === "height") fin(); }); setTimeout(fin, 800);
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-detclose]"), function (b) { b.addEventListener("click", closeDet); });
