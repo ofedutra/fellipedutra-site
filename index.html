@@ -633,6 +633,12 @@ html.ni .flow { animation-delay: .35s; }
 .det .go.pill { min-height: 52px; margin-top: 14px; padding: 0 22px; border-radius: 999px; background: var(--db); box-shadow: none; font-family: inherit; font-weight: 600; font-size: 17px; letter-spacing: -.02em; transition: transform .15s ease, opacity .15s ease; }
 .det .go.pill:active { transform: scale(.985); opacity: .85; }
 .det .go .ca { display: none; }
+.det .go.pill[hidden] { display: none; }
+.det .two { display: flex; gap: 10px; margin-top: 14px; }
+.det .two .go.pill { flex: 1; width: auto; min-width: 0; margin-top: 0; gap: 8px; padding: 0 12px; font-size: 16px; }
+.det .two .go .i { width: 20px; height: 20px; }
+@media (max-width: 600px) { .det .two { margin-top: 10px; } }
+
 .det .dnote { margin: 9px 0 0; font-size: 13px; letter-spacing: -.005em; color: var(--dm); }
 .det .or { display: none; }
 .det .alts { gap: 10px; margin-top: 12px; }
@@ -809,10 +815,9 @@ html.dp .wrap { transform: none; }
       <label class="row" for="ev"><span class="rl">Local</span><input id="ev" type="text" autocomplete="off" placeholder="Evento e cidade"></label>
     </div>
     <div class="pv"><small>Mensagem para o Fellipe</small><p id="pvShow"></p></div>
-    <a class="go pill" id="ctaShow" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener"><span id="ctaLbl">Enviar mensagem</span></a>
-    <p class="dnote" id="noteShow">A mensagem já vai escrita, é só enviar.</p>
-    <div class="alts"><a class="alt2 altwa" id="altWa" href="#" target="_blank" rel="noopener" hidden><svg class="i"><use href="#i-chat"/></svg>WhatsApp</a><a class="alt2" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener"><svg class="i"><use href="#i-ig"/></svg>Instagram</a></div>
-  </div>
+    <div class="two"><a class="go pill" id="ctaWa" href="#" target="_blank" rel="noopener" hidden><svg class="i"><use href="#i-chat"/></svg>WhatsApp</a><a class="go pill" id="ctaIg" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener"><svg class="i"><use href="#i-ig"/></svg>Instagram</a></div>
+    <p class="dnote" id="noteShow">Abre direto no meu chat. A mensagem já vai escrita.</p>
+    </div>
 </div>
 
 <div class="det" id="detAula" role="dialog" aria-modal="true" aria-label="Quero ser aluno" hidden>
@@ -871,17 +876,16 @@ html.dp .wrap { transform: none; }
   (function () { var t = new Date(); var p = function (n) { return (n < 10 ? "0" : "") + n; }; var el = document.getElementById("dt"); if (el) el.min = t.getFullYear() + "-" + p(t.getMonth() + 1) + "-" + p(t.getDate()); })();
   function render() {
     var hello = "Olá, Fellipe! Vim pelo seu link.";
-    $("#ctaShow").href = hrefFor(showMsg());
+    var wd0 = (CONFIG.whatsapp || "").replace(/\D/g, ""), wa0 = $("#ctaWa"); if (wd0) { wa0.href = "https://wa.me/" + wd0 + "?text=" + encodeURIComponent(showMsg()); wa0.hidden = false; } else { wa0.hidden = true; }
     $("#pvShow").textContent = showMsg();
     $("#rowDm").href = hrefFor(hello);
     $("#ctaHero").href = hrefFor(hello);
     $("#ctaHero").firstChild.nodeValue = hasWa() ? "WhatsApp " : "Direct ";
-    $("#ctaLbl").textContent = hasWa() ? "Enviar pelo WhatsApp" : "Enviar no direct";
     var wd = (CONFIG.whatsapp || "").replace(/\D/g, ""); Array.prototype.forEach.call(document.querySelectorAll(".altwa"), function (aw) { if (wd) { aw.href = "https://wa.me/" + wd; aw.hidden = false; } else { aw.hidden = true; } });
-    $("#noteShow").textContent = hasWa() ? "A mensagem já vai escrita, é só enviar." : "Vou abrir meu direct e copiar a mensagem. É só colar e enviar.";
+    $("#noteShow").textContent = hasWa() ? "Abre direto no meu chat. No WhatsApp a mensagem já vai escrita; no Instagram ela fica copiada, é só colar." : "Vou abrir meu direct e copiar a mensagem. É só colar e enviar.";
   }
   ["#ev", "#dt", "#sn"].forEach(function (s) { $(s).addEventListener("input", render); $(s).addEventListener("change", render); });
-  $("#ctaShow").addEventListener("click", function () { if (!hasWa()) copy(showMsg()).then(function () { toast("Mensagem copiada. Cole na conversa."); }, function () {}); });
+  $("#ctaIg").addEventListener("click", function () { copy(showMsg()).then(function () { toast("Mensagem copiada. Cole na conversa."); }, function () {}); });
   Array.prototype.forEach.call(document.querySelectorAll(".opts"), function (g) {
     g.addEventListener("click", function (e) {
       var o = e.target.closest(".o"); if (!o) return; var k = g.getAttribute("data-k");
