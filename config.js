@@ -53,7 +53,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "André Leite",
-      "foto": "",
+      "foto": "img/artistas/andre-leite.jpg",
       "foco": "",
       "papel": "Artista católico",
       "insta": ""
