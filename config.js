@@ -284,7 +284,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Herrison Pontes",
-      "foto": "",
+      "foto": "img/artistas/herrison-pontes.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
