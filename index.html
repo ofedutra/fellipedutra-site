@@ -626,6 +626,14 @@ button { font: inherit; color: inherit; }
   function openDlg(id) { var d = document.getElementById(id); lastD = document.activeElement; d.hidden = false; d.classList.add("on"); document.body.style.overflow = "hidden"; openD = d; d.querySelector(".back").focus(); }
 
   (function () {
+    var ph = document.querySelector(".cover .photo"); if (!ph) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var tk = false;
+    function par() { tk = false; var y = window.pageYOffset || 0; ph.style.translate = y < 700 ? "0 " + (-y * .32).toFixed(1) + "px" : "0 -224px"; }
+    window.addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(par); } }, { passive: true });
+  })();
+
+  (function () {
     var pf = document.getElementById("pf"); if (!pf) return;
     var cs = Array.prototype.slice.call(pf.querySelectorAll(".pc"));
     function fx() {
