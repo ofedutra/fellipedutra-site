@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-jI58JeX2eAvHSiMh5oQY3EcN0xXnKPyPrOOZmDy4jbk='; style-src 'self' 'sha256-/OPInkd2REevAaFhmt34vVx5/oJYFTmBrsdDvRNH2+0='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-UvkkbsZ9IGps4GoCuN8zKVlYFSf+KVJM87zLMWuitKg='; style-src 'self' 'sha256-GGd+tlN0qABymCKqZZ+MINOnT72VzW2roFHo4zMurcM='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -824,12 +824,16 @@ html.dp .wrap { transform: none; }
 .eu { display: inline-block; margin-top: 8px; padding: 2px 14px 0 12px; border-radius: 8px; background: var(--lime); color: #000; -webkit-text-fill-color: #000; transform: rotate(-2.5deg); transform-origin: left center; box-shadow: 0 14px 28px -14px rgba(190,255,0,.7); }
 
 @media (max-width: 345px) { .det .pls .o { font-size: 12px; padding-left: 2px; padding-right: 2px; } }
-.det .plc .pli li { font-size: 16px; min-height: 33px; }
-.det .plc .pli li.hd { font-size: 12px; }
-.det .plc .plt { font-size: 14.5px; }
-.det .seg .o { font-size: 14px; }
-.det .plper { font-size: 14px; }
-@media (max-width: 345px) { .det .plc .pli li { font-size: 15px; min-height: 31px; } .det .seg .o { font-size: 13px; } .det .plper { font-size: 13px; } }
+.det .plc .pli li { font-size: 17px; min-height: 34px; line-height: 1.22; }
+.det .plc .pli li.hd { font-size: 12.5px; min-height: 26px; }
+.det .plc .plt { font-size: 15px; }
+.det .seg .o { font-size: 15px; }
+.det .plper { font-size: 15px; }
+#detAula .dtl p { display: none; }
+#detAula #plNext { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 3; box-shadow: 0 10px 24px -8px rgba(10,108,255,.55), 0 0 0 6px var(--ds0, var(--df, #f2f2f7)); }
+#detAula #plBack { position: relative; }
+.det .plc .pln { font-size: 23px; }
+@media (max-width: 345px) { .det .plc .pli li { font-size: 16px; min-height: 32px; } .det .seg .o { font-size: 13.5px; } .det .plper { font-size: 14px; } .det .plc .pln { font-size: 22px; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1169,7 +1173,7 @@ html.dp .wrap { transform: none; }
     var z = 1;
     for (var i = 0; i < 4; i++) {
       var need = d.scrollHeight - d.clientHeight; if (need <= 0) break;
-      var avail = Math.max(120, d.clientHeight - top); z = Math.max(.62, z * avail / (avail + need + 2)); d.style.setProperty("--z", z.toFixed(3));
+      var avail = Math.max(120, d.clientHeight - top); z = Math.max(d.id === "detAula" ? .84 : .62, z * avail / (avail + need + 2)); d.style.setProperty("--z", z.toFixed(3));
     }
     var gap = d.clientHeight - top - s.offsetHeight; if (gap > 0) s.style.marginTop = (top + gap) + "px";
   }
