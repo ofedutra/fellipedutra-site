@@ -475,11 +475,19 @@ window.LINKBIO_CONFIG = {
       ],
       "itens": [
         [
+          "Aula individual",
+          1
+        ],
+        [
           "4 aulas por mês",
           1
         ],
         [
           "Duração de 1h",
+          1
+        ],
+        [
+          "1 reposição por mês",
           1
         ],
         [
@@ -615,7 +623,7 @@ window.LINKBIO_CONFIG = {
       ],
       "itens": [
         [
-          "1 aula de 1h",
+          "Aula individual de 1h",
           1
         ],
         [
