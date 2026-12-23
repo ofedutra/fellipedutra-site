@@ -493,10 +493,10 @@ html.ni .intro { display: none; }
 html.ni .cover .photo, html.ni .cover .cvid { animation-delay: 0s; }
 html.ni .flow { animation-delay: .35s; }
 .lgf { max-width: 460px; margin: 0 auto; padding: 40px 24px 16px; text-align: center; }
-.lgf::before { content: ""; display: block; height: 1px; margin: 0 auto 22px; background: linear-gradient(90deg, transparent, var(--line), transparent); }
+.lgf p.fq::after { content: ""; display: block; height: 1px; margin: 22px -24px 0; background: linear-gradient(90deg, transparent, var(--line), transparent); }
 .lgf img { width: min(46%, 190px); height: auto; display: block; margin: 0 auto; }
 .lgf p { margin: 18px 0 0; color: var(--muted); font: 600 12px/1.6 var(--body); letter-spacing: .14em; text-transform: uppercase; }
-.lgf p.fq { max-width: 300px; margin: 22px auto 0; color: var(--text); opacity: .86; font: 600 16px/1.4 var(--body); letter-spacing: -.01em; text-transform: none; text-wrap: balance; }
+.lgf p.fq { max-width: 300px; margin: 0 auto 28px; color: var(--text); opacity: .86; font: 600 16px/1.4 var(--body); letter-spacing: -.01em; text-transform: none; text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) { .intro { display: none; } .cover .photo, .cover .cvid { animation-delay: 0s; } .flow { animation-delay: 0s; } }
 
 .offer { position: relative; margin: 6px 0 0; height: 172px; border-radius: 22px; overflow: hidden; background: #111; color: #fff; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
@@ -688,6 +688,84 @@ html.dp .wrap { transform: none; }
 .flow img { -webkit-user-drag: none; pointer-events: none; }
 
 .cover .cvid, html.io .cover .cvid, html.ni .cover .cvid { animation: none; transition: opacity .7s ease; }
+.det .pls { margin-top: 2px; }
+.det .plc { margin-top: 12px; padding: 14px 16px 4px; }
+.det .plh { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-bottom: 12px; }
+.det .pln { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; font-family: inherit; font-size: 21px; font-weight: 700; line-height: 1.1; letter-spacing: -.025em; color: var(--dt); }
+.det .pln i { font-style: normal; font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: 0; padding: 5px 8px; border-radius: 99px; background: var(--db); color: #fff; white-space: nowrap; }
+.det .plp { flex: none; white-space: nowrap; color: var(--dt); }
+.det .plp b { font-family: inherit; font-size: 28px; font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.det .plp span { margin-left: 3px; font-size: 13px; font-weight: 500; color: var(--dm); }
+.det .pli { list-style: none; margin: 0; padding: 6px 0 0; border-top: .5px solid var(--dl); }
+.det .pli li { display: flex; align-items: center; gap: 10px; min-height: 30px; font-family: inherit; font-size: 14.5px; font-weight: 500; line-height: 1.25; letter-spacing: -.01em; color: var(--dt); }
+.det .pli li svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--db); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.det .pli li.no { color: var(--dm); }
+.det .pli li.no svg { stroke: var(--dm); stroke-width: 1.8; opacity: .7; }
+
+.det .pl1 { min-width: 0; }
+.det .plt { margin: 4px 0 0; font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--dm); }
+.det .plp { flex: none; text-align: right; }
+.det .plp small { display: block; font-size: 11px; font-weight: 500; line-height: 1; color: var(--dm); margin-bottom: 3px; }
+.det .plh { min-height: 84px; align-items: center; }
+.det .pli li.hd { min-height: 26px; margin-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dm); }
+.det .pli li.hd svg, .det .pli li.inh svg { display: none; }
+.det .pli li.inh { margin-top: 2px; font-weight: 700; letter-spacing: -.01em; }
+.det .plback { display: flex; align-items: center; gap: 2px; margin: 0 0 10px -6px; padding: 4px 6px 4px 0; border: 0; background: none; color: var(--db); font-family: inherit; font-size: 16px; font-weight: 500; letter-spacing: -.015em; cursor: pointer; }
+.det .plback .i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.det .plo { margin-top: 0; }
+.det .plo .row { width: 100%; min-height: 54px; border: 0; background: none; text-align: left; cursor: pointer; font-family: inherit; color: var(--dt); gap: 12px; }
+.det .plo .prd { flex: none; width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--dl); display: grid; place-items: center; transition: background .15s, box-shadow .15s; }
+.det .plo .prd svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.det .plo .row.on .prd { background: var(--db); box-shadow: none; }
+.det .plo .row.on .prd svg { opacity: 1; }
+.det .plo .pot { flex: 1; min-width: 0; font-size: 16px; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
+.det .plo .pot small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--dm); letter-spacing: -.01em; }
+.det .plo .ppr { flex: none; font-size: 16px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.det .plo .ppr small { font-size: 12px; font-weight: 500; color: var(--dm); }
+.det .plf { margin-top: 12px; }
+.det .plf .rl { width: 88px; }
+
+.det .plsteps { display: grid; }
+.det .plsteps > div { grid-area: 1 / 1; min-width: 0; }
+.det .plsteps .off { visibility: hidden; pointer-events: none; }
+.det .plstack { display: grid; }
+.det .plstack > ul { grid-area: 1 / 1; min-width: 0; }
+.det .plstack > ul.off { visibility: hidden; }
+#detAula .dsheet { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important; }
+
+/* cartão do plano escuro */
+.det .plc .plh { height: 98px; min-height: 0; }
+.det .plc .plt { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 345px) { .det .plc .plh { height: 116px; } .det .plc .plp b { font-size: 32px; } }
+.det .plc { position: relative; overflow: hidden; border-radius: 24px; padding: 18px 18px 8px; background: radial-gradient(120% 90% at 100% 0%, rgba(10,132,255,.34), rgba(10,132,255,0) 58%), linear-gradient(180deg, #1b1e25, #0c0d10); box-shadow: 0 0 0 .5px rgba(255,255,255,.14) inset, 0 14px 30px -18px rgba(0,0,0,.6); color: #fff; }
+.det .plc .pln { color: #fff; font-size: 22px; }
+.det .plc .pln i { background: linear-gradient(135deg, #3aa0ff, #0a6cff); font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 5px 9px; box-shadow: 0 4px 12px -4px rgba(10,132,255,.8); }
+.det .plc .plt { color: rgba(255,255,255,.62); font-size: 13.5px; }
+.det .plc .plp { color: #fff; }
+.det .plc .plp b { font-size: 36px; letter-spacing: -.04em; }
+.det .plc .plp span, .det .plc .plp small { color: rgba(255,255,255,.62); }
+.det .plc .pli { border-top: .5px solid rgba(255,255,255,.16); padding-top: 10px; }
+.det .plc .pli li { color: rgba(255,255,255,.94); gap: 11px; min-height: 31px; }
+.det .plc .pli li svg { box-sizing: content-box; width: 11px; height: 11px; padding: 3.5px; border-radius: 50%; background: rgba(58,160,255,.2); stroke: #5db0ff; stroke-width: 3; }
+.det .plc .pli li.inh { align-self: flex-start; display: inline-flex; margin: 0 0 6px; min-height: 0; padding: 6px 11px; border-radius: 99px; background: rgba(255,255,255,.1); box-shadow: 0 0 0 .5px rgba(255,255,255,.18) inset; font-size: 13px; font-weight: 600; color: #fff; }
+.det .plc .pli { display: flex; flex-direction: column; }
+
+/* todos os grupos no mesmo cartão escuro */
+.det .grp:not(.plc) { border-radius: 22px; background: radial-gradient(120% 120% at 100% 0%, rgba(10,132,255,.22), rgba(10,132,255,0) 55%), linear-gradient(180deg, #1b1e25, #0c0d10); box-shadow: 0 0 0 .5px rgba(255,255,255,.14) inset, 0 12px 26px -18px rgba(0,0,0,.6); color: #fff; }
+.det .grp:not(.plc) .row + .row::before { background: rgba(255,255,255,.14); }
+.det .grp:not(.plc) .rl { color: rgba(255,255,255,.92); }
+.det .grp:not(.plc) .row:focus-within .rl { color: #5db0ff; }
+.det .grp:not(.plc) .row input { color: #fff; caret-color: #5db0ff; }
+.det .grp:not(.plc) .row input::placeholder { color: rgba(255,255,255,.38); }
+.det .grp:not(.plc) .row input[type="date"] { background: rgba(255,255,255,.12); color-scheme: dark; }
+.det .plo .row { color: #fff; }
+.det .plo .prd { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.32); }
+.det .plo .row.on .prd { background: linear-gradient(135deg, #3aa0ff, #0a6cff); }
+.det .plo .pot small, .det .plo .ppr small { color: rgba(255,255,255,.58); }
+.det .plo .row.on { background: rgba(255,255,255,.06); }
+
+.det .plc .pli li.inh { margin: 2px 0 8px; padding: 8px 14px 8px 12px; gap: 8px; background: linear-gradient(135deg, rgba(58,160,255,.38), rgba(10,108,255,.22)); box-shadow: 0 0 0 1px rgba(93,176,255,.55) inset, 0 6px 16px -8px rgba(10,132,255,.9); font-size: 14.5px; font-weight: 700; color: #fff; letter-spacing: -.015em; }
+.det .plc .pli li.inh::before { content: "+"; flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #fff; color: #0a6cff; font-size: 15px; font-weight: 800; line-height: 1; padding-bottom: 1px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -800,7 +878,7 @@ html.dp .wrap { transform: none; }
   <div id="list" hidden><a id="rowDm" href="https://ig.me/m/ofedutra"></a></div>
 </main>
 
-<footer class="lgf"><img src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340" loading="lazy"><p class="fq">O talento não é suficiente se ninguém souber que você existe.</p></footer>
+<footer class="lgf"><p class="fq">O talento não é suficiente se ninguém souber que você existe.</p><img src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340" loading="lazy"></footer>
 
 <div class="dlg" id="dAula" role="dialog" aria-modal="true" aria-label="Quero ser aluno" hidden>
   <div class="scrim" data-close></div>
@@ -833,10 +911,28 @@ html.dp .wrap { transform: none; }
 <div class="det" id="detAula" role="dialog" aria-modal="true" aria-label="Quero ser aluno" hidden>
   <div class="dhero"><img src="img/card-aula2.jpg" alt="" style="object-position:50% 78%"><div class="dtl"><h2>Quero ser <em>aluno</em></h2><p>Vamos construir a maior comunidade baterística do Brasil juntos!</p></div><button type="button" class="dback" data-detclose aria-label="Voltar"><svg class="i"><use href="#i-l"/></svg></button></div>
   <div class="dsheet">
-    <div class="grp"><div class="row li"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="tx">Aulas presenciais ou online</span></div><div class="row li"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span><span class="tx">3 planos e valores para escolher</span></div><div class="row li"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></span><span class="tx">Bônus e descontos para planos semestrais ou anuais</span></div></div>
-    <p class="ddesc2">Preencha o formulário de inscrição com seus dados e seu nível.</p>
-    <a class="go pill" id="detForm" href="https://forms.gle/8uKzD45VHvHHCQBCA" target="_blank" rel="noopener noreferrer"><span>Abrir formulário</span></a>
-    <div class="alts"><a class="alt2 altwa" href="#" target="_blank" rel="noopener noreferrer" hidden><svg class="i"><use href="#i-chat"/></svg>WhatsApp</a><a class="alt2" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-ig"/></svg>Instagram</a></div>
+   <div class="plsteps">
+    <div id="plStep1">
+      <div class="seg pls" id="plSeg" role="tablist" aria-label="Escolher plano"></div>
+      <div class="grp plc" id="plCard" role="tabpanel" aria-live="polite">
+        <div class="plh"><div class="pl1"><div class="pln"><span id="plNm"></span><i id="plBd" hidden>Mais escolhido</i></div><p class="plt" id="plTg"></p></div><div class="plp"><small id="plFr"></small><b id="plPr"></b><span id="plPe"></span></div></div>
+        <div class="plstack" id="plLi"></div>
+      </div>
+      <button type="button" class="go pill" id="plNext"><span>Quero esse</span></button>
+      <div class="alts"><a class="alt2 altwa" id="aulaWa" href="#" target="_blank" rel="noopener noreferrer" hidden><svg class="i"><use href="#i-chat"/></svg>WhatsApp</a><a class="alt2" id="aulaIg" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-ig"/></svg>Instagram</a></div>
+    </div>
+    <div id="plStep2" class="off" aria-hidden="true">
+      <button type="button" class="plback" id="plBack"><svg class="i"><use href="#i-l"/></svg><span id="plBk"></span></button>
+      <div class="grp plo" id="plOpt" role="radiogroup" aria-label="Como você prefere?"></div>
+      <div class="grp plf">
+        <label class="row" for="fnm"><span class="rl">Nome</span><input id="fnm" type="text" autocomplete="name" placeholder="Como te chamar"></label>
+        <label class="row" for="fwa"><span class="rl">WhatsApp</span><input id="fwa" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 99999-9999"></label>
+        <label class="row" for="fem"><span class="rl">E-mail</span><input id="fem" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="voce@email.com"></label>
+      </div>
+      <p class="ddesc2">Seus dados vão só para o formulário do Google. Reposição mensal para falta avisada. Aula online só no plano de 12 meses.</p>
+      <a class="go pill" id="detForm" href="#" target="_blank" rel="noopener noreferrer"><span>Continuar no formulário</span></a>
+    </div>
+   </div>
   </div>
 </div>
 
@@ -890,11 +986,60 @@ html.dp .wrap { transform: none; }
     $("#rowDm").href = hrefFor(hello);
     $("#ctaHero").href = hrefFor(hello);
     $("#ctaHero").firstChild.nodeValue = hasWa() ? "WhatsApp " : "Direct ";
-    var wd = (CONFIG.whatsapp || "").replace(/\D/g, ""); Array.prototype.forEach.call(document.querySelectorAll(".altwa"), function (aw) { if (wd) { aw.href = "https://wa.me/" + wd; aw.hidden = false; } else { aw.hidden = true; } });
+    var wd = (CONFIG.whatsapp || "").replace(/\D/g, ""); Array.prototype.forEach.call(document.querySelectorAll(".altwa"), function (aw) { if (aw.id === "aulaWa") return; if (wd) { aw.href = "https://wa.me/" + wd; aw.hidden = false; } else { aw.hidden = true; } });
     $("#noteShow").textContent = hasWa() ? "Abre direto no meu chat. No WhatsApp a mensagem já vai escrita; no Instagram ela fica copiada, é só colar." : "Vou abrir meu direct e copiar a mensagem. É só colar e enviar.";
   }
   ["#ev", "#dt", "#sn"].forEach(function (s) { $(s).addEventListener("input", render); $(s).addEventListener("change", render); });
   $("#ctaIg").addEventListener("click", function () { copy(showMsg()).then(function () { toast("Mensagem copiada. Cole na conversa."); }, function () {}); });
+
+  (function () {
+    var P = (CONFIG.planos || []).filter(function (p) { return p && p.nome && p.itens && p.itens.length; });
+    var F = CONFIG.formulario || {}, seg = $("#plSeg"), card = $("#plCard"), s1 = $("#plStep1"), s2 = $("#plStep2"); if (!P.length || !seg || !card) { if (card) card.hidden = true; return; }
+    var cur = 0, opt = 0; P.forEach(function (p, i) { if (p.destaque && !cur) cur = i; });
+    var OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    function brl(n) { return "R$ " + n; }
+    function minPreco(p) { var m = 1e9; (p.opcoes || []).forEach(function (o) { if (o.preco < m) m = o.preco; }); return m; }
+    P.forEach(function (p, i) { var b = document.createElement("button"); b.type = "button"; b.className = "o"; b.setAttribute("role", "tab"); b.textContent = p.rotulo || p.nome; b.addEventListener("click", function () { cur = i; opt = 0; draw(); }); seg.appendChild(b); });
+    function msg() { var p = P[cur]; return "Olá, Fellipe! Quero ser aluno e tenho interesse no " + (p.avulsa ? "plano: aula avulsa" : "plano " + (p.rotulo || p.nome)) + "."; }
+    function refit() { var d = document.getElementById("detAula"); if (d && !d.hidden && typeof fitDet === "function") setTimeout(function () { fitDet(d); }, 0); }
+    P.forEach(function (p) { var ul = document.createElement("ul"); ul.className = "pli off"; p.itens.forEach(function (it) { var li = document.createElement("li"); if (it[1] === 2) li.className = "hd"; else if (it[1] === 3) li.className = "inh"; li.innerHTML = OK; var t = document.createElement("span"); t.textContent = it[0]; li.appendChild(t); ul.appendChild(li); }); $("#plLi").appendChild(ul); });
+    function draw() {
+      var p = P[cur];
+      Array.prototype.forEach.call(seg.children, function (b, k) { b.classList.toggle("on", k === cur); b.setAttribute("aria-selected", k === cur ? "true" : "false"); });
+      $("#plNm").textContent = p.avulsa ? "Aula avulsa" : "Plano " + (p.rotulo || p.nome); $("#plBd").hidden = !p.destaque; $("#plTg").textContent = p.tag || "";
+      $("#plFr").textContent = p.avulsa ? "\u00a0" : "a partir de"; $("#plPr").textContent = brl(minPreco(p)); $("#plPe").textContent = p.avulsa ? "/aula" : "/mês";
+      Array.prototype.forEach.call($("#plLi").children, function (u, k) { u.classList.toggle("off", k !== cur); u.setAttribute("aria-hidden", k !== cur ? "true" : "false"); });
+      var wa = $("#aulaWa"), wd = (CONFIG.whatsapp || "").replace(/\D/g, ""); if (wa) { if (wd) { wa.href = "https://wa.me/" + wd + "?text=" + encodeURIComponent(msg()); wa.hidden = false; } else wa.hidden = true; }
+      refit();
+    }
+    function drawOpts() {
+      var p = P[cur], box = $("#plOpt"); box.innerHTML = ""; $("#plBk").textContent = p.avulsa ? "Aula avulsa" : "Plano " + (p.rotulo || p.nome);
+      p.opcoes.forEach(function (o, i) {
+        var r = document.createElement("button"); r.type = "button"; r.className = "row" + (i === opt ? " on" : ""); r.setAttribute("role", "radio"); r.setAttribute("aria-checked", i === opt ? "true" : "false");
+        r.innerHTML = '<span class="prd">' + CK + '</span><span class="pot"></span><span class="ppr"></span>';
+        var t = r.querySelector(".pot"); t.textContent = o.titulo; if (o.sub) { var sm = document.createElement("small"); sm.textContent = o.sub; t.appendChild(sm); }
+        var pr = r.querySelector(".ppr"); pr.textContent = brl(o.preco); var u = document.createElement("small"); u.textContent = p.avulsa ? " /aula" : " /mês"; pr.appendChild(u);
+        r.addEventListener("click", function () { opt = i; drawOpts(); upForm(); }); box.appendChild(r);
+      });
+      refit();
+    }
+    function enc(v) { return encodeURIComponent(v); }
+    function upForm() {
+      var a = $("#detForm"), p = P[cur], o = p.opcoes[opt], c = F.campos || {}; if (!a || !F.url) return;
+      var q = [];
+      function put(k, v) { if (c[k] && v) q.push(c[k] + "=" + enc(v)); }
+      put("nome", ($("#fnm").value || "").trim()); put("whatsapp", ($("#fwa").value || "").trim()); put("plano", p.form); put("formato", o.formato); put("prazo", o.prazo);
+      var em = ($("#fem").value || "").trim(); if (em && F.email) q.push(F.email + "=" + enc(em));
+      a.href = F.url + (F.url.indexOf("?") < 0 ? "?" : "&") + "usp=pp_url" + (q.length ? "&" + q.join("&") : "");
+    }
+    function step(n) { s1.classList.toggle("off", n !== 1); s2.classList.toggle("off", n !== 2); s1.setAttribute("aria-hidden", n !== 1 ? "true" : "false"); s2.setAttribute("aria-hidden", n !== 2 ? "true" : "false"); if (n === 2) { drawOpts(); upForm(); } refit(); }
+    $("#plNext").addEventListener("click", function () { step(2); });
+    $("#plBack").addEventListener("click", function () { step(1); });
+    ["fnm", "fwa", "fem"].forEach(function (id) { $("#" + id).addEventListener("input", upForm); });
+    var det = document.getElementById("detAula"); if (det && window.MutationObserver) new MutationObserver(function () { if (det.hidden) { step(1); } }).observe(det, { attributes: true, attributeFilter: ["hidden"] });
+    var ig = $("#aulaIg"); if (ig) ig.addEventListener("click", function () { copy(msg()).then(function () { toast("Mensagem copiada. Cole na conversa."); }, function () {}); });
+    draw(); upForm();
+  })();
   Array.prototype.forEach.call(document.querySelectorAll(".opts"), function (g) {
     g.addEventListener("click", function (e) {
       var o = e.target.closest(".o"); if (!o) return; var k = g.getAttribute("data-k");
