@@ -348,7 +348,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Frei Renan",
-      "foto": "",
+      "foto": "img/artistas/frei-renan.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
