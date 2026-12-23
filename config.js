@@ -268,9 +268,9 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Junho Chu",
-      "foto": "",
-      "foco": "",
-      "fococ": "",
+      "foto": "img/artistas/junho-chu.jpg",
+      "foco": "40% 10%",
+      "fococ": "32% 0%",
       "papel": "Artista católico",
       "insta": ""
     },
