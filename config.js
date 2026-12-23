@@ -3,16 +3,16 @@ window.LINKBIO_CONFIG = {
   "instagram": "ofedutra",
   "artistas": [
     {
-      "nome": "Flávio Vitor Jr.",
-      "foto": "img/artistas/flavio-vitor-jr.jpg",
-      "foco": "",
+      "nome": "Padre Adriano Zandoná",
+      "foto": "img/artistas/padre-adriano-zandona.jpg",
+      "foco": "30% 20%",
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
     {
-      "nome": "Juninho Cassimiro",
-      "foto": "img/artistas/juninho-cassimiro.jpg",
+      "nome": "Frei Gleison CMES",
+      "foto": "img/artistas/frei-gleison-cmes.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
@@ -27,8 +27,120 @@ window.LINKBIO_CONFIG = {
       "insta": ""
     },
     {
-      "nome": "Frei Gleison CMES",
-      "foto": "img/artistas/frei-gleison-cmes.jpg",
+      "nome": "Ziza Fernandes",
+      "foto": "img/artistas/ziza-fernandes.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Missionário Shalom",
+      "foto": "img/artistas/missionario-shalom.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Colo de Deus",
+      "foto": "img/artistas/colo-de-deus.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Padre Rodrigo Natal",
+      "foto": "img/artistas/padre-rodrigo-natal.jpg",
+      "foco": "58% 20%",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Diego Fernandes",
+      "foto": "img/artistas/diego-fernandes.jpg",
+      "foco": "70% 20%",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Fraternidade São João Paulo II",
+      "foto": "img/artistas/fraternidade-sao-joao-paulo-ii.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Anjos de Resgate",
+      "foto": "img/artistas/anjos-de-resgate.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Padre Diogo Albuquerque",
+      "foto": "img/artistas/padre-diogo-albuquerque.jpg",
+      "foco": "60% 0%",
+      "fococ": "66% 0%",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Irmã Ana Paula",
+      "foto": "img/artistas/irma-ana-paula.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Fátima Souza",
+      "foto": "img/artistas/fatima-souza.jpg",
+      "foco": "62% 20%",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Suely Façanha",
+      "foto": "img/artistas/suely-facanha.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Thiago Tomé",
+      "foto": "img/artistas/thiago-tome.jpg",
+      "foco": "70% 20%",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Juninho Cassimiro",
+      "foto": "img/artistas/juninho-cassimiro.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Flávio Vitor Jr.",
+      "foto": "img/artistas/flavio-vitor-jr.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Jake Trevisan",
+      "foto": "img/artistas/jake-trevisan.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
@@ -38,6 +150,62 @@ window.LINKBIO_CONFIG = {
       "nome": "Adoração e Vida",
       "foto": "img/artistas/adoracao-e-vida.jpg",
       "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Aviva Worship",
+      "foto": "img/artistas/aviva-worship.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Gabriela de Sá",
+      "foto": "img/artistas/gabriela-de-sa.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Marília Mello",
+      "foto": "img/artistas/marilia-mello.jpg",
+      "foco": "28% 20%",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Dunga",
+      "foto": "img/artistas/dunga.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Frei Gabriel CMES",
+      "foto": "img/artistas/frei-gabriel-cmes.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Frei Renan",
+      "foto": "img/artistas/frei-renan.jpg",
+      "foco": "",
+      "fococ": "",
+      "papel": "Artista católico",
+      "insta": ""
+    },
+    {
+      "nome": "Aline Brasil",
+      "foto": "img/artistas/aline-brasil.jpg",
+      "foco": "90% 20%",
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
@@ -61,62 +229,6 @@ window.LINKBIO_CONFIG = {
     {
       "nome": "André Leite",
       "foto": "img/artistas/andre-leite.jpg",
-      "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Anjos de Resgate",
-      "foto": "img/artistas/anjos-de-resgate.jpg",
-      "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Aviva Worship",
-      "foto": "img/artistas/aviva-worship.jpg",
-      "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Colo de Deus",
-      "foto": "img/artistas/colo-de-deus.jpg",
-      "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Diego Fernandes",
-      "foto": "img/artistas/diego-fernandes.jpg",
-      "foco": "70% 20%",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Fátima Souza",
-      "foto": "img/artistas/fatima-souza.jpg",
-      "foco": "62% 20%",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Fraternidade São João Paulo II",
-      "foto": "img/artistas/fraternidade-sao-joao-paulo-ii.jpg",
-      "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Gabriela de Sá",
-      "foto": "img/artistas/gabriela-de-sa.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
@@ -163,57 +275,9 @@ window.LINKBIO_CONFIG = {
       "insta": ""
     },
     {
-      "nome": "Irmã Ana Paula",
-      "foto": "img/artistas/irma-ana-paula.jpg",
-      "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Jake Trevisan",
-      "foto": "img/artistas/jake-trevisan.jpg",
-      "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Marília Mello",
-      "foto": "img/artistas/marilia-mello.jpg",
-      "foco": "28% 20%",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Missionário Shalom",
-      "foto": "img/artistas/missionario-shalom.jpg",
-      "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
       "nome": "Olívia Ferreira",
       "foto": "img/artistas/olivia-ferreira.jpg",
       "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Padre Diogo Albuquerque",
-      "foto": "img/artistas/padre-diogo-albuquerque.jpg",
-      "foco": "60% 0%",
-      "fococ": "66% 0%",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Padre Rodrigo Natal",
-      "foto": "img/artistas/padre-rodrigo-natal.jpg",
-      "foco": "58% 20%",
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
@@ -227,25 +291,9 @@ window.LINKBIO_CONFIG = {
       "insta": ""
     },
     {
-      "nome": "Suely Façanha",
-      "foto": "img/artistas/suely-facanha.jpg",
-      "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
       "nome": "Thatá Rodrigues",
       "foto": "img/artistas/thata-rodrigues.jpg",
       "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Thiago Tomé",
-      "foto": "img/artistas/thiago-tome.jpg",
-      "foco": "70% 20%",
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
@@ -255,14 +303,6 @@ window.LINKBIO_CONFIG = {
       "foto": "img/artistas/tony-allysson.jpg",
       "foco": "",
       "fococ": "50% 6%",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Ziza Fernandes",
-      "foto": "img/artistas/ziza-fernandes.jpg",
-      "foco": "",
-      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
@@ -291,14 +331,6 @@ window.LINKBIO_CONFIG = {
       "insta": ""
     },
     {
-      "nome": "Frei Gabriel CMES",
-      "foto": "img/artistas/frei-gabriel-cmes.jpg",
-      "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
       "nome": "Cassiano Meirelles",
       "foto": "img/artistas/cassiano-meirelles.jpg",
       "foco": "43% 20%",
@@ -310,22 +342,6 @@ window.LINKBIO_CONFIG = {
       "nome": "Pierre Antônio",
       "foto": "img/artistas/pierre-antonio.jpg",
       "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Padre Adriano Zandoná",
-      "foto": "img/artistas/padre-adriano-zandona.jpg",
-      "foco": "30% 20%",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Aline Brasil",
-      "foto": "img/artistas/aline-brasil.jpg",
-      "foco": "90% 20%",
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
@@ -347,14 +363,6 @@ window.LINKBIO_CONFIG = {
       "insta": ""
     },
     {
-      "nome": "Frei Renan",
-      "foto": "img/artistas/frei-renan.jpg",
-      "foco": "",
-      "fococ": "",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
       "nome": "Yuri Costa",
       "foto": "img/artistas/yuri-costa.jpg",
       "foco": "",
@@ -367,14 +375,6 @@ window.LINKBIO_CONFIG = {
       "foto": "img/artistas/gabriel-kzam.jpg",
       "foco": "",
       "fococ": "50% 6%",
-      "papel": "Artista católico",
-      "insta": ""
-    },
-    {
-      "nome": "Dunga",
-      "foto": "img/artistas/dunga.jpg",
-      "foco": "",
-      "fococ": "",
       "papel": "Artista católico",
       "insta": ""
     },
