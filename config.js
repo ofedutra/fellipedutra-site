@@ -664,10 +664,6 @@ window.LINKBIO_CONFIG = {
       ],
       "itens": [
         [
-          "Encontros online de direção com o Fe Dutra, baterista que já esteve no palco com mais de 40 artistas católicos.",
-          4
-        ],
-        [
           "Plano de 90 dias",
           2
         ],
