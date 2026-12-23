@@ -65,7 +65,7 @@ button { font: inherit; color: inherit; }
 
 /* capa como a referência Musical Profile: foto grande, nome condensado, carrossel de cartões e três botões em pílula */
 .cover { position: relative; margin-top: 0; }
-.cover .photo { display: block; width: calc(100% + 32px); max-width: none; margin: 0 -16px; height: 360px; object-fit: cover; object-position: 50% 0%; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%); filter: contrast(1.06); }
+.cover .photo { display: block; width: calc(100% + 32px); max-width: none; margin: 0 -16px; height: 360px; object-fit: cover; object-position: 50% 18%; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 58%, transparent 100%); filter: contrast(1.06); }
 .srh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .cover .nm { position: absolute; z-index: 3; top: 18px; left: 0; right: 0; margin: 0; text-align: center; font-family: 'Anton', Impact, 'Archivo Narrow', sans-serif; font-weight: 400; font-stretch: 100%; font-variation-settings: normal; font-size: min(24.5vw, 118px); line-height: .9; letter-spacing: .005em; white-space: nowrap; text-shadow: 0 6px 30px rgba(0,0,0,.55); pointer-events: none; }
 .cover .nm span { display: inline-block; animation: nmdrop .95s cubic-bezier(.2, 1.25, .4, 1) both; }
@@ -188,7 +188,7 @@ button { font: inherit; color: inherit; }
 .tile.t2 .bl { display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 99px; background: #86c274; color: #1b2420; font-size: 21px; letter-spacing: .01em; }
 
 /* cartões de anúncio: cores chapadas, título condensado e botão em pílula */
-.gt { background: linear-gradient(90deg, #ff2f92 0%, #ff8a1f 60%, #ffd21f 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.gt { background: none; color: #fff; -webkit-text-fill-color: #fff; }
 .scr { font: 400 26px/1 'Caveat Brush', 'Segoe Script', cursive; color: #ffd21f; transform: rotate(-4deg); display: inline-block; margin-bottom: 4px; }
 .brush { display: block; width: 130px; height: 6px; border-radius: 6px; background: #ffd21f; transform: rotate(-2deg); margin-top: 10px; }
 .ad { position: relative; display: block; width: 100%; min-height: 220px; padding: 22px 20px; border: 0; border-radius: 22px; overflow: hidden; isolation: isolate; text-align: left; cursor: pointer; transition: transform .25s ease; }
@@ -449,7 +449,7 @@ button { font: inherit; color: inherit; }
 
   <section id="inicio" aria-label="Fe Dutra">
     <div class="cover">
-      <img class="photo" src="img/cover.jpg" alt="Fellipe Dutra sorrindo atrás da bateria" width="460" height="420">
+      <img class="photo" src="img/cover.jpg" alt="Fellipe Dutra tocando bateria" width="460" height="420">
       <h1 class="srh">Fellipe Dutra, baterista</h1>
       <div class="flow" id="flow" tabindex="0" aria-label="Artistas do palco, deslize para o lado"></div>
       <p class="ft" id="flowT"></p>
