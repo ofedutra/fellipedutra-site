@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-Y+QiCwtIyNw4X6t4EZoyt0s6qvO48OpsyoxZggI2h9w=' 'sha256-QuvJtSV5ZFP5THMVyDrn3mtsBI7U7FBR56LljnQpydQ='; style-src 'self' 'sha256-KTcRPboEorRkBelKWkiA8lb0x+gv4yqjkHlVMxynJ/o='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-Y+QiCwtIyNw4X6t4EZoyt0s6qvO48OpsyoxZggI2h9w=' 'sha256-p0Aayctwzm+am1LksyFCscBcRD0TrW7xgWAo+DZz4k8='; style-src 'self' 'sha256-qT+s4d3q8Amcsi1Dde2FwBuu3PFAqaOgYPiYy4H0KCk='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -825,6 +825,24 @@ html.dp .wrap { transform: none; }
 .sprev { left: 0; } .snext { right: 0; }
 .sgo:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 18px; }
 @media (prefers-reduced-motion: reduce) { .stq { animation: none; } .sbar i.run b { animation: none; transform: none; } }
+
+/* depoimentos: acabamento */
+.stwrap { position: relative; margin: 6px 0 16px; }
+.stwrap::before, .stwrap::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 60px; border-radius: 0 0 24px 24px; background: linear-gradient(180deg, #3a0fcb, #2a0a98); z-index: 0; transform: scale(.93, 1); opacity: .75; }
+.stwrap::after { bottom: -18px; transform: scale(.85, 1); opacity: .45; }
+.stwrap .story { margin: 0; z-index: 1; min-height: 450px; padding: 0 24px 26px; background: radial-gradient(75% 55% at 88% 4%, rgba(176,140,255,.6), rgba(176,140,255,0) 70%), radial-gradient(70% 50% at 0% 100%, rgba(32,6,150,.9), rgba(32,6,150,0) 70%), linear-gradient(165deg, #6322ff 0%, #4410e6 52%, #2c0aa8 100%); box-shadow: 0 0 0 .5px rgba(255,255,255,.2) inset, 0 26px 44px -24px rgba(70,24,240,.85); }
+.story::before { content: "\201D"; position: absolute; right: 14px; top: 64px; font: 800 230px/0.8 Georgia, 'Times New Roman', serif; color: rgba(255,255,255,.11); pointer-events: none; z-index: 1; }
+.story::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 1px, transparent 1px 7px); pointer-events: none; z-index: 1; mix-blend-mode: overlay; }
+.shd { z-index: 5; }
+.scn { margin-left: auto; padding: 5px 10px; border-radius: 99px; background: rgba(255,255,255,.16); box-shadow: 0 0 0 .5px rgba(255,255,255,.3) inset; font: 700 12px/1 var(--body); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.sbar i { height: 3.5px; background: rgba(255,255,255,.28); }
+.stq { font-size: clamp(21px, 6vw, 26px); letter-spacing: -.03em; text-shadow: 0 2px 18px rgba(20,0,90,.35); }
+.sau { display: flex; align-items: center; gap: 11px; margin-top: 20px; padding-top: 16px; border-top: .5px solid rgba(255,255,255,.28); }
+.sau[hidden] { display: none; }
+.sav { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #fff, #d7c8ff); color: #4410e6; font: 800 14px/1 var(--body); letter-spacing: -.02em; text-transform: uppercase; }
+.sau b { font-size: 15px; }
+.sau small { display: flex; align-items: center; gap: 5px; margin-top: 3px; color: rgba(255,255,255,.72); }
+.sau small .i { width: 13px; height: 13px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -928,13 +946,15 @@ html.dp .wrap { transform: none; }
 
   <section id="depo" aria-labelledby="t-dp" hidden>
     <div class="sh big"><div><span class="scr">quem já ouviu</span><h2 id="t-dp" class="an gt">Depoimentos</h2><i class="brush"></i></div></div>
+    <div class="stwrap">
     <div class="story" id="story" role="group" aria-roledescription="carrossel" aria-label="Depoimentos">
       <div class="sbar" id="sBar" aria-hidden="true"></div>
-      <div class="shd"><img src="img/fe.jpg" alt="" width="36" height="36"><div><b>Fellipe Dutra</b><small>@ofedutra</small></div></div>
+      <div class="shd"><img src="img/fe.jpg" alt="" width="36" height="36"><div><b>Fellipe Dutra</b><small>@ofedutra</small></div><span class="scn" id="sCn" aria-hidden="true"></span></div>
       <blockquote class="stq" id="sQ"></blockquote>
       <p class="sau" id="sAu" hidden></p>
       <button type="button" class="sgo sprev" id="sPrev" aria-label="Depoimento anterior"></button>
       <button type="button" class="sgo snext" id="sNext" aria-label="Próximo depoimento"></button>
+    </div>
     </div>
   </section>
 
@@ -1433,7 +1453,14 @@ html.dp .wrap { transform: none; }
     function show(n) {
       i = (n + D.length) % D.length; var d = D[i]; clearTimeout(tm);
       q.textContent = "\u201C" + d.texto + "\u201D"; q.classList.toggle("long", d.texto.length > 220); q.style.animation = "none"; void q.offsetWidth; q.style.animation = "";
-      au.hidden = !d.autor; au.textContent = ""; if (d.autor) { var nb = document.createElement("b"); nb.textContent = d.autor; au.appendChild(nb); if (d.origem) { var og = document.createElement("small"); og.textContent = d.origem; au.appendChild(og); } }
+      $("#sCn").textContent = (i + 1) + " / " + D.length;
+      au.hidden = !d.autor; au.textContent = "";
+      if (d.autor) {
+        var pt = d.autor.split(/\s+/).filter(Boolean), av = document.createElement("span"); av.className = "sav"; av.textContent = ((pt[0] || "")[0] || "") + ((pt[1] || "")[0] || ""); au.appendChild(av);
+        var tx = document.createElement("span"), nb = document.createElement("b"); nb.textContent = d.autor; tx.appendChild(nb);
+        if (d.origem) { var og = document.createElement("small"); if (/instagram/i.test(d.origem)) { var sv = document.createElementNS("http://www.w3.org/2000/svg", "svg"); sv.setAttribute("class", "i"); var us = document.createElementNS("http://www.w3.org/2000/svg", "use"); us.setAttribute("href", "#i-ig"); sv.appendChild(us); og.appendChild(sv); } og.appendChild(document.createTextNode(d.origem)); tx.appendChild(og); }
+        au.appendChild(tx);
+      }
       Array.prototype.forEach.call(bar.children, function (s, k) { s.className = k < i ? "done" : ""; var b = s.firstChild; b.style.animation = "none"; });
       var cur = bar.children[i]; void cur.offsetWidth; cur.firstChild.style.animation = ""; if (!reduce) { cur.className = "run"; cur.style.setProperty("--sd", SEC + "s"); if (!box.classList.contains("hold")) tm = setTimeout(function () { show(i + 1); }, SEC * 1000); } else cur.className = "done";
     }
