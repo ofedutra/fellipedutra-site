@@ -148,9 +148,9 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Alpha (Colo de Deus)",
-      "foto": "",
-      "foco": "",
-      "fococ": "",
+      "foto": "img/artistas/alpha-colo-de-deus.jpg",
+      "foco": "90% 20%",
+      "fococ": "56% 30%",
       "papel": "Artista católico",
       "insta": ""
     },
