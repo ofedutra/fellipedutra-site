@@ -156,8 +156,8 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Igor Felix",
-      "foto": "",
-      "foco": "",
+      "foto": "img/artistas/igor-felix.jpg",
+      "foco": "40% 20%",
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
