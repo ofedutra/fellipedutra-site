@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Y+QiCwtIyNw4X6t4EZoyt0s6qvO48OpsyoxZggI2h9w=' 'sha256-+Kr/JBZEWkw0A22V0AqeZuF0i1urNaBuRmX5EbUpsyg='; style-src 'self' 'sha256-i9t1WxHyIxhiqhp4PSg6nsKbYDb5mPqMQ1E3ONiv8ro='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co; media-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Y+QiCwtIyNw4X6t4EZoyt0s6qvO48OpsyoxZggI2h9w=' 'sha256-ZIf9yWh4iliIj6gtadUiKWg8Fak8c11YleTax48so+g='; style-src 'self' 'sha256-D2CbvARXbfXbth8Q0Yzy+O4FWoHV4jNwl1+4c/Ubfm4='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co; media-src 'self' blob:; font-src 'self'; connect-src 'self'; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -740,7 +740,7 @@ html.dp .wrap { transform: none; }
 .det .plt { margin: 4px 0 0; font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--dm); }
 .det .plp { flex: none; text-align: right; }
 .det .plp small { display: block; font-size: 11px; font-weight: 500; line-height: 1; color: var(--dm); margin-bottom: 3px; }
-.det .plp small:empty { display: none; }
+.det .plh { min-height: 84px; align-items: center; }
 .det .pli li.hd { min-height: 26px; margin-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dm); }
 .det .pli li.hd svg { display: none; }
 .det .plback { display: flex; align-items: center; gap: 2px; margin: 0 0 10px -6px; padding: 4px 6px 4px 0; border: 0; background: none; color: var(--db); font-family: inherit; font-size: 16px; font-weight: 500; letter-spacing: -.015em; cursor: pointer; }
@@ -757,6 +757,14 @@ html.dp .wrap { transform: none; }
 .det .plo .ppr small { font-size: 12px; font-weight: 500; color: var(--dm); }
 .det .plf { margin-top: 12px; }
 .det .plf .rl { width: 88px; }
+
+.det .plsteps { display: grid; }
+.det .plsteps > div { grid-area: 1 / 1; min-width: 0; }
+.det .plsteps .off { visibility: hidden; pointer-events: none; }
+.det .plstack { display: grid; }
+.det .plstack > ul { grid-area: 1 / 1; min-width: 0; }
+.det .plstack > ul.off { visibility: hidden; }
+#detAula .dsheet { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -902,16 +910,17 @@ html.dp .wrap { transform: none; }
 <div class="det" id="detAula" role="dialog" aria-modal="true" aria-label="Quero ser aluno" hidden>
   <div class="dhero"><img src="img/card-aula2.jpg" alt="" style="object-position:50% 78%"><div class="dtl"><h2>Quero ser <em>aluno</em></h2><p>Vamos construir a maior comunidade baterística do Brasil juntos!</p></div><button type="button" class="dback" data-detclose aria-label="Voltar"><svg class="i"><use href="#i-l"/></svg></button></div>
   <div class="dsheet">
+   <div class="plsteps">
     <div id="plStep1">
       <div class="seg pls" id="plSeg" role="tablist" aria-label="Escolher plano"></div>
       <div class="grp plc" id="plCard" role="tabpanel" aria-live="polite">
         <div class="plh"><div class="pl1"><div class="pln"><span id="plNm"></span><i id="plBd" hidden>Mais escolhido</i></div><p class="plt" id="plTg"></p></div><div class="plp"><small id="plFr"></small><b id="plPr"></b><span id="plPe"></span></div></div>
-        <ul class="pli" id="plLi"></ul>
+        <div class="plstack" id="plLi"></div>
       </div>
       <button type="button" class="go pill" id="plNext"><span>Quero esse</span></button>
       <div class="alts"><a class="alt2 altwa" id="aulaWa" href="#" target="_blank" rel="noopener noreferrer" hidden><svg class="i"><use href="#i-chat"/></svg>WhatsApp</a><a class="alt2" id="aulaIg" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-ig"/></svg>Instagram</a></div>
     </div>
-    <div id="plStep2" hidden>
+    <div id="plStep2" class="off" aria-hidden="true">
       <button type="button" class="plback" id="plBack"><svg class="i"><use href="#i-l"/></svg><span id="plBk"></span></button>
       <div class="grp plo" id="plOpt" role="radiogroup" aria-label="Como você prefere?"></div>
       <div class="grp plf">
@@ -922,6 +931,7 @@ html.dp .wrap { transform: none; }
       <p class="ddesc2">Seus dados vão só para o formulário do Google. Falta avisada pode ser reposta no mesmo mês. Aula online só no plano de 12 meses.</p>
       <a class="go pill" id="detForm" href="#" target="_blank" rel="noopener noreferrer"><span>Continuar no formulário</span></a>
     </div>
+   </div>
   </div>
 </div>
 
@@ -992,13 +1002,13 @@ html.dp .wrap { transform: none; }
     P.forEach(function (p, i) { var b = document.createElement("button"); b.type = "button"; b.className = "o"; b.setAttribute("role", "tab"); b.textContent = p.rotulo || p.nome; b.addEventListener("click", function () { cur = i; opt = 0; draw(); }); seg.appendChild(b); });
     function msg() { var p = P[cur]; return "Olá, Fellipe! Quero ser aluno e tenho interesse no " + (p.avulsa ? "plano: aula avulsa" : "plano " + (p.rotulo || p.nome)) + "."; }
     function refit() { var d = document.getElementById("detAula"); if (d && !d.hidden && typeof fitDet === "function") setTimeout(function () { fitDet(d); }, 0); }
+    P.forEach(function (p) { var ul = document.createElement("ul"); ul.className = "pli off"; p.itens.forEach(function (it) { var li = document.createElement("li"); if (it[1] === 2) li.className = "hd"; li.innerHTML = OK; var t = document.createElement("span"); t.textContent = it[0]; li.appendChild(t); ul.appendChild(li); }); $("#plLi").appendChild(ul); });
     function draw() {
       var p = P[cur];
       Array.prototype.forEach.call(seg.children, function (b, k) { b.classList.toggle("on", k === cur); b.setAttribute("aria-selected", k === cur ? "true" : "false"); });
       $("#plNm").textContent = p.avulsa ? "Aula avulsa" : "Plano " + (p.rotulo || p.nome); $("#plBd").hidden = !p.destaque; $("#plTg").textContent = p.tag || "";
-      $("#plFr").textContent = p.avulsa ? "" : "a partir de"; $("#plPr").textContent = brl(minPreco(p)); $("#plPe").textContent = p.avulsa ? "/aula" : "/mês";
-      var ul = $("#plLi"); ul.innerHTML = "";
-      p.itens.forEach(function (it) { var li = document.createElement("li"); if (it[1] === 2) li.className = "hd"; li.innerHTML = OK; var t = document.createElement("span"); t.textContent = it[0]; li.appendChild(t); ul.appendChild(li); });
+      $("#plFr").textContent = p.avulsa ? "\u00a0" : "a partir de"; $("#plPr").textContent = brl(minPreco(p)); $("#plPe").textContent = p.avulsa ? "/aula" : "/mês";
+      Array.prototype.forEach.call($("#plLi").children, function (u, k) { u.classList.toggle("off", k !== cur); u.setAttribute("aria-hidden", k !== cur ? "true" : "false"); });
       var wa = $("#aulaWa"), wd = (CONFIG.whatsapp || "").replace(/\D/g, ""); if (wa) { if (wd) { wa.href = "https://wa.me/" + wd + "?text=" + encodeURIComponent(msg()); wa.hidden = false; } else wa.hidden = true; }
       refit();
     }
@@ -1022,7 +1032,7 @@ html.dp .wrap { transform: none; }
       var em = ($("#fem").value || "").trim(); if (em && F.email) q.push(F.email + "=" + enc(em));
       a.href = F.url + (F.url.indexOf("?") < 0 ? "?" : "&") + "usp=pp_url" + (q.length ? "&" + q.join("&") : "");
     }
-    function step(n) { s1.hidden = n !== 1; s2.hidden = n !== 2; if (n === 2) { drawOpts(); upForm(); } refit(); }
+    function step(n) { s1.classList.toggle("off", n !== 1); s2.classList.toggle("off", n !== 2); s1.setAttribute("aria-hidden", n !== 1 ? "true" : "false"); s2.setAttribute("aria-hidden", n !== 2 ? "true" : "false"); if (n === 2) { drawOpts(); upForm(); } refit(); }
     $("#plNext").addEventListener("click", function () { step(2); });
     $("#plBack").addEventListener("click", function () { step(1); });
     ["fnm", "fwa", "fem"].forEach(function (id) { $("#" + id).addEventListener("input", upForm); });
