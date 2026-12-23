@@ -102,7 +102,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Gabriela de Sá",
-      "foto": "",
+      "foto": "img/artistas/gabriela-de-sa.jpg",
       "foco": "",
       "papel": "Artista católico",
       "insta": ""
