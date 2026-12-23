@@ -244,8 +244,8 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Thiago Tomé",
-      "foto": "",
-      "foco": "",
+      "foto": "img/artistas/thiago-tome.jpg",
+      "foco": "70% 20%",
       "fococ": "",
       "papel": "Artista católico",
       "insta": ""
