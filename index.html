@@ -199,8 +199,8 @@ button { font: inherit; color: inherit; }
 
 /* cartões de anúncio: cores chapadas, título condensado e botão em pílula */
 .gt { background: none; color: #fff; -webkit-text-fill-color: #fff; }
-.scr { font: 400 26px/1 'Caveat Brush', 'Segoe Script', cursive; color: #ffd21f; transform: rotate(-4deg); display: inline-block; margin-bottom: 4px; }
-.brush { display: block; width: 130px; height: 6px; border-radius: 6px; background: #ffd21f; transform: rotate(-2deg); margin-top: 10px; }
+.scr { font: 400 26px/1 'Caveat Brush', 'Segoe Script', cursive; color: var(--lime); transform: rotate(-4deg); display: inline-block; margin-bottom: 4px; }
+.brush { display: block; width: 130px; height: 6px; border-radius: 6px; background: var(--lime); transform: rotate(-2deg); margin-top: 10px; }
 .ad { position: relative; display: block; width: 100%; min-height: 220px; padding: 22px 20px; border: 0; border-radius: 22px; overflow: hidden; isolation: isolate; text-align: left; cursor: pointer; transition: transform .25s ease; }
 .ad:hover { transform: translateY(-3px); }
 .ad1 { background: #ffb400; color: #15110a; }
@@ -354,7 +354,7 @@ button { font: inherit; color: inherit; }
 .dpr b { display: block; margin-top: 2px; font: 800 17px/1.1 inherit; font-family: inherit; letter-spacing: -.03em; }
 .dcta { flex: 1; max-width: 220px; height: 52px; display: grid; place-items: center; border: 0; border-radius: 16px; background: var(--db); color: #fff; font: 700 15px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.01em; cursor: pointer; text-decoration: none; }
 .dcta:active { transform: scale(.98); }
-.dback:focus-visible, .dcta:focus-visible { outline: 2px solid #ffd21f; outline-offset: 2px; }
+.dback:focus-visible, .dcta:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
 .dgh { position: fixed; z-index: 66; overflow: hidden; background: #111; will-change: top, left, width, height; transition: top .45s cubic-bezier(.32,.72,0,1), left .45s cubic-bezier(.32,.72,0,1), width .45s cubic-bezier(.32,.72,0,1), height .45s cubic-bezier(.32,.72,0,1), border-radius .45s cubic-bezier(.32,.72,0,1); }
 .dgh .gx { position: absolute; inset: 0; transition: opacity .3s ease; }
 .dgh img { width: 100%; height: 100%; object-fit: cover; display: block; transition: object-position .45s cubic-bezier(.32,.72,0,1); }
@@ -417,14 +417,14 @@ button { font: inherit; color: inherit; }
 .tape span { flex: none; padding-right: 22px; animation: tp 18s linear infinite; }
 .tape.b span { animation-direction: reverse; }
 @keyframes tp { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-.crown { position: absolute; right: 5%; top: -17px; width: 54px; height: 40px; fill: none; stroke: #ffd21f; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transform: rotate(10deg); z-index: 2; }
+.crown { position: absolute; right: 5%; top: -17px; width: 54px; height: 40px; fill: none; stroke: var(--lime); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transform: rotate(10deg); z-index: 2; }
 .cover .nm span:first-child { position: relative; }
 
 /* ===== cartões foto cheia (referência Ella Content Club) ===== */
 .dl { padding: 2px 0 6px; }
 .dlh { margin: 0 0 24px; max-width: 320px; font: 700 26px/1.14 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.04em; color: #fff; text-wrap: balance; }
 .dlh em { font-style: normal; display: inline-block; padding: 0 .28em .05em; border-radius: 999px; color: #111; }
-.dlh em.y { background: #ffd21f; }
+.dlh em.y { background: var(--lime); }
 .dlh em.p { background: #f77fc0; }
 .dlh b { color: #fff; }
 .dsec { margin: 22px 0 12px; }
@@ -432,7 +432,7 @@ button { font: inherit; color: inherit; }
 .tg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .tl { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; aspect-ratio: 1.12; padding: 8px 4px; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: #131313; color: #fff; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .15s ease, border-color .2s ease, background .2s ease; }
 .tl span { font: 600 12px/1.1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.01em; }
-.tl .ti { width: 26px; height: 26px; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; stroke: #ffd21f; color: #ffd21f; }
+.tl .ti { width: 26px; height: 26px; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; stroke: var(--lime); color: var(--lime); }
 .tl.p .ti { stroke: #f77fc0; color: #f77fc0; }
 .tl:hover, .tl:active { transform: scale(.97); border-color: rgba(255,210,31,.55); background: #191919; }
 .tl.p:hover, .tl.p:active { border-color: rgba(247,127,192,.6); }
@@ -525,7 +525,7 @@ html.ni .flow { animation-delay: .35s; }
 .det .in { position: relative; z-index: 1; max-width: 520px; margin: 0 auto; padding: 0 max(18px, env(safe-area-inset-right, 0px)) calc(30px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); }
 .det .pgt { padding-top: calc(max(16px, env(safe-area-inset-top, 0px)) + 72px); }
 .det .dt { font: 800 38px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.045em; color: #fff; }
-.det .dt em { font-style: normal; color: #ffd21f; }
+.det .dt em { font-style: normal; color: var(--lime); }
 .det .sub { max-width: 280px; margin-top: 10px; font: 500 14px/1.4 'Plus Jakarta Sans', system-ui, sans-serif; color: rgba(255,255,255,.82); }
 .det .fcard { margin-top: 86px; padding: 6px 14px 16px; border-radius: 26px; background: color-mix(in srgb, var(--dbg) 90%, transparent); box-shadow: 0 22px 46px -20px rgba(0,0,0,.4), inset 0 0 0 .5px var(--dl); }
 .det .bx { margin-top: 10px; }
@@ -558,7 +558,7 @@ html.ni .flow { animation-delay: .35s; }
 .det .dtl { position: absolute; z-index: 2; left: max(20px, env(safe-area-inset-left, 0px)); right: 20px; top: calc(max(16px, env(safe-area-inset-top, 0px)) + 72px); opacity: 0; transition: opacity .12s; }
 .det.open .dtl { opacity: 1; transition: opacity .25s ease .2s; }
 .det .dtl h2 { margin: 0; font: 800 38px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.045em; color: #fff; }
-.det .dtl h2 em { font-style: normal; color: #ffd21f; }
+.det .dtl h2 em { font-style: normal; color: var(--lime); }
 .det .dtl p { max-width: 280px; margin: 10px 0 0; font: 500 14px/1.4 'Plus Jakarta Sans', system-ui, sans-serif; color: rgba(255,255,255,.84); }
 .det .dsheet { max-width: 560px; margin-left: auto; margin-right: auto; margin-top: calc(var(--hh) - 130px); min-height: 0; padding: 0 max(18px, env(safe-area-inset-right, 0px)) calc(30px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); border-radius: 0; background: none; }
 .det .fcard { margin-top: 0; }
