@@ -454,21 +454,21 @@ window.LINKBIO_CONFIG = {
         {
           "titulo": "Presencial",
           "sub": "sem fidelidade",
-          "preco": 313,
+          "preco": 325,
           "formato": "PRESENCIAL",
           "prazo": "MENSAL, SEM FIDELIDADE"
         },
         {
           "titulo": "Presencial",
           "sub": "plano de 12 meses",
-          "preco": 279,
+          "preco": 285,
           "formato": "PRESENCIAL",
           "prazo": "PLANO DE 12 MESES (COM DESCONTO)"
         },
         {
           "titulo": "Online",
           "sub": "plano de 12 meses",
-          "preco": 249,
+          "preco": 255,
           "formato": "ONLINE",
           "prazo": "PLANO DE 12 MESES (COM DESCONTO)"
         }
@@ -506,21 +506,21 @@ window.LINKBIO_CONFIG = {
         {
           "titulo": "Presencial",
           "sub": "sem fidelidade",
-          "preco": 394,
+          "preco": 405,
           "formato": "PRESENCIAL",
           "prazo": "MENSAL, SEM FIDELIDADE"
         },
         {
           "titulo": "Presencial",
           "sub": "plano de 12 meses",
-          "preco": 351,
+          "preco": 360,
           "formato": "PRESENCIAL",
           "prazo": "PLANO DE 12 MESES (COM DESCONTO)"
         },
         {
           "titulo": "Online",
           "sub": "plano de 12 meses",
-          "preco": 313,
+          "preco": 325,
           "formato": "ONLINE",
           "prazo": "PLANO DE 12 MESES (COM DESCONTO)"
         }
@@ -558,21 +558,21 @@ window.LINKBIO_CONFIG = {
         {
           "titulo": "Presencial",
           "sub": "sem fidelidade",
-          "preco": 496,
+          "preco": 505,
           "formato": "PRESENCIAL",
           "prazo": "MENSAL, SEM FIDELIDADE"
         },
         {
           "titulo": "Presencial",
           "sub": "plano de 12 meses",
-          "preco": 442,
+          "preco": 450,
           "formato": "PRESENCIAL",
           "prazo": "PLANO DE 12 MESES (COM DESCONTO)"
         },
         {
           "titulo": "Online",
           "sub": "plano de 12 meses",
-          "preco": 394,
+          "preco": 405,
           "formato": "ONLINE",
           "prazo": "PLANO DE 12 MESES (COM DESCONTO)"
         }
