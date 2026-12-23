@@ -140,7 +140,7 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Hugo Santos",
-      "foto": "",
+      "foto": "img/artistas/hugo-santos.jpg",
       "foco": "",
       "fococ": "",
       "papel": "Artista católico",
