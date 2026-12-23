@@ -554,6 +554,9 @@ html.ni .flow { animation-delay: .35s; }
 .det .fcard { margin-top: 0; }
 .det .fcard .dinfo { margin: 0; padding: 10px 6px 6px; border: 0; }
 .det .ddesc2 { margin: 14px 4px 0; font: 500 14px/1.45 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--dm); }
+
+.det.open { transition: background .3s ease; }
+.det .dsheet { transition: opacity .3s ease .25s, transform .5s cubic-bezier(.2,.8,.2,1) .25s; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -761,7 +764,7 @@ html.ni .flow { animation-delay: .35s; }
     var fi = g.firstChild; fi.style.objectPosition = card.querySelector("img").style.objectPosition;
     document.body.style.overflow = "hidden"; lastD = document.activeElement;
     requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add("open"); g.querySelector(".gx").style.opacity = "0"; place(g, hr, "0 0 0 0"); fi.style.objectPosition = d.querySelector(".dhero img").style.objectPosition; }); });
-    var done = false; function fin() { if (done) return; done = true; hero.classList.remove("gh"); g.remove(); detOpen = d; detBusy = false; var b = d.querySelector(".dback"); if (b) b.focus({ preventScroll: true }); }
+    var done = false; function fin() { if (done) return; done = true; hero.classList.remove("gh"); detOpen = d; var b = d.querySelector(".dback"); if (b) b.focus({ preventScroll: true }); g.style.transition = "opacity .32s ease"; g.style.opacity = "0"; setTimeout(function () { g.remove(); detBusy = false; }, 340); }
     g.addEventListener("transitionend", function (e) { if (e.propertyName === "height") fin(); }); setTimeout(fin, 800);
   }
   function closeDet() {
