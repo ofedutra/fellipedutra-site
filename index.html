@@ -367,6 +367,9 @@ html.ii .tlogo { opacity: 0; transition: none; }
 @media (prefers-reduced-motion: reduce) { .dgh { transition-duration: .01s; } .dsheet { transition: none; } }
 .viewer { position: fixed; inset: 0; z-index: 60; background: #000; padding: max(10px, env(safe-area-inset-top, 0px)) 10px max(12px, env(safe-area-inset-bottom, 0px)); }
 html { -webkit-tap-highlight-color: transparent; }
+.flow, .flow *, .strip, .strip *, .arrows, .arrows *, .offer, .offer * { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-user-drag: none; }
+[tabindex]:focus:not(:focus-visible), button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
+.flow *::selection, .strip *::selection { background: transparent; }
 .viewer, .viewer * { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-user-drag: none; }
 .viewer { touch-action: manipulation; }
 .viewer *:focus:not(:focus-visible) { outline: none; }
