@@ -81,8 +81,8 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Diego Fernandes",
-      "foto": "",
-      "foco": "",
+      "foto": "img/artistas/diego-fernandes.jpg",
+      "foco": "70% 20%",
       "papel": "Artista católico",
       "insta": ""
     },
