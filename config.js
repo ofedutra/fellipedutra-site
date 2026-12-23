@@ -300,9 +300,9 @@ window.LINKBIO_CONFIG = {
     },
     {
       "nome": "Cassiano Meirelles",
-      "foto": "",
-      "foco": "",
-      "fococ": "",
+      "foto": "img/artistas/cassiano-meirelles.jpg",
+      "foco": "43% 20%",
+      "fococ": "14% 0%",
       "papel": "Artista católico",
       "insta": ""
     },
