@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-Y+QiCwtIyNw4X6t4EZoyt0s6qvO48OpsyoxZggI2h9w=' 'sha256-n6Y8lbmbt36cIzt9ZMg/deVw+cqnian/Xcs9BcT6S9Y='; style-src 'self' 'sha256-8128FdeRCcaqgzkjd1kI5akE7pfOOTEn/aMrmBNTus4='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-o+uNwhPgYizD4wN7O37QoE14tn8OSj81llDygpOBnNw=' 'sha256-n6Y8lbmbt36cIzt9ZMg/deVw+cqnian/Xcs9BcT6S9Y='; style-src 'self' 'sha256-8128FdeRCcaqgzkjd1kI5akE7pfOOTEn/aMrmBNTus4='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -828,10 +828,11 @@ html.dp .wrap { transform: none; }
 <script>(function () {
   var h = document.documentElement;
   if (/nointro/.test(location.hash)) { h.classList.add("ni"); return; }
+  try { var sv = +localStorage.getItem("fdintro"); if (sv && Date.now() - sv < 2592000000) { h.classList.add("ni"); return; } } catch (e) {}
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   h.classList.add("ii");
   var done = false, it = null;
-  function finish() { if (done) return; done = true; h.classList.add("io"); h.classList.remove("ii"); if (it && it.parentNode) it.parentNode.removeChild(it); }
+  function finish() { if (done) return; done = true; try { localStorage.setItem("fdintro", String(Date.now())); } catch (e) {} h.classList.add("io"); h.classList.remove("ii"); if (it && it.parentNode) it.parentNode.removeChild(it); }
   document.addEventListener("DOMContentLoaded", function () {
     it = document.querySelector(".intro"); var il = it.querySelector(".il"), v = document.querySelector(".cover .cvid"), started = false;
     function move() {
