@@ -85,7 +85,7 @@ html.ii .tlogo { opacity: 0; transition: none; }
 .flow .c:nth-child(2n) { animation-duration: 6.2s; animation-delay: -1.7s; }
 .flow .c:nth-child(3n) { animation-duration: 5.6s; animation-delay: -3.1s; }
 @keyframes flfloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
-@media (prefers-reduced-motion: reduce) { .cover .photo, .cover .cvid, .flow, .flow .c { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cover .cvid, .flow, .flow .c { animation: none; } }
 .flow { position: relative; z-index: 2; overflow: hidden; height: 212px; margin-top: -58px; perspective: 900px; touch-action: pan-y; outline: none; }
 .flow .c { padding: 0; border: 0; cursor: pointer; position: absolute; left: 50%; top: 22px; width: 166px; height: 166px; border-radius: 17px; overflow: hidden; transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .45s; will-change: transform; background: #111; }
 .flow .c img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
@@ -496,19 +496,14 @@ html { -webkit-tap-highlight-color: transparent; }
 .intro { position: fixed; inset: 0; z-index: 200; background: #000; overflow: hidden; transition: background-color 1s ease .1s;
   animation: introout .85s cubic-bezier(.76,0,.24,1) 7s forwards; }
 .intro.mv { background-color: transparent; }
-.intro .ip { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; object-fit: cover; object-position: 52% 42%; opacity: 0; transform-origin: 50% 30%;
-  -webkit-mask-image: linear-gradient(180deg, #000 82%, rgba(0,0,0,.5) 100%); mask-image: linear-gradient(180deg, #000 82%, rgba(0,0,0,.5) 100%); filter: contrast(1.06) brightness(1.18);
-  transition: left .9s cubic-bezier(.65,0,.25,1), top .9s cubic-bezier(.65,0,.25,1), width .9s cubic-bezier(.65,0,.25,1), height .9s cubic-bezier(.65,0,.25,1), object-position .9s cubic-bezier(.65,0,.25,1); }
-.intro.go .ip { animation: ipin 1s cubic-bezier(.16,.84,.3,1) forwards; }
 .intro .il { position: absolute; left: 50%; bottom: 11vh; translate: -50% 0; width: min(58vw, 300px); height: auto; opacity: 0; filter: blur(12px); }
 .intro.go .il { animation: intrologo .7s cubic-bezier(.16,.84,.3,1) .3s forwards; }
 .intro.mv .il { animation: none; opacity: 1; filter: none; transition: left .9s cubic-bezier(.65,0,.25,1), top .9s cubic-bezier(.65,0,.25,1), width .9s cubic-bezier(.65,0,.25,1); }
-@keyframes ipin { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
 @keyframes intrologo { to { opacity: 1; filter: blur(0); } }
 @keyframes ilout { from { opacity: 1; filter: blur(0); } to { opacity: 0; filter: blur(6px); } }
 @keyframes introout { 0% { transform: none; visibility: visible; } 99% { visibility: visible; } 100% { transform: translateY(-100%); visibility: hidden; } }
 html.ii { overflow: hidden; }
-html.ii .cover .photo, html.ii .cover .cvid { visibility: hidden; animation: none; }
+html.ii .cover .cvid { animation: none; }
 html.ii .flow { opacity: 0; animation: none; }
 html.io .cover .photo, html.io .cover .cvid { animation: none; }
 html.ii.fl .flow { opacity: 1; animation: flrise .8s cubic-bezier(.22,.7,.3,1) .35s both; }
@@ -704,7 +699,7 @@ html.dp .wrap { transform: none; }
 
 .cover .cvid { object-position: 50% 32%; filter: brightness(1.04); opacity: 0; transition: opacity 1s ease; pointer-events: none; background: transparent; }
 .cover .cvid.on { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .cover .cvid { display: none; } }
+.cover .cvid, html.io .cover .cvid, html.ni .cover .cvid { animation: none; transition: opacity .7s ease; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -721,7 +716,7 @@ html.dp .wrap { transform: none; }
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
 </svg>
 
-<div class="intro" aria-hidden="true"><img class="ip" src="img/cover2.jpg" alt="" width="1200" height="1798"><img class="il" src="img/logo.png?v=2" alt="" width="1000" height="340"></div>
+<div class="intro" aria-hidden="true"><img class="il" src="img/logo.png?v=2" alt="" width="1000" height="340" fetchpriority="high" decoding="sync"></div>
 <script>(function () {
   var h = document.documentElement;
   if (/nointro/.test(location.hash)) { h.classList.add("ni"); return; }
@@ -730,15 +725,20 @@ html.dp .wrap { transform: none; }
   var done = false, it = null;
   function finish() { if (done) return; done = true; h.classList.add("io"); h.classList.remove("ii"); if (it && it.parentNode) it.parentNode.removeChild(it); }
   document.addEventListener("DOMContentLoaded", function () {
-    it = document.querySelector(".intro"); var ip = it.querySelector(".ip"), ph = document.querySelector(".cover .photo"), started = false;
+    it = document.querySelector(".intro"); var il = it.querySelector(".il"), v = document.querySelector(".cover .cvid"), started = false;
     function move() {
       if (done) return; window.scrollTo(0, 0);
-      var r = ph.getBoundingClientRect(), op = getComputedStyle(ph).objectPosition;
-      ip.style.left = r.left + "px"; ip.style.top = r.top + "px"; ip.style.width = r.width + "px"; ip.style.height = r.height + "px"; ip.style.objectPosition = op;
-      h.classList.add("fl"); var il = it.querySelector(".il"), tl = document.querySelector(".tlogo"); if (il && tl) { var a = il.getBoundingClientRect(); il.style.cssText += ";position:fixed;bottom:auto;translate:none;left:" + a.left + "px;top:" + a.top + "px;width:" + a.width + "px"; void il.offsetWidth; } it.classList.add("mv"); if (il && tl) { var t = tl.getBoundingClientRect(); il.style.left = t.left + "px"; il.style.top = t.top + "px"; il.style.width = t.width + "px"; } setTimeout(finish, 1000);
+      h.classList.add("fl"); var tl = document.querySelector(".tlogo");
+      if (il && tl) { var a = il.getBoundingClientRect(); il.style.cssText += ";position:fixed;bottom:auto;translate:none;left:" + a.left + "px;top:" + a.top + "px;width:" + a.width + "px"; void il.offsetWidth; }
+      it.classList.add("mv");
+      if (il && tl) { var t = tl.getBoundingClientRect(); il.style.left = t.left + "px"; il.style.top = t.top + "px"; il.style.width = t.width + "px"; }
+      setTimeout(finish, 1000);
     }
-    function start() { if (started || done) return; started = true; it.classList.add("go"); setTimeout(move, 1500); }
-    if (ip.complete && ip.naturalWidth) start(); else { ip.addEventListener("load", start); ip.addEventListener("error", finish); }
+    function start() {
+      if (started || done) return; started = true; it.classList.add("go");
+      setTimeout(function () { var t0 = Date.now(); (function w() { if (done) return; if (!v || v.classList.contains("on") || Date.now() - t0 > 2500) move(); else setTimeout(w, 100); })(); }, 1500);
+    }
+    if (il.complete && il.naturalWidth) start(); else { il.addEventListener("load", start); il.addEventListener("error", finish); }
     setTimeout(function () { if (!started) finish(); }, 6000);
   });
 })();</script>
@@ -747,8 +747,7 @@ html.dp .wrap { transform: none; }
   <section id="inicio" aria-label="Fe Dutra">
     <div class="cover">
       <img class="tlogo" src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340">
-      <img class="photo" src="img/cover2.jpg" alt="Fellipe Dutra tocando bateria" width="460" height="420">
-      <video class="cvid" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-src="img/capa.mp4"></video>
+      <video class="cvid" src="img/capa.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <h1 class="srh">Fellipe Dutra, baterista</h1>
       <div class="flow" id="flow" tabindex="0" aria-label="Artistas do palco, deslize para o lado"></div>
       <p class="ft" id="flowT"></p>
@@ -968,19 +967,19 @@ html.dp .wrap { transform: none; }
 
   (function () {
     var v = document.querySelector(".cover .cvid"); if (!v) return;
-    var nc = navigator.connection || {};
-    if (nc.saveData || /(^|-)2g$/.test(nc.effectiveType || "") || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) { v.parentNode.removeChild(v); return; }
     v.muted = true; v.defaultMuted = true;
-    function go() { v.src = /(^|-)3g$/.test(nc.effectiveType || "") ? "img/capa-lite.mp4" : v.getAttribute("data-src"); v.addEventListener("playing", function () { v.classList.add("on"); }, { once: true }); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-    document.addEventListener("visibilitychange", function () { if (!v.src) return; if (document.hidden) v.pause(); else { var p = v.play(); if (p && p.catch) p.catch(function () {}); } });
-    if (document.readyState === "complete") setTimeout(go, 400); else window.addEventListener("load", function () { setTimeout(go, 400); });
+    function on() { v.classList.add("on"); }
+    v.addEventListener("playing", on); if (!v.paused && v.readyState >= 3) on();
+    function tryPlay() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    tryPlay(); v.addEventListener("canplay", tryPlay, { once: true });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && v.paused) tryPlay(); });
   })();
 
   (function () {
-    var ph = document.querySelector(".cover .photo"); if (!ph) return;
+    var ph = document.querySelector(".cover .cvid"); if (!ph) return;
     if (window.matchMedia && (window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
     var tk = false;
-    function par() { tk = false; var y = window.pageYOffset || 0; ph.style.translate = y < 700 ? "0 " + (-y * .32).toFixed(1) + "px" : "0 -224px"; var vv = document.querySelector(".cover .cvid"); if (vv) vv.style.translate = ph.style.translate; }
+    function par() { tk = false; var y = window.pageYOffset || 0; ph.style.translate = y < 700 ? "0 " + (-y * .32).toFixed(1) + "px" : "0 -224px"; }
     window.addEventListener("scroll", function () { if (!tk) { tk = true; requestAnimationFrame(par); } }, { passive: true });
   })();
 
