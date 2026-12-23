@@ -488,6 +488,19 @@ html.ni .flow { animation-delay: .35s; }
 .lgf img { width: min(46%, 190px); height: auto; display: block; margin: 0 auto; }
 .lgf p { margin: 18px 0 0; color: var(--muted); font: 600 12px/1.6 var(--body); letter-spacing: .14em; text-transform: uppercase; }
 @media (prefers-reduced-motion: reduce) { .intro { display: none; } .cover .photo { animation-delay: 0s; } .flow { animation-delay: 0s; } }
+
+.offer { position: relative; margin: 6px 0 0; height: 208px; border-radius: 22px; overflow: hidden; background: #111; color: #fff; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.offer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.offer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.62) 42%, rgba(0,0,0,0) 78%); }
+.offer:focus-visible { box-shadow: 0 0 0 2px #fff; }
+.opill { position: absolute; z-index: 3; top: 14px; right: 14px; padding: 6px 11px; border-radius: 999px; font: 600 11px/1 'Plus Jakarta Sans', system-ui, sans-serif; color: #fff; background: rgba(0,0,0,.32); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.18); }
+.ot { position: absolute; z-index: 3; left: 18px; top: 18px; bottom: 18px; display: flex; flex-direction: column; align-items: flex-start; }
+.ol { font: 600 10px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.78); }
+.oh { margin-top: 10px; font: 800 33px/.98 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: -.045em; }
+.oh i { font-style: normal; color: rgba(255,255,255,.55); }
+.op { margin-top: 8px; font: 500 12px/1.3 'Plus Jakarta Sans', system-ui, sans-serif; color: rgba(255,255,255,.8); }
+.oa { margin-top: auto; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; }
+.oa .i { width: 16px; height: 16px; stroke-width: 2.2; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -536,6 +549,11 @@ html.ni .flow { animation-delay: .35s; }
           <img src="img/aula-hd.jpg" alt="" width="480" height="552" style="object-position:62% 20%">
           <span class="pin"><b>Quero ser aluno</b><span class="pm"><svg class="mi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 00-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Estúdio Everest, Santo André</span></span>
         </div>
+      </div>
+      <div class="offer" role="button" tabindex="0" data-det="detShow" aria-label="Contrate um baterista">
+        <img src="img/hero.jpg" alt="" width="480" height="552" loading="lazy" style="object-position:78% 26%">
+        <span class="opill">Santo André, SP</span>
+        <span class="ot"><span class="ol">Show e aula</span><b class="oh">Bora<br><i>tocar junto.</i></b><span class="op">Conte o que você precisa.</span><span class="oa"><svg class="i"><use href="#i-arrow"/></svg></span></span>
       </div>
       </div>
     </div>
@@ -751,6 +769,12 @@ html.ni .flow { animation-delay: .35s; }
       el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     });
     fx(); setTimeout(fx, 300);
+  })();
+  (function () {
+    var o = document.querySelector(".offer"); if (!o) return;
+    function go() { openDet(o.getAttribute("data-det"), o); }
+    o.addEventListener("click", go);
+    o.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
   })();
   function closeDlg() { if (!openD) return; openD.classList.remove("on"); openD.hidden = true; openD = null; document.body.style.overflow = ""; if (lastD) lastD.focus({ preventScroll: true }); }
   Array.prototype.forEach.call(document.querySelectorAll("[data-open]"), function (b) { b.addEventListener("click", function (e) { e.preventDefault(); openDlg(b.getAttribute("data-open")); }); });
