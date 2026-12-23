@@ -632,7 +632,7 @@ window.LINKBIO_CONFIG = {
       "rotulo": "Avulsa",
       "nome": "Mentoria avulsa",
       "form": "",
-      "tag": "1 encontro online de 1h",
+      "tag": "para quem já toca e quer palco",
       "mentoria": true,
       "un": "/encontro",
       "destaque": false,
@@ -648,19 +648,15 @@ window.LINKBIO_CONFIG = {
       ],
       "itens": [
         [
-          "Palco e passagem de som",
+          "1 encontro online de 1h",
           1
         ],
         [
-          "Repertório de igreja e eventos",
-          1
+          "O que trabalhamos",
+          2
         ],
         [
-          "Feedback de vídeo tocando",
-          1
-        ],
-        [
-          "Carreira, contatos, redes e equipamento",
+          "Palco e passagem de som, repertório de igreja e eventos, feedback de vídeo, carreira e contatos, redes sociais e equipamento.",
           1
         ]
       ]
@@ -671,7 +667,7 @@ window.LINKBIO_CONFIG = {
       "form": "",
       "grupo": "Acompanhamento",
       "periodo": 0,
-      "tag": "2 encontros por mês",
+      "tag": "para quem já toca e quer palco",
       "mentoria": true,
       "un": "/mês",
       "destaque": false,
@@ -687,19 +683,15 @@ window.LINKBIO_CONFIG = {
       ],
       "itens": [
         [
-          "2 encontros online por mês",
+          "2 encontros por mês + acompanhamento no WhatsApp",
           1
         ],
         [
-          "Acompanhamento no WhatsApp",
-          1
+          "O que trabalhamos",
+          2
         ],
         [
-          "Palco, repertório e feedback de vídeo",
-          1
-        ],
-        [
-          "Carreira, contatos, redes e equipamento",
+          "Palco e passagem de som, repertório de igreja e eventos, feedback de vídeo, carreira e contatos, redes sociais e equipamento.",
           1
         ]
       ]
@@ -710,7 +702,7 @@ window.LINKBIO_CONFIG = {
       "form": "",
       "grupo": "Acompanhamento",
       "periodo": 1,
-      "tag": "Plano de 90 dias",
+      "tag": "para quem já toca e quer palco",
       "mentoria": true,
       "un": "/mês",
       "destaque": false,
@@ -726,19 +718,31 @@ window.LINKBIO_CONFIG = {
       ],
       "itens": [
         [
-          "6 encontros em 3 meses, com WhatsApp",
+          "6 encontros em 3 meses, com plano de 90 dias",
           1
         ],
         [
-          "Mês 1, diagnóstico: vejo você tocar e definimos sua meta",
+          "Plano de 90 dias",
+          2
+        ],
+        [
+          "Mês 1 — Diagnóstico: vejo você tocando, descubro o que te trava e definimos sua meta.",
           1
         ],
         [
-          "Mês 2, construção: repertório, click e treino de palco",
+          "Mês 2 — Construção: repertório, click e treino de palco, com feedback dos seus vídeos.",
           1
         ],
         [
-          "Mês 3, palco: simulação de show completo e revisão",
+          "Mês 3 — Palco: simulação de show completo e revisão do que evoluiu.",
+          1
+        ],
+        [
+          "O que trabalhamos",
+          2
+        ],
+        [
+          "Palco e passagem de som, repertório de igreja e eventos, feedback de vídeo, carreira e contatos, redes sociais e equipamento.",
           1
         ]
       ]
