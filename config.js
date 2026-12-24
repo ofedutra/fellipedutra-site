@@ -760,6 +760,10 @@ window.LINKBIO_CONFIG = {
       ]
     }
   ],
+  "social": {
+    "url": "https://uzctugowowdqbarqgpkw.supabase.co",
+    "key": "sb_publishable_6lTseMUW47zjoCBnDjcl3A_tM7uIVRo"
+  },
   "formulario": {
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSfYbEe1VG2hPBus6mBWX_GDHPwkQU4GKqABeQQ6wjT2OSJ_Kg/viewform",
     "campos": {
