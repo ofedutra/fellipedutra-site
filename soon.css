@@ -6,11 +6,11 @@ body { background: transparent; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,.55) 62%, rgba(0,0,0,.92) 100%), url(img/cover2.jpg) center 42% / cover no-repeat #000; animation: fade 1.4s ease both; }
 body { display: grid; place-items: end center; position: relative; min-height: 100dvh; padding: max(24px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(56px, calc(env(safe-area-inset-bottom, 0px) + 40px)) max(24px, env(safe-area-inset-left, 0px)); color: #fff; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
 main { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
-.logo { display: block; width: min(64vw, 300px); height: auto; animation: rise 1s cubic-bezier(.22,.7,.3,1) both; }
-.soon { margin: 0; font-size: 13px; font-weight: 300; letter-spacing: .5em; text-indent: .5em; text-transform: uppercase; color: rgba(255,255,255,.72); animation: rise 1s cubic-bezier(.22,.7,.3,1) .25s both; }
+.logo { display: block; width: min(80vw, 380px); height: auto; animation: rise 1s cubic-bezier(.22,.7,.3,1) both; }
+.soon { margin: 0; font-size: 17px; font-weight: 300; letter-spacing: .45em; text-indent: .45em; text-transform: uppercase; color: rgba(255,255,255,.72); animation: rise 1s cubic-bezier(.22,.7,.3,1) .25s both; }
 .soon::before { content: ""; display: block; width: 28px; height: 1px; margin: 0 auto 22px; background: rgba(255,255,255,.35); }
 nav { display: flex; gap: 22px; animation: rise 1s cubic-bezier(.22,.7,.3,1) .5s both; }
-nav a { color: rgba(255,255,255,.55); font-size: 14px; font-weight: 400; letter-spacing: .02em; text-decoration: none; padding: 8px 2px; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+nav a { color: rgba(255,255,255,.6); font-size: 15px; font-weight: 400; letter-spacing: .02em; text-decoration: none; padding: 8px 2px; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
 nav a:hover, nav a:focus-visible { color: #fff; border-color: rgba(255,255,255,.5); outline: none; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -18,6 +18,7 @@ nav a:hover, nav a:focus-visible { color: #fff; border-color: rgba(255,255,255,.
 @media (min-aspect-ratio: 1/1) {
   body::before { background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,.55) 62%, rgba(0,0,0,.94) 100%), url(img/cover2.jpg) center 67% / cover no-repeat #000; }
   main { gap: 20px; }
-  .logo { width: min(22vw, 260px); }
+  .logo { width: min(30vw, 400px); }
+  .soon { font-size: 21px; }
   .soon::before { margin-bottom: 16px; }
 }
