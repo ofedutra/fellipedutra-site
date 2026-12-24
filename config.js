@@ -652,7 +652,23 @@ window.LINKBIO_CONFIG = {
           2
         ],
         [
-          "Palco e passagem de som, repertório de igreja e eventos, feedback de vídeo, carreira e contatos, redes sociais e equipamento.",
+          "Palco e passagem de som",
+          1
+        ],
+        [
+          "Repertório de igreja e eventos",
+          1
+        ],
+        [
+          "Feedback de vídeo",
+          1
+        ],
+        [
+          "Carreira e contatos",
+          1
+        ],
+        [
+          "Redes sociais e equipamento",
           1
         ]
       ]
@@ -683,7 +699,23 @@ window.LINKBIO_CONFIG = {
           2
         ],
         [
-          "Palco e passagem de som, repertório de igreja e eventos, feedback de vídeo, carreira e contatos, redes sociais e equipamento.",
+          "Palco e passagem de som",
+          1
+        ],
+        [
+          "Repertório de igreja e eventos",
+          1
+        ],
+        [
+          "Feedback de vídeo",
+          1
+        ],
+        [
+          "Carreira e contatos",
+          1
+        ],
+        [
+          "Redes sociais e equipamento",
           1
         ]
       ]
