@@ -16,10 +16,8 @@ nav a:hover, nav a:focus-visible { color: #fff; border-color: rgba(255,255,255,.
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .logo, .soon, nav, body::before { animation: none; } }
 @media (min-aspect-ratio: 1/1) {
-  body::before { background: linear-gradient(90deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.6) 34%, rgba(0,0,0,0) 62%), linear-gradient(180deg, rgba(0,0,0,0) 70%, rgba(0,0,0,.6) 100%), url(img/cover2.jpg) center 60% / cover no-repeat #000; }
-  body { place-items: center start; padding-left: max(6vw, 40px); }
-  main { align-items: flex-start; text-align: left; }
-  .logo { width: min(28vw, 340px); }
-  .soon { text-indent: 0; }
-  .soon::before { margin-left: 0; }
+  body::before { background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,.55) 62%, rgba(0,0,0,.94) 100%), url(img/cover2.jpg) center 67% / cover no-repeat #000; }
+  main { gap: 20px; }
+  .logo { width: min(22vw, 260px); }
+  .soon::before { margin-bottom: 16px; }
 }
