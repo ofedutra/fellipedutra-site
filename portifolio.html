@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-HLIaLsYMVGjMQ7le9lfccAA6P/KSqJAf6t1oMQtDX6I='; style-src 'self' 'sha256-/HBbOkGXxmrX81+j2bzi54oc5Ahh56y+yG9By7jYBEs='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-GH3kLHIdAgMkaE0MT7x46bIdgk1Cku72c3Mc52hHbqM=' 'sha256-lcfCDaD6b25PJC6uAOWMQLR20uSYDcguu5cSWnaan5Y='; style-src 'self' 'sha256-Hctt0HEw3jYdNt9Kk44yIKv5Vy0W+vHwWBheRLhpmbA='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -28,7 +28,7 @@
 <title>Fellipe Dutra</title>
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/capa-poster.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="img/cover2.jpg" as="image" fetchpriority="high">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="canonical" href="https://fellipedutra.com/portifolio">
 </head>
@@ -512,7 +512,25 @@ html { -webkit-tap-highlight-color: transparent; }
 .intro { position: fixed; inset: 0; z-index: 200; background: #000; overflow: hidden; transition: background-color 1s ease .1s;
   animation: introout .85s cubic-bezier(.76,0,.24,1) 7s forwards; }
 .intro.mv { background-color: transparent; }
-.intro .il { position: absolute; left: 50%; bottom: 11vh; translate: -50% 0; width: min(58vw, 300px); height: auto; opacity: 0; filter: blur(12px); }
+.intro::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,.55) 62%, rgba(0,0,0,.92) 100%), url(img/cover2.jpg) center 42% / cover no-repeat #000; animation: introfade 1.4s ease both; transition: opacity 1s ease .1s; }
+.intro.mv::before { opacity: 0; }
+html.fh .intro::before { animation: none; }
+@keyframes introfade { from { opacity: 0; } to { opacity: 1; } }
+.intro .ib { line-height: normal; position: absolute; inset: 0; display: grid; place-items: end center; padding: max(24px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(120px, calc(env(safe-area-inset-bottom, 0px) + 104px)) max(24px, env(safe-area-inset-left, 0px)); font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; color: #fff; }
+.intro .im { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.intro .ilw { position: relative; width: min(70vw, 340px); aspect-ratio: 1000 / 340; }
+.intro .il { position: absolute; left: 0; top: 0; width: 100%; height: auto; opacity: 0; filter: blur(12px); }
+.intro .isoon { margin: 0; font-size: 17px; font-weight: 300; letter-spacing: .45em; text-indent: .45em; text-transform: uppercase; color: rgba(255,255,255,.72); opacity: 0; transition: opacity .5s ease; }
+.intro .isoon::before { content: ""; display: block; width: 28px; height: 1px; margin: 0 auto 14px; background: rgba(255,255,255,.35); }
+.intro .inav { display: flex; gap: 22px; opacity: 0; transition: opacity .5s ease; }
+.intro .inav span { color: rgba(255,255,255,.6); font-size: 15px; font-weight: 400; letter-spacing: .02em; padding: 8px 2px; border-bottom: 1px solid transparent; }
+html.fh .intro .isoon, html.fh .intro .inav { opacity: 1; }
+html.fh .intro.go .il, html.fh .intro .il { animation: none; opacity: 1; filter: none; }
+html.fh .intro.mv .isoon, html.fh .intro.mv .inav { opacity: 0; }
+@media (min-aspect-ratio: 1/1) {
+  .intro::before { background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,.55) 62%, rgba(0,0,0,.94) 100%), url(img/cover2.jpg) center 67% / cover no-repeat #000; }
+  .intro .im { gap: 10px; } .intro .ilw { width: min(30vw, 400px); } .intro .isoon { font-size: 21px; } .intro .isoon::before { margin-bottom: 12px; }
+}
 .intro.go .il { animation: intrologo .7s cubic-bezier(.16,.84,.3,1) .3s forwards; }
 .intro.mv .il { animation: none; opacity: 1; filter: none; transition: left .9s cubic-bezier(.65,0,.25,1), top .9s cubic-bezier(.65,0,.25,1), width .9s cubic-bezier(.65,0,.25,1); }
 @keyframes intrologo { to { opacity: 1; filter: blur(0); } }
@@ -716,13 +734,9 @@ html.dp .wrap { transform: none; }
 }
 
 .cover .cvid { object-position: 50% 32%; filter: brightness(1.04); opacity: 1; transition: opacity .7s ease; pointer-events: none; background: transparent; }
-.cover .cvid.hq { opacity: 0; }
-.cover .cvid.hq.on { opacity: 1; }
-.cover .cvid.lo.off { opacity: 0; }
+.cover .cvid.lo { opacity: 0; }
+.cover .cvid.lo.on { opacity: 1; }
 .cover .cvid::-webkit-media-controls, .cover .cvid::-webkit-media-controls-panel, .cover .cvid::-webkit-media-controls-start-playback-button, .cover .cvid::-webkit-media-controls-overlay-play-button, .cover .cvid::-webkit-media-controls-play-button, .cover .cvid::-webkit-media-controls-enclosure { display: none !important; -webkit-appearance: none; opacity: 0 !important; pointer-events: none !important; }
-.cover .cvid.fb { opacity: 0; }
-.cover .cvid.fb.on { opacity: 1; }
-.cover .cvid.lo.np { scale: 1.07; transition: opacity .7s ease, scale 18s linear; }
 .cover { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .flow img { -webkit-user-drag: none; pointer-events: none; }
 
@@ -1033,13 +1047,14 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
 </svg>
 
-<div class="intro" aria-hidden="true"><img class="il" src="img/logo.png?v=2" alt="" width="1000" height="340" fetchpriority="high" decoding="sync"></div>
+<div class="intro" aria-hidden="true"><div class="ib"><div class="im"><div class="ilw"><img class="il" src="img/logo.png?v=2" alt="" width="1000" height="340" fetchpriority="high" decoding="sync"></div><p class="isoon">Em breve</p><div class="inav"><span>Portfólio</span><span>Instagram</span></div></div></div></div>
 <script>(function () {
   var h = document.documentElement;
   if (/nointro/.test(location.hash)) { h.classList.add("ni"); return; }
   var back = false;
   try {
     var sv = +localStorage.getItem("fdintro"); back = !!sv && Date.now() - sv < 600000;
+    var rf = document.referrer; if (rf) { var ru = new URL(rf); if (ru.origin === location.origin && /^\/(index\.html)?$/.test(ru.pathname)) { h.classList.add("fh"); back = false; } }
     var mark = function () { try { localStorage.setItem("fdintro", String(Date.now())); } catch (e) {} };
     mark(); document.addEventListener("visibilitychange", mark); window.addEventListener("pagehide", mark); setInterval(mark, 60000);
   } catch (e) {}
@@ -1049,7 +1064,7 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
   var done = false, it = null;
   function finish() { if (done) return; done = true; h.classList.add("io"); h.classList.remove("ii"); if (it && it.parentNode) it.parentNode.removeChild(it); }
   document.addEventListener("DOMContentLoaded", function () {
-    it = document.querySelector(".intro"); var il = it.querySelector(".il"), v = document.querySelector(".cover .cvid"), started = false;
+    it = document.querySelector(".intro"); var il = it.querySelector(".il"), v = document.querySelector(".cover video.cvid"), started = false;
     function move() {
       if (done) return; window.scrollTo(0, 0);
       h.classList.add("fl"); var tl = document.querySelector(".tlogo");
@@ -1060,7 +1075,7 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
     }
     function start() {
       if (started || done) return; started = true; it.classList.add("go");
-      setTimeout(function () { var t0 = Date.now(); (function w() { if (done) return; if (!v || v.classList.contains("on") || Date.now() - t0 > 2500) move(); else setTimeout(w, 100); })(); }, 1500);
+      setTimeout(function () { var t0 = Date.now(); (function w() { if (done) return; if (!v || v.classList.contains("on") || Date.now() - t0 > 2500) move(); else setTimeout(w, 100); })(); }, h.classList.contains("fh") ? 1000 : 1600);
     }
     if (il.complete && il.naturalWidth) start(); else { il.addEventListener("load", start); il.addEventListener("error", finish); }
     setTimeout(function () { if (!started) finish(); }, 6000);
@@ -1072,8 +1087,7 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
   <section id="inicio" aria-label="Fe Dutra">
     <div class="cover">
       <img class="tlogo" src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340">
-      <video class="cvid lo" src="img/capa-fast.mp4" poster="img/capa-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
-      <video class="cvid hq" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><img class="cvid fb" alt="" aria-hidden="true" decoding="async">
+      <img class="cvid ph" src="img/cover2.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async"><video class="cvid lo" src="img/capa.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <h1 class="srh">Fellipe Dutra, baterista</h1>
       <div class="flow" id="flow" tabindex="0" aria-label="Artistas do palco, deslize para o lado"></div>
       <p class="ft" id="flowT"></p>
@@ -1405,49 +1419,14 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
   Array.prototype.forEach.call(document.querySelectorAll("[data-detgo]"), function (b) { b.addEventListener("click", function () { openDlg(b.getAttribute("data-detgo")); }); });
 
   (function () {
-    var lo = document.querySelector(".cover .cvid.lo"), hq = document.querySelector(".cover .cvid.hq"); if (!lo) return;
-    var swapped = false;
-    lo.muted = true; lo.defaultMuted = true;
-    function on() { lo.classList.add("on"); }
-    lo.addEventListener("playing", on); if (!lo.paused && lo.readyState >= 3) on();
-    var pst = lo.getAttribute("poster"); if (pst) { var im = new Image(); im.onload = on; im.src = pst; }
-    function cur() { return swapped && hq ? hq : lo; }
-    function tryPlay() { var v = cur(), p = v.play(); if (p && p.catch) p.catch(function () {}); }
-    tryPlay(); lo.addEventListener("canplay", tryPlay, { once: true });
-    lo.addEventListener("playing", function () { lo.classList.remove("np"); });
-    setTimeout(function () { if (lo.paused && !swapped) lo.classList.add("np"); }, 1800);
-    (function () {
-      var fb = document.querySelector(".cover .cvid.fb"), tried = false; if (!fb) return;
-      function useImg() {
-        if (tried || !lo.paused || swapped) return; tried = true;
-        fb.onload = function () { fb.classList.add("on"); lo.classList.remove("np"); setTimeout(function () { lo.style.display = "none"; }, 750); };
-        fb.src = "img/capa-loop.webp";
-      }
-      setTimeout(useImg, 2200);
-      lo.addEventListener("error", function () { tried = false; useImg(); });
-    })();
-    document.addEventListener("visibilitychange", function () { var v = cur(); if (!document.hidden && v.paused) tryPlay(); });
-    ["touchstart", "touchend", "pointerdown", "pointerup", "click"].forEach(function (n) { document.addEventListener(n, function () { if (cur().paused) tryPlay(); }, { once: true, passive: true }); });
-    if (!hq || !window.fetch || !window.URL || !window.Promise) return;
-    var started = false;
-    function upgrade() {
-      if (started) return; started = true;
-      fetch("img/capa.mp4", { priority: "low" }).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
-        hq.muted = true; hq.defaultMuted = true;
-        hq.addEventListener("loadeddata", function () {
-          try { var d = hq.duration || 0, t = lo.currentTime || 0; hq.currentTime = d ? t % d : 0; } catch (e) {}
-          var p = hq.play(); if (p && p.catch) p.catch(function () {});
-        }, { once: true });
-        hq.addEventListener("playing", function () {
-          hq.classList.add("on"); swapped = true;
-          setTimeout(function () { lo.classList.add("off"); setTimeout(function () { try { lo.pause(); } catch (e) {} }, 800); }, 750);
-        }, { once: true });
-        hq.src = URL.createObjectURL(b); hq.load();
-      }).catch(function () {});
-    }
-    function kick() { setTimeout(upgrade, 400); }
-    function ready() { if (document.readyState === "complete") kick(); else window.addEventListener("load", kick, { once: true }); }
-    if (!lo.paused && lo.readyState >= 3) ready(); else lo.addEventListener("playing", ready, { once: true });
+    var v = document.querySelector(".cover video.cvid"); if (!v) return;
+    v.muted = true; v.defaultMuted = true;
+    function on() { v.classList.add("on"); }
+    v.addEventListener("playing", on); if (!v.paused && v.readyState >= 3) on();
+    function tryPlay() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    tryPlay(); v.addEventListener("canplay", tryPlay, { once: true });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && v.paused) tryPlay(); });
+    ["touchstart", "touchend", "pointerdown", "pointerup", "click"].forEach(function (n) { document.addEventListener(n, function () { if (v.paused) tryPlay(); }, { once: true, passive: true }); });
   })();
 
   (function () {
