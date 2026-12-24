@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-GH3kLHIdAgMkaE0MT7x46bIdgk1Cku72c3Mc52hHbqM=' 'sha256-lcfCDaD6b25PJC6uAOWMQLR20uSYDcguu5cSWnaan5Y='; style-src 'self' 'sha256-3FB6TI5jAjWnRxN0UUBER7en8bGKoskCa02wh/VyBH0='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-04BfxpNWYIJoFg8gAQZ3KacdeNrSY6XoA8M+ypkRbIA=' 'sha256-lcfCDaD6b25PJC6uAOWMQLR20uSYDcguu5cSWnaan5Y='; style-src 'self' 'sha256-3FB6TI5jAjWnRxN0UUBER7en8bGKoskCa02wh/VyBH0='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -1069,12 +1069,22 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
   document.addEventListener("DOMContentLoaded", function () {
     it = document.querySelector(".intro"); var il = it.querySelector(".il"), v = document.querySelector(".cover video.cvid"), started = false;
     function move() {
-      if (done) return; window.scrollTo(0, 0);
+      if (done) return; h.style.scrollBehavior = "auto"; window.scrollTo(0, 0);
       h.classList.add("fl"); var tl = document.querySelector(".tlogo");
-      if (il && tl) { var a = il.getBoundingClientRect(); il.style.cssText += ";position:fixed;bottom:auto;translate:none;left:" + a.left + "px;top:" + a.top + "px;width:" + a.width + "px"; void il.offsetWidth; }
       it.classList.add("mv");
-      if (il && tl) { var t = tl.getBoundingClientRect(); il.style.left = t.left + "px"; il.style.top = t.top + "px"; il.style.width = t.width + "px"; }
-      setTimeout(finish, 1000);
+      if (!il || !tl) { setTimeout(finish, 1000); return; }
+      var a = il.getBoundingClientRect();
+      il.style.cssText += ";position:fixed;bottom:auto;translate:none;transition:none;left:" + a.left + "px;top:" + a.top + "px;width:" + a.width + "px";
+      var t0 = 0, D = 900;
+      function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+      function step(now) {
+        if (done) return; if (!t0) t0 = now;
+        var x = Math.min(1, (now - t0) / D), e = ease(x), t = tl.getBoundingClientRect();
+        il.style.left = (a.left + (t.left - a.left) * e) + "px"; il.style.top = (a.top + (t.top - a.top) * e) + "px"; il.style.width = (a.width + (t.width - a.width) * e) + "px";
+        il.style.opacity = String(1 - .05 * e); il.style.filter = "drop-shadow(0 2px 8px rgba(0,0,0," + (.55 * e).toFixed(3) + "))";
+        if (x < 1) requestAnimationFrame(step); else finish();
+      }
+      requestAnimationFrame(step);
     }
     function start() {
       if (started || done) return; started = true; it.classList.add("go");

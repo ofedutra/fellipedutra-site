@@ -1,10 +1,11 @@
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
-html { background: #000; }
-html, body { height: 100%; margin: 0; }
+html { background: #000; scrollbar-gutter: stable; }
+html, body { margin: 0; }
+body { height: 100vh; height: 100dvh; }
 body { background: transparent; }
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,.55) 62%, rgba(0,0,0,.92) 100%), url(img/cover2.jpg) center 42% / cover no-repeat #000; animation: fade 1.4s ease both; }
-body { display: grid; place-items: end center; position: relative; min-height: 100dvh; padding: max(24px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(120px, calc(env(safe-area-inset-bottom, 0px) + 104px)) max(24px, env(safe-area-inset-left, 0px)); color: #fff; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+body { display: grid; place-items: end center; position: relative; padding: max(24px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(120px, calc(env(safe-area-inset-bottom, 0px) + 104px)) max(24px, env(safe-area-inset-left, 0px)); color: #fff; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
 main { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .logo { display: block; width: min(70vw, 340px); height: auto; animation: rise 1s cubic-bezier(.22,.7,.3,1) both; }
 .soon { margin: 0; font-size: 17px; font-weight: 300; letter-spacing: .45em; text-indent: .45em; text-transform: uppercase; color: rgba(255,255,255,.72); animation: rise 1s cubic-bezier(.22,.7,.3,1) .25s both; }
