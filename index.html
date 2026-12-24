@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-d3ohLleisvgCD9inQd8uY5Y+b58A1U2BefBTSHYgf4M='; style-src 'self' 'sha256-HELicujeV3zt47AeL+eO9oz3/r7YFDhWUkaXtJzGUZs='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-El8CRen1v+i8riRWJc4yDu1cAOIzUdDpSnZ0A25x3aI='; style-src 'self' 'sha256-xoIQSlHqNHes0iN1FXIRNI81z/gCcMiPg2ZMxHIl/EA='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -998,6 +998,13 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
 .sv .trio, .sv .vs { display: none; }
 .sv .vt.wd:has(+ .vcom:not(:empty)) { margin-bottom: 16px; }
 .sv .vt.wd { font: 800 25px/1.1 var(--body); font-stretch: 100%; font-variation-settings: normal; letter-spacing: .02em; text-transform: uppercase; margin: 0 0 56px; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+
+.ytm { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); background: rgba(0,0,0,.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.ytm[hidden] { display: none; }
+.ytm .ytf { width: min(100%, 920px); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 20px 60px -10px rgba(0,0,0,.8); }
+.ytm iframe { display: block; width: 100%; height: 100%; border: 0; }
+.ytm .ytx { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; cursor: pointer; }
+.ytm .ytx .i { width: 22px; height: 22px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1193,6 +1200,7 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
     </div>
   </div>
 </div>
+<div class="ytm" id="ytm" role="dialog" aria-modal="true" aria-label="Vídeo do YouTube" hidden><button type="button" class="ytx" id="ytx" aria-label="Fechar vídeo"><svg class="i"><use href="#i-x"/></svg></button><div class="ytf" id="ytf"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="config.js"></script>
@@ -1636,6 +1644,25 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
     a.innerHTML = '<i class="g3"><svg class="i"><use href="#i-arrow"/></svg></i><span></span>'; a.querySelector("span").textContent = l.title || l.url;
     $("#list").appendChild(a);
   });
+
+  (function () {
+    var m = $("#ytm"), box = $("#ytf"), back = null;
+    function openYt(id) {
+      box.innerHTML = ""; var f = document.createElement("iframe");
+      f.title = "Player do YouTube"; f.setAttribute("allow", "autoplay; encrypted-media; fullscreen; picture-in-picture"); f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0&modestbranding=1";
+      box.appendChild(f); back = document.activeElement; m.hidden = false; document.body.style.overflow = "hidden"; $("#ytx").focus({ preventScroll: true });
+    }
+    function closeYt() { if (m.hidden) return; box.innerHTML = ""; m.hidden = true; document.body.style.overflow = ""; if (back && back.focus) back.focus({ preventScroll: true }); }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a.yt"); if (a) {
+        var q = (a.getAttribute("href") || "").match(/[?&]v=([\w-]{11})/); if (!q || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault(); openYt(q[1]); return;
+      }
+      if (e.target === m || e.target.closest("#ytx")) closeYt();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeYt(); });
+  })();
 
   (function () {
     var list = CONFIG.youtube || []; if (!list.length) return;
