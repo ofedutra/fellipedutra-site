@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-WVldw860SUg9qkfoIEFs6CiwGvZas65zmCEuwcmGZ9Q='; style-src 'self' 'sha256-KBQaII7Q55NODADqoBKL6aaW/jB5hxC/pjHo9r+RV+M='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-HLIaLsYMVGjMQ7le9lfccAA6P/KSqJAf6t1oMQtDX6I='; style-src 'self' 'sha256-/HBbOkGXxmrX81+j2bzi54oc5Ahh56y+yG9By7jYBEs='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -720,6 +720,8 @@ html.dp .wrap { transform: none; }
 .cover .cvid.hq.on { opacity: 1; }
 .cover .cvid.lo.off { opacity: 0; }
 .cover .cvid::-webkit-media-controls, .cover .cvid::-webkit-media-controls-panel, .cover .cvid::-webkit-media-controls-start-playback-button, .cover .cvid::-webkit-media-controls-overlay-play-button, .cover .cvid::-webkit-media-controls-play-button, .cover .cvid::-webkit-media-controls-enclosure { display: none !important; -webkit-appearance: none; opacity: 0 !important; pointer-events: none !important; }
+.cover .cvid.fb { opacity: 0; }
+.cover .cvid.fb.on { opacity: 1; }
 .cover .cvid.lo.np { scale: 1.07; transition: opacity .7s ease, scale 18s linear; }
 .cover { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .flow img { -webkit-user-drag: none; pointer-events: none; }
@@ -1071,7 +1073,7 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
     <div class="cover">
       <img class="tlogo" src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340">
       <video class="cvid lo" src="img/capa-fast.mp4" poster="img/capa-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
-      <video class="cvid hq" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      <video class="cvid hq" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video><img class="cvid fb" alt="" aria-hidden="true" decoding="async">
       <h1 class="srh">Fellipe Dutra, baterista</h1>
       <div class="flow" id="flow" tabindex="0" aria-label="Artistas do palco, deslize para o lado"></div>
       <p class="ft" id="flowT"></p>
@@ -1414,6 +1416,16 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
     tryPlay(); lo.addEventListener("canplay", tryPlay, { once: true });
     lo.addEventListener("playing", function () { lo.classList.remove("np"); });
     setTimeout(function () { if (lo.paused && !swapped) lo.classList.add("np"); }, 1800);
+    (function () {
+      var fb = document.querySelector(".cover .cvid.fb"), tried = false; if (!fb) return;
+      function useImg() {
+        if (tried || !lo.paused || swapped) return; tried = true;
+        fb.onload = function () { fb.classList.add("on"); lo.classList.remove("np"); setTimeout(function () { lo.style.display = "none"; }, 750); };
+        fb.src = "img/capa-loop.webp";
+      }
+      setTimeout(useImg, 2200);
+      lo.addEventListener("error", function () { tried = false; useImg(); });
+    })();
     document.addEventListener("visibilitychange", function () { var v = cur(); if (!document.hidden && v.paused) tryPlay(); });
     ["touchstart", "touchend", "pointerdown", "pointerup", "click"].forEach(function (n) { document.addEventListener(n, function () { if (cur().paused) tryPlay(); }, { once: true, passive: true }); });
     if (!hq || !window.fetch || !window.URL || !window.Promise) return;
