@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-1XbgYmSdWI7lKipezD878a7/viZmj1F1O8TbH7IUv7k='; style-src 'self' 'sha256-4dqnnB4JAdx6nd01FuIS18bfivH308SnX2AJCgnfnRY='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-vUBitpB/rkqC0mIIhovIVB/Yx/EncYxlSHqcddjsLCY='; style-src 'self' 'sha256-RrUr8AHi09Z+cfBt7VaBESPgckJFpaoZl699Emt8DkY='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -1006,6 +1006,13 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
 .ytm iframe { display: block; width: 100%; height: 100%; border: 0; }
 .ytm .ytx { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; cursor: pointer; }
 .ytm .ytx .i { width: 22px; height: 22px; }
+
+.flow.auto .c { transition: transform 1s cubic-bezier(.25, .8, .25, 1), opacity 1s ease; }
+.flow.nt .c { transition: none !important; }
+.flow { transition: opacity .45s ease; }
+.cover .ft.sw, .cover .fs.sw { animation: ftin .7s cubic-bezier(.22, .7, .2, 1) both; }
+@keyframes ftin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cover .ft.sw, .cover .fs.sw { animation: none; } .flow.auto .c { transition-duration: .01s; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1600,6 +1607,7 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
     c.addEventListener("click", function () { if (Date.now() - lastDrag < 400) return; if (i === fc) { openV(i); } else { setFlow(i); } });
     flow.appendChild(c); cards.push(c);
   });
+  var lastFc = -1;
   function setFlow(i) {
     var n = cards.length; if (!n) return; fc = Math.max(0, Math.min(n - 1, i));
     cards.forEach(function (c, k) {
@@ -1608,7 +1616,9 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
       c.style.transform = "translateX(calc(-50% + " + x + "px)) scale(" + sc + ") rotateY(" + ry + "deg)";
       c.style.zIndex = 20 - ab; c.style.opacity = ab > 3 ? 0 : (o === 0 ? 1 : .8); c.style.pointerEvents = ab > 3 ? "none" : "auto";
       c.classList.toggle("on", o === 0);
+      if (ab <= 5) { var im = c.querySelector("img"); if (im && im.loading !== "eager") im.loading = "eager"; }
     });
+    if (lastFc !== fc) { document.querySelectorAll(".cover .ft, .cover .fs").forEach(function (e) { e.classList.remove("sw"); void e.offsetWidth; e.classList.add("sw"); }); } lastFc = fc;
     $("#flowT").textContent = A[fc].nome; var fs = document.querySelector(".cover .fs"); if (fs) fs.textContent = (fc + 1) + " de " + n + " · toque para abrir";
   }
   var dr = null, lastDrag = 0, cvr = document.querySelector(".cover") || flow;
@@ -1632,15 +1642,17 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
   flow.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); setFlow(fc + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); setFlow(fc - 1); } });
   setFlow(0);
   var holdUntil = 0, pressing = 0, flowEl = $("#flow");
-  function hold(ms) { holdUntil = Date.now() + ms; }
+  function hold(ms) { holdUntil = Date.now() + ms; flowEl.classList.remove("auto"); }
   ["pointerdown", "touchstart"].forEach(function (n) { cvr.addEventListener(n, function () { pressing = 1; hold(60000); }, { passive: true }); });
   ["pointerup", "pointercancel", "touchend", "touchcancel"].forEach(function (n) { window.addEventListener(n, function () { if (pressing) { pressing = 0; hold(3500); } }, { passive: true }); });
   ["wheel", "keydown"].forEach(function (n) { cvr.addEventListener(n, function () { hold(3500); }, { passive: true }); });
   setInterval(function () {
     if (pressing || Date.now() < holdUntil || document.hidden || document.documentElement.classList.contains("ii") || document.body.style.overflow === "hidden") return;
     var r = flowEl.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
-    setFlow((fc + 1) % A.length);
-  }, 2600);
+    if (fc < A.length - 1) { flowEl.classList.add("auto"); setFlow(fc + 1); return; }
+    flowEl.style.opacity = "0";
+    setTimeout(function () { flowEl.classList.add("nt"); setFlow(0); void flowEl.offsetWidth; flowEl.classList.remove("nt"); flowEl.style.opacity = ""; }, 480);
+  }, 3000);
   window.addEventListener("scroll", function () { document.documentElement.classList.toggle("fwoff", (window.pageYOffset || 0) > 560); }, { passive: true });
 
   (CONFIG.links || []).forEach(function (l) {
