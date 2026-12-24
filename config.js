@@ -35,7 +35,7 @@ window.LINKBIO_CONFIG = {
       "insta": ""
     },
     {
-      "nome": "Fraternidade São João Paulo II",
+      "nome": "FSJPII",
       "foto": "img/artistas/fraternidade-sao-joao-paulo-ii.jpg",
       "foco": "",
       "fococ": "",
