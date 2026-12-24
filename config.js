@@ -385,6 +385,14 @@ window.LINKBIO_CONFIG = {
       "fococ": "67% 0%",
       "papel": "Artista católico",
       "insta": ""
+    },
+    {
+      "nome": "Flavinho CN",
+      "foto": "img/artistas/flavinho-cn.jpg",
+      "foco": "60% 25%",
+      "fococ": "66% 0%",
+      "papel": "Artista católico",
+      "insta": ""
     }
   ],
   "youtube": [
