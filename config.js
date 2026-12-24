@@ -681,14 +681,14 @@ window.LINKBIO_CONFIG = {
       "periodo": 0,
       "tag": "para quem já toca e quer palco",
       "mentoria": true,
-      "un": "/mês",
+      "un": "pagamento do mês",
       "destaque": false,
       "opcoes": [
         {
           "titulo": "Mentoria mensal",
           "sub": "2 encontros por mês + WhatsApp",
           "preco": 597,
-          "un": "/mês",
+          "un": "pagamento do mês",
           "formato": "ONLINE",
           "prazo": ""
         }
