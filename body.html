@@ -698,7 +698,7 @@ html.dp .wrap { transform: none; }
   .reel { width: 250px; }
 }
 
-.cover .cvid { object-position: 50% 32%; filter: brightness(1.04); opacity: 1; transition: opacity .7s ease; pointer-events: none; background: transparent; }
+.cover .cvid { object-position: 50% 32%; filter: none; opacity: 1; transition: opacity .7s ease; pointer-events: none; background: transparent; }
 .cover .cvid.lo { opacity: 0; }
 .cover .cvid.lo.on { opacity: 1; }
 .cover .cvid::-webkit-media-controls, .cover .cvid::-webkit-media-controls-panel, .cover .cvid::-webkit-media-controls-start-playback-button, .cover .cvid::-webkit-media-controls-overlay-play-button, .cover .cvid::-webkit-media-controls-play-button, .cover .cvid::-webkit-media-controls-enclosure { display: none !important; -webkit-appearance: none; opacity: 0 !important; pointer-events: none !important; }
@@ -1399,9 +1399,12 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
     v.muted = true; v.defaultMuted = true;
     function on() { v.classList.add("on"); }
     v.addEventListener("playing", on); if (!v.paused && v.readyState >= 3) on();
-    function tryPlay() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    function tryPlay() { if (document.body.style.overflow === "hidden") return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     tryPlay(); v.addEventListener("canplay", tryPlay, { once: true });
     document.addEventListener("visibilitychange", function () { if (!document.hidden && v.paused) tryPlay(); });
+    if (window.MutationObserver) new MutationObserver(function () {
+      if (document.body.style.overflow === "hidden") { if (!v.paused) v.pause(); } else if (v.paused && v.classList.contains("on") && !document.hidden) tryPlay();
+    }).observe(document.body, { attributes: true, attributeFilter: ["style"] });
     ["touchstart", "touchend", "pointerdown", "pointerup", "click"].forEach(function (n) { document.addEventListener(n, function () { if (v.paused) tryPlay(); }, { once: true, passive: true }); });
   })();
 
