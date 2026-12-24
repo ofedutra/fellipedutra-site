@@ -648,10 +648,6 @@ window.LINKBIO_CONFIG = {
       ],
       "itens": [
         [
-          "1 encontro online de 1h",
-          1
-        ],
-        [
           "O que trabalhamos",
           2
         ],
@@ -683,10 +679,6 @@ window.LINKBIO_CONFIG = {
       ],
       "itens": [
         [
-          "2 encontros por mês + acompanhamento no WhatsApp",
-          1
-        ],
-        [
           "O que trabalhamos",
           2
         ],
@@ -717,10 +709,6 @@ window.LINKBIO_CONFIG = {
         }
       ],
       "itens": [
-        [
-          "6 encontros em 3 meses, com plano de 90 dias",
-          1
-        ],
         [
           "Plano de 90 dias",
           2
