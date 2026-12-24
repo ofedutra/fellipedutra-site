@@ -640,7 +640,7 @@ window.LINKBIO_CONFIG = {
         {
           "titulo": "Mentoria avulsa",
           "sub": "1 encontro online de 1h",
-          "preco": 199,
+          "preco": 250,
           "un": "/encontro",
           "formato": "ONLINE",
           "prazo": ""
