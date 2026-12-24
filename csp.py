@@ -7,8 +7,8 @@ def add(html):
        "script-src 'self' https://gc.zgo.at "+' '.join(_h(x) for x in sc)+"; "
        "style-src 'self' "+' '.join(_h(x) for x in st)+"; style-src-attr 'unsafe-inline'; "
        "img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; "
-       "media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; "
-       "frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; "
+       "media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; "
+       "frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; "
        "manifest-src 'self'; upgrade-insecure-requests")
     tag='<meta http-equiv="Content-Security-Policy" content="%s">\n<meta name="referrer" content="strict-origin-when-cross-origin">\n'%p
     return html.replace('<meta charset="utf-8">\n','<meta charset="utf-8">\n'+tag,1), len(sc), len(st)
