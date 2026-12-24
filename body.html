@@ -689,6 +689,21 @@ html.dp .wrap { transform: none; }
 
 .cover .cvid, html.io .cover .cvid, html.ni .cover .cvid { animation: none; transition: opacity .7s ease; }
 .det .pls { margin-top: 2px; }
+.det .plk { margin-bottom: 8px; }
+.det .plper { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 36px; margin: 6px 0 4px; font-size: 13px; font-weight: 500; color: var(--dm); }
+.det .plper.hid { visibility: hidden; pointer-events: none; }
+.det .plper span { transition: color .2s; }
+.det .plper span.on { color: var(--dt); font-weight: 600; }
+.det .plper em { font-style: normal; font-weight: 700; color: #0a6cff; }
+.det .plper button { position: relative; flex: none; width: 46px; height: 28px; padding: 0; border: 0; border-radius: 14px; background: var(--ds); cursor: pointer; transition: background .2s; -webkit-tap-highlight-color: transparent; }
+.det .plper button i { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.28); transition: transform .2s; }
+.det .plper button[aria-checked="true"] { background: #0a6cff; }
+.det .plper button[aria-checked="true"] i { transform: translateX(18px); }
+@media (prefers-reduced-motion: reduce) { .det .plper button, .det .plper button i, .det .plper span { transition: none; } }
+.det .pls.hid { visibility: hidden; pointer-events: none; }
+.det .pli li.pp { display: block; min-height: 0; margin-bottom: 4px; font-size: 13px; font-weight: 400; line-height: 1.35; color: var(--dm); }
+.det .plc .pli li.pp { display: block; min-height: 0; color: rgba(255,255,255,.72); }
+
 .det .plc { margin-top: 12px; padding: 14px 16px 4px; }
 .det .plh { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-bottom: 12px; }
 .det .pln { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; font-family: inherit; font-size: 21px; font-weight: 700; line-height: 1.1; letter-spacing: -.025em; color: var(--dt); }
@@ -774,6 +789,156 @@ html.dp .wrap { transform: none; }
 #stream .sh .scr { margin-bottom: 6px; }
 .eu { display: inline-block; margin-top: 8px; padding: 2px 14px 0 12px; border-radius: 8px; background: var(--lime); color: #000; -webkit-text-fill-color: #000; transform: rotate(-2.5deg); transform-origin: left center; box-shadow: 0 14px 28px -14px rgba(190,255,0,.7); }
 
+@media (max-width: 345px) { .det .pls .o { font-size: 12px; padding-left: 2px; padding-right: 2px; } }
+.det .plc .pli li { font-size: 17px; min-height: 34px; line-height: 1.22; }
+.det .plc .pli li.hd { font-size: 12.5px; min-height: 26px; }
+.det .plc .plt { font-size: 15px; }
+.det .seg .o { font-size: 15px; }
+.det .plper { font-size: 15px; }
+#detAula .dtl p { display: none; }
+.det .plrows { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 12px; }
+.det .prow { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 70px; padding: 12px 16px; border: 1px solid var(--dl); border-radius: 18px; background: var(--dbg); color: var(--dt); text-align: left; font-family: inherit; cursor: pointer; transition: background .2s, color .2s, border-color .2s, box-shadow .2s; -webkit-tap-highlight-color: transparent; }
+.det .prow.gone { display: none; }
+.det .prow .prc { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--dm); box-sizing: border-box; }
+.det .prow .prc svg { width: 14px; height: 14px; fill: none; stroke: #0a6cff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.det .prow .prt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.det .prow .prn { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.det .prow .prn b { font-size: 17px; font-weight: 700; letter-spacing: -.015em; }
+.det .prow .prn i { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 4px 8px; border-radius: 99px; background: var(--db); color: #fff; white-space: nowrap; }
+.det .prow .prt small { font-size: 13.5px; line-height: 1.2; color: var(--dm); }
+.det .prow .prp { flex: none; text-align: right; white-space: nowrap; }
+.det .prow .prp b { font-size: 20px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.det .prow .prp small { margin-left: 2px; font-size: 13px; color: var(--dm); }
+.det .prow.on { border-color: transparent; background: linear-gradient(135deg, #3aa0ff, #0a6cff); color: #fff; box-shadow: 0 12px 26px -12px rgba(10,108,255,.75); }
+.det .prow.on .prc { border-color: #fff; background: #fff; }
+.det .prow.on .prc svg { opacity: 1; }
+.det .prow.on .prt small, .det .prow.on .prp small { color: rgba(255,255,255,.82); }
+.det .prow.on .prn i { background: #fff; color: #0a6cff; }
+.det .plpanel { margin: 0 0 12px; }
+.det .plpanel .pcl { border-top: 0; padding-top: 0; }
+@media (prefers-reduced-motion: reduce) { .det .prow { transition: none; } }
+.det .plstack > ul.ko { display: none; }
+.det .pltrack { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; margin: 0 -18px; padding: 2px 18px 8px; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.det .pltrack::-webkit-scrollbar { display: none; }
+.det .pcard { flex: 0 0 88%; min-width: 0; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; min-height: var(--ph, 0); }
+.det .pcard.gone { display: none; }
+.det .pcard .plh { display: block; height: auto; min-height: 0; }
+.det .pcard .plp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; margin-top: 12px; text-align: left; }
+.det .pcard .plp small { width: 100%; margin-bottom: 2px; }
+.det .pcard .plp b { font-size: 38px; }
+.det .pcard .plt { -webkit-line-clamp: 3; }
+.det .pltrack.meas .pcard { display: flex !important; align-self: flex-start; min-height: 0; }
+.det .pcard .pcb { margin: 14px 0 14px; width: 100%; }
+.det .pcard:not(.hl) .pcb { background: rgba(255,255,255,.14); color: #fff; box-shadow: none; }
+.det .pcl { margin: 0 0 2px; padding-top: 12px; border-top: .5px solid rgba(255,255,255,.16); font-size: 12.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.det .plc .pcl + .pli { border-top: 0; padding-top: 4px; }
+.det .pcard { flex: 0 0 88%; padding: 22px 20px 20px; }
+.det .pcard.hl { box-shadow: 0 0 0 1.5px #5db0ff, 0 24px 48px -24px rgba(58,160,255,.7); }
+.det .pcn { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.det .pcn .pn { font-size: 28px; font-weight: 700; letter-spacing: -.03em; line-height: 1.05; color: #fff; }
+.det .pcn .pb { flex: none; font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 5px 9px; border-radius: 99px; background: #fff; color: #0a6cff; white-space: nowrap; }
+.det .pcard .pt { margin: 6px 0 0; font-size: 15px; line-height: 1.3; color: rgba(255,255,255,.62); }
+.det .pcard .pcp { display: flex; align-items: flex-start; gap: 4px; margin-top: 18px; color: #fff; }
+.det .pcard .pcp small { margin-top: 8px; font-size: 18px; font-weight: 600; color: rgba(255,255,255,.7); }
+.det .pcard .pcp b { font-size: 54px; font-weight: 700; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.det .pcard .pcp span { align-self: flex-end; margin-bottom: 6px; font-size: 15px; color: rgba(255,255,255,.62); }
+.det .pcard .pcc { margin: 10px 0 16px; font-family: inherit; font-size: 15px; font-weight: 500; letter-spacing: -.01em; color: rgba(255,255,255,.62); }
+.det .pcard .pli { flex: 1; margin-top: 20px; padding-top: 16px; border-top: .5px solid rgba(255,255,255,.16); }
+.det .pcard .pcb { margin: 0; min-height: 54px; font-size: 17px; font-weight: 700; }
+.det .pcard:not(.hl) .pcb { background: #fff; color: #121214; box-shadow: 0 8px 20px -10px rgba(0,0,0,.6); }
+.det .pcard.hl .pcb { box-shadow: 0 12px 26px -10px rgba(10,108,255,.85); }
+.det .pcard.plc { padding: 24px 22px 22px; background: #121215; border: .5px solid rgba(255,255,255,.1); box-shadow: none; }
+.det .pcard.plc.hl { border: 1.5px solid #5db0ff; box-shadow: none; }
+.det .pcard .pcn .pn { font-size: 26px; font-weight: 650; }
+.det .pcard .pcn .pb { background: rgba(93,176,255,.16); color: #8cc8ff; }
+.det .pcard .pt { margin-top: 4px; font-size: 15px; color: rgba(255,255,255,.55); }
+.det .pcard .pcp { margin-top: 22px; }
+.det .pcard .pcp b { font-size: 50px; font-weight: 650; }
+.det .pcard .pcc { margin: 8px 0 22px; font-size: 14.5px; color: rgba(255,255,255,.5); }
+.det .pcard .pcb { border: 0; outline: 0; min-height: 52px; border-radius: 14px; box-shadow: none; font-size: 16.5px; }
+.det .pcard:not(.hl) .pcb { background: rgba(255,255,255,.1); color: #fff; box-shadow: none; }
+.det .pcard.hl .pcb { background: #0a84ff; color: #fff; box-shadow: none; }
+.det .pcard .pli { margin-top: 24px; padding-top: 22px; border-top: .5px solid rgba(255,255,255,.1); }
+.det .pcard .pli li { gap: 12px; min-height: 34px; padding: 2px 0; font-size: 16px; line-height: 1.32; font-weight: 450; color: rgba(255,255,255,.88); }
+.det .pcard .pli li svg { box-sizing: content-box; width: 16px; height: 16px; padding: 0; border-radius: 0; background: none; stroke: #5db0ff; stroke-width: 2.4; }
+.det .pcard .pli li.hd { margin-top: 10px; font-size: 12px; letter-spacing: .08em; color: rgba(255,255,255,.45); }
+.det .pcard .pli li.inh { margin: 0 0 8px; padding: 0; background: none; box-shadow: none; font-size: 16px; font-weight: 600; color: #fff; }
+.det .pcard .pli li.inh::before { display: none; }
+.det .pldots { display: flex; justify-content: center; gap: 7px; min-height: 8px; margin: 4px 0 2px; }
+.det .pldots i { width: 7px; height: 7px; border-radius: 50%; background: var(--dl); transition: width .2s, background .2s; }
+.det .pldots i.on { width: 20px; border-radius: 4px; background: var(--db); }
+@media (prefers-reduced-motion: reduce) { .det .pldots i { transition: none; } }
+#detAula #plNext { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 3; box-shadow: 0 10px 24px -8px rgba(10,108,255,.55), 0 0 0 6px var(--ds0, var(--df, #f2f2f7)); }
+#detAula #plBack { position: relative; }
+.det .plc .pln { font-size: 23px; }
+@media (max-width: 345px) { .det .plc .pli li { font-size: 16px; min-height: 32px; } .det .seg .o { font-size: 13.5px; } .det .plper { font-size: 14px; } .det .plc .pln { font-size: 22px; } }
+
+/* sem rolagem: níveis de compactação (data-cmp) */
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .dtl { top: calc(max(16px, env(safe-area-inset-top, 0px)) + 7px); left: 70px; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .dtl h2 { font-size: 30px; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .dsheet { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .plper { min-height: 32px; margin: 2px 0; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard.plc { padding: 18px 20px 16px; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pcp { margin-top: 12px; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pcp b { font-size: 44px; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pcc { margin: 6px 0 14px; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pli { margin-top: 14px; padding-top: 10px; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pli li { min-height: 30px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard.plc { padding: 14px 18px 12px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pcn .pn { font-size: 22px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pt { font-size: 14px; margin-top: 2px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pcp { margin-top: 8px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pcp b { font-size: 38px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pcc { margin: 4px 0 10px; font-size: 13.5px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pcb { min-height: 46px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pli { margin-top: 10px; padding-top: 6px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pli li { min-height: 26px; padding: 1px 0; font-size: 15px; line-height: 1.22; gap: 10px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pli li.hd { margin-top: 4px; }
+#detAula:is([data-cmp="3"],[data-cmp="4"]) .pcard .pt { display: none; }
+#detAula[data-cmp="3"] .pcard .pcb { min-height: 42px; }
+#detAula[data-cmp="3"] .pcard .pli li { min-height: 24px; font-size: 14.5px; }
+#detAula[data-cmp="3"] .plk { margin-bottom: 4px; }
+#detAula[data-cmp="4"] .dtl h2 { font-size: 26px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .plper { font-size: 13px; gap: 7px; white-space: nowrap; }
+#detAula[data-cmp="4"] .pcard .pcp b { font-size: 34px; }
+#detAula[data-cmp="4"] .pcard.plc { padding: 12px 16px 10px; }
+#detAula[data-cmp="4"] .pcard .pcb { min-height: 40px; font-size: 15.5px; }
+#detAula[data-cmp="4"] .pcard .pli li { min-height: 21px; font-size: 14px; line-height: 1.18; }
+#detAula[data-cmp="4"] .pcard .pli { margin-top: 8px; padding-top: 4px; }
+#detAula[data-cmp="4"] .pcard .pcc { margin: 2px 0 8px; }
+
+/* agendamento: mesmo visual do Quero ser aluno, sem rolagem */
+#detShow .dtl p { display: none; }
+#detShow .dsheet { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important; }
+#detShow .sh { margin: 4px 0 8px 2px; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--dm); }
+#detShow .seg .o { font-size: 15px; min-height: 36px; }
+#detShow .grp { margin-top: 14px; border-radius: 22px; }
+#detShow .grp:not(.plc) { background: #121215; box-shadow: none; border: .5px solid rgba(255,255,255,.1); }
+#detShow .grp:not(.plc) .row + .row::before { background: rgba(255,255,255,.1); }
+#detShow .row { min-height: 54px; padding: 0 20px; }
+#detShow .row + .row::before { left: 20px; }
+#detShow .row input { min-height: 52px; font-size: 17px; }
+#detShow .pv { margin-top: 14px; }
+#detShow .pv p { font-size: 15.5px; line-height: 1.3; }
+#detShow .two { margin-top: 14px; }
+#detShow .two .go.pill { min-height: 54px; font-size: 16.5px; font-weight: 700; }
+#detShow .two .go.pill#ctaIg { background: #121215; box-shadow: none; }
+#detShow .dnote { margin-top: 10px; font-size: 13px; }
+#detShow:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .dtl { top: calc(max(16px, env(safe-area-inset-top, 0px)) + 7px); left: 70px; }
+#detShow:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .dtl h2 { font-size: 30px; }
+#detShow:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .row { min-height: 46px; }
+#detShow:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .row input { min-height: 44px; }
+#detShow:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .grp { margin-top: 10px; }
+#detShow:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pv { margin-top: 10px; }
+#detShow:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pv p { padding: 7px 13px; font-size: 14.5px; }
+#detShow:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .two .go.pill { min-height: 48px; }
+#detShow:is([data-cmp="3"],[data-cmp="4"]) .dnote { display: none; }
+#detShow:is([data-cmp="3"],[data-cmp="4"]) .pv small { display: none; }
+#detShow:is([data-cmp="3"],[data-cmp="4"]) .seg .o { min-height: 32px; font-size: 14px; }
+#detShow[data-cmp="4"] .row { min-height: 42px; }
+#detShow[data-cmp="4"] .row input { min-height: 40px; font-size: 16px; }
+#detShow[data-cmp="4"] .two .go.pill { min-height: 44px; }
+#detShow[data-cmp="4"] .pv p { font-size: 13.5px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -929,13 +1094,10 @@ html.dp .wrap { transform: none; }
   <div class="dsheet">
    <div class="plsteps">
     <div id="plStep1">
-      <div class="seg pls" id="plSeg" role="tablist" aria-label="Escolher plano"></div>
-      <div class="grp plc" id="plCard" role="tabpanel" aria-live="polite">
-        <div class="plh"><div class="pl1"><div class="pln"><span id="plNm"></span><i id="plBd" hidden>Mais escolhido</i></div><p class="plt" id="plTg"></p></div><div class="plp"><small id="plFr"></small><b id="plPr"></b><span id="plPe"></span></div></div>
-        <div class="plstack" id="plLi"></div>
-      </div>
-      <button type="button" class="go pill" id="plNext"><span>Quero esse</span></button>
-      <div class="alts"><a class="alt2 altwa" id="aulaWa" href="#" target="_blank" rel="noopener noreferrer" hidden><svg class="i"><use href="#i-chat"/></svg>WhatsApp</a><a class="alt2" id="aulaIg" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-ig"/></svg>Instagram</a></div>
+      <div class="seg pls plk" id="plKind" role="tablist" aria-label="Aula ou mentoria"><button type="button" class="o on" role="tab" data-k="aula">Aula</button><button type="button" class="o" role="tab" data-k="mentoria">Mentoria</button></div>
+      <div class="plper" id="plPer"><span id="perA"></span><button type="button" id="perSw" role="switch" aria-checked="false" aria-label="Alternar período"><i></i></button><span id="perB"></span><em id="perOff"></em></div>
+      <div class="pltrack" id="plTrack" role="list" aria-label="Planos"></div>
+      <div class="pldots" id="plDots" aria-hidden="true"></div>
     </div>
     <div id="plStep2" class="off" aria-hidden="true">
       <button type="button" class="plback" id="plBack"><svg class="i"><use href="#i-l"/></svg><span id="plBk"></span></button>
@@ -945,7 +1107,7 @@ html.dp .wrap { transform: none; }
         <label class="row" for="fwa"><span class="rl">WhatsApp</span><input id="fwa" type="tel" inputmode="tel" autocomplete="tel" placeholder="11 99999-9999"></label>
         <label class="row" for="fem"><span class="rl">E-mail</span><input id="fem" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="voce@email.com"></label>
       </div>
-      <p class="ddesc2">Seus dados vão só para o formulário do Google. Reposição mensal para falta avisada. Aula online só no plano de 12 meses.</p>
+      <p class="ddesc2" id="plNote">Seus dados vão só para o formulário do Google. Reposição mensal para falta avisada. Aula online só no plano de 12 meses.</p>
       <a class="go pill" id="detForm" href="#" target="_blank" rel="noopener noreferrer"><span>Continuar no formulário</span></a>
     </div>
    </div>
@@ -1010,31 +1172,61 @@ html.dp .wrap { transform: none; }
 
   (function () {
     var P = (CONFIG.planos || []).filter(function (p) { return p && p.nome && p.itens && p.itens.length; });
-    var F = CONFIG.formulario || {}, seg = $("#plSeg"), card = $("#plCard"), s1 = $("#plStep1"), s2 = $("#plStep2"); if (!P.length || !seg || !card) { if (card) card.hidden = true; return; }
+    var F = CONFIG.formulario || {}, track = $("#plTrack"), dots = $("#plDots"), s1 = $("#plStep1"), s2 = $("#plStep2"); if (!P.length || !track) { if (track) track.hidden = true; return; }
     var cur = 0, opt = 0; P.forEach(function (p, i) { if (p.destaque && !cur) cur = i; });
     var OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     function brl(n) { return "R$ " + n; }
     function minPreco(p) { var m = 1e9; (p.opcoes || []).forEach(function (o) { if (o.preco < m) m = o.preco; }); return m; }
-    P.forEach(function (p, i) { var b = document.createElement("button"); b.type = "button"; b.className = "o"; b.setAttribute("role", "tab"); b.textContent = p.rotulo || p.nome; b.addEventListener("click", function () { cur = i; opt = 0; draw(); }); seg.appendChild(b); });
-    function msg() { var p = P[cur]; return "Olá, Fellipe! Quero ser aluno e tenho interesse no " + (p.avulsa ? "plano: aula avulsa" : "plano " + (p.rotulo || p.nome)) + "."; }
-    function refit() { var d = document.getElementById("detAula"); if (d && !d.hidden && typeof fitDet === "function") setTimeout(function () { fitDet(d); }, 0); }
-    P.forEach(function (p) { var ul = document.createElement("ul"); ul.className = "pli off"; p.itens.forEach(function (it) { var li = document.createElement("li"); if (it[1] === 2) li.className = "hd"; else if (it[1] === 3) li.className = "inh"; li.innerHTML = OK; var t = document.createElement("span"); t.textContent = it[0]; li.appendChild(t); ul.appendChild(li); }); $("#plLi").appendChild(ul); });
+    var kind = P[cur].mentoria ? "mentoria" : "aula", per = 0, cards = [];
+    function swOn(p) { return p.mentoria ? !!p.grupo : !p.avulsa; }
+    function startOpt(p) { return (!p.mentoria && !p.avulsa) ? per : 0; }
+    function shown(p) { return !!p.mentoria === (kind === "mentoria") && !(p.grupo && p.periodo !== per); }
+    function vis() { return cards.filter(function (c) { return !c.classList.contains("gone"); }); }
+    function cap(p) { if (p.mentoria) return p.opcoes[0].sub; if (p.avulsa) return "Aula única, sem compromisso"; return per ? "Plano de 12 meses" : "Mensal, sem fidelidade"; }
+    function refit() { var d = document.getElementById("detAula"); if (d && !d.hidden) { setTimeout(function () { for (var l = 0; l < 5; l++) { d.setAttribute("data-cmp", l); sizeCards(); if (typeof fitDet === "function") fitDet(d); if (d.scrollHeight <= d.clientHeight + 1) break; } setDots(); }, 0); } }
+    function sizeCards() { var m = 0; track.classList.add("meas"); cards.forEach(function (c) { if (!!P[+c.getAttribute("data-i")].mentoria === (kind === "mentoria")) m = Math.max(m, parseFloat(getComputedStyle(c).height) || 0); }); track.classList.remove("meas"); track.style.setProperty("--ph", m ? m + "px" : "0px"); }
+    P.forEach(function (p, i) {
+      var c = document.createElement("div"); c.className = "pcard grp plc" + (p.destaque ? " hl" : ""); c.setAttribute("role", "listitem"); c.setAttribute("data-i", i);
+      c.innerHTML = '<div class="pcn"><span class="pn"></span><i class="pb">Mais procurado</i></div><p class="pt"></p><div class="pcp"><small>R$</small><b></b><span></span></div><p class="pcc"></p><button type="button" class="go pill pcb"><span>Quero esse</span></button><ul class="pli"></ul>';
+      c.querySelector(".pn").textContent = (p.avulsa || p.mentoria) ? p.nome : (p.rotulo || p.nome); c.querySelector(".pb").hidden = !p.destaque; c.querySelector(".pt").textContent = p.tag || "";
+      c.querySelector(".pcp span").textContent = p.un || (p.avulsa ? "/aula" : "/mês");
+      var ul = c.querySelector(".pli"); p.itens.forEach(function (it) { var li = document.createElement("li"); if (it[1] === 2) li.className = "hd"; else if (it[1] === 3) li.className = "inh"; else if (it[1] === 4) li.className = "pp"; li.innerHTML = it[1] === 4 ? "" : OK; var t = document.createElement("span"); t.textContent = it[0]; li.appendChild(t); ul.appendChild(li); });
+      var b = c.querySelector(".pcb"); b.setAttribute("data-ev", "plano-" + (p.mentoria ? "mentoria-" : "") + (p.grupo || p.rotulo || p.nome).toLowerCase());
+      b.addEventListener("click", function () { cur = i; opt = startOpt(p); step(2); });
+      track.appendChild(c); cards.push(c);
+    });
+    function setDots() {
+      var v = vis(); if (!v.length) return; var tl = track.getBoundingClientRect().left, best = 0, bd = 1e9;
+      v.forEach(function (c, k) { var dd = Math.abs(c.getBoundingClientRect().left - tl); if (dd < bd) { bd = dd; best = k; } });
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 3) best = v.length - 1;
+      Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle("on", k === best); });
+    }
+    var raf = 0; track.addEventListener("scroll", function () { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; setDots(); }); });
     function draw() {
-      var p = P[cur];
-      Array.prototype.forEach.call(seg.children, function (b, k) { b.classList.toggle("on", k === cur); b.setAttribute("aria-selected", k === cur ? "true" : "false"); });
-      $("#plNm").textContent = p.avulsa ? "Aula avulsa" : "Plano " + (p.rotulo || p.nome); $("#plBd").hidden = !p.destaque; $("#plTg").textContent = p.tag || "";
-      $("#plFr").textContent = p.avulsa ? "\u00a0" : "a partir de"; $("#plPr").textContent = brl(minPreco(p)); $("#plPe").textContent = p.avulsa ? "/aula" : "/mês";
-      Array.prototype.forEach.call($("#plLi").children, function (u, k) { u.classList.toggle("off", k !== cur); u.setAttribute("aria-hidden", k !== cur ? "true" : "false"); });
-      var wa = $("#aulaWa"), wd = (CONFIG.whatsapp || "").replace(/\D/g, ""); if (wa) { if (wd) { wa.href = "https://wa.me/" + wd + "?text=" + encodeURIComponent(msg()); wa.hidden = false; } else wa.hidden = true; }
+      Array.prototype.forEach.call(document.querySelectorAll("#plKind .o"), function (kb) { var on = kb.getAttribute("data-k") === kind; kb.classList.toggle("on", on); kb.setAttribute("aria-selected", on ? "true" : "false"); });
+      var mx = 0, a0 = 0, b0 = 0;
+      cards.forEach(function (c) {
+        var p = P[+c.getAttribute("data-i")], pp = !p.mentoria && !p.avulsa; c.classList.toggle("gone", !shown(p));
+        c.querySelector(".pcp b").textContent = pp ? p.opcoes[per].preco : minPreco(p); c.querySelector(".pcc").textContent = cap(p);
+        if (pp) mx = Math.max(mx, Math.round((1 - p.opcoes[1].preco / p.opcoes[0].preco) * 100));
+        if (p.grupo) { if (p.periodo === 0) a0 = p.opcoes[0].preco; else b0 = p.opcoes[0].preco; }
+      });
+      if (kind === "mentoria" && a0 && b0) mx = Math.round((1 - b0 / a0) * 100);
+      $("#perSw").setAttribute("aria-checked", per ? "true" : "false"); $("#perA").textContent = kind === "mentoria" ? "Mensal" : "Sem fidelidade"; $("#perB").textContent = kind === "mentoria" ? "3 meses" : "12 meses"; $("#perA").classList.toggle("on", !per); $("#perB").classList.toggle("on", !!per);
+      $("#perOff").textContent = mx > 0 ? (kind === "mentoria" ? "" : "até ") + mx + "% off" : "";
+      dots.innerHTML = ""; vis().forEach(function () { dots.appendChild(document.createElement("i")); }); setDots();
       refit();
     }
+    Array.prototype.forEach.call(document.querySelectorAll("#plKind .o"), function (kb) { kb.addEventListener("click", function () { var k = kb.getAttribute("data-k"); if (k === kind) return; kind = k; draw(); track.scrollLeft = 0; setDots(); }); });
+    $("#perSw").addEventListener("click", function () { per = per ? 0 : 1; draw(); });
+    window.addEventListener("resize", function () { refit(); });
     function drawOpts() {
-      var p = P[cur], box = $("#plOpt"); box.innerHTML = ""; $("#plBk").textContent = p.avulsa ? "Aula avulsa" : "Plano " + (p.rotulo || p.nome);
+      var p = P[cur], box = $("#plOpt"); box.innerHTML = ""; $("#plBk").textContent = (p.avulsa || p.mentoria) ? p.nome : "Plano " + (p.rotulo || p.nome); var nt = $("#plNote"); if (nt) nt.textContent = p.mentoria ? "Encontros 100% online. A conversa e o pagamento seguem pelo WhatsApp." : "Seus dados vão só para o formulário do Google. Reposição mensal para falta avisada. Aula online só no plano de 12 meses.";
       p.opcoes.forEach(function (o, i) {
         var r = document.createElement("button"); r.type = "button"; r.className = "row" + (i === opt ? " on" : ""); r.setAttribute("role", "radio"); r.setAttribute("aria-checked", i === opt ? "true" : "false");
         r.innerHTML = '<span class="prd">' + CK + '</span><span class="pot"></span><span class="ppr"></span>';
         var t = r.querySelector(".pot"); t.textContent = o.titulo; if (o.sub) { var sm = document.createElement("small"); sm.textContent = o.sub; t.appendChild(sm); }
-        var pr = r.querySelector(".ppr"); pr.textContent = brl(o.preco); var u = document.createElement("small"); u.textContent = p.avulsa ? " /aula" : " /mês"; pr.appendChild(u);
+        var pr = r.querySelector(".ppr"); pr.textContent = brl(o.preco); var u = document.createElement("small"); u.textContent = " " + (o.un || (p.avulsa ? "/aula" : "/mês")); pr.appendChild(u);
         r.addEventListener("click", function () { opt = i; drawOpts(); upForm(); }); box.appendChild(r);
       });
       refit();
@@ -1043,17 +1235,17 @@ html.dp .wrap { transform: none; }
     function upForm() {
       var a = $("#detForm"), p = P[cur], o = p.opcoes[opt], c = F.campos || {}; if (!a || !F.url) return;
       var q = [];
+      var pf = document.querySelector("#plStep2 .plf"); if (pf) pf.hidden = !!p.mentoria; var lb = a.querySelector("span"); if (lb) lb.textContent = p.mentoria ? "Chamar no WhatsApp" : "Continuar no formulário";
+      if (p.mentoria) { var wd2 = (CONFIG.whatsapp || "").replace(/\D/g, ""); a.href = wd2 ? "https://wa.me/" + wd2 + "?text=" + enc("Olá, Fellipe! Tenho interesse na " + o.titulo + " (R$ " + o.preco + (o.un && o.un.charAt(0) !== "/" ? ", " : "") + (o.un || "") + ").") : "#"; return; }
       function put(k, v) { if (c[k] && v) q.push(c[k] + "=" + enc(v)); }
       put("nome", ($("#fnm").value || "").trim()); put("whatsapp", ($("#fwa").value || "").trim()); put("plano", p.form); put("formato", o.formato); put("prazo", o.prazo);
       var em = ($("#fem").value || "").trim(); if (em && F.email) q.push(F.email + "=" + enc(em));
       a.href = F.url + (F.url.indexOf("?") < 0 ? "?" : "&") + "usp=pp_url" + (q.length ? "&" + q.join("&") : "");
     }
     function step(n) { s1.classList.toggle("off", n !== 1); s2.classList.toggle("off", n !== 2); s1.setAttribute("aria-hidden", n !== 1 ? "true" : "false"); s2.setAttribute("aria-hidden", n !== 2 ? "true" : "false"); if (n === 2) { drawOpts(); upForm(); } refit(); }
-    $("#plNext").addEventListener("click", function () { step(2); });
     $("#plBack").addEventListener("click", function () { step(1); });
     ["fnm", "fwa", "fem"].forEach(function (id) { $("#" + id).addEventListener("input", upForm); });
-    var det = document.getElementById("detAula"); if (det && window.MutationObserver) new MutationObserver(function () { if (det.hidden) { step(1); } }).observe(det, { attributes: true, attributeFilter: ["hidden"] });
-    var ig = $("#aulaIg"); if (ig) ig.addEventListener("click", function () { copy(msg()).then(function () { toast("Mensagem copiada. Cole na conversa."); }, function () {}); });
+    var det = document.getElementById("detAula"); if (det && window.MutationObserver) new MutationObserver(function () { if (det.hidden) { step(1); } else { refit(); } }).observe(det, { attributes: true, attributeFilter: ["hidden"] });
     draw(); upForm();
   })();
   (function () {
@@ -1061,8 +1253,8 @@ html.dp .wrap { transform: none; }
     document.addEventListener("click", function (e) {
       var t = e.target; if (!t || !t.closest) return; var a;
       if ((a = t.closest("[data-det]"))) return ev("abrir-" + (a.getAttribute("data-det") === "detAula" ? "quero-ser-aluno" : "agendamento"));
-      if ((a = t.closest("#plSeg button"))) return ev("plano-" + a.textContent.trim().toLowerCase());
-      if (t.closest("#plNext")) return ev("plano-quero-esse");
+      if ((a = t.closest(".pcb"))) return ev(a.getAttribute("data-ev") || "plano-quero-esse");
+      if ((a = t.closest("#plKind button"))) return ev("tipo-" + a.getAttribute("data-k"));
       if (t.closest("#detForm")) return ev("formulario-aberto");
       if (t.closest("#ctaWa, #aulaWa")) return ev("whatsapp");
       if (t.closest("#ctaIg, #aulaIg")) return ev("instagram");
@@ -1092,13 +1284,17 @@ html.dp .wrap { transform: none; }
   function mkGhost(src, r, rad, card, show) { var g = document.createElement("div"); g.className = "dgh"; g.innerHTML = '<img alt="">'; g.firstChild.src = src; var x = document.createElement("div"); x.className = "gx"; x.style.opacity = show ? "1" : "0"; x.style.backgroundImage = getComputedStyle(card, "::after").backgroundImage; Array.prototype.forEach.call(card.children, function (ch) { if (ch.tagName !== "IMG") x.appendChild(ch.cloneNode(true)); }); g.appendChild(x); place(g, r, rad); document.body.appendChild(g); return g; }
   function place(g, r, rad) { g.style.top = r.top + "px"; g.style.left = r.left + "px"; g.style.width = r.width + "px"; g.style.height = r.height + "px"; g.style.borderRadius = rad; }
   function fitDet(d) {
+    if (d.id === "detShow" && !d.hidden) { for (var l = 0; l < 5; l++) { d.setAttribute("data-cmp", l); fitDet0(d); if (d.scrollHeight <= d.clientHeight + 1) break; } return; }
+    fitDet0(d);
+  }
+  function fitDet0(d) {
     var s = d.querySelector(".dsheet"), t = d.querySelector(".dtl"); if (!s || !t || d.hidden) return;
     d.style.setProperty("--z", 1); s.style.marginTop = "";
     var top = Math.round(t.getBoundingClientRect().bottom - d.getBoundingClientRect().top + d.scrollTop + 14); s.style.marginTop = top + "px";
     var z = 1;
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < 4 && d.id !== "detAula" && d.id !== "detShow"; i++) {
       var need = d.scrollHeight - d.clientHeight; if (need <= 0) break;
-      var avail = Math.max(120, d.clientHeight - top); z = Math.max(.62, z * avail / (avail + need + 2)); d.style.setProperty("--z", z.toFixed(3));
+      var avail = Math.max(120, d.clientHeight - top); z = Math.max(d.id === "detAula" ? .84 : .62, z * avail / (avail + need + 2)); d.style.setProperty("--z", z.toFixed(3));
     }
     var gap = d.clientHeight - top - s.offsetHeight; if (gap > 0) s.style.marginTop = (top + gap) + "px";
   }
