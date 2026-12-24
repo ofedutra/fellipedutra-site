@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-ulmVs2rFWpYMARxmrgBfN1bLS/NBBYZx5ZavH+/j6n8='; style-src 'self' 'sha256-R9McHmx2B6k8MnFEKUM3gms4utDTufPlaipyDoWdFEE='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-d3ohLleisvgCD9inQd8uY5Y+b58A1U2BefBTSHYgf4M='; style-src 'self' 'sha256-HELicujeV3zt47AeL+eO9oz3/r7YFDhWUkaXtJzGUZs='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -984,7 +984,7 @@ html.dp .wrap { transform: none; }
 .fs { margin-top: 2px; }
 .fwb { position: fixed; right: max(14px, env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: flex; flex-direction: column; gap: 12px; transition: opacity .25s ease, translate .25s ease; }
 .fwa { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--lime); color: #0b0b0c; box-shadow: 0 10px 28px -8px rgba(0,0,0,.75); }
-.fwa.ig { background: #121215; color: #fff; box-shadow: 0 10px 28px -8px rgba(0,0,0,.75), inset 0 0 0 .5px rgba(255,255,255,.22); }
+.fwa.ig, .fwa.yt { background: #121215; color: #fff; box-shadow: 0 10px 28px -8px rgba(0,0,0,.75), inset 0 0 0 .5px rgba(255,255,255,.22); }
 .fwa .i { width: 24px; height: 24px; }
 .fwa[hidden] { display: none; }
 html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0; pointer-events: none; translate: 0 14px; }
@@ -1004,6 +1004,7 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-5 4v-4H4z"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.500" y="5.500" width="19" height="13" rx="4"/><path d="M10 9.200v5.600l4.800-2.800z"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.500"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".6"/></symbol>
   <symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
@@ -1047,7 +1048,7 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
     setTimeout(function () { if (!started) finish(); }, 6000);
   });
 })();</script>
-<div class="fwb" id="fwb"><a class="fwa ig" id="fixIg" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener noreferrer" aria-label="Chamar no Instagram"><svg class="i"><use href="#i-ig"/></svg></a><a class="fwa" id="fixWa" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp" hidden><svg class="i"><use href="#i-chat"/></svg></a></div>
+<div class="fwb" id="fwb"><a class="fwa ig" id="fixIg" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener noreferrer" aria-label="Chamar no Instagram"><svg class="i"><use href="#i-ig"/></svg></a><a class="fwa yt" id="fixYt" href="https://www.youtube.com/@ofedutra" target="_blank" rel="noopener noreferrer" aria-label="Canal no YouTube"><svg class="i"><use href="#i-yt"/></svg></a><a class="fwa" id="fixWa" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp" hidden><svg class="i"><use href="#i-chat"/></svg></a></div>
 <main class="wrap">
 
   <section id="inicio" aria-label="Fe Dutra">
@@ -1319,7 +1320,7 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
       if ((a = t.closest("#plKind button"))) return ev("tipo-" + a.getAttribute("data-k"));
       if (t.closest("#detForm")) return ev("formulario-aberto");
       if (t.closest("#ctaWa, #aulaWa, #fixWa")) return ev("whatsapp");
-      if (t.closest("#ctaIg, #aulaIg, #fixIg")) return ev("instagram"); if (t.closest("#vLike")) return ev("curtir-artista"); if (t.closest("#vSend")) return ev("mensagem-artista");
+      if (t.closest("#ctaIg, #aulaIg, #fixIg")) return ev("instagram"); if (t.closest("#fixYt")) return ev("youtube"); if (t.closest("#vLike")) return ev("curtir-artista"); if (t.closest("#vSend")) return ev("mensagem-artista");
     }, true);
   })();
   Array.prototype.forEach.call(document.querySelectorAll(".opts"), function (g) {
