@@ -971,6 +971,13 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
 .ytm iframe { display: block; width: 100%; height: 100%; border: 0; }
 .ytm .ytx { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; cursor: pointer; }
 .ytm .ytx .i { width: 22px; height: 22px; }
+
+.flow.auto .c { transition: transform 1.1s cubic-bezier(.32, .72, .2, 1), opacity .5s ease; }
+.flow.nt .c { transition: none !important; }
+.flow { transition: opacity .45s ease; }
+.cover .ft.sw, .cover .fs.sw { animation: ftin .7s cubic-bezier(.22, .7, .2, 1) both; }
+@keyframes ftin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cover .ft.sw, .cover .fs.sw { animation: none; } .flow.auto .c { transition-duration: .01s; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1564,15 +1571,18 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
     c.addEventListener("click", function () { if (Date.now() - lastDrag < 400) return; if (i === fc) { openV(i); } else { setFlow(i); } });
     flow.appendChild(c); cards.push(c);
   });
+  var lastFc = -1;
   function setFlow(i) {
     var n = cards.length; if (!n) return; fc = Math.max(0, Math.min(n - 1, i));
     cards.forEach(function (c, k) {
       var o = k - fc, ab = Math.abs(o), sg = o < 0 ? -1 : 1;
       var x = o === 0 ? 0 : sg * (128 + (ab - 1) * 40), sc = o === 0 ? 1 : Math.max(.5, .8 - (ab - 1) * .08), ry = o === 0 ? 0 : -sg * 32;
       c.style.transform = "translateX(calc(-50% + " + x + "px)) scale(" + sc + ") rotateY(" + ry + "deg)";
-      c.style.zIndex = 20 - ab; c.style.opacity = ab > 3 ? 0 : (o === 0 ? 1 : .8); c.style.pointerEvents = ab > 3 ? "none" : "auto";
+      c.style.zIndex = 20 - ab; c.style.opacity = ab > 6 ? 0 : (o === 0 ? 1 : .8); c.style.pointerEvents = ab > 3 ? "none" : "auto";
       c.classList.toggle("on", o === 0);
+      if (ab <= 5) { var im = c.querySelector("img"); if (im && im.loading !== "eager") im.loading = "eager"; }
     });
+    if (lastFc !== fc) { document.querySelectorAll(".cover .ft, .cover .fs").forEach(function (e) { e.classList.remove("sw"); void e.offsetWidth; e.classList.add("sw"); }); } lastFc = fc;
     $("#flowT").textContent = A[fc].nome; var fs = document.querySelector(".cover .fs"); if (fs) fs.textContent = (fc + 1) + " de " + n + " · toque para abrir";
   }
   var dr = null, lastDrag = 0, cvr = document.querySelector(".cover") || flow;
@@ -1595,12 +1605,18 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
   flow.addEventListener("dragstart", function (e) { e.preventDefault(); });
   flow.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); setFlow(fc + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); setFlow(fc - 1); } });
   setFlow(0);
-  var auto = setInterval(function () {
-    if (document.hidden || document.documentElement.classList.contains("ii") || (window.pageYOffset || 0) > 300 || document.body.style.overflow === "hidden") return;
-    if (fc >= 7) { clearInterval(auto); return; }
-    setFlow(fc + 1);
-  }, 2600);
-  ["pointerdown", "keydown", "wheel"].forEach(function (n) { cvr.addEventListener(n, function () { clearInterval(auto); }, { passive: true }); });
+  var holdUntil = 0, pressing = 0, flowEl = $("#flow");
+  function hold(ms) { holdUntil = Date.now() + ms; flowEl.classList.remove("auto"); }
+  ["pointerdown", "touchstart"].forEach(function (n) { cvr.addEventListener(n, function () { pressing = 1; hold(60000); }, { passive: true }); });
+  ["pointerup", "pointercancel", "touchend", "touchcancel"].forEach(function (n) { window.addEventListener(n, function () { if (pressing) { pressing = 0; hold(3500); } }, { passive: true }); });
+  ["wheel", "keydown"].forEach(function (n) { cvr.addEventListener(n, function () { hold(3500); }, { passive: true }); });
+  setInterval(function () {
+    if (pressing || Date.now() < holdUntil || document.hidden || document.documentElement.classList.contains("ii") || document.body.style.overflow === "hidden") return;
+    var r = flowEl.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
+    if (fc < A.length - 1) { flowEl.classList.add("auto"); setFlow(fc + 1); return; }
+    flowEl.style.opacity = "0";
+    setTimeout(function () { flowEl.classList.add("nt"); setFlow(0); void flowEl.offsetWidth; flowEl.classList.remove("nt"); flowEl.style.opacity = ""; }, 480);
+  }, 3000);
   window.addEventListener("scroll", function () { document.documentElement.classList.toggle("fwoff", (window.pageYOffset || 0) > 560); }, { passive: true });
 
   (CONFIG.links || []).forEach(function (l) {
