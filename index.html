@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-TplPBf59Pfxkp7NUPkcdgDTqydY5cE3vfn7OORipxHY='; style-src 'self' 'sha256-WlfWZueiljF2HpU+PDL7acxKT3RsvaLSlnx6jUgFVDA='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-1WpDCSdZphurPIY2cagliO9pM33qsAhPX2Q+0oz5VR0='; style-src 'self' 'sha256-TlmSW611Tf1QLlCxD+sRDHaMNiBXvx+JIRtUrbJavyA='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -866,6 +866,19 @@ html.dp .wrap { transform: none; }
 .det .pcard:not(.hl) .pcb { background: rgba(255,255,255,.14); color: #fff; box-shadow: none; }
 .det .pcl { margin: 0 0 2px; padding-top: 12px; border-top: .5px solid rgba(255,255,255,.16); font-size: 12.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.55); }
 .det .plc .pcl + .pli { border-top: 0; padding-top: 4px; }
+.det .pcard { flex: 0 0 88%; padding: 22px 20px 20px; }
+.det .pcard.hl { box-shadow: 0 0 0 1.5px #5db0ff, 0 24px 48px -24px rgba(58,160,255,.7); }
+.det .pcn { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.det .pcn .pn { font-size: 28px; font-weight: 700; letter-spacing: -.03em; line-height: 1.05; color: #fff; }
+.det .pcn .pb { flex: none; font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 5px 9px; border-radius: 99px; background: #fff; color: #0a6cff; white-space: nowrap; }
+.det .pcard .pt { margin: 6px 0 0; font-size: 15px; line-height: 1.3; color: rgba(255,255,255,.62); }
+.det .pcard .pcp { display: flex; align-items: flex-start; gap: 4px; margin-top: 18px; color: #fff; }
+.det .pcard .pcp small { margin-top: 8px; font-size: 18px; font-weight: 600; color: rgba(255,255,255,.7); }
+.det .pcard .pcp b { font-size: 54px; font-weight: 700; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.det .pcard .pcp span { align-self: flex-end; margin-bottom: 6px; font-size: 15px; color: rgba(255,255,255,.62); }
+.det .pcard .pcc { margin: 10px 0 16px; padding-bottom: 16px; border-bottom: .5px solid rgba(255,255,255,.16); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.det .pcard .pli { flex: 1; border-top: 0; padding-top: 0; }
+.det .pcard .pcb { margin: 18px 0 0; }
 .det .pldots { display: flex; justify-content: center; gap: 7px; min-height: 8px; margin: 4px 0 2px; }
 .det .pldots i { width: 7px; height: 7px; border-radius: 50%; background: var(--dl); transition: width .2s, background .2s; }
 .det .pldots i.on { width: 20px; border-radius: 4px; background: var(--db); }
@@ -1031,9 +1044,8 @@ html.dp .wrap { transform: none; }
     <div id="plStep1">
       <div class="seg pls plk" id="plKind" role="tablist" aria-label="Aula ou mentoria"><button type="button" class="o on" role="tab" data-k="aula">Aula</button><button type="button" class="o" role="tab" data-k="mentoria">Mentoria</button></div>
       <div class="plper" id="plPer"><span id="perA"></span><button type="button" id="perSw" role="switch" aria-checked="false" aria-label="Alternar período"><i></i></button><span id="perB"></span><em id="perOff"></em></div>
-      <div class="plrows" id="plRows" role="radiogroup" aria-label="Planos"></div>
-      <div class="grp plc plpanel" id="plPanel"><p class="pcl">Itens incluídos</p><div class="plstack" id="plLi"></div></div>
-      <button type="button" class="go pill" id="plNext"><span>Quero esse</span></button>
+      <div class="pltrack" id="plTrack" role="list" aria-label="Planos"></div>
+      <div class="pldots" id="plDots" aria-hidden="true"></div>
     </div>
     <div id="plStep2" class="off" aria-hidden="true">
       <button type="button" class="plback" id="plBack"><svg class="i"><use href="#i-l"/></svg><span id="plBk"></span></button>
@@ -1109,46 +1121,54 @@ html.dp .wrap { transform: none; }
 
   (function () {
     var P = (CONFIG.planos || []).filter(function (p) { return p && p.nome && p.itens && p.itens.length; });
-    var F = CONFIG.formulario || {}, rows = $("#plRows"), panel = $("#plPanel"), s1 = $("#plStep1"), s2 = $("#plStep2"); if (!P.length || !rows) { if (rows) rows.hidden = true; return; }
+    var F = CONFIG.formulario || {}, track = $("#plTrack"), dots = $("#plDots"), s1 = $("#plStep1"), s2 = $("#plStep2"); if (!P.length || !track) { if (track) track.hidden = true; return; }
     var cur = 0, opt = 0; P.forEach(function (p, i) { if (p.destaque && !cur) cur = i; });
     var OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', CK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     function brl(n) { return "R$ " + n; }
     function minPreco(p) { var m = 1e9; (p.opcoes || []).forEach(function (o) { if (o.preco < m) m = o.preco; }); return m; }
-    var kind = P[cur].mentoria ? "mentoria" : "aula", per = 0, rws = [], uls = [];
+    var kind = P[cur].mentoria ? "mentoria" : "aula", per = 0, cards = [];
     function swOn(p) { return p.mentoria ? !!p.grupo : !p.avulsa; }
     function startOpt(p) { return (!p.mentoria && !p.avulsa) ? per : 0; }
     function shown(p) { return !!p.mentoria === (kind === "mentoria") && !(p.grupo && p.periodo !== per); }
-    function variant(p) { if (!p.grupo) return P.indexOf(p); for (var j = 0; j < P.length; j++) if (P[j].grupo === p.grupo && P[j].periodo === per) return j; return P.indexOf(p); }
-    function refit() { var d = document.getElementById("detAula"); if (d && !d.hidden && typeof fitDet === "function") setTimeout(function () { fitDet(d); }, 0); }
+    function vis() { return cards.filter(function (c) { return !c.classList.contains("gone"); }); }
+    function cap(p) { if (p.mentoria) return p.opcoes[0].sub; if (p.avulsa) return "Aula única, sem compromisso"; return per ? "Plano de 12 meses" : "Mensal, sem fidelidade"; }
+    function refit() { var d = document.getElementById("detAula"); if (d && !d.hidden) { sizeCards(); setDots(); if (typeof fitDet === "function") setTimeout(function () { fitDet(d); }, 0); } }
+    function sizeCards() { var m = 0; track.classList.add("meas"); cards.forEach(function (c) { if (!!P[+c.getAttribute("data-i")].mentoria === (kind === "mentoria")) m = Math.max(m, parseFloat(getComputedStyle(c).height) || 0); }); track.classList.remove("meas"); track.style.setProperty("--ph", m ? m + "px" : "0px"); }
     P.forEach(function (p, i) {
-      var r = document.createElement("button"); r.type = "button"; r.className = "prow"; r.setAttribute("role", "radio"); r.setAttribute("data-i", i);
-      r.innerHTML = '<span class="prc">' + CK + '</span><span class="prt"><span class="prn"><b></b><i>Mais escolhido</i></span><small></small></span><span class="prp"><b></b><small></small></span>';
-      r.querySelector(".prn b").textContent = (p.avulsa || p.mentoria) ? p.nome : "Plano " + (p.rotulo || p.nome); r.querySelector(".prn i").hidden = !p.destaque; r.querySelector(".prt small").textContent = p.mentoria ? p.opcoes[0].sub : (p.tag || "");
-      r.querySelector(".prp small").textContent = p.un || (p.avulsa ? "/aula" : "/mês");
-      r.setAttribute("data-ev", "plano-" + (p.mentoria ? "mentoria-" : "") + (p.rotulo || p.nome).toLowerCase());
-      r.addEventListener("click", function () { cur = i; opt = startOpt(p); draw(); });
-      rows.appendChild(r); rws.push(r);
-      var ul = document.createElement("ul"); ul.className = "pli off"; p.itens.forEach(function (it) { var li = document.createElement("li"); if (it[1] === 2) li.className = "hd"; else if (it[1] === 3) li.className = "inh"; else if (it[1] === 4) li.className = "pp"; li.innerHTML = it[1] === 4 ? "" : OK; var t = document.createElement("span"); t.textContent = it[0]; li.appendChild(t); ul.appendChild(li); });
-      $("#plLi").appendChild(ul); uls.push(ul);
+      var c = document.createElement("div"); c.className = "pcard grp plc" + (p.destaque ? " hl" : ""); c.setAttribute("role", "listitem"); c.setAttribute("data-i", i);
+      c.innerHTML = '<div class="pcn"><span class="pn"></span><i class="pb">Mais escolhido</i></div><p class="pt"></p><div class="pcp"><small>R$</small><b></b><span></span></div><p class="pcc"></p><ul class="pli"></ul><button type="button" class="go pill pcb"><span>Quero esse</span></button>';
+      c.querySelector(".pn").textContent = (p.avulsa || p.mentoria) ? p.nome : (p.rotulo || p.nome); c.querySelector(".pb").hidden = !p.destaque; c.querySelector(".pt").textContent = p.tag || "";
+      c.querySelector(".pcp span").textContent = p.un || (p.avulsa ? "/aula" : "/mês");
+      var ul = c.querySelector(".pli"); p.itens.forEach(function (it) { var li = document.createElement("li"); if (it[1] === 2) li.className = "hd"; else if (it[1] === 3) li.className = "inh"; else if (it[1] === 4) li.className = "pp"; li.innerHTML = it[1] === 4 ? "" : OK; var t = document.createElement("span"); t.textContent = it[0]; li.appendChild(t); ul.appendChild(li); });
+      var b = c.querySelector(".pcb"); b.setAttribute("data-ev", "plano-" + (p.mentoria ? "mentoria-" : "") + (p.grupo || p.rotulo || p.nome).toLowerCase());
+      b.addEventListener("click", function () { cur = i; opt = startOpt(p); step(2); });
+      track.appendChild(c); cards.push(c);
     });
+    function setDots() {
+      var v = vis(); if (!v.length) return; var tl = track.getBoundingClientRect().left, best = 0, bd = 1e9;
+      v.forEach(function (c, k) { var dd = Math.abs(c.getBoundingClientRect().left - tl); if (dd < bd) { bd = dd; best = k; } });
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 3) best = v.length - 1;
+      Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle("on", k === best); });
+    }
+    var raf = 0; track.addEventListener("scroll", function () { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; setDots(); }); });
     function draw() {
-      if (!shown(P[cur])) { var ok = -1; for (var j = 0; j < P.length; j++) { if (!shown(P[j])) continue; if (ok < 0 || P[j].destaque) ok = j; } if (P[cur].grupo && P[variant(P[cur])] && !!P[variant(P[cur])].mentoria === (kind === "mentoria")) ok = variant(P[cur]); cur = ok; opt = startOpt(P[cur]); }
       Array.prototype.forEach.call(document.querySelectorAll("#plKind .o"), function (kb) { var on = kb.getAttribute("data-k") === kind; kb.classList.toggle("on", on); kb.setAttribute("aria-selected", on ? "true" : "false"); });
       var mx = 0, a0 = 0, b0 = 0;
-      rws.forEach(function (r, i) {
-        var p = P[i], pp = !p.mentoria && !p.avulsa, on = i === cur; r.classList.toggle("gone", !shown(p)); r.classList.toggle("on", on); r.setAttribute("aria-checked", on ? "true" : "false");
-        r.querySelector(".prp b").textContent = brl(pp ? p.opcoes[per].preco : minPreco(p));
+      cards.forEach(function (c) {
+        var p = P[+c.getAttribute("data-i")], pp = !p.mentoria && !p.avulsa; c.classList.toggle("gone", !shown(p));
+        c.querySelector(".pcp b").textContent = pp ? p.opcoes[per].preco : minPreco(p); c.querySelector(".pcc").textContent = cap(p);
         if (pp) mx = Math.max(mx, Math.round((1 - p.opcoes[1].preco / p.opcoes[0].preco) * 100));
         if (p.grupo) { if (p.periodo === 0) a0 = p.opcoes[0].preco; else b0 = p.opcoes[0].preco; }
-        uls[i].classList.toggle("off", !on); uls[i].classList.toggle("ko", !!p.mentoria !== (kind === "mentoria")); uls[i].setAttribute("aria-hidden", on ? "false" : "true");
       });
       if (kind === "mentoria" && a0 && b0) mx = Math.round((1 - b0 / a0) * 100);
       $("#perSw").setAttribute("aria-checked", per ? "true" : "false"); $("#perA").textContent = kind === "mentoria" ? "Mensal" : "Sem fidelidade"; $("#perB").textContent = kind === "mentoria" ? "3 meses" : "12 meses"; $("#perA").classList.toggle("on", !per); $("#perB").classList.toggle("on", !!per);
       $("#perOff").textContent = mx > 0 ? (kind === "mentoria" ? "" : "até ") + mx + "% off" : "";
+      dots.innerHTML = ""; vis().forEach(function () { dots.appendChild(document.createElement("i")); }); setDots();
       refit();
     }
-    Array.prototype.forEach.call(document.querySelectorAll("#plKind .o"), function (kb) { kb.addEventListener("click", function () { var k = kb.getAttribute("data-k"); if (k === kind) return; kind = k; draw(); }); });
-    $("#perSw").addEventListener("click", function () { per = per ? 0 : 1; var p = P[cur]; if (p.grupo) cur = variant(p); opt = startOpt(P[cur]); draw(); });
+    Array.prototype.forEach.call(document.querySelectorAll("#plKind .o"), function (kb) { kb.addEventListener("click", function () { var k = kb.getAttribute("data-k"); if (k === kind) return; kind = k; draw(); track.scrollLeft = 0; setDots(); }); });
+    $("#perSw").addEventListener("click", function () { per = per ? 0 : 1; draw(); });
+    window.addEventListener("resize", function () { refit(); });
     function drawOpts() {
       var p = P[cur], box = $("#plOpt"); box.innerHTML = ""; $("#plBk").textContent = (p.avulsa || p.mentoria) ? p.nome : "Plano " + (p.rotulo || p.nome); var nt = $("#plNote"); if (nt) nt.textContent = p.mentoria ? "Encontros 100% online. A conversa e o pagamento seguem pelo WhatsApp." : "Seus dados vão só para o formulário do Google. Reposição mensal para falta avisada. Aula online só no plano de 12 meses.";
       p.opcoes.forEach(function (o, i) {
@@ -1172,7 +1192,6 @@ html.dp .wrap { transform: none; }
       a.href = F.url + (F.url.indexOf("?") < 0 ? "?" : "&") + "usp=pp_url" + (q.length ? "&" + q.join("&") : "");
     }
     function step(n) { s1.classList.toggle("off", n !== 1); s2.classList.toggle("off", n !== 2); s1.setAttribute("aria-hidden", n !== 1 ? "true" : "false"); s2.setAttribute("aria-hidden", n !== 2 ? "true" : "false"); if (n === 2) { drawOpts(); upForm(); } refit(); }
-    $("#plNext").addEventListener("click", function () { step(2); });
     $("#plBack").addEventListener("click", function () { step(1); });
     ["fnm", "fwa", "fem"].forEach(function (id) { $("#" + id).addEventListener("input", upForm); });
     var det = document.getElementById("detAula"); if (det && window.MutationObserver) new MutationObserver(function () { if (det.hidden) { step(1); } else { refit(); } }).observe(det, { attributes: true, attributeFilter: ["hidden"] });
@@ -1183,8 +1202,7 @@ html.dp .wrap { transform: none; }
     document.addEventListener("click", function (e) {
       var t = e.target; if (!t || !t.closest) return; var a;
       if ((a = t.closest("[data-det]"))) return ev("abrir-" + (a.getAttribute("data-det") === "detAula" ? "quero-ser-aluno" : "agendamento"));
-      if ((a = t.closest(".prow"))) return ev(a.getAttribute("data-ev") || "plano");
-      if (t.closest("#plNext")) return ev("plano-quero-esse");
+      if ((a = t.closest(".pcb"))) return ev(a.getAttribute("data-ev") || "plano-quero-esse");
       if ((a = t.closest("#plKind button"))) return ev("tipo-" + a.getAttribute("data-k"));
       if (t.closest("#detForm")) return ev("formulario-aberto");
       if (t.closest("#ctaWa, #aulaWa")) return ev("whatsapp");
