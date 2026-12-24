@@ -1,0 +1,13 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: #000; }
+body { display: grid; place-items: center; min-height: 100dvh; padding: max(24px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px)); color: #fff; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; }
+main { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
+.logo { display: block; width: min(64vw, 300px); height: auto; animation: rise 1s cubic-bezier(.22,.7,.3,1) both; }
+.soon { margin: 0; font-size: 13px; font-weight: 300; letter-spacing: .5em; text-indent: .5em; text-transform: uppercase; color: rgba(255,255,255,.72); animation: rise 1s cubic-bezier(.22,.7,.3,1) .25s both; }
+.soon::before { content: ""; display: block; width: 28px; height: 1px; margin: 0 auto 22px; background: rgba(255,255,255,.35); }
+nav { display: flex; gap: 22px; animation: rise 1s cubic-bezier(.22,.7,.3,1) .5s both; }
+nav a { color: rgba(255,255,255,.55); font-size: 14px; font-weight: 400; letter-spacing: .02em; text-decoration: none; padding: 8px 2px; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+nav a:hover, nav a:focus-visible { color: #fff; border-color: rgba(255,255,255,.5); outline: none; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .logo, .soon, nav { animation: none; } }
