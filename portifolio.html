@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-El8CRen1v+i8riRWJc4yDu1cAOIzUdDpSnZ0A25x3aI='; style-src 'self' 'sha256-4dqnnB4JAdx6nd01FuIS18bfivH308SnX2AJCgnfnRY='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-1XbgYmSdWI7lKipezD878a7/viZmj1F1O8TbH7IUv7k='; style-src 'self' 'sha256-4dqnnB4JAdx6nd01FuIS18bfivH308SnX2AJCgnfnRY='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -1631,12 +1631,16 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
   flow.addEventListener("dragstart", function (e) { e.preventDefault(); });
   flow.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); setFlow(fc + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); setFlow(fc - 1); } });
   setFlow(0);
-  var auto = setInterval(function () {
-    if (document.hidden || document.documentElement.classList.contains("ii") || (window.pageYOffset || 0) > 300 || document.body.style.overflow === "hidden") return;
-    if (fc >= 7) { clearInterval(auto); return; }
-    setFlow(fc + 1);
+  var holdUntil = 0, pressing = 0, flowEl = $("#flow");
+  function hold(ms) { holdUntil = Date.now() + ms; }
+  ["pointerdown", "touchstart"].forEach(function (n) { cvr.addEventListener(n, function () { pressing = 1; hold(60000); }, { passive: true }); });
+  ["pointerup", "pointercancel", "touchend", "touchcancel"].forEach(function (n) { window.addEventListener(n, function () { if (pressing) { pressing = 0; hold(3500); } }, { passive: true }); });
+  ["wheel", "keydown"].forEach(function (n) { cvr.addEventListener(n, function () { hold(3500); }, { passive: true }); });
+  setInterval(function () {
+    if (pressing || Date.now() < holdUntil || document.hidden || document.documentElement.classList.contains("ii") || document.body.style.overflow === "hidden") return;
+    var r = flowEl.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
+    setFlow((fc + 1) % A.length);
   }, 2600);
-  ["pointerdown", "keydown", "wheel"].forEach(function (n) { cvr.addEventListener(n, function () { clearInterval(auto); }, { passive: true }); });
   window.addEventListener("scroll", function () { document.documentElement.classList.toggle("fwoff", (window.pageYOffset || 0) > 560); }, { passive: true });
 
   (CONFIG.links || []).forEach(function (l) {
