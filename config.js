@@ -656,7 +656,7 @@ window.LINKBIO_CONFIG = {
           1
         ],
         [
-          "Repertório de igreja e eventos",
+          "Repertório gospel e secular",
           1
         ],
         [
@@ -703,7 +703,7 @@ window.LINKBIO_CONFIG = {
           1
         ],
         [
-          "Repertório de igreja e eventos",
+          "Repertório gospel e secular",
           1
         ],
         [
