@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-ODyvcSD08giIsmjzRPJrYdzrcnlgGmRQaJ+e+W+18To='; style-src 'self' 'sha256-HxQXprbG+fIdOyUHxx6Np6zLxkAOBuDc9YRHoqKgvio='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-buUZDe6KhmNjWRwueoMVWC2dxVl2oKCzJXsa8IXxneM='; style-src 'self' 'sha256-HxQXprbG+fIdOyUHxx6Np6zLxkAOBuDc9YRHoqKgvio='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -1138,7 +1138,7 @@ html.dp .wrap { transform: none; }
     function sizeCards() { var m = 0; track.classList.add("meas"); cards.forEach(function (c) { if (!!P[+c.getAttribute("data-i")].mentoria === (kind === "mentoria")) m = Math.max(m, parseFloat(getComputedStyle(c).height) || 0); }); track.classList.remove("meas"); track.style.setProperty("--ph", m ? m + "px" : "0px"); }
     P.forEach(function (p, i) {
       var c = document.createElement("div"); c.className = "pcard grp plc" + (p.destaque ? " hl" : ""); c.setAttribute("role", "listitem"); c.setAttribute("data-i", i);
-      c.innerHTML = '<div class="pcn"><span class="pn"></span><i class="pb">Mais escolhido</i></div><p class="pt"></p><div class="pcp"><small>R$</small><b></b><span></span></div><p class="pcc"></p><button type="button" class="go pill pcb"><span>Quero esse</span></button><ul class="pli"></ul>';
+      c.innerHTML = '<div class="pcn"><span class="pn"></span><i class="pb">Mais procurado</i></div><p class="pt"></p><div class="pcp"><small>R$</small><b></b><span></span></div><p class="pcc"></p><button type="button" class="go pill pcb"><span>Quero esse</span></button><ul class="pli"></ul>';
       c.querySelector(".pn").textContent = (p.avulsa || p.mentoria) ? p.nome : (p.rotulo || p.nome); c.querySelector(".pb").hidden = !p.destaque; c.querySelector(".pt").textContent = p.tag || "";
       c.querySelector(".pcp span").textContent = p.un || (p.avulsa ? "/aula" : "/mês");
       var ul = c.querySelector(".pli"); p.itens.forEach(function (it) { var li = document.createElement("li"); if (it[1] === 2) li.className = "hd"; else if (it[1] === 3) li.className = "inh"; else if (it[1] === 4) li.className = "pp"; li.innerHTML = it[1] === 4 ? "" : OK; var t = document.createElement("span"); t.textContent = it[0]; li.appendChild(t); ul.appendChild(li); });
