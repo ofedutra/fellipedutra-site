@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-04BfxpNWYIJoFg8gAQZ3KacdeNrSY6XoA8M+ypkRbIA=' 'sha256-lcfCDaD6b25PJC6uAOWMQLR20uSYDcguu5cSWnaan5Y='; style-src 'self' 'sha256-3FB6TI5jAjWnRxN0UUBER7en8bGKoskCa02wh/VyBH0='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-04BfxpNWYIJoFg8gAQZ3KacdeNrSY6XoA8M+ypkRbIA=' 'sha256-33p1XWaWvD9QJRhIvxDexNuixGJPsgDh8bG+wAVRlYo='; style-src 'self' 'sha256-02rQXYZQ/qMxRjH30A8kll2iwFxOFI6N539MClR1iqU='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -734,7 +734,7 @@ html.dp .wrap { transform: none; }
   .reel { width: 250px; }
 }
 
-.cover .cvid { object-position: 50% 32%; filter: brightness(1.04); opacity: 1; transition: opacity .7s ease; pointer-events: none; background: transparent; }
+.cover .cvid { object-position: 50% 32%; filter: none; opacity: 1; transition: opacity .7s ease; pointer-events: none; background: transparent; }
 .cover .cvid.lo { opacity: 0; }
 .cover .cvid.lo.on { opacity: 1; }
 .cover .cvid::-webkit-media-controls, .cover .cvid::-webkit-media-controls-panel, .cover .cvid::-webkit-media-controls-start-playback-button, .cover .cvid::-webkit-media-controls-overlay-play-button, .cover .cvid::-webkit-media-controls-play-button, .cover .cvid::-webkit-media-controls-enclosure { display: none !important; -webkit-appearance: none; opacity: 0 !important; pointer-events: none !important; }
@@ -1436,9 +1436,12 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
     v.muted = true; v.defaultMuted = true;
     function on() { v.classList.add("on"); }
     v.addEventListener("playing", on); if (!v.paused && v.readyState >= 3) on();
-    function tryPlay() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    function tryPlay() { if (document.body.style.overflow === "hidden") return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     tryPlay(); v.addEventListener("canplay", tryPlay, { once: true });
     document.addEventListener("visibilitychange", function () { if (!document.hidden && v.paused) tryPlay(); });
+    if (window.MutationObserver) new MutationObserver(function () {
+      if (document.body.style.overflow === "hidden") { if (!v.paused) v.pause(); } else if (v.paused && v.classList.contains("on") && !document.hidden) tryPlay();
+    }).observe(document.body, { attributes: true, attributeFilter: ["style"] });
     ["touchstart", "touchend", "pointerdown", "pointerup", "click"].forEach(function (n) { document.addEventListener(n, function () { if (v.paused) tryPlay(); }, { once: true, passive: true }); });
   })();
 
