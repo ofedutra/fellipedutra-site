@@ -2,11 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-GH3kLHIdAgMkaE0MT7x46bIdgk1Cku72c3Mc52hHbqM=' 'sha256-lcfCDaD6b25PJC6uAOWMQLR20uSYDcguu5cSWnaan5Y='; style-src 'self' 'sha256-QLjpTSh+xIYt/ojWQH9ZsDKcmH6yqoLPD2ZRA1y84Bo='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-GH3kLHIdAgMkaE0MT7x46bIdgk1Cku72c3Mc52hHbqM=' 'sha256-lcfCDaD6b25PJC6uAOWMQLR20uSYDcguu5cSWnaan5Y='; style-src 'self' 'sha256-msoqRzE4cjBDHiSfVISEUGFr9yETVoU/xRBFCUxyD0w='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
-<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f5f2" media="(prefers-color-scheme: light)">
 <meta property="og:site_name" content="Fellipe Dutra">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
@@ -1029,6 +1031,65 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
 .cover .ft.sw, .cover .fs.sw { animation: ftin .7s cubic-bezier(.22, .7, .2, 1) both; }
 @keyframes ftin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cover .ft.sw, .cover .fs.sw { animation: none; } .flow.auto .c { transition-duration: .01s; } }
+
+/* ===== tema claro (segue o modo do aparelho) ===== */
+@media (prefers-color-scheme: light) {
+  :root { --bg: #f5f5f2; --panel: #fff; --line: rgba(0,0,0,.12); --text: #0b0b0c; --muted: #666a72; color-scheme: light; }
+  :focus-visible { outline-color: #0b0b0c; }
+  .bar { background: linear-gradient(#f5f5f2 70%, transparent); }
+  .round, .sq.more, .sh .arrows button { background: #fff; color: #0b0b0c; border-color: rgba(0,0,0,.12); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .gt, .dlh, .dlh em.y, .dlh em.p, .dlh b, .dsec h4 { color: var(--text); -webkit-text-fill-color: var(--text); }
+  .scr { color: #5a7600; }
+  .cover .fs, .fs { color: rgba(11,11,12,.7); }
+  .faces span { background: rgba(0,0,0,.06); box-shadow: 0 0 0 .5px rgba(0,0,0,.14) inset; }
+  .faces img { background: #dcdcd8; }
+  .alb { background: #e3e3df; }
+  .lgf img { filter: invert(1); }
+  .offer { box-shadow: 0 22px 40px -24px rgba(0,0,0,.45); }
+  .offer.prs { box-shadow: 0 8px 18px -12px rgba(0,0,0,.4); }
+  .fwa.ig, .fwa.yt { background: #fff; color: #0b0b0c; box-shadow: 0 10px 28px -10px rgba(0,0,0,.35), inset 0 0 0 .5px rgba(0,0,0,.12); }
+  .fwa { box-shadow: 0 10px 28px -10px rgba(0,0,0,.35); }
+  .toast { background: #0b0b0c; color: #fff; }
+}
+
+/* telas (diálogos) no tema claro */
+@media (prefers-color-scheme: light) {
+  .dlg { --dbg: #ffffff; --df: #f2f2f7; --dt: #121214; --dm: #6a6a70; --dl: rgba(60,60,67,.16); --db: #2f66d6; --dd: #121214; --dn: #ffffff; }
+  .det { --dg: #f2f2f7; --dbg: #fff; --dt: #000; --dm: rgba(60,60,67,.62); --dl: rgba(60,60,67,.2); --db: #007aff; --ds: rgba(118,118,128,.12); --dth: #fff; }
+  .det.open { background: #f2f2f7; }
+  .det .grp:not(.plc), #detShow .grp:not(.plc) { background: #fff; border: 0; box-shadow: 0 0 0 .5px var(--dl), 0 8px 22px -16px rgba(0,0,0,.25); }
+  .det .grp:not(.plc) .row + .row::before, #detShow .grp:not(.plc) .row + .row::before { background: rgba(60,60,67,.16); }
+  .det .grp:not(.plc) .rl { color: var(--dt); }
+  .det .grp:not(.plc) .row:focus-within .rl { color: #0a6cff; }
+  .det .grp:not(.plc) .row input { color: var(--dt); caret-color: #0a6cff; }
+  .det .grp:not(.plc) .row input::placeholder { color: rgba(60,60,67,.38); }
+  .det .grp:not(.plc) .row input[type="date"] { background: rgba(118,118,128,.12); color-scheme: light; }
+  .det .plo .row { color: var(--dt); }
+  .det .plo .prd { box-shadow: inset 0 0 0 1.5px rgba(60,60,67,.3); }
+  .det .plo .pot small, .det .plo .ppr small { color: var(--dm); }
+  .det .plo .row.on { background: rgba(10,132,255,.08); }
+  #detShow .two .go.pill#ctaIg { background: #0b0b0c; color: #fff; }
+  .det .pcard.plc { background: #fff; border: 0; box-shadow: 0 0 0 .5px var(--dl), 0 14px 32px -22px rgba(0,0,0,.3); }
+  .det .pcard.plc.hl { border: 0; box-shadow: 0 0 0 1.5px #0a84ff, 0 18px 36px -22px rgba(10,132,255,.5); }
+  .det .pcn .pn, .det .pcard .pcp, .det .pcard .pli li.inh, .det .plc .pln, .det .plc .plp { color: var(--dt); }
+  .det .pcard .pt, .det .pcard .pcc, .det .pcard .pcp span, .det .pcard .pcp small, .det .plc .plt, .det .plc .plp span, .det .plc .plp small { color: var(--dm); }
+  .det .pcard .pli, .det .pcl { border-top-color: rgba(60,60,67,.16); }
+  .det .pcl { color: var(--dm); }
+  .det .pcard .pli li { color: rgba(0,0,0,.84); }
+  .det .pcard .pli li svg { stroke: #0a6cff; }
+  .det .pcard .pli li.hd { color: var(--dm); }
+  .det .pcard .pcn .pb { background: rgba(10,132,255,.12); color: #0a6cff; }
+  .det .pcard:not(.hl) .pcb { background: rgba(118,118,128,.12); color: var(--dt); box-shadow: none; }
+  .det .pcard.hl .pcb { background: #0a84ff; color: #fff; }
+  .det .plc { background: radial-gradient(120% 90% at 100% 0%, rgba(10,132,255,.12), rgba(10,132,255,0) 58%), #fff; }
+  .det .plc .pli { border-top-color: rgba(60,60,67,.16); }
+  .det .plc .pli li { color: rgba(0,0,0,.84); }
+  .det .plc .pli li svg { stroke: #0a6cff; }
+  .det .plc .pli li.inh::before { background: #0a6cff; color: #fff; }
+  .det .pcard .pli li.pp, .det .plc .pli li.pp { color: var(--dm); }
+  .det .seg .o.on { background: var(--dth); color: var(--dt); }
+  .det .dback { background: rgba(0,0,0,.28); }
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
