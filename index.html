@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-Z9nbUC3fim4wi2pwrvtj5awe5N5+GcgiHodtLLtX4ak='; style-src 'self' 'sha256-rGYdNQDVyY5HI1i0DxEFlS8rtvxpqiQ6CZa+mjB4aD0='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-VRObotE9BcKUhSyGuRHkAED2Q/WRLdUsYxlM7W6GRUg='; style-src 'self' 'sha256-ThAZmduko3AvrddjA3jvwgHztfPQQ6u2uu2YdcA8f3o='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -906,6 +906,40 @@ html.dp .wrap { transform: none; }
 #detAula #plBack { position: relative; }
 .det .plc .pln { font-size: 23px; }
 @media (max-width: 345px) { .det .plc .pli li { font-size: 16px; min-height: 32px; } .det .seg .o { font-size: 13.5px; } .det .plper { font-size: 14px; } .det .plc .pln { font-size: 22px; } }
+
+/* sem rolagem: níveis de compactação (data-cmp) */
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .dtl { top: calc(max(16px, env(safe-area-inset-top, 0px)) + 7px); left: 70px; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .dtl h2 { font-size: 30px; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .dsheet { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .plper { min-height: 32px; margin: 2px 0; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard.plc { padding: 18px 20px 16px; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pcp { margin-top: 12px; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pcp b { font-size: 44px; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pcc { margin: 6px 0 14px; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pli { margin-top: 14px; padding-top: 10px; }
+#detAula:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pli li { min-height: 30px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard.plc { padding: 14px 18px 12px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pcn .pn { font-size: 22px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pt { font-size: 14px; margin-top: 2px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pcp { margin-top: 8px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pcp b { font-size: 38px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pcc { margin: 4px 0 10px; font-size: 13.5px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pcb { min-height: 46px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pli { margin-top: 10px; padding-top: 6px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pli li { min-height: 26px; padding: 1px 0; font-size: 15px; line-height: 1.22; gap: 10px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pcard .pli li.hd { margin-top: 4px; }
+#detAula:is([data-cmp="3"],[data-cmp="4"]) .pcard .pt { display: none; }
+#detAula[data-cmp="3"] .pcard .pcb { min-height: 42px; }
+#detAula[data-cmp="3"] .pcard .pli li { min-height: 24px; font-size: 14.5px; }
+#detAula[data-cmp="3"] .plk { margin-bottom: 4px; }
+#detAula[data-cmp="4"] .dtl h2 { font-size: 26px; }
+#detAula:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .plper { font-size: 13px; gap: 7px; white-space: nowrap; }
+#detAula[data-cmp="4"] .pcard .pcp b { font-size: 34px; }
+#detAula[data-cmp="4"] .pcard.plc { padding: 12px 16px 10px; }
+#detAula[data-cmp="4"] .pcard .pcb { min-height: 40px; font-size: 15.5px; }
+#detAula[data-cmp="4"] .pcard .pli li { min-height: 21px; font-size: 14px; line-height: 1.18; }
+#detAula[data-cmp="4"] .pcard .pli { margin-top: 8px; padding-top: 4px; }
+#detAula[data-cmp="4"] .pcard .pcc { margin: 2px 0 8px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1151,7 +1185,7 @@ html.dp .wrap { transform: none; }
     function shown(p) { return !!p.mentoria === (kind === "mentoria") && !(p.grupo && p.periodo !== per); }
     function vis() { return cards.filter(function (c) { return !c.classList.contains("gone"); }); }
     function cap(p) { if (p.mentoria) return p.opcoes[0].sub; if (p.avulsa) return "Aula única, sem compromisso"; return per ? "Plano de 12 meses" : "Mensal, sem fidelidade"; }
-    function refit() { var d = document.getElementById("detAula"); if (d && !d.hidden) { sizeCards(); setDots(); if (typeof fitDet === "function") setTimeout(function () { fitDet(d); }, 0); } }
+    function refit() { var d = document.getElementById("detAula"); if (d && !d.hidden) { setTimeout(function () { for (var l = 0; l < 5; l++) { d.setAttribute("data-cmp", l); sizeCards(); if (typeof fitDet === "function") fitDet(d); if (d.scrollHeight <= d.clientHeight + 1) break; } setDots(); }, 0); } }
     function sizeCards() { var m = 0; track.classList.add("meas"); cards.forEach(function (c) { if (!!P[+c.getAttribute("data-i")].mentoria === (kind === "mentoria")) m = Math.max(m, parseFloat(getComputedStyle(c).height) || 0); }); track.classList.remove("meas"); track.style.setProperty("--ph", m ? m + "px" : "0px"); }
     P.forEach(function (p, i) {
       var c = document.createElement("div"); c.className = "pcard grp plc" + (p.destaque ? " hl" : ""); c.setAttribute("role", "listitem"); c.setAttribute("data-i", i);
