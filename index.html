@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-1WpDCSdZphurPIY2cagliO9pM33qsAhPX2Q+0oz5VR0='; style-src 'self' 'sha256-TlmSW611Tf1QLlCxD+sRDHaMNiBXvx+JIRtUrbJavyA='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-ODyvcSD08giIsmjzRPJrYdzrcnlgGmRQaJ+e+W+18To='; style-src 'self' 'sha256-HxQXprbG+fIdOyUHxx6Np6zLxkAOBuDc9YRHoqKgvio='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -876,9 +876,11 @@ html.dp .wrap { transform: none; }
 .det .pcard .pcp small { margin-top: 8px; font-size: 18px; font-weight: 600; color: rgba(255,255,255,.7); }
 .det .pcard .pcp b { font-size: 54px; font-weight: 700; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 .det .pcard .pcp span { align-self: flex-end; margin-bottom: 6px; font-size: 15px; color: rgba(255,255,255,.62); }
-.det .pcard .pcc { margin: 10px 0 16px; padding-bottom: 16px; border-bottom: .5px solid rgba(255,255,255,.16); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.55); }
-.det .pcard .pli { flex: 1; border-top: 0; padding-top: 0; }
-.det .pcard .pcb { margin: 18px 0 0; }
+.det .pcard .pcc { margin: 10px 0 16px; font-family: inherit; font-size: 15px; font-weight: 500; letter-spacing: -.01em; color: rgba(255,255,255,.62); }
+.det .pcard .pli { flex: 1; margin-top: 20px; padding-top: 16px; border-top: .5px solid rgba(255,255,255,.16); }
+.det .pcard .pcb { margin: 0; min-height: 54px; font-size: 17px; font-weight: 700; }
+.det .pcard:not(.hl) .pcb { background: #fff; color: #121214; box-shadow: 0 8px 20px -10px rgba(0,0,0,.6); }
+.det .pcard.hl .pcb { box-shadow: 0 12px 26px -10px rgba(10,108,255,.85); }
 .det .pldots { display: flex; justify-content: center; gap: 7px; min-height: 8px; margin: 4px 0 2px; }
 .det .pldots i { width: 7px; height: 7px; border-radius: 50%; background: var(--dl); transition: width .2s, background .2s; }
 .det .pldots i.on { width: 20px; border-radius: 4px; background: var(--db); }
@@ -1136,7 +1138,7 @@ html.dp .wrap { transform: none; }
     function sizeCards() { var m = 0; track.classList.add("meas"); cards.forEach(function (c) { if (!!P[+c.getAttribute("data-i")].mentoria === (kind === "mentoria")) m = Math.max(m, parseFloat(getComputedStyle(c).height) || 0); }); track.classList.remove("meas"); track.style.setProperty("--ph", m ? m + "px" : "0px"); }
     P.forEach(function (p, i) {
       var c = document.createElement("div"); c.className = "pcard grp plc" + (p.destaque ? " hl" : ""); c.setAttribute("role", "listitem"); c.setAttribute("data-i", i);
-      c.innerHTML = '<div class="pcn"><span class="pn"></span><i class="pb">Mais escolhido</i></div><p class="pt"></p><div class="pcp"><small>R$</small><b></b><span></span></div><p class="pcc"></p><ul class="pli"></ul><button type="button" class="go pill pcb"><span>Quero esse</span></button>';
+      c.innerHTML = '<div class="pcn"><span class="pn"></span><i class="pb">Mais escolhido</i></div><p class="pt"></p><div class="pcp"><small>R$</small><b></b><span></span></div><p class="pcc"></p><button type="button" class="go pill pcb"><span>Quero esse</span></button><ul class="pli"></ul>';
       c.querySelector(".pn").textContent = (p.avulsa || p.mentoria) ? p.nome : (p.rotulo || p.nome); c.querySelector(".pb").hidden = !p.destaque; c.querySelector(".pt").textContent = p.tag || "";
       c.querySelector(".pcp span").textContent = p.un || (p.avulsa ? "/aula" : "/mês");
       var ul = c.querySelector(".pli"); p.itens.forEach(function (it) { var li = document.createElement("li"); if (it[1] === 2) li.className = "hd"; else if (it[1] === 3) li.className = "inh"; else if (it[1] === 4) li.className = "pp"; li.innerHTML = it[1] === 4 ? "" : OK; var t = document.createElement("span"); t.textContent = it[0]; li.appendChild(t); ul.appendChild(li); });
