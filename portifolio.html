@@ -2,13 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-rU3Irj+cS8+pMIZXhsd9ExHU6HpIDDNtKC0eMGq88p0=' 'sha256-GH3kLHIdAgMkaE0MT7x46bIdgk1Cku72c3Mc52hHbqM=' 'sha256-mIbKp3L/UMMeXzXzJLIyoW7HrH7iGty9sWGmC9oBtg0='; style-src 'self' 'sha256-mm07IJF8Cbi9hUC5+BZyn2ZPEXp2yf90fzSNxaa/mok='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-GH3kLHIdAgMkaE0MT7x46bIdgk1Cku72c3Mc52hHbqM=' 'sha256-lcfCDaD6b25PJC6uAOWMQLR20uSYDcguu5cSWnaan5Y='; style-src 'self' 'sha256-3FB6TI5jAjWnRxN0UUBER7en8bGKoskCa02wh/VyBH0='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f5f5f2" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
 <meta property="og:site_name" content="Fellipe Dutra">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:type" content="website">
@@ -295,7 +294,7 @@ html.ii .tlogo { opacity: 0; transition: none; }
 .gr { display: block; margin-top: 2px; }
 .bx { display: block; min-width: 0; margin-top: 14px; padding: 0; background: none; border: 0; }
 .bx > small { display: block; margin: 0 0 6px 6px; font: 500 13px/1.1 inherit; font-family: inherit; color: var(--dm); }
-.bx input { display: block; width: 100%; min-width: 0; min-height: 48px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--df); color: var(--dt); font: 400 17px inherit; font-family: inherit; color-scheme: light dark; -webkit-appearance: none; appearance: none; }
+.bx input { display: block; width: 100%; min-width: 0; min-height: 48px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--df); color: var(--dt); font: 400 17px inherit; font-family: inherit; color-scheme: dark; -webkit-appearance: none; appearance: none; }
 .bx input:focus { outline: none; box-shadow: 0 0 0 2px color-mix(in srgb, var(--db) 65%, transparent); }
 .bx input::placeholder { color: color-mix(in srgb, var(--dm) 80%, transparent); }
 .opts { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1033,89 +1032,7 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
 @media (prefers-reduced-motion: reduce) { .cover .ft.sw, .cover .fs.sw { animation: none; } .flow.auto .c { transition-duration: .01s; } }
 
 
-/* botão de tema */
-.thm { position: absolute; z-index: 4; top: calc(max(14px, env(safe-area-inset-top, 0px)) + 58px); right: 4px; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #fff; background: rgba(0,0,0,.36); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.28); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .2s ease, background-color .2s ease; }
-.thm:active { transform: scale(.92); }
-.thm .i { width: 19px; height: 19px; }
-.thm .sun { display: none; }
-html.lt .thm .sun { display: none; } html.lt .thm .moon { display: block; }
-html:not(.lt) .thm .sun { display: block; } html:not(.lt) .thm .moon { display: none; }
-html.ii .thm { opacity: 0; pointer-events: none; }
-/* ===== tema claro (segue o modo do aparelho) ===== */
-  html.lt { --bg: #f5f5f2; --panel: #fff; --line: rgba(0,0,0,.12); --text: #0b0b0c; --muted: #666a72; color-scheme: light; }
-  html.lt :focus-visible { outline-color: #0b0b0c; }
-  html.lt .bar { background: linear-gradient(#f5f5f2 70%, transparent); }
-  html.lt .round, html.lt .sq.more, html.lt .sh .arrows button { background: #fff; color: #0b0b0c; border-color: rgba(0,0,0,.12); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
-  html.lt .gt, html.lt .dlh, html.lt .dlh em.y, html.lt .dlh em.p, html.lt .dlh b, html.lt .dsec h4 { color: var(--text); -webkit-text-fill-color: var(--text); }
-  html.lt .scr { color: #5a7600; }
-  html.lt .cover .fs, html.lt .fs { color: rgba(11,11,12,.7); }
-  html.lt .faces span { background: rgba(0,0,0,.06); box-shadow: 0 0 0 .5px rgba(0,0,0,.14) inset; }
-  html.lt .faces img { background: #dcdcd8; }
-  html.lt .alb { background: #e3e3df; }
-  html.lt .lgf img { filter: invert(1); }
-  html.lt .offer { box-shadow: 0 22px 40px -24px rgba(0,0,0,.45); }
-  html.lt .offer.prs { box-shadow: 0 8px 18px -12px rgba(0,0,0,.4); }
-  html.lt .fwa.ig, html.lt .fwa.yt { background: #fff; color: #0b0b0c; box-shadow: 0 10px 28px -10px rgba(0,0,0,.35), inset 0 0 0 .5px rgba(0,0,0,.12); }
-  html.lt .fwa { box-shadow: 0 10px 28px -10px rgba(0,0,0,.35); }
-  html.lt .toast { background: #0b0b0c; color: #fff; }
-/* telas (diálogos) no tema claro */
-  html.lt .dlg { --dbg: #ffffff; --df: #f2f2f7; --dt: #121214; --dm: #6a6a70; --dl: rgba(60,60,67,.16); --db: #2f66d6; --dd: #121214; --dn: #ffffff; }
-  html.lt .det { --dg: #f2f2f7; --dbg: #fff; --dt: #000; --dm: rgba(60,60,67,.62); --dl: rgba(60,60,67,.2); --db: #007aff; --ds: rgba(118,118,128,.12); --dth: #fff; }
-  html.lt .det.open { background: #f2f2f7; }
-  html.lt .det .grp:not(.plc), html.lt #detShow .grp:not(.plc) { background: #fff; border: 0; box-shadow: 0 0 0 .5px var(--dl), 0 8px 22px -16px rgba(0,0,0,.25); }
-  html.lt .det .grp:not(.plc) .row + .row::before, html.lt #detShow .grp:not(.plc) .row + .row::before { background: rgba(60,60,67,.16); }
-  html.lt .det .grp:not(.plc) .rl { color: var(--dt); }
-  html.lt .det .grp:not(.plc) .row:focus-within .rl { color: #0a6cff; }
-  html.lt .det .grp:not(.plc) .row input { color: var(--dt); caret-color: #0a6cff; }
-  html.lt .det .grp:not(.plc) .row input::placeholder { color: rgba(60,60,67,.38); }
-  html.lt .det .grp:not(.plc) .row input[type="date"] { background: rgba(118,118,128,.12); color-scheme: light; }
-  html.lt .det .plo .row { color: var(--dt); }
-  html.lt .det .plo .prd { box-shadow: inset 0 0 0 1.5px rgba(60,60,67,.3); }
-  html.lt .det .plo .pot small, html.lt .det .plo .ppr small { color: var(--dm); }
-  html.lt .det .plo .row.on { background: rgba(10,132,255,.08); }
-  html.lt #detShow .two .go.pill#ctaIg { background: #0b0b0c; color: #fff; }
-  html.lt .det .pcard.plc { background: #fff; border: 0; box-shadow: 0 0 0 .5px var(--dl), 0 14px 32px -22px rgba(0,0,0,.3); }
-  html.lt .det .pcard.plc.hl { border: 0; box-shadow: 0 0 0 1.5px #0a84ff, 0 18px 36px -22px rgba(10,132,255,.5); }
-  html.lt .det .pcn .pn, html.lt .det .pcard .pcp, html.lt .det .pcard .pli li.inh, html.lt .det .plc .pln, html.lt .det .plc .plp { color: var(--dt); }
-  html.lt .det .pcard .pt, html.lt .det .pcard .pcc, html.lt .det .pcard .pcp span, html.lt .det .pcard .pcp small, html.lt .det .plc .plt, html.lt .det .plc .plp span, html.lt .det .plc .plp small { color: var(--dm); }
-  html.lt .det .pcard .pli, html.lt .det .pcl { border-top-color: rgba(60,60,67,.16); }
-  html.lt .det .pcl { color: var(--dm); }
-  html.lt .det .pcard .pli li { color: rgba(0,0,0,.84); }
-  html.lt .det .pcard .pli li svg { stroke: #0a6cff; }
-  html.lt .det .pcard .pli li.hd { color: var(--dm); }
-  html.lt .det .pcard .pcn .pb { background: rgba(10,132,255,.12); color: #0a6cff; }
-  html.lt .det .pcard:not(.hl) .pcb { background: rgba(118,118,128,.12); color: var(--dt); box-shadow: none; }
-  html.lt .det .pcard.hl .pcb { background: #0a84ff; color: #fff; }
-  html.lt .det .plc { background: radial-gradient(120% 90% at 100% 0%, rgba(10,132,255,.12), rgba(10,132,255,0) 58%), #fff; }
-  html.lt .det .plc .pli { border-top-color: rgba(60,60,67,.16); }
-  html.lt .det .plc .pli li { color: rgba(0,0,0,.84); }
-  html.lt .det .plc .pli li svg { stroke: #0a6cff; }
-  html.lt .det .plc .pli li.inh::before { background: #0a6cff; color: #fff; }
-  html.lt .det .pcard .pli li.pp, html.lt .det .plc .pli li.pp { color: var(--dm); }
-  html.lt .det .seg .o.on { background: var(--dth); color: var(--dt); }
-  html.lt .det .dback { background: rgba(0,0,0,.28); }</style>
-<script>(function () {
-  var h = document.documentElement, mq = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : null, saved = null;
-  try { saved = localStorage.getItem("fdtheme"); } catch (e) {}
-  function lite() { return saved === "light" || (saved !== "dark" && !!(mq && mq.matches)); }
-  function apply() {
-    var l = lite(); h.classList.toggle("lt", l);
-    var ms = document.querySelectorAll('meta[name="theme-color"]');
-    for (var i = 0; i < ms.length; i++) { if (saved) ms[i].removeAttribute("media"); ms[i].setAttribute("content", l ? "#f5f5f2" : "#000000"); }
-    var b = document.getElementById("themeBtn"); if (b) b.setAttribute("aria-label", l ? "Mudar para o modo escuro" : "Mudar para o modo claro");
-  }
-  apply();
-  if (mq && mq.addEventListener) mq.addEventListener("change", function () { if (!saved) apply(); });
-  document.addEventListener("DOMContentLoaded", function () {
-    apply();
-    var b = document.getElementById("themeBtn"); if (!b) return;
-    b.addEventListener("click", function () {
-      saved = lite() ? "dark" : "light";
-      try { localStorage.setItem("fdtheme", saved); } catch (e) {}
-      apply();
-    });
-  });
-})();</script>
+</style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -1128,8 +1045,6 @@ html.ii .thm { opacity: 0; pointer-events: none; }
   <symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1c.8 6.600 4.400 10.200 11 11-6.600.8-10.200 4.400-11 11-.8-6.600-4.400-10.200-11-11 6.600-.8 10.200-4.400 11-11z"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.500A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
@@ -1175,7 +1090,6 @@ html.ii .thm { opacity: 0; pointer-events: none; }
   <section id="inicio" aria-label="Fe Dutra">
     <div class="cover">
       <img class="tlogo" src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340">
-      <button type="button" class="thm" id="themeBtn" aria-label="Mudar para o modo claro"><svg class="i sun"><use href="#i-sun"/></svg><svg class="i moon"><use href="#i-moon"/></svg></button>
       <img class="cvid ph" src="img/cover2.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async"><video class="cvid lo" src="img/capa.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <h1 class="srh">Fellipe Dutra, baterista</h1>
       <div class="flow" id="flow" tabindex="0" aria-label="Artistas do palco, deslize para o lado"></div>
@@ -1442,7 +1356,7 @@ html.ii .thm { opacity: 0; pointer-events: none; }
       if ((a = t.closest("#plKind button"))) return ev("tipo-" + a.getAttribute("data-k"));
       if (t.closest("#detForm")) return ev("formulario-aberto");
       if (t.closest("#ctaWa, #aulaWa, #fixWa")) return ev("whatsapp");
-      if (t.closest("#ctaIg, #aulaIg, #fixIg")) return ev("instagram"); if (t.closest("#fixYt")) return ev("youtube"); if (t.closest("#themeBtn")) return ev("trocar-tema"); if (t.closest("#vLike")) return ev("curtir-artista"); if (t.closest("#vSend")) return ev("mensagem-artista");
+      if (t.closest("#ctaIg, #aulaIg, #fixIg")) return ev("instagram"); if (t.closest("#fixYt")) return ev("youtube"); if (t.closest("#vLike")) return ev("curtir-artista"); if (t.closest("#vSend")) return ev("mensagem-artista");
     }, true);
   })();
   Array.prototype.forEach.call(document.querySelectorAll(".opts"), function (g) {
