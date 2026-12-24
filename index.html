@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-xo5hW67bD4H5FG9Uwepu75clMoXqAFdW6O/ckbUvXtc='; style-src 'self' 'sha256-6jU1jasG7LatrrPYuJmViQeBn4LiJQ02ud6XvAYFYQs='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-Fcpwt9m5+3ZAK5COUblIwqJLM4OZ2RoyBq07EvY9jYg='; style-src 'self' 'sha256-u1LH7+1y5iMoSFCV+WqOmwQE0/g4hZQdnQy28wPIDzA='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -975,6 +975,16 @@ html.dp .wrap { transform: none; }
 #detShow[data-cmp="4"] .row input { min-height: 40px; font-size: 16px; }
 #detShow[data-cmp="4"] .two .go.pill { min-height: 44px; }
 #detShow[data-cmp="4"] .pv p { font-size: 13.5px; }
+
+/* capa: carrossel maior, WhatsApp fixo */
+.flow { height: 268px; margin-top: -96px; }
+.flow .c { width: 212px; height: 212px; border-radius: 22px; }
+.flow .c .pl, .flow .c.on .pl { display: none !important; }
+.fs { margin-top: 2px; }
+.fwa { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; z-index: 30; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; background: var(--lime); color: #0b0b0c; font: 700 16px/1 var(--body); white-space: nowrap; box-shadow: 0 10px 28px -8px rgba(0,0,0,.75); transition: opacity .25s ease, translate .25s ease; }
+.fwa .i { width: 20px; height: 20px; }
+.fwa[hidden] { display: none; }
+html.ii .fwa, html.fwoff .fwa, body[style*="overflow: hidden"] .fwa { opacity: 0; pointer-events: none; translate: -50% 14px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1024,6 +1034,7 @@ html.dp .wrap { transform: none; }
     setTimeout(function () { if (!started) finish(); }, 6000);
   });
 })();</script>
+<a class="fwa" id="fixWa" href="#" target="_blank" rel="noopener noreferrer" hidden><svg class="i"><use href="#i-chat"/></svg>Chamar no WhatsApp</a>
 <main class="wrap">
 
   <section id="inicio" aria-label="Fe Dutra">
@@ -1197,7 +1208,7 @@ html.dp .wrap { transform: none; }
   function render() {
     var hello = "Olá, Fellipe! Vim pelo seu link.";
     var wd0 = (CONFIG.whatsapp || "").replace(/\D/g, ""), wa0 = $("#ctaWa"); if (wd0) { wa0.href = "https://wa.me/" + wd0 + "?text=" + encodeURIComponent(showMsg()); wa0.hidden = false; } else { wa0.hidden = true; }
-    $("#pvShow").textContent = showMsg();
+    $("#pvShow").textContent = showMsg(); var fw = $("#fixWa"); if (fw) { if (wd0) { fw.href = wa0.href; fw.hidden = false; } else { fw.hidden = true; } }
     $("#rowDm").href = hrefFor(hello);
     $("#ctaHero").href = hrefFor(hello);
     $("#ctaHero").firstChild.nodeValue = hasWa() ? "WhatsApp " : "Direct ";
@@ -1293,7 +1304,7 @@ html.dp .wrap { transform: none; }
       if ((a = t.closest(".pcb"))) return ev(a.getAttribute("data-ev") || "plano-quero-esse");
       if ((a = t.closest("#plKind button"))) return ev("tipo-" + a.getAttribute("data-k"));
       if (t.closest("#detForm")) return ev("formulario-aberto");
-      if (t.closest("#ctaWa, #aulaWa")) return ev("whatsapp");
+      if (t.closest("#ctaWa, #aulaWa, #fixWa")) return ev("whatsapp");
       if (t.closest("#ctaIg, #aulaIg")) return ev("instagram");
     }, true);
   })();
@@ -1536,12 +1547,12 @@ html.dp .wrap { transform: none; }
     var n = cards.length; if (!n) return; fc = Math.max(0, Math.min(n - 1, i));
     cards.forEach(function (c, k) {
       var o = k - fc, ab = Math.abs(o), sg = o < 0 ? -1 : 1;
-      var x = o === 0 ? 0 : sg * (102 + (ab - 1) * 37), sc = o === 0 ? 1 : Math.max(.5, .78 - (ab - 1) * .08), ry = o === 0 ? 0 : -sg * 32;
+      var x = o === 0 ? 0 : sg * (128 + (ab - 1) * 40), sc = o === 0 ? 1 : Math.max(.5, .8 - (ab - 1) * .08), ry = o === 0 ? 0 : -sg * 32;
       c.style.transform = "translateX(calc(-50% + " + x + "px)) scale(" + sc + ") rotateY(" + ry + "deg)";
       c.style.zIndex = 20 - ab; c.style.opacity = ab > 3 ? 0 : (o === 0 ? 1 : .8); c.style.pointerEvents = ab > 3 ? "none" : "auto";
       c.classList.toggle("on", o === 0);
     });
-    $("#flowT").textContent = A[fc].nome;
+    $("#flowT").textContent = A[fc].nome; var fs = document.querySelector(".cover .fs"); if (fs) fs.textContent = (fc + 1) + " de " + n + " · toque para abrir";
   }
   var dr = null, lastDrag = 0, cvr = document.querySelector(".cover") || flow;
   function dragStart(e) { if (e.pointerType === "mouse" && e.button > 0) return; dr = { x: e.clientX, y: e.clientY, t: Date.now(), base: fc, moved: false, id: e.pointerId }; }
@@ -1563,6 +1574,13 @@ html.dp .wrap { transform: none; }
   flow.addEventListener("dragstart", function (e) { e.preventDefault(); });
   flow.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); setFlow(fc + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); setFlow(fc - 1); } });
   setFlow(0);
+  var auto = setInterval(function () {
+    if (document.hidden || document.documentElement.classList.contains("ii") || (window.pageYOffset || 0) > 300 || document.body.style.overflow === "hidden") return;
+    if (fc >= 7) { clearInterval(auto); return; }
+    setFlow(fc + 1);
+  }, 2600);
+  ["pointerdown", "keydown", "wheel"].forEach(function (n) { cvr.addEventListener(n, function () { clearInterval(auto); }, { passive: true }); });
+  window.addEventListener("scroll", function () { document.documentElement.classList.toggle("fwoff", (window.pageYOffset || 0) > 560); }, { passive: true });
 
   (CONFIG.links || []).forEach(function (l) {
     if (!l || !/^https:\/\//.test(l.url || "")) return;
