@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-VRObotE9BcKUhSyGuRHkAED2Q/WRLdUsYxlM7W6GRUg='; style-src 'self' 'sha256-ThAZmduko3AvrddjA3jvwgHztfPQQ6u2uu2YdcA8f3o='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-oXAHR5n0tLvUrzBFOrCk9v7QrQzS9+NtkM6BX0q8JEQ=' 'sha256-9HO9Ke0tMb+MuS1o3BmhFuMtikx2oAnZr1y/T8xKcuA='; style-src 'self' 'sha256-n34e9CPVysNKRYR8ksbb8Y7qast+FJRQt6zcGlfeuhE='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com; frame-src https://open.spotify.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -940,6 +940,39 @@ html.dp .wrap { transform: none; }
 #detAula[data-cmp="4"] .pcard .pli li { min-height: 21px; font-size: 14px; line-height: 1.18; }
 #detAula[data-cmp="4"] .pcard .pli { margin-top: 8px; padding-top: 4px; }
 #detAula[data-cmp="4"] .pcard .pcc { margin: 2px 0 8px; }
+
+/* agendamento: mesmo visual do Quero ser aluno, sem rolagem */
+#detShow .dtl p { display: none; }
+#detShow .dsheet { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important; }
+#detShow .sh { margin: 4px 0 8px 2px; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--dm); }
+#detShow .seg .o { font-size: 15px; min-height: 36px; }
+#detShow .grp { margin-top: 14px; border-radius: 22px; }
+#detShow .grp:not(.plc) { background: #121215; box-shadow: none; border: .5px solid rgba(255,255,255,.1); }
+#detShow .grp:not(.plc) .row + .row::before { background: rgba(255,255,255,.1); }
+#detShow .row { min-height: 54px; padding: 0 20px; }
+#detShow .row + .row::before { left: 20px; }
+#detShow .row input { min-height: 52px; font-size: 17px; }
+#detShow .pv { margin-top: 14px; }
+#detShow .pv p { font-size: 15.5px; line-height: 1.3; }
+#detShow .two { margin-top: 14px; }
+#detShow .two .go.pill { min-height: 54px; font-size: 16.5px; font-weight: 700; }
+#detShow .two .go.pill#ctaIg { background: #121215; box-shadow: none; }
+#detShow .dnote { margin-top: 10px; font-size: 13px; }
+#detShow:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .dtl { top: calc(max(16px, env(safe-area-inset-top, 0px)) + 7px); left: 70px; }
+#detShow:is([data-cmp="1"],[data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .dtl h2 { font-size: 30px; }
+#detShow:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .row { min-height: 46px; }
+#detShow:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .row input { min-height: 44px; }
+#detShow:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .grp { margin-top: 10px; }
+#detShow:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pv { margin-top: 10px; }
+#detShow:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .pv p { padding: 7px 13px; font-size: 14.5px; }
+#detShow:is([data-cmp="2"],[data-cmp="3"],[data-cmp="4"]) .two .go.pill { min-height: 48px; }
+#detShow:is([data-cmp="3"],[data-cmp="4"]) .dnote { display: none; }
+#detShow:is([data-cmp="3"],[data-cmp="4"]) .pv small { display: none; }
+#detShow:is([data-cmp="3"],[data-cmp="4"]) .seg .o { min-height: 32px; font-size: 14px; }
+#detShow[data-cmp="4"] .row { min-height: 42px; }
+#detShow[data-cmp="4"] .row input { min-height: 40px; font-size: 16px; }
+#detShow[data-cmp="4"] .two .go.pill { min-height: 44px; }
+#detShow[data-cmp="4"] .pv p { font-size: 13.5px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1286,11 +1319,15 @@ html.dp .wrap { transform: none; }
   function mkGhost(src, r, rad, card, show) { var g = document.createElement("div"); g.className = "dgh"; g.innerHTML = '<img alt="">'; g.firstChild.src = src; var x = document.createElement("div"); x.className = "gx"; x.style.opacity = show ? "1" : "0"; x.style.backgroundImage = getComputedStyle(card, "::after").backgroundImage; Array.prototype.forEach.call(card.children, function (ch) { if (ch.tagName !== "IMG") x.appendChild(ch.cloneNode(true)); }); g.appendChild(x); place(g, r, rad); document.body.appendChild(g); return g; }
   function place(g, r, rad) { g.style.top = r.top + "px"; g.style.left = r.left + "px"; g.style.width = r.width + "px"; g.style.height = r.height + "px"; g.style.borderRadius = rad; }
   function fitDet(d) {
+    if (d.id === "detShow" && !d.hidden) { for (var l = 0; l < 5; l++) { d.setAttribute("data-cmp", l); fitDet0(d); if (d.scrollHeight <= d.clientHeight + 1) break; } return; }
+    fitDet0(d);
+  }
+  function fitDet0(d) {
     var s = d.querySelector(".dsheet"), t = d.querySelector(".dtl"); if (!s || !t || d.hidden) return;
     d.style.setProperty("--z", 1); s.style.marginTop = "";
     var top = Math.round(t.getBoundingClientRect().bottom - d.getBoundingClientRect().top + d.scrollTop + 14); s.style.marginTop = top + "px";
     var z = 1;
-    for (var i = 0; i < 4 && d.id !== "detAula"; i++) {
+    for (var i = 0; i < 4 && d.id !== "detAula" && d.id !== "detShow"; i++) {
       var need = d.scrollHeight - d.clientHeight; if (need <= 0) break;
       var avail = Math.max(120, d.clientHeight - top); z = Math.max(d.id === "detAula" ? .84 : .62, z * avail / (avail + need + 2)); d.style.setProperty("--z", z.toFixed(3));
     }
