@@ -724,14 +724,6 @@ window.LINKBIO_CONFIG = {
         [
           "Mês 3 — Palco: simulação de show completo e revisão do que evoluiu.",
           1
-        ],
-        [
-          "O que trabalhamos",
-          2
-        ],
-        [
-          "Palco e passagem de som, repertório de igreja e eventos, feedback de vídeo, carreira e contatos, redes sociais e equipamento.",
-          1
         ]
       ]
     }
