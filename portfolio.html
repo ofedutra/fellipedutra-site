@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-04BfxpNWYIJoFg8gAQZ3KacdeNrSY6XoA8M+ypkRbIA=' 'sha256-33p1XWaWvD9QJRhIvxDexNuixGJPsgDh8bG+wAVRlYo='; style-src 'self' 'sha256-02rQXYZQ/qMxRjH30A8kll2iwFxOFI6N539MClR1iqU='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-04BfxpNWYIJoFg8gAQZ3KacdeNrSY6XoA8M+ypkRbIA=' 'sha256-33p1XWaWvD9QJRhIvxDexNuixGJPsgDh8bG+wAVRlYo='; style-src 'self' 'sha256-pB2yExpdceakNPYwDHVUVYHjkG4PrAjYQFg6YoHkbg0='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -557,6 +557,14 @@ html.ni .flow { animation-delay: .35s; }
 .offer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .offer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.7) 50%, rgba(0,0,0,0) 86%); }
 .offer.o2 { margin-top: 12px; }
+.offer.o2 img { left: 16%; width: 84%; }
+.offer.o2::after { background: linear-gradient(90deg, #0d0502 0%, #0d0502 17%, rgba(13,5,2,.72) 45%, rgba(13,5,2,0) 78%); }
+@media (min-width: 700px) {
+  .offer img { left: 44%; width: 56%; }
+  .offer.o2 img { left: 54%; width: 46%; }
+  .offer::after { background: linear-gradient(90deg, #050814 0%, #050814 45%, rgba(5,8,20,0) 78%); }
+  .offer.o2::after { background: linear-gradient(90deg, #0d0502 0%, #0d0502 55%, rgba(13,5,2,0) 80%); }
+}
 .offer:focus-visible { box-shadow: 0 0 0 2px #fff; }
 .opill { position: absolute; z-index: 3; top: 14px; right: 14px; padding: 6px 11px; border-radius: 999px; font: 600 11px/1 'Plus Jakarta Sans', system-ui, sans-serif; color: #fff; background: rgba(0,0,0,.32); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.18); }
 .ot { position: absolute; z-index: 3; left: 18px; right: 34%; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
@@ -1118,12 +1126,12 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
     <div class="dl">
       <h3 class="dlh">Precisa de um <em class="y">baterista</em> ou quer <em class="p">aprender</em><b>?</b></h3>
       <div class="offer" role="button" tabindex="0" data-det="detShow" aria-label="Contato: quando vamos tocar juntos?">
-        <img src="img/card-contato.jpg" alt="" width="1000" height="1873" decoding="async" style="object-position:50% 42%">
+        <img src="img/card-contato-cor.jpg" alt="" width="768" height="400" decoding="async">
         <span class="opill">Santo André, SP</span>
         <span class="ot"><span class="ol">Contato</span><b class="oh">Quando<br><i>vamos tocar</i><br><i class="g">juntos?</i></b></span>
       </div>
       <div class="offer o2" role="button" tabindex="0" data-det="detAula" aria-label="Aula e mentorias">
-        <img src="img/card-aula2.jpg" alt="" width="1100" height="1648" decoding="async" style="object-position:50% 56%">
+        <img src="img/card-aula-cor.jpg" alt="" width="860" height="525" decoding="async">
         <span class="opill">Presencial ou online</span>
         <span class="ot"><span class="ol">Aula e mentorias</span><b class="oh">Vai dar conta<br><i>ou vou ter</i><br><i class="g">que te ensinar?</i></b></span>
       </div>
