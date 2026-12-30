@@ -47,7 +47,7 @@
   }
 
   /* ---------- som: batidas gravadas, com mais de uma versão por peça para não soar repetido ---------- */
-  var baixa = null, grava = null, GV = { b: .84, c: .9, h: .48, H: .66, p: .66, t: .9, m: .8, s: .74 };
+  var baixa = null, grava = null, GV = { b: .84, c: .9, S: .74, B: .84, C: .9, P: .95, h: .48, H: .66, p: 1.05, t: .9, m: .8, s: .74 };
   function busca() { // baixa o arquivo das gravações uma vez; se falhar, a próxima tentativa recomeça
     return baixa = baixa || new Promise(function (ok, ruim) {
       if (window.BATERIA) return ok(window.BATERIA);
@@ -75,13 +75,16 @@
   }
   var giro = {};
   var VOL = { b: .8, c: .8, h: .5, H: .72, p: .55, t: .62, m: .64, s: .7 }, PAN = { h: -.22, H: -.22, p: .25, t: -.15, m: .1, s: .28 };
-  function bate(p, quando) {
+  // v = força escrita na partitura (0 a 1, padrão 1): abaixo de .62 entra a gravação da peça tocada de leve
+  function bate(p, quando, v) {
+    var forca = Math.pow(10, ((v || 1) - 1) * .85);
     if (mesa.kit) {
-      var o = mesa.kit[p], x = o[(giro[p] = (giro[p] || 0) + 1) % o.length], n = ctx.createBufferSource(), v = ctx.createGain();
-      n.buffer = x.b; v.gain.value = GV[p] * (.94 + Math.random() * .12); n.connect(v); v.connect(saida); n.start(quando, x.de); return;
+      var leve = p.toUpperCase(); if (v && v < (p === "p" ? .95 : .62) && p !== "h" && mesa.kit[leve]) p = leve;
+      var o = mesa.kit[p], x = o[(giro[p] = (giro[p] || 0) + 1) % o.length], n = ctx.createBufferSource(), vol = ctx.createGain();
+      n.buffer = x.b; vol.gain.value = GV[p] * forca * (.95 + Math.random() * .1); n.connect(vol); vol.connect(saida); n.start(quando, x.de); return;
     }
     var f = ctx.createBufferSource(), g = ctx.createGain(), fim = g;
-    f.buffer = kit[p]; g.gain.value = VOL[p]; f.connect(g);
+    f.buffer = kit[p]; g.gain.value = VOL[p] * forca; f.connect(g);
     if (PAN[p] && ctx.createStereoPanner) { fim = ctx.createStereoPanner(); fim.pan.value = PAN[p]; g.connect(fim); }
     fim.connect(saida); f.start(quando);
   }
@@ -99,23 +102,25 @@
       if (toca.length) antes = toca;
       antes.forEach(function (e) {
         var t = e.dataset.t;
-        ev.push({ t: k * 4 + +t, som: e.dataset.s, els: toca.length ? notas[b].filter(function (o) { return o.dataset.t === t; }) : [] });
+        ev.push({ t: k * 4 + +t, som: e.dataset.s, v: e.dataset.v && e.dataset.v.split(","), els: toca.length ? notas[b].filter(function (o) { return o.dataset.t === t; }) : [] });
       });
       trechos.push({ c: comp[b], el: toca.length ? null : notas[b][0] });
     });
     ev.sort(function (a, b) { return a.t - b.t; });
-    return { ev: ev, trechos: trechos, total: trechos.length * 4, bpm: +svg.dataset.bpm, repete: "repete" in svg.dataset, escreve: "escreve" in svg.dataset, cur: svg.querySelector(".cur") };
+    return { ev: ev, trechos: trechos, total: trechos.length * 4, bpm: +svg.dataset.bpm, repete: "repete" in svg.dataset, escreve: "escreve" in svg.dataset, pagina: +svg.dataset.pagina, cur: svg.querySelector(".cur") };
   }
   Peca.prototype.limpa = function () {
     this.ev.forEach(function (e) { e.els.forEach(function (n) { n.classList.remove("on", "por"); }); });
     (this.trechos || []).forEach(function (k) { if (k.el) k.el.classList.remove("on"); });
     this.host.classList.remove("tocando");
+    if (this.pag) { this.pag = 0; var vb = this.host.viewBox.baseVal; vb.x = 0; vb.width = 381; }
   };
   // Um quadro: pos = tempos desde o início, já no relógio do som.
   Peca.prototype.quadro = function (pos) {
     if (pos < 0) return;
     var volta = this.repete ? pos % this.total : pos, eu = this, ult = 0;
     this.host.classList.add("tocando");
+    if (this.pagina && document.documentElement.classList.contains("motion")) return; // a faixa de capa.js desenha no lugar do svg
     // desliga antes de ligar: no ritornelo o mesmo desenho aparece em dois momentos
     this.ev.forEach(function (e) { var i = volta - e.t; if (i >= 0) ult = e.t; if (i < 0 || i >= .3) e.els.forEach(function (n) { n.classList.remove("on"); }); });
     this.ev.forEach(function (e) {
@@ -126,6 +131,7 @@
     var k = Math.min(this.trechos.length - 1, Math.floor(volta / 4)), c = this.trechos[k].c, t = (calmo.matches ? ult : volta) - k * 4;
     this.trechos.forEach(function (x, j) { if (x.el && j !== k) x.el.classList.remove("on"); });
     if (this.trechos[k].el) this.trechos[k].el.classList.add("on");
+    if (this.pagina && this.pag !== k) { this.pag = k; var vb = this.host.viewBox.baseVal; vb.x = k && k * this.pagina + 37; vb.width = k ? 344 : 381; } // capa parada: um compasso por vez
     if (this.cur) this.cur.setAttribute("transform", "translate(" + (c[0] + Math.max(0, t) * c[1]).toFixed(2) + " " + c[2] + ")");
   };
   Peca.prototype.rotulo = function (sim) {
@@ -151,13 +157,13 @@
     setTimeout(function () { if (ctx.state !== "running") falhou(); }, 1500);
   };
   Peca.prototype.comeca = function () {
-    var eu = this, beat = 60 / this.bpm, inicio = this.inicio = ctx.currentTime + (this.repete ? .3 : .09), n = 0, tot = this.total;
+    var eu = this, beat = 60 / this.bpm, inicio = this.inicio = ctx.currentTime + (this.repete ? .6 : .09), n = 0, tot = this.total;
     saida = this.saida = ctx.createGain(); saida.connect(mesa.seco); if (!mesa.kit) saida.connect(mesa.sala);
     function agenda() { // só enfileira; a hora exata de cada batida é a do AudioContext
       for (;;) {
         var volta = Math.floor(n / eu.ev.length), e = eu.ev[n % eu.ev.length], q = inicio + (volta * tot + e.t) * beat;
         if ((volta && !eu.repete) || q > ctx.currentTime + .25) return;
-        if (q >= ctx.currentTime - .02) e.som.split("").forEach(function (p) { bate(p, Math.max(q, ctx.currentTime)); });
+        if (q >= ctx.currentTime - .02) e.som.split("").forEach(function (p, i) { bate(p, Math.max(q, ctx.currentTime), e.v ? +e.v[i] : 1); });
         n++;
       }
     }

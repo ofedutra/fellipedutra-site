@@ -16,9 +16,16 @@
   function poeTrilho() { faixa.appendChild(trilho); document.documentElement.classList.add("motion"); }
   if (!calmo.matches) poeTrilho();
 
-  // O groove da capa, por colcheia. O chão é a pauta deitada: 1º espaço à esquerda, caixa no 3º, chimbal além da 5ª linha.
-  var GROOVE = ["Hb", "H", "Hc", "H", "Hb", "Hb", "Hc", "H"], LUGAR = { b: -1.5, c: .5, H: 2.5 };
-  var K = .8, LONGE = 7, LIMA = "201,243,29", BEAT = 70, COMP = 4 * BEAT, G = {}, dpr = Math.min(2, devicePixelRatio || 1);
+  // A levada, lida do svg da página por semicolcheia: { peça: força }. O chão é a pauta deitada: 1º espaço à esquerda, prato além da 5ª linha.
+  var LEVADA = {}, LUGAR = { b: -1.5, s: -.5, c: .5, m: 1, t: 1.5, p: 2.5 };
+  pauta.querySelectorAll(".nt").forEach(function (e) {
+    var o = LEVADA[e.dataset.b * 16 + e.dataset.t * 4] = {}, v = e.dataset.v.split(",");
+    e.dataset.s.split("").forEach(function (p, i) { o[p] = +v[i]; });
+  });
+  var TOTAL = pauta.dataset.c.split(";").length * 4, PASSOS = TOTAL * 4, BPM = +pauta.dataset.bpm;
+  var ENSAIO = [].map.call(pauta.querySelectorAll(".ens"), function (e) { return { t: +e.dataset.t, nome: e.textContent }; }), REFRAO = ENSAIO[1].t;
+  var ALTO = 160, TOPO = 72; // altura da faixa e posição da 5ª linha, nas unidades do svg
+  var K = .8, LONGE = 7, LIMA = "201,243,29", BEAT = +pauta.dataset.c.split(",")[1], COMP = TOTAL * BEAT, G = {}, dpr = Math.min(2, devicePixelRatio || 1);
   var IMG = { h: 1080, w: 1920, hor: .72, portal: 300, foco: .7 }; // medidas de img/partitura-cena.webp
 
   /* ---------- o compasso, lido do próprio svg da página ---------- */
@@ -27,28 +34,27 @@
     var p, m = /translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)/.exec(e.getAttribute("transform") || "");
     if (e.tagName === "rect") { p = new Path2D(); p.rect(+e.getAttribute("x"), +e.getAttribute("y"), +e.getAttribute("width"), +e.getAttribute("height")); }
     else p = new Path2D(e.getAttribute("d"));
-    formas.push({ p: p, m: m && [+m[1], +m[2], +m[3]], traco: e.getAttribute("class") === "t" });
+    formas.push({ p: p, m: m && [+m[1], +m[2], +m[3]], traco: { t: 2.3, a: 1.4 }[e.getAttribute("class")] });
   }
-  pauta.querySelectorAll(".nt path,.tv rect").forEach(forma);
-  [].forEach.call(pauta.children, function (e) { if (e.tagName === "path" && e.getAttribute("transform")) forma(e); }); // pausas
+  pauta.querySelectorAll(".fx path,.fx rect").forEach(forma);
   var X1 = +pauta.dataset.c.split(",")[0]; // x do tempo 1 no svg
   function ladrilho(cor, e) {
     var c = document.createElement("canvas"), k = c.getContext("2d");
-    c.width = Math.ceil(COMP * e); c.height = Math.ceil(118 * e);
+    c.width = Math.ceil(COMP * e); c.height = Math.ceil(ALTO * e);
     // o tempo 1 fica a 24 unidades do começo; a barra de compasso, entre a última colcheia e ele
-    k.setTransform(e, 0, 0, e, (24 - X1) * e, 42 * e); k.fillStyle = k.strokeStyle = cor;
+    k.setTransform(e, 0, 0, e, (24 - X1) * e, TOPO * e); k.fillStyle = k.strokeStyle = cor;
     formas.forEach(function (f) {
       k.save(); if (f.m) { k.translate(f.m[0], f.m[1]); k.scale(f.m[2], f.m[2]); }
-      if (f.traco) { k.lineWidth = 2.3; k.stroke(f.p); } else k.fill(f.p);
+      if (f.traco) { k.lineWidth = f.traco; k.stroke(f.p); } else k.fill(f.p);
       k.restore();
     });
-    k.fillRect(X1 - 20.8, 0, 1.6, 40);
+    k.fillRect(X1 - 12.6, 0, 1.6, 40);
     return c;
   }
 
   function mede() {
     var W = capa.clientWidth, H = capa.clientHeight, s = Math.max(W / IMG.w, H / IMG.h), f = faixa.offsetHeight;
-    var hor = IMG.hor * IMG.h * s - (IMG.h * s - H) * IMG.foco, u = f / 118;
+    var hor = IMG.hor * IMG.h * s - (IMG.h * s - H) * IMG.foco, u = f / ALTO;
     G = { W: W, H: H, vx: W / 2, vy: hor, pl: IMG.portal * s, s: s, topo: capa.getBoundingClientRect().top + scrollY, fh: f, u: u };
     G.chega = Math.max(hor + 50, H - f - 26); G.h = G.chega - hor; G.passo = Math.max(W * .19, G.pl * .42);
     G.e = Math.min(dpr, 1.5); luz.width = Math.round(W * G.e); luz.height = Math.round(H * G.e);
@@ -93,29 +99,32 @@
   }
   function cabeca(p, x, y, r) {
     var v = r * Math.min(.42, G.h / G.passo * .75);
-    if (p === "H") { F.lineWidth = Math.max(.8, r * .13); F.beginPath(); F.moveTo(x - r * .8, y - v); F.lineTo(x + r * .8, y + v); F.moveTo(x + r * .8, y - v); F.lineTo(x - r * .8, y + v); F.stroke(); }
+    if (p === "p") { F.lineWidth = Math.max(.8, r * .13); F.beginPath(); F.moveTo(x - r * .8, y - v); F.lineTo(x + r * .8, y + v); F.moveTo(x + r * .8, y - v); F.lineTo(x - r * .8, y + v); F.stroke(); }
     else { F.beginPath(); F.ellipse(x, y, r, v, -.12, 0, 6.2832); F.fill(); }
   }
   function notas(pos, alfa, toca) {
-    var n = Math.ceil((pos + (LONGE - 1) / K) * 2), ult = Math.ceil((pos - .4) * 2);
+    var n = Math.ceil((pos + (LONGE - 1) / K) * 4), ult = Math.ceil((pos - .4) * 4);
     for (; n >= ult; n--) {
-      var d = n / 2 - pos, z = Math.max(.75, 1 + d * K), y = Y(z), a = alfa * vai(LONGE * .85, LONGE * .4, z) * some(y) * (d < 0 ? 1 - vai(0, .38, -d) : 1);
+      var e = LEVADA[((n % PASSOS) + PASSOS) % PASSOS]; if (!e) continue;
+      var d = n / 4 - pos, z = Math.max(.75, 1 + d * K), y = Y(z), a = alfa * vai(LONGE * .85, LONGE * .4, z) * some(y) * (d < 0 ? 1 - vai(0, .38, -d) : 1);
       if (a < .01) continue;
       F.fillStyle = F.strokeStyle = "rgba(" + (toca && d <= 0 ? "255,255,255" : "222,255,90") + "," + a.toFixed(3) + ")";
-      GROOVE[((n % 8) + 8) % 8].split("").forEach(function (p) { cabeca(p, X(LUGAR[p], z), y, G.passo * .24 / z); });
+      for (var p in e) cabeca(p, X(LUGAR[p], z), y, G.passo * .2 / z);
     }
   }
-  // tempos desde a última batida de uma peça
+  // última batida de uma peça: há quantos tempos e com que força
   function desde(pos, p) {
-    for (var n = Math.floor(pos * 2 + 1e-6); n >= 0 && n > pos * 2 - 9; n--) if (GROOVE[n % 8].indexOf(p) >= 0) return pos - n / 2;
-    return 99;
+    for (var n = Math.floor(pos * 4 + 1e-6); n >= 0 && n > pos * 4 - 9; n--) { var e = LEVADA[n % PASSOS]; if (e && e[p]) return { d: pos - n / 4, v: e[p] }; }
+    return { d: 99, v: 0 };
   }
+  // quanto a música já cresceu: sobe pela Parte B e abre no refrão
+  function nivel(pos) { var t = pos % TOTAL; return t < REFRAO ? .1 + .6 * Math.pow(t / REFRAO, 1.4) : 1; }
 
   /* ---------- faixa: o groove corre e cada nota cruza o marcador na hora do som ---------- */
   function corre(pos, forca, bumbo, caixa) {
     var W = trilho.width, e = G.u * G.et, larg = COMP * e, m = W / 2, i, x;
     T.setTransform(1, 0, 0, 1, 0, 0); T.clearRect(0, 0, W, trilho.height);
-    T.fillStyle = "rgba(255,255,255,.5)"; for (i = 0; i < 5; i++) T.fillRect(0, Math.round((42 + i * 10) * e), W, Math.max(1, 1.1 * e));
+    T.fillStyle = "rgba(255,255,255,.5)"; for (i = 0; i < 5; i++) T.fillRect(0, Math.round((TOPO + i * 10) * e), W, Math.max(1, 1.1 * e));
     x = m - (24 + pos * BEAT) * e; x = x % larg; if (x > 0) x -= larg;
     var ini = x;
     T.globalAlpha = .92; for (; x < W; x += larg) T.drawImage(G.branco, Math.round(x), 0);
@@ -126,34 +135,51 @@
     }
     T.globalAlpha = 1;
     var bate = Math.max(bumbo, caixa, forca * .25), r = 34 * e, g = T.createLinearGradient(m - r, 0, m + r, 0), a = bate * .5;
-    if (a > .01) { g.addColorStop(0, "rgba(" + LIMA + ",0)"); g.addColorStop(.5, "rgba(" + LIMA + "," + a + ")"); g.addColorStop(1, "rgba(" + LIMA + ",0)"); T.fillStyle = g; T.fillRect(m - r, 0, 2 * r, 104 * e); }
-    var lm = (2 + bate * 2) * G.et; T.fillStyle = "rgb(" + LIMA + ")"; T.fillRect(m - lm / 2, 0, lm, 112 * e);
-    // chimbal: faíscas curtas na 5ª linha
+    if (a > .01) { g.addColorStop(0, "rgba(" + LIMA + ",0)"); g.addColorStop(.5, "rgba(" + LIMA + "," + a + ")"); g.addColorStop(1, "rgba(" + LIMA + ",0)"); T.fillStyle = g; T.fillRect(m - r, 0, 2 * r, ALTO * e); }
+    var lm = (2 + bate * 2) * G.et; T.fillStyle = "rgb(" + LIMA + ")"; T.fillRect(m - lm / 2, 0, lm, 138 * e);
+    ensaio(m, e, forca);
+    // prato: faíscas curtas acima da pauta
     if (forca > .5) {
-      var d = desde(posSom, "H"); if (d < .4) {
-        var k = 1 - d / .4, n = Math.floor(posSom * 2 + 1e-6); T.strokeStyle = "rgba(245,255,200," + Math.pow(k, 1.5) + ")"; T.lineWidth = 1.5 * G.et; T.beginPath();
-        for (i = 0; i < 7; i++) { var an = -3 + i * .47 + (n % 2) * .2, r0 = (9 + 20 * (1 - k * k)) * e, r1 = r0 + (5 + 3 * ((i * 5 + n) % 3)) * k * e; T.moveTo(m + Math.cos(an) * r0, 37 * e + Math.sin(an) * r0); T.lineTo(m + Math.cos(an) * r1, 37 * e + Math.sin(an) * r1); }
+      var d = desde(posSom, "p").d; if (d < .4) {
+        var k = 1 - d / .4, n = Math.floor(posSom + 1e-6); T.strokeStyle = "rgba(245,255,200," + Math.pow(k, 1.5) + ")"; T.lineWidth = 1.5 * G.et; T.beginPath();
+        for (i = 0; i < 7; i++) { var an = -3 + i * .47 + (n % 2) * .2, r0 = (9 + 20 * (1 - k * k)) * e, r1 = r0 + (5 + 3 * ((i * 5 + n) % 3)) * k * e; T.moveTo(m + Math.cos(an) * r0, (TOPO - 10) * e + Math.sin(an) * r0); T.lineTo(m + Math.cos(an) * r1, (TOPO - 10) * e + Math.sin(an) * r1); }
         T.stroke();
       }
     }
   }
 
+  // "Parte B" e "Refrão" em cima da pauta: chegam com o compasso e ficam presas à esquerda até a próxima parte chegar
+  function ensaio(m, e, forca) {
+    var preso = trilho.width * (G.W < 700 ? .1 : .16), base = Math.floor(passeio / TOTAL) * TOTAL, l = [], i;
+    T.font = "400 " + 23 * e + "px Anton, sans-serif"; T.textAlign = "center"; T.textBaseline = "alphabetic";
+    for (i = -1; i < 2; i++) ENSAIO.forEach(function (s) { l.push({ x: m + (base + i * TOTAL + s.t - passeio) * BEAT * e - 6 * e, w: T.measureText(s.nome).width + 14 * e, s: s }); });
+    l.forEach(function (a, i) {
+      var prox = l[i + 1] ? l[i + 1].x : 1e9; if (prox <= preso) return; // já saiu
+      var x = a.x < preso ? Math.min(preso, prox - a.w - 10 * e) : a.x; if (x > trilho.width) return;
+      var viva = forca > .5 && a.x <= m && prox > m, y = 2 * e, h = 29 * e;
+      T.fillStyle = viva ? "rgb(" + LIMA + ")" : "#fff"; T.fillRect(x, y, a.w, h);
+      T.fillStyle = "#0b0b0c"; T.fillText(a.s.nome, x + a.w / 2, y + 23.6 * e);
+    });
+  }
+
   /* ---------- quadro ---------- */
-  var t0 = 0, raf = 0, visto = true, ultimo = 0, som = 0, posSom = 0, passeio = 1.62, falta = 0, tocava = false, mx = 0, my = 0, ax = 0, ay = 0, rolou = -1, lento = 0, medidos = 0, par = false, pesado = false;
+  var cresce = 0, t0 = 0, raf = 0, visto = true, ultimo = 0, som = 0, posSom = 0, passeio = 1.62, falta = 0, tocava = false, mx = 0, my = 0, ax = 0, ay = 0, rolou = -1, lento = 0, medidos = 0, par = false, pesado = false;
   function desenha(t, dt) {
     var g = window.groove, pos = g && g.agora ? g.agora() : null, toca = pos !== null, vivo = toca && pos >= 0 ? 1 : 0;
     if (toca) {
       posSom = pos;
-      if (!tocava) falta = passeio - Math.round((passeio - pos) / 4) * 4 - pos; // de onde a faixa estava até o tempo 1 mais perto
-      var volta = Math.max(0, Math.min(1, -pos / .4)); // chega ao lugar antes da primeira batida
+      if (!tocava) falta = passeio - Math.round(passeio / TOTAL) * TOTAL - pos; // a faixa volta ao começo da levada
+      var volta = Math.max(0, Math.min(1, -pos / .66)); // chega ao lugar antes da primeira batida
       if (pos >= 0) falta = 0;
       passeio = pos + falta * volta * volta * (3 - 2 * volta);
-    } else passeio += dt / 1000 * 92 / 60 * .32;
+    } else passeio += dt / 1000 * BPM / 60 * .36;
     tocava = toca;
     som += ((toca ? 1 : 0) - som) * Math.min(1, dt / (toca ? 90 : 260));
-    var bumbo = vivo ? Math.exp(-desde(pos, "b") * 3.8) : 0, dc = vivo ? desde(pos, "c") : 9, caixa = dc < .26 ? 1 - dc / .26 : 0;
+    var db = vivo ? desde(pos, "b") : { d: 99, v: 0 }, dc = vivo ? desde(pos, "c") : db, nv = vivo ? nivel(pos) : 0;
+    cresce += (nv - cresce) * Math.min(1, dt / 140);
+    var bumbo = Math.exp(-db.d * 3.4) * Math.pow(db.v, 1.6), caixa = dc.d < .22 ? (1 - dc.d / .22) * Math.pow(dc.v, 2) : 0;
     F.setTransform(G.e, 0, 0, G.e, 0, 0); F.clearRect(0, 0, G.W, G.H);
-    portal(calmo.matches ? .5 : .5 + .5 * Math.sin(t / 1000 * 1.2), bumbo, caixa);
+    portal(calmo.matches ? .5 : (.5 + .5 * Math.sin(t / 1000 * 1.2)) * (1 - som) + cresce * 2.6, bumbo, caixa);
     chao(som); notas(passeio, .4 + .55 * som, toca);
     if (!calmo.matches) corre(passeio, som, bumbo, caixa);
     var p = calmo.matches ? 0 : Math.max(0, Math.min(1, (scrollY - G.topo) / G.H));
