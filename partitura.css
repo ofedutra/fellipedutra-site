@@ -64,6 +64,9 @@ h1 > span, .okt > span { display: block; position: relative; white-space: nowrap
 /* a segunda linha é legenda da primeira: um só elemento domina */
 .l2 { font-size: 7.4cqw; height: .86em; margin-top: 4cqw; }
 .l2 .alta { transform: none; margin-left: 0; }
+/* a pergunta que segura a pessoa: aponta para a pauta que corre embaixo */
+.isca { margin-top: 16px; font-weight: 700; font-size: min(20px, 5.3vw); line-height: 1.28; letter-spacing: -.02em; }
+.isca span { display: block; }
 .chama { position: relative; z-index: 3; width: min(460px, 100vw - 2 * var(--lado)); text-align: center; }
 .btn { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border-radius: 12px; background: #fff; color: #0b0b0c; font: 800 17px/1.2 var(--body); letter-spacing: -.01em; text-align: center; text-decoration: none; }
 .btn:hover { background: var(--lime); }
@@ -85,19 +88,22 @@ h1 > span, .okt > span { display: block; position: relative; white-space: nowrap
 
 /* entrada: a cena já está lá e assenta; pontas, título, botão e faixa sobem em sequência curta, saindo do desfoque */
 .cena { animation: assenta 1.4s cubic-bezier(.16,.8,.24,1) backwards; }
-.l1, .l2, .btn, .faixa { animation: sobe .8s cubic-bezier(.16,.8,.24,1) backwards; }
+.l1, .l2, .isca, .btn, .faixa { animation: sobe .8s cubic-bezier(.16,.8,.24,1) backwards; }
 .l1 { animation-delay: .14s; }
 .l2 { animation-delay: .22s; }
+.isca { animation-delay: .32s; }
 .btn { animation-name: firma; animation-delay: .38s; }
 .faixa { animation-delay: .55s; }
 @keyframes assenta { from { scale: 1.14; } }
 @keyframes sobe { from { opacity: 0; transform: translateY(26px); filter: blur(9px); } }
 @keyframes firma { from { opacity: .45; transform: translateY(20px); filter: blur(4px); } }
 
+@media (max-height: 780px) and (max-width: 699.98px) { .cartaz { margin-top: 12px; } .isca { margin-top: 12px; } }
 @media (max-height: 700px) and (max-width: 699.98px) {
   .logo img { width: 100px; }
   .capa { --s: .76px; padding-top: 8px; padding-bottom: 10px; }
-  .cartaz { --y: 1.1; margin-top: 12px; }
+  .cartaz { --y: 1.05; margin-top: 8px; }
+  .isca { margin-top: 11px; font-size: min(17.5px, 5vw); line-height: 1.22; }
   .btn { min-height: 50px; }
   .estilos { height: 44px; }
   .faixa { margin-bottom: 58px; }
@@ -387,7 +393,8 @@ noscript .nota { min-height: 0; }
   main, .creditos { max-width: calc(760px + 2 * var(--lado)); }
   .capa { --s: 1.1px; --oy: 12%; }
   .logo img { width: 150px; }
-  .cartaz { margin-top: 34px; }
+  .cartaz { margin-top: 22px; }
+  .isca { margin-top: 18px; font-size: 28px; }
   .estilos button { font-size: 20px; }
   .dica .play { width: 54px; height: 54px; }
   .grito { font-size: 76px; margin-bottom: 22px; }
@@ -416,18 +423,20 @@ noscript .nota { min-height: 0; }
   .capa::before { height: 100%; background: linear-gradient(90deg, rgba(4,6,0,.6) 30%, transparent 58%); }
   .capa::after { height: calc(144 * var(--s) + 150px); background: linear-gradient(transparent, rgba(0,0,0,.6) 38%, #000 82%); }
   .cartaz { margin: auto 0 0; --y: 1.2; }
+  .isca { margin-top: 3.4svh; font-size: clamp(18px, 1.95vw, 34px); }
   .l2 { font-size: 6.4cqw; margin-top: 3.2cqw; }
-  .chama { width: var(--t); margin: 5.4svh 0 auto; text-align: left; }
+  .chama { width: var(--t); margin: 4.2svh 0 auto; text-align: left; }
   .btn { width: fit-content; min-width: min(300px, 100%); min-height: max(48px, 7svh); font-size: 18px; }
   .faixa { position: absolute; left: 0; bottom: 68px; margin: 0; }
 }
 @media (min-width: 700px) and (min-aspect-ratio: 11/10) and (max-height: 800px) { .capa { --s: .88px; --t: min(46vw, 92svh); } }
 @media (min-width: 1600px) and (min-height: 900px) { .capa { --s: 1.3px; } }
 @media (min-width: 700px) and (min-aspect-ratio: 11/10) and (max-height: 620px) {
-  .capa { --s: .66px; --t: min(45vw, 96svh); min-height: 380px; padding-top: 10px; padding-bottom: calc(144 * var(--s) + 62px); }
+  .capa { --s: .66px; --t: min(45vw, 96svh); min-height: 420px; padding-top: 10px; padding-bottom: calc(144 * var(--s) + 62px); }
   .logo img { width: 96px; }
-  .cartaz { --y: 1.05; }
-  .chama { margin-top: 16px; }
+  .cartaz { --y: .92; }
+  .isca { margin-top: 10px; font-size: 16px; line-height: 1.2; }
+  .chama { margin-top: 12px; }
   .btn { min-height: 44px; font-size: 15px; }
   .faixa { bottom: 52px; }
   .estilos { height: 44px; }
