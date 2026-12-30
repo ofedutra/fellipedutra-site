@@ -1,0 +1,81 @@
+/* Página /partitura: mesma linguagem da principal (preto, Anton, Jakarta, verde-limão). Largura das seções = cards do "Bora tocar". */
+:root { --lime: #c9f31d; --panel: #111214; --line: rgba(255,255,255,.14); --muted: #9a9da4; --body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: #000; scroll-behavior: smooth; scrollbar-gutter: stable; }
+body { margin: 0; color: #fff; font: 500 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
+.capa, main { max-width: 492px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+h1, h2, p, ul, fieldset { margin: 0; padding: 0; }
+
+.capa { position: relative; isolation: isolate; overflow: hidden; padding-bottom: 6px; display: flex; flex-direction: column; justify-content: space-between; min-height: min(660px, 92vh); min-height: min(660px, 92svh); padding-top: max(28px, env(safe-area-inset-top, 0px)); }
+.foto { position: absolute; z-index: -1; left: 0; top: -30%; width: 100%; height: 130%; object-fit: cover; object-position: 88% 50%; -webkit-mask-image: linear-gradient(#000 46%, rgba(0,0,0,.3) 66%, transparent 96%); mask-image: linear-gradient(#000 46%, rgba(0,0,0,.3) 66%, transparent 96%); }
+.logo { align-self: center; }
+.logo img { display: block; width: 168px; height: auto; filter: drop-shadow(0 2px 8px rgba(0,0,0,.6)); }
+.tit { margin-top: clamp(40px, 26vh, 190px); }
+.selo { display: inline-block; padding: 6px 11px; border-radius: 6px; background: var(--lime); color: #0b0b0c; font-weight: 800; font-size: 12px; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; }
+h1, h2 { font-family: 'Anton', 'Archivo Narrow', Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .005em; }
+h1 { margin-top: 14px; font-size: clamp(50px, 16.4vw, 72px); line-height: 1; }
+.brush { display: block; width: 130px; height: 6px; margin-top: 12px; border-radius: 6px; background: var(--lime); transform: rotate(-2deg); }
+.sub { margin-top: 18px; font-weight: 600; font-size: 19px; line-height: 1.35; letter-spacing: -.02em; text-wrap: balance; }
+.btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; margin-top: 22px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--lime); color: #0b0b0c; font: 800 17px/1.2 var(--body); letter-spacing: -.01em; text-align: center; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #d8ff33; }
+.btn:active { opacity: .85; }
+.btn:disabled { opacity: .6; cursor: default; }
+
+main { padding-top: 44px; padding-bottom: max(64px, env(safe-area-inset-bottom, 0px)); }
+.sobre p { color: #d6d7da; }
+.sobre p + p { margin-top: 16px; }
+h2 { font-size: 34px; line-height: 1.05; }
+.sobre h2 { margin-top: 44px; }
+.grade { list-style: none; margin-top: 10px; }
+.grade li { padding: 16px 0; border-bottom: 1px solid var(--line); color: #b9bbc1; }
+.grade li:last-child { border-bottom: 0; }
+.grade b { display: block; color: #fff; font-weight: 700; font-size: 19px; line-height: 1.3; letter-spacing: -.02em; }
+
+#lista { margin-top: 36px; padding: 24px 18px; border-radius: 22px; background: var(--panel); scroll-margin-top: 16px; }
+.campo { margin-top: 18px; }
+.campo label, legend { display: block; padding: 0; font-weight: 700; font-size: 16px; line-height: 1.35; }
+.campo label span { font-weight: 500; color: var(--muted); }
+.campo input { width: 100%; min-height: 52px; margin-top: 8px; padding: 0 15px; border: 1px solid rgba(255,255,255,.26); border-radius: 12px; background: #000; color: #fff; font: 500 16px var(--body); }
+.campo input::placeholder { color: #7d8087; }
+.campo input:focus { outline: 2px solid var(--lime); outline-offset: 0; border-color: transparent; }
+.campo input[aria-invalid=true] { border-color: #ff7b7b; }
+fieldset { min-width: 0; margin-top: 30px; border: 0; }
+legend { margin-bottom: 10px; }
+fieldset label { position: relative; display: block; cursor: pointer; }
+fieldset label + label { margin-top: 8px; }
+fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+fieldset span { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: #000; line-height: 1.3; }
+fieldset span::before { content: ""; flex: none; width: 20px; height: 20px; border: 2px solid #7d8087; border-radius: 50%; }
+fieldset label:hover span { border-color: rgba(255,255,255,.4); }
+fieldset input:checked + span { border-color: var(--lime); }
+fieldset input:checked + span::before { border: 6px solid var(--lime); background: #000; }
+fieldset input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+form > .btn { margin-top: 32px; }
+.erro { margin-top: 8px; color: #ff9b9b; font-weight: 600; font-size: 14px; line-height: 1.4; }
+.erro a { color: #fff; }
+.nota { margin-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.45; text-align: center; text-wrap: balance; }
+.pote { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+#ok { padding: 12px 0; outline: none; font-size: 18px; }
+.okt { color: var(--lime); font-weight: 800; font-size: 26px; line-height: 1.2; letter-spacing: -.03em; }
+#ok .okt + p { margin-top: 8px; }
+
+@media (min-width: 700px) {
+  .capa, main { max-width: 792px; }
+  .capa { min-height: 620px; }
+  .foto { top: 0; height: 100%; object-position: 50% 58%; }
+  .logo img { width: 210px; }
+  h1 { font-size: 84px; }
+  .sub { font-size: 23px; }
+  .capa .btn { width: auto; display: inline-flex; padding: 0 30px; }
+  #lista { padding: 32px; }
+}
+@media (min-width: 1100px) {
+  .capa, main { max-width: 992px; }
+  h1 { font-size: 100px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 56px; align-items: start; padding-top: 56px; }
+  #lista { margin-top: 0; }
+  .sobre { position: sticky; top: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
