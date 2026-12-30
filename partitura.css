@@ -243,6 +243,10 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
 .creditos { max-width: calc(460px + 2 * var(--lado)); margin: 0 auto; padding: 0 var(--lado) max(28px, env(safe-area-inset-bottom, 0px)); color: #85888f; font-size: 13px; line-height: 1.6; }
 .creditos a { color: inherit; text-underline-offset: 2px; }
 
+/* com quem já tocou: nomes do portfólio */
+.sobre .com { display: block; margin-top: 26px; padding-top: 18px; border-top: 1.5px solid var(--linha); font: 400 23px/1.32 var(--anton); text-transform: uppercase; letter-spacing: .01em; color: #fff; text-wrap: pretty; }
+.com b { display: block; margin-bottom: 8px; font-family: var(--body); font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: 0; text-transform: none; color: var(--lime); }
+
 @media (max-width: 359px) {
   :root { --vao: 58px; --k: .74; --q: 27px; }
   .etapa label > input + span { font-size: 17px; gap: 14px; }
