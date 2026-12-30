@@ -115,19 +115,15 @@ h1 { position: absolute; z-index: 3; left: var(--esq); width: var(--u); top: cal
   .ing { width: 316px; }
 }
 
-/* ---------- saída para /portifolio (mesmos valores da .intro de lá) ---------- */
-.sai { position: fixed; inset: 0; z-index: 20; display: grid; place-items: end center; padding: max(24px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(120px, calc(env(safe-area-inset-bottom, 0px) + 104px)) max(24px, env(safe-area-inset-left, 0px)); visibility: hidden; opacity: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,.55) 62%, rgba(0,0,0,.92) 100%), url(img/cover2.jpg) center 42% / cover no-repeat #000; }
+/* ---------- saída para /portifolio (mesmas medidas da .cover, da .tlogo e da .cvid de lá) ---------- */
+.sai { --pt: clamp(150px, calc(100vh - 312px), 640px); --col: 460px; --p: .62; position: fixed; inset: 0; z-index: 20; overflow: hidden; visibility: hidden; opacity: 0; background: #000; }
+@supports (height: 100svh) { .sai { --pt: clamp(150px, calc(100svh - 312px), 640px); } }
 .sai.on { visibility: visible; opacity: 1; transition: opacity .55s ease; }
-.sai > div { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
-.sai img { width: min(70vw, 340px); height: auto; }
-.sai p { font-size: 17px; font-weight: 300; letter-spacing: .45em; text-indent: .45em; text-transform: uppercase; color: rgba(255,255,255,.72); }
-.sai p::before { content: ""; display: block; width: 28px; height: 1px; margin: 0 auto 14px; background: rgba(255,255,255,.35); }
-.sn { display: flex; gap: 22px; }
-.sn span { color: rgba(255,255,255,.6); font-size: 15px; letter-spacing: .02em; padding: 8px 2px; border-bottom: 1px solid transparent; }
-@media (min-aspect-ratio: 1/1) {
-  .sai { background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,.55) 62%, rgba(0,0,0,.94) 100%), url(img/cover2.jpg) center 67% / cover no-repeat #000; }
-  .sai > div { gap: 10px; } .sai img { width: min(30vw, 400px); } .sai p { font-size: 21px; } .sai p::before { margin-bottom: 12px; }
-}
+.sai .sf { position: absolute; top: 0; left: 50%; translate: -50% 0; width: min(100%, calc(var(--col) + 32px)); max-width: none; height: min(calc(var(--pt) + 312px), max(calc(var(--pt) + 120px), calc((1 - var(--p)) * 149.83vw + var(--p) * (var(--pt) + 120px)))); object-fit: cover; object-position: 50% 32%; -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, #000 88%, transparent 100%); }
+.sai .sl { position: absolute; top: calc(max(14px, env(safe-area-inset-top, 0px)) + 46px); left: 50%; margin-left: -94px; width: 188px; height: auto; opacity: .95; filter: drop-shadow(0 2px 8px rgba(0,0,0,.55)); }
+@media (max-height: 700px) { .sai { --p: .88; } }
+@media (min-width: 700px) { .sai { --pt: 480px; --col: 760px; } .sai .sl { width: 220px; margin-left: -110px; } }
+@media (min-width: 1100px) { .sai { --pt: 560px; --col: 960px; } }
 
 .fora * { animation-play-state: paused !important; }
 /* telas baixas */

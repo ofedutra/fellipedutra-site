@@ -81,10 +81,10 @@
     }
     if (mov) inicia(); else chegou();
 
-    // saída: o logo vai ao lugar onde a abertura do /portifolio começa
+    // saída: o logo voa para o lugar que ocupa no topo do /portifolio
     $$("a[data-ir]").forEach(function (a) {
       a.addEventListener("click", function (e) {
-        var alvo = sai.querySelector("img");
+        var alvo = sai.querySelector(".sl");
         if (!mov || !alvo.animate || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         if (sai.classList.contains("on")) return;
