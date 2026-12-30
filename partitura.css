@@ -74,7 +74,7 @@ h1 > span, .okt > span { display: block; position: relative; white-space: nowrap
 .ele { container-type: size; position: relative; z-index: 0; flex: 1; width: 100%; min-height: 0; }
 .foto { --h: 134cqh; position: absolute; left: 50%; top: calc(12px - .1356 * var(--h)); height: var(--h); width: auto; max-width: none; margin-left: calc(-.59 * var(--h)); transform-origin: 46% 30%; }
 /* faixa corrente: o groove passa pelo marcador do play */
-.faixa { position: absolute; z-index: 2; left: 0; right: 0; bottom: 8px; height: calc(144 * var(--s)); }
+.faixa { position: absolute; z-index: 2; left: 0; right: 0; bottom: 68px; height: calc(144 * var(--s)); }
 .pauta-capa { position: absolute; z-index: 2; left: 50%; top: 0; height: 100%; width: calc(381 * var(--s)); overflow: hidden; translate: -50% 0; color: #fff; }
 .trilho { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask: linear-gradient(90deg, transparent, #000 15%, #000 80%, transparent); mask: linear-gradient(90deg, transparent, #000 15%, #000 80%, transparent); }
 .motion .pauta-capa { opacity: 0; width: 100%; translate: none; left: 0; }
@@ -84,6 +84,18 @@ h1 > span, .okt > span { display: block; position: relative; white-space: nowrap
 .dica::before { content: ""; position: absolute; z-index: -1; right: -40px; top: -46px; width: 290px; height: 150px; background: radial-gradient(closest-side, rgba(0,0,0,.86), rgba(0,0,0,.72) 45%, transparent); }
 .dica span { position: absolute; right: calc(100% + 8px); top: 9px; white-space: nowrap; font: 400 25px/1 'Caveat Brush', cursive; color: var(--lime); rotate: -4deg; }
 .dica .play { width: 50px; height: 50px; background: var(--lime); border-color: var(--lime); color: #0b0b0c; }
+
+/* estilos: três compassos de uma pauta, separados por barras; o que está valendo acende */
+.estilos { position: absolute; z-index: 3; left: 50%; top: calc(100% + 4px); display: none; grid-template-columns: repeat(3, 1fr); width: min(460px, 100vw - 2 * var(--lado)); height: 52px; translate: -50% 0; }
+.audio .estilos { display: grid; }
+.estilos button { position: relative; isolation: isolate; padding: 2px 4px 0; border: 0; border-left: 1.5px solid var(--linha); background: none; color: #fff; font: 400 21px/1 var(--anton); text-transform: uppercase; letter-spacing: .01em; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .2s; }
+.estilos button:last-child { border-right: 1.5px solid var(--linha); }
+.estilos button::before { content: ""; position: absolute; z-index: -1; inset: 0 5px; background: var(--lime); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+.estilos button[aria-pressed=true] { color: #0b0b0c; }
+.estilos button[aria-pressed=true]::before { transform: none; }
+.estilos button:active::before { transform: scaleY(.12); }
+.estilos button[aria-pressed=true]:active::before { transform: none; }
+@media (hover: hover) { .estilos button[aria-pressed=false]:hover { color: var(--lime); } }
 
 /* entrada: a cena já está lá e assenta; pontas, título, botão e faixa sobem em sequência curta, saindo do desfoque */
 .cena { animation: assenta 1.4s cubic-bezier(.16,.8,.24,1) backwards; }
@@ -102,7 +114,7 @@ h1 > span, .okt > span { display: block; position: relative; white-space: nowrap
 
 @media (max-height: 700px) {
   .logo img { width: 104px; }
-  .capa { padding-top: 10px; }
+  .capa { padding-top: 10px; min-height: 620px; } /* tela baixa: o play não cobre o rosto; os estilos ficam logo abaixo */
   .cartaz { --y: 1; margin-top: 8px; }
   .sub { margin-top: 10px; font-size: 16px; }
   .btn { min-height: 50px; margin-top: 10px; }
@@ -232,6 +244,9 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
 .js .okt > .o2 { animation-delay: .12s; }
 @keyframes carimbo { from { opacity: 0; transform: translateY(24px); } }
 
+.creditos { max-width: calc(460px + 2 * var(--lado)); margin: 0 auto; padding: 0 var(--lado) max(28px, env(safe-area-inset-bottom, 0px)); color: #85888f; font-size: 13px; line-height: 1.6; }
+.creditos a { color: inherit; text-underline-offset: 2px; }
+
 @media (max-width: 359px) {
   :root { --vao: 58px; --k: .74; --q: 27px; }
   .etapa label > input + span { font-size: 17px; gap: 14px; }
@@ -248,7 +263,7 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
 }
 @media (min-width: 700px) {
   :root { --faixa: 100%; --k: 1.8; --q: 46px; --vao: 68px; }
-  main { max-width: calc(760px + 2 * var(--lado)); }
+  main, .creditos { max-width: calc(760px + 2 * var(--lado)); }
   .cartaz, #ok { --y: 1; }
   .capa { padding-top: 16px; --s: .74px; }
   .cartaz { margin-top: 1.6svh; }
@@ -281,7 +296,7 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   #ok .o2 { font-size: 19.1cqw; margin-top: 2cqw; }
 }
 @media (min-width: 1100px) {
-  main { max-width: calc(960px + 2 * var(--lado)); }
+  main, .creditos { max-width: calc(960px + 2 * var(--lado)); }
   /* título grande à esquerda, texto à direita */
   .sobre p { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 44px; align-items: end; font-size: 20px; }
   .grito { margin: 0 0 -.12em; font-size: 74px; }

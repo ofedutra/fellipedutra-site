@@ -18,37 +18,39 @@
 
   // A partitura, lida do svg da página: os compassos diferentes, a ordem em que soam e a força de cada um.
   // LEVADA guarda, por semicolcheia tocada, { peça: força }. O chão é a pauta deitada: 1º espaço à esquerda, prato além da 5ª linha.
-  var LEVADA = {}, LUGAR = { b: -1.5, c: .5, m: 1, t: 1.5, o: 1.5, r: 2, H: 2.5, p: 2.5 }, PRATO = "Horp";
-  var ORDEM = pauta.dataset.ordem.split(",").map(Number), PAUSA = +pauta.dataset.pausa, BPM = +pauta.dataset.bpm;
-  var FORCA = pauta.dataset.forca.split(",").map(function (f) { return f.split("-").map(Number); });
-  var TOTAL = ORDEM.length * 4, PASSOS = TOTAL * 4;
-  var ENSAIO = pauta.dataset.ensaio.split(";").map(function (e) { e = e.split(":"); return { t: +e[0], nome: e[1] }; });
+  var LEVADA, LUGAR = { b: -1.5, s: -.5, c: .5, m: 1, t: 1.5, o: 1.5, r: 2, H: 2.5, p: 2.5 }, PRATO = "Horp";
+  var ORDEM, PAUSA, BPM, FORCA, TOTAL, PASSOS, ENSAIO, GRUPO, X1, formas, ALTO = 144, TOPO = 78, ANTES = 16; // altura da faixa e posição da 5ª linha, nas unidades do svg; folga antes do tempo 1
   function forcaEm(t) { var k = Math.min(ORDEM.length - 1, Math.max(0, Math.floor(t / 4))), f = FORCA[k]; return f[0] + (f[1] - f[0]) * (t / 4 - k); }
-  ORDEM.forEach(function (b, k) {
-    if (b === PAUSA) return;
-    pauta.querySelectorAll('.nt[data-b="' + b + '"]').forEach(function (e) {
-      var o = {}, v = e.dataset.v ? e.dataset.v.split(",") : [];
-      e.dataset.s.split("").forEach(function (p, i) { o[p] = +v[i] * forcaEm(k * 4 + +e.dataset.t); });
-      if (e.dataset.s) LEVADA[k * 16 + e.dataset.t * 4] = o;
-    });
-  });
-  // grupos de compassos de pausa seguidos, no máximo 4 por grupo, como na partitura
-  var GRUPO = {}, LEVA = [];
-  ORDEM.forEach(function (b, k) { if (b === PAUSA) { var g = LEVA[LEVA.length - 1]; if (!g || g.de + g.n !== k || g.n === 4) LEVA.push(g = { de: k, n: 0 }); g.n++; GRUPO[k] = g; } });
-  var ALTO = 144, TOPO = 78; // altura da faixa e posição da 5ª linha, nas unidades do svg
   var K = .8, LONGE = 7, LIMA = "201,243,29", BEAT = +pauta.dataset.c.split(",")[1], G = {}, dpr = Math.min(2, devicePixelRatio || 1);
   var IMG = { h: 1080, w: 1920, hor: .72, portal: 300, foco: .7 }; // medidas de img/partitura-cena.webp
 
   /* ---------- o compasso, lido do próprio svg da página ---------- */
-  var X1 = pauta.dataset.c.split(";").map(function (c) { return +c.split(",")[0]; }), ANTES = 16; // x do tempo 1 de cada compasso; folga antes dele
-  var formas = X1.map(function (_, b) {
-    return [].map.call(b === PAUSA ? [] : pauta.querySelectorAll('.fx[data-b="' + b + '"] path,.fx[data-b="' + b + '"] rect'), function (e) {
-      var p, m = /translate\(([-\d.]+) ([-\d.]+)\)(?: scale\(([-\d.]+)\))?/.exec(e.getAttribute("transform") || "");
-      if (e.tagName === "rect") { p = new Path2D(); p.rect(+e.getAttribute("x"), +e.getAttribute("y"), +e.getAttribute("width"), +e.getAttribute("height")); }
-      else p = new Path2D(e.getAttribute("d"));
-      return { p: p, m: m && [+m[1], +m[2], +(m[3] || 1)], traco: e.getAttribute("class") === "t" };
+  function le() {
+    LEVADA = {}; ORDEM = pauta.dataset.ordem.split(",").map(Number); PAUSA = +pauta.dataset.pausa; BPM = +pauta.dataset.bpm;
+    FORCA = pauta.dataset.forca.split(",").map(function (f) { return f.split("-").map(Number); });
+    TOTAL = ORDEM.length * 4; PASSOS = TOTAL * 4;
+    ENSAIO = pauta.dataset.ensaio.split(";").map(function (e) { e = e.split(":"); return { t: +e[0], nome: e[1] }; });
+    ORDEM.forEach(function (b, k) {
+      if (b === PAUSA) return;
+      pauta.querySelectorAll('.nt[data-b="' + b + '"]').forEach(function (e) {
+        var o = {}, v = e.dataset.v ? e.dataset.v.split(",") : [];
+        e.dataset.s.split("").forEach(function (p, i) { o[p] = +v[i] * forcaEm(k * 4 + +e.dataset.t); });
+        if (e.dataset.s) LEVADA[k * 16 + e.dataset.t * 4] = o;
+      });
     });
-  });
+    // grupos de compassos de pausa seguidos, no máximo 4 por grupo, como na partitura
+    var LEVA = []; GRUPO = {};
+    ORDEM.forEach(function (b, k) { if (b === PAUSA) { var g = LEVA[LEVA.length - 1]; if (!g || g.de + g.n !== k || g.n === 4) LEVA.push(g = { de: k, n: 0 }); g.n++; GRUPO[k] = g; } });
+    X1 = pauta.dataset.c.split(";").map(function (c) { return +c.split(",")[0]; }); // x do tempo 1 de cada compasso
+    formas = X1.map(function (_, b) {
+      return [].map.call(b === PAUSA ? [] : pauta.querySelectorAll('.fx[data-b="' + b + '"] path,.fx[data-b="' + b + '"] rect'), function (e) {
+        var p, m = /translate\(([-\d.]+) ([-\d.]+)\)(?: scale\(([-\d.]+)\))?/.exec(e.getAttribute("transform") || "");
+        if (e.tagName === "rect") { p = new Path2D(); p.rect(+e.getAttribute("x"), +e.getAttribute("y"), +e.getAttribute("width"), +e.getAttribute("height")); }
+        else p = new Path2D(e.getAttribute("d"));
+        return { p: p, m: m && [+m[1], +m[2], +(m[3] || 1)], traco: e.getAttribute("class") === "t" };
+      });
+    });
+  }
   function ladrilhos(cor, e) {
     return formas.map(function (l, b) {
       var c = document.createElement("canvas"), k = c.getContext("2d");
@@ -242,7 +244,9 @@
   function acorda() { if (calmo.matches) return; if (!raf && visto && !document.hidden) { ultimo = performance.now(); raf = requestAnimationFrame(anda); } }
   function refaz() { mede(); rolou = -1; if (calmo.matches) desenha(9999, 0); else if (!raf) desenha(9999, 0); }
 
-  mede();
+  // outro estilo: a faixa e o chão passam a ler a partitura nova, do começo
+  window.capaLe = function (svg) { pauta = svg; le(); passeio = 0; falta = 0; tocava = false; refaz(); };
+  le(); mede();
   if (calmo.matches) desenha(9999, 0); else raf = requestAnimationFrame(anda);
   if (window.ResizeObserver) new ResizeObserver(refaz).observe(capa); else addEventListener("resize", refaz);
   if (window.IntersectionObserver) new IntersectionObserver(function (v) { visto = v[v.length - 1].isIntersecting; if (visto) acorda(); }).observe(capa);

@@ -50,13 +50,14 @@
   }
 
   /* ---------- som: batidas gravadas, com mais de uma versão por peça para não soar repetido ---------- */
-  var baixa = null, grava = null;
-  function busca() { // baixa o arquivo das gravações uma vez; se falhar, a próxima tentativa recomeça
-    return baixa = baixa || new Promise(function (ok, ruim) {
-      if (window.BATERIA) return ok(window.BATERIA);
-      var s = document.createElement("script"); s.src = "partitura-bateria.js"; s.async = true;
-      s.onload = function () { if (window.BATERIA) ok(window.BATERIA); else ruim(); };
-      s.onerror = function () { baixa = null; s.remove(); ruim(); };
+  var baixa = {}, grava = {}, kits = {}; // por timbre: worship, pop e rock
+  function busca(qual) { // baixa o arquivo das gravações uma vez; se falhar, a próxima tentativa recomeça
+    return baixa[qual] = baixa[qual] || new Promise(function (ok, ruim) {
+      function tem() { return window.BATERIAS && window.BATERIAS[qual]; }
+      if (tem()) return ok(tem());
+      var s = document.createElement("script"); s.src = "partitura-bateria" + (qual === "worship" ? "" : "-" + qual) + ".js"; s.async = true;
+      s.onload = function () { if (tem()) ok(tem()); else ruim(); };
+      s.onerror = function () { baixa[qual] = null; s.remove(); ruim(); };
       document.head.appendChild(s);
     });
   }
@@ -77,16 +78,16 @@
     }
     return ir;
   }
-  function prepara() { // nomes das gravações: peça, camada de força (0 = mais leve) e versão
-    return grava = grava || busca().then(function (js) {
+  function prepara(qual) { // nomes das gravações: peça, camada de força (0 = mais leve) e versão
+    return grava[qual] = grava[qual] || busca(qual).then(function (js) {
       var nomes = Object.keys(js.som);
       return Promise.all(nomes.map(function (n) { return abre(js.som[n]); })).then(function (v) {
         var k = {}; v.forEach(function (x, i) { var p = nomes[i][0], c = +nomes[i][1]; k[p] = k[p] || []; (k[p][c] = k[p][c] || []).push(x); });
         var eco = ctx.createConvolver(), nivel = ctx.createGain();
         eco.buffer = ambiente(js.sala[0]); nivel.gain.value = js.sala[1]; eco.connect(nivel); nivel.connect(mesa.seco);
-        mesa.kit = { som: k, vol: js.vol, envio: js.sala[2], eco: eco };
+        kits[qual] = { som: k, vol: js.vol, envio: js.sala[2], eco: eco };
       });
-    }).catch(function () { grava = null; });
+    }).catch(function () { grava[qual] = null; });
   }
   var giro = {};
   var VOL = { b: .8, c: .8, h: .5, H: .72, p: .55, t: .62, m: .64, s: .7 }, PAN = { h: -.22, H: -.22, p: .25, t: -.15, m: .1, s: .28 };
@@ -100,13 +101,15 @@
   function bate(p, quando, v) {
     if (p === "x") return clique(quando);
     var forca = Math.pow(10, ((v || 1) - 1) * .85);
-    if (mesa.kit) {
+    if (saida.kit) {
       if (p === "h") { p = "H"; v = (v || 1) * .72; forca = Math.pow(10, (v - 1) * .85); }
-      var K = mesa.kit, cam = K.som[p], c = v && v < .74 ? 0 : cam.length - 1, o = cam[c], id = p + c, x = o[(giro[id] = (giro[id] || 0) + 1) % o.length];
+      var K = saida.kit, cam = K.som[p], c = v && v < .74 ? 0 : cam.length - 1, o = cam[c], id = p + c, x = o[(giro[id] = (giro[id] || 0) + 1) % o.length];
       var n = ctx.createBufferSource(), vol = ctx.createGain(), eco = ctx.createGain();
       // mão de gente: força e tempo variam um pouco, mais nos pratos do que no bumbo
       var solto = "Hor".indexOf(p) >= 0 ? 1 : .4; quando += (p === "c" ? .003 : 0) + Math.random() * .006 * solto;
       n.buffer = x.b; vol.gain.value = K.vol[p] * forca * (1 + (Math.random() - .5) * .2 * solto); eco.gain.value = K.envio[p];
+      if (p === "H" && saida.aberto) saida.aberto.gain.setTargetAtTime(0, quando, .015); // o chimbal fecha e corta o aberto
+      if (p === "o") { saida.aberto = vol; }
       n.connect(vol); vol.connect(saida); vol.connect(eco); eco.connect(saida.eco); n.start(quando, x.de); return;
     }
     var f = ctx.createBufferSource(), g = ctx.createGain(), fim = g;
@@ -117,7 +120,7 @@
 
   /* ---------- transporte: um só som por vez ---------- */
   var tocando = null, calmo = window.calmo || matchMedia("(prefers-reduced-motion: reduce)");
-  function Peca(op) { for (var k in op) this[k] = op[k]; this.nome = op.botao.getAttribute("aria-label"); this.texto = op.botao.textContent; }
+  function Peca(op) { this.kit = "worship"; for (var k in op) this[k] = op[k]; this.nome = op.botao.getAttribute("aria-label"); this.texto = op.botao.textContent; }
   // Lê os compassos de um svg na ordem em que soam. Compasso de repetição (sem peças) toca o anterior.
   function leSvg(svg) {
     var comp = svg.dataset.c.split(";").map(function (c) { return c.split(",").map(Number); }), ev = [], trechos = [], notas = {};
@@ -133,7 +136,7 @@
       trechos.push({ c: comp[b], el: toca.length ? null : notas[b][0] });
     });
     ev.sort(function (a, b) { return a.t - b.t; });
-    return { ev: ev, trechos: trechos, total: trechos.length * 4, bpm: +svg.dataset.bpm, repete: "repete" in svg.dataset, escreve: "escreve" in svg.dataset, pagina: "pagina" in svg.dataset, ordem: (svg.dataset.ordem || "").split(","), ensaio: svg.dataset.ensaio && svg.dataset.ensaio.split(";").map(function (e) { e = e.split(":"); return { t: +e[0], nome: e[1] }; }), cur: svg.querySelector(".cur") };
+    return { ev: ev, trechos: trechos, total: trechos.length * 4, bpm: +svg.dataset.bpm, repete: "repete" in svg.dataset, escreve: "escreve" in svg.dataset, pagina: "pagina" in svg.dataset, kit: svg.dataset.kit || "worship", ordem: (svg.dataset.ordem || "").split(","), ensaio: svg.dataset.ensaio && svg.dataset.ensaio.split(";").map(function (e) { e = e.split(":"); return { t: +e[0], nome: e[1] }; }), cur: svg.querySelector(".cur") };
   }
   Peca.prototype.limpa = function () {
     this.ev.forEach(function (e) { e.els.forEach(function (n) { n.classList.remove("on", "por"); }); });
@@ -176,27 +179,25 @@
     if (this.nome) b.setAttribute("aria-label", sim ? "Parar" : this.nome); else b.textContent = sim ? "Parar" : this.texto;
   };
   Peca.prototype.alterna = function () { if (tocando === this) this.para(); else this.toca(); };
-  // de = tempo da partitura em que começa a soar
-  Peca.prototype.toca = function (de) {
+  Peca.prototype.toca = function () {
     if (tocando) tocando.para();
-    this.de = de || 0;
     var A = window.AudioContext || window.webkitAudioContext, eu = this;
     if (!ctx) { ctx = new A({ latencyHint: "interactive" }); montaMesa(); ctx.onstatechange = function () { if (ctx.state !== "running" && tocando && tocando.saida) tocando.para(); }; }
     tocando = this; this.rotulo(true);
     var vez = eu.vez = {};
     function falhou() { if (tocando === eu && eu.vez === vez && !eu.saida) eu.para(); } // o navegador não liberou o som: o botão volta ao normal
-    var solto = ctx.resume(), som = mesa.kit ? null : Promise.race([prepara(), new Promise(function (ok) { setTimeout(ok, 8000); })]);
+    var solto = ctx.resume(), som = kits[this.kit] ? null : Promise.race([prepara(this.kit), new Promise(function (ok) { setTimeout(ok, 8000); })]);
     solto.then(function () { return som; }).then(function () {
       if (tocando !== eu || eu.vez !== vez) return;
       if (ctx.state !== "running") return falhou();
-      if (!mesa.kit && !kit.b) sintetiza();
+      if (!kits[eu.kit] && !kit.b) sintetiza();
       eu.comeca();
     }).catch(falhou);
     setTimeout(function () { if (ctx.state !== "running") falhou(); }, 1500);
   };
   Peca.prototype.comeca = function () {
-    var eu = this, beat = 60 / this.bpm, inicio = this.inicio = ctx.currentTime + (this.pagina ? .6 : this.repete ? .3 : .09) - this.de * beat, n = 0, tot = this.total;
-    saida = this.saida = ctx.createGain(); saida.connect(mesa.seco); saida.eco = ctx.createGain(); if (mesa.kit) saida.eco.connect(mesa.kit.eco); else saida.connect(mesa.sala);
+    var eu = this, beat = 60 / this.bpm, inicio = this.inicio = ctx.currentTime + (this.pagina ? .6 : this.repete ? .3 : .09), n = 0, tot = this.total;
+    saida = this.saida = ctx.createGain(); saida.connect(mesa.seco); saida.eco = ctx.createGain(); saida.kit = kits[this.kit]; if (saida.kit) saida.eco.connect(saida.kit.eco); else saida.connect(mesa.sala);
     function agenda() { // só enfileira; a hora exata de cada batida é a do AudioContext
       for (;;) {
         var volta = Math.floor(n / eu.ev.length), e = eu.ev[n % eu.ev.length], q = inicio + (volta * tot + e.t) * beat;
@@ -205,7 +206,6 @@
         n++;
       }
     }
-    while (n < this.ev.length && this.ev[n].t < this.de) n++;
     clearInterval(this.fila); agenda(); this.fila = setInterval(agenda, 40);
     (function anda() {
       if (tocando !== eu) return;
@@ -242,12 +242,35 @@
   document.documentElement.classList.add("audio");
   var pecas = [];
   function liga(op) { var p = new Peca(op); pecas.push(p); op.botao.addEventListener("click", function () { p.alterna(); }); return p; }
+  // Estilos da capa: cada um tem a sua partitura e o seu timbre. Tocar no estilo já põe para soar.
+  var folhas = [];
+  function estilos(p) {
+    var bs = [].slice.call(document.querySelectorAll("[data-estilo]"));
+    function adianta() { bs.reduce(function (f, b) { return f.then(function () { return busca(document.getElementById(b.dataset.estilo).dataset.kit); }); }, Promise.resolve()).catch(function () {}); }
+    bs.forEach(function (b) {
+      var svg = document.getElementById(b.dataset.estilo); folhas.push(svg);
+      if (svg !== p.host) svg.addEventListener("click", function () { p.alterna(); });
+      b.addEventListener("click", function () {
+        if (p.host !== svg) {
+          if (tocando) tocando.para();
+          p.limpa(); p.host.setAttribute("hidden", ""); svg.removeAttribute("hidden");
+          var op = leSvg(svg); for (var k in op) p[k] = op[k];
+          p.host = svg; p.marca = null; p.mudo = null;
+          bs.forEach(function (o) { o.setAttribute("aria-pressed", o === b); });
+          if (window.capaLe) window.capaLe(svg);
+        } else if (tocando === p) return p.para();
+        p.toca();
+      });
+    });
+    // os outros timbres só descem quando a pessoa mostra interesse pelo som
+    p.botao.addEventListener("click", adianta, { once: true }); bs[0].parentNode.addEventListener("pointerenter", adianta, { once: true });
+  }
   document.querySelectorAll("[data-toca]").forEach(function (b) {
     var svg = document.getElementById(b.dataset.toca), op = leSvg(svg);
     op.botao = b; op.host = svg;
     var p = liga(op);
     svg.addEventListener("click", function () { p.alterna(); });
-    if (op.pagina) { window.groove = p; if (!document.documentElement.classList.contains("motion")) p.mostra(); }
+    if (op.pagina) { window.groove = p; estilos(p); if (!document.documentElement.classList.contains("motion")) p.mostra(); }
   });
   // O compasso que as respostas escreveram, tocado na confirmação.
   var comp = document.getElementById("compasso");
@@ -255,13 +278,13 @@
     return { t: +e.dataset.t, som: e.dataset.s, els: [].filter.call(comp.querySelectorAll(".nt,.tv"), function (o) { return o.dataset.t === e.dataset.t; }) };
   }) });
   // as gravações descem depois que a página abriu, para o primeiro play sair na hora sem pesar no carregamento
-  function adianta() { if (!(navigator.connection && navigator.connection.saveData)) setTimeout(function () { busca().catch(function () {}); }, 1200); }
+  function adianta() { if (!(navigator.connection && navigator.connection.saveData)) setTimeout(function () { busca("worship").catch(function () {}); }, 1200); }
   if (document.readyState === "complete") adianta(); else addEventListener("load", adianta);
   function cala() { if (tocando) tocando.para(); }
   document.addEventListener("visibilitychange", function () { if (document.hidden) cala(); });
   addEventListener("pagehide", cala);
   if (window.IntersectionObserver) {
     var olho = new IntersectionObserver(function (v) { v.forEach(function (e) { if (!e.isIntersecting && tocando && tocando.host === e.target) cala(); }); });
-    pecas.forEach(function (p) { olho.observe(p.host); });
+    pecas.map(function (p) { return p.host; }).concat(folhas).forEach(function (h) { olho.observe(h); });
   }
 })();
