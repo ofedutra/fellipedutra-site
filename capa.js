@@ -32,7 +32,7 @@
       if (e.dataset.s) LEVADA[k * 16 + e.dataset.t * 4] = o;
     });
   });
-  // grupos de compassos de pausa, separados como na partitura (2 no A2, 4 e 4 no C)
+  // grupos de compassos de pausa seguidos, no máximo 4 por grupo, como na partitura
   var GRUPO = {}, LEVA = [];
   ORDEM.forEach(function (b, k) { if (b === PAUSA) { var g = LEVA[LEVA.length - 1]; if (!g || g.de + g.n !== k || g.n === 4) LEVA.push(g = { de: k, n: 0 }); g.n++; GRUPO[k] = g; } });
   var ALTO = 144, TOPO = 78; // altura da faixa e posição da 5ª linha, nas unidades do svg
@@ -198,7 +198,7 @@
   }
 
   /* ---------- quadro ---------- */
-  var cresce = 0, t0 = 0, raf = 0, visto = true, ultimo = 0, som = 0, posSom = 0, passeio = 9.62, falta = 0, tocava = false, mx = 0, my = 0, ax = 0, ay = 0, rolou = -1, lento = 0, medidos = 0, par = false, pesado = false;
+  var cresce = 0, t0 = 0, raf = 0, visto = true, ultimo = 0, som = 0, posSom = 0, passeio = 13.4, falta = 0, tocava = false, mx = 0, my = 0, ax = 0, ay = 0, rolou = -1, lento = 0, medidos = 0, par = false, pesado = false;
   function desenha(t, dt) {
     var g = window.groove, pos = g && g.agora ? g.agora() : null, toca = pos !== null, vivo = toca && pos >= 0 ? 1 : 0;
     if (toca) {

@@ -162,7 +162,8 @@
   };
   // Mostra só o compasso k da partitura, com a marca de ensaio em cima; null = como a página abriu.
   Peca.prototype.folha = function (k) {
-    var vb = this.host.viewBox.baseVal, x = k == null ? 0 : this.trechos[k].c[0], t = this.host.querySelector(".ens"), nome = this.ensaio[0].nome;
+    var vb = this.host.viewBox.baseVal, x = k == null ? 0 : this.trechos[k].c[0], t = this.host.querySelector(".ens"), nome;
+    this.marca = this.marca || t.textContent; nome = k == null ? this.marca : ""; // antes da primeira marca, nada escrito
     this.pag = k; vb.x = x > 60 ? x - 13 : 0; vb.width = x > 60 ? 342 : 381;
     this.ensaio.forEach(function (e) { if (k != null && e.t <= k * 4) nome = e.nome; });
     var b = k == null ? "0" : this.ordem[k]; // o svg é mais largo que o compasso: esconde os vizinhos
