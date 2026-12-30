@@ -12,14 +12,16 @@
 <link rel="preload" href="img/cover2.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="soon.css?v=2">
-<script src="soon.js?v=2" defer></script>
+<link rel="stylesheet" href="soon.css?v=3">
+<script src="foto.js?v=3"></script>
+<script src="soon.js?v=3"></script>
 </head>
 <body>
+<button class="liga" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pp" d="M9 6v12M15 6v12"/><path class="pt" d="M8 5l11 7-11 7z"/></svg><span></span></button>
 <main>
 
-  <section class="abre" aria-labelledby="t">
-    <div class="foto" aria-hidden="true"><img src="img/cover2.jpg" alt="" width="1200" height="1798" fetchpriority="high"><i class="luz a"></i><i class="luz b"></i></div>
+  <section class="abre" aria-labelledby="t"><div class="palco">
+    <div class="foto" aria-hidden="true"><img src="img/cover2.jpg" alt="" width="1200" height="1798" fetchpriority="high"></div>
     <div class="vulto" aria-hidden="true"></div>
 
     <img class="logo" src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340">
@@ -37,18 +39,18 @@
     </div>
 
     <a class="desce" href="#ingresso" aria-label="Ver o ingresso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
-  </section>
+  </div></section>
 
   <section class="passe" id="ingresso" aria-label="Ingresso do site novo">
+    <div class="fundo" aria-hidden="true"></div>
     <div class="ceu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="chao" aria-hidden="true"><i></i></div>
-    <p class="giga" aria-hidden="true"><span>Em</span><span>breve</span></p>
+    <p class="giga" aria-hidden="true"><span><i>E</i><i>m</i></span><span><i>b</i><i>r</i><i>e</i><i>v</i><i>e</i></span></p>
     <div class="cena">
-      <div class="ing">
-        <div class="papel">
+      <div class="gira"><div class="ing"><i class="folha" aria-hidden="true"></i>
+        <div class="papel"><i class="brilho" aria-hidden="true"></i>
           <img class="ilogo" src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340" loading="lazy">
           <p class="tit">Site<br>novo</p>
-          <p class="sub">Em breve</p>
           <p class="est" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
           <p class="quem">Baterista e professor<br>Santo André, SP</p>
           <div class="barras" aria-hidden="true"></div>
@@ -56,7 +58,7 @@
           <a class="bt" data-ir href="/portifolio">Ver portfólio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
           <a class="lk" href="https://instagram.com/ofedutra" rel="noopener noreferrer">@ofedutra</a>
         </div>
-      </div>
+      </div></div>
     </div>
   </section>
 
