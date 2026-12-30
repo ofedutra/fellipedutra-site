@@ -18,7 +18,7 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 9
 /* ---------- abertura ---------- */
 .abre { position: relative; }
 .mov .abre { height: 150vh; height: 150svh; }
-.mov .passe { margin-top: -35vh; margin-top: -35svh; background: linear-gradient(180deg, transparent, #000 35vh); }
+.mov .passe { margin-top: -35vh; margin-top: -35svh; background: linear-gradient(180deg, rgba(0,0,0,0) 0.0vh, rgba(0,0,0,0.016) 4.4vh, rgba(0,0,0,0.104) 8.8vh, rgba(0,0,0,0.275) 13.1vh, rgba(0,0,0,0.500) 17.5vh, rgba(0,0,0,0.725) 21.9vh, rgba(0,0,0,0.896) 26.2vh, rgba(0,0,0,0.984) 30.6vh, rgba(0,0,0,1) 35.0vh); }
 /* o logo original, inteiro, é o letreiro de luz do palco. Em pé: logo embaixo (--l é a largura dele); deitado: à esquerda, no meio da altura.
    As caixas abaixo mandam na composição; foto.js lê a posição delas e desenha ali.
    Sem WebGL, ou com menos movimento, as próprias caixas mostram o logo. */
@@ -56,8 +56,10 @@ h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: i
 }
 
 /* ---------- ingresso ---------- */
-.passe { position: relative; z-index: 4; min-height: 100vh; min-height: 100svh; overflow: hidden; background: #000; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; padding: 48px 20px max(64px, calc(env(safe-area-inset-bottom, 0px) + 48px)); }
-.fundo { position: absolute; left: -8%; right: -8%; top: -6%; height: 72%; background: linear-gradient(120deg, #ff2e9a, #5a35ff 55%, #14b8ff), url(img/breve-fundo.jpg) center 30% / cover; background-blend-mode: multiply; opacity: .5; transform: translate3d(calc(var(--x, 0) * -26px), calc(var(--y, 0) * -14px), 0) scale(calc(1.04 + var(--b, 0) * .015)); -webkit-mask: linear-gradient(180deg, transparent 0, #000 32%, #000 45%, transparent 96%); mask: linear-gradient(180deg, transparent 0, #000 32%, #000 45%, transparent 96%); }
+/* sem overflow: hidden: o ingresso cai de cima, por cima da foto, e era cortado na borda da seção */
+.passe { position: relative; z-index: 4; min-height: 100vh; min-height: 100svh; overflow-x: clip; clip-path: inset(-150vh 0 0); background: #000; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; padding: 48px 20px max(64px, calc(env(safe-area-inset-bottom, 0px) + 48px)); }
+/* a .fundo começa acima da seção e é cortada na borda: a máscara só pode abrir depois do corte (13%), e em curva, senão aparece uma linha sobre a foto */
+.fundo { position: absolute; left: -8%; right: -8%; top: -6%; height: 72%; background: linear-gradient(120deg, #ff2e9a, #5a35ff 55%, #14b8ff), url(img/breve-fundo.jpg) center 30% / cover; background-blend-mode: multiply; opacity: .5; transform: translate3d(calc(var(--x, 0) * -26px), calc(var(--y, 0) * -14px), 0) scale(calc(1.04 + var(--b, 0) * .015)); -webkit-mask: linear-gradient(180deg, rgba(0,0,0,0) 13.0%, rgba(0,0,0,0.016) 17.1%, rgba(0,0,0,0.104) 21.2%, rgba(0,0,0,0.275) 25.4%, rgba(0,0,0,0.500) 29.5%, rgba(0,0,0,0.725) 33.6%, rgba(0,0,0,0.896) 37.8%, rgba(0,0,0,0.984) 41.9%, rgba(0,0,0,1) 46.0%, #000 50%, transparent 96%); mask: linear-gradient(180deg, rgba(0,0,0,0) 13.0%, rgba(0,0,0,0.016) 17.1%, rgba(0,0,0,0.104) 21.2%, rgba(0,0,0,0.275) 25.4%, rgba(0,0,0,0.500) 29.5%, rgba(0,0,0,0.725) 33.6%, rgba(0,0,0,0.896) 37.8%, rgba(0,0,0,0.984) 41.9%, rgba(0,0,0,1) 46.0%, #000 50%, transparent 96%); }
 .ceu i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #cfe0ff; animation: pisca 3s ease-in-out infinite; }
 .ceu i:nth-child(1) { left: 8%; top: 14%; } .ceu i:nth-child(2) { left: 88%; top: 8%; animation-delay: -1s; } .ceu i:nth-child(3) { left: 94%; top: 37%; animation-delay: -2s; } .ceu i:nth-child(4) { left: 47%; top: 4%; animation-delay: -.6s; } .ceu i:nth-child(5) { left: 4%; top: 46%; animation-delay: -1.7s; } .ceu i:nth-child(6) { left: 24%; top: 7%; animation-delay: -2.4s; } .ceu i:nth-child(7) { left: 71%; top: 15%; animation-delay: -.3s; } .ceu i:nth-child(8) { left: 16%; top: 30%; animation-delay: -1.3s; }
 @keyframes pisca { 50% { opacity: .2; } }
