@@ -560,12 +560,8 @@ main { position: relative; isolation: isolate; }
 #form { grid-template-columns: minmax(0, 1fr) auto; }
 .nota, .geral { grid-column: 1; }
 
-/* a figura de cada opção: é ela que entra no compasso */
+/* o groove que as respostas escrevem */
 .ab { fill: none; stroke: currentColor; stroke-width: 1.7; }
-.fig { position: absolute; right: 14px; top: 50%; width: auto; height: var(--fig, 64px); translate: 0 -50%; color: #0b0b0c; pointer-events: none; transition: opacity .2s; }
-.fig .l { stroke: rgba(11,11,12,.45); }
-.indo .etapa.on input:not(:checked) ~ .fig { opacity: .4; }
-.etapa label > input + span { padding-right: 76px; }
 .compasso ol { padding-right: calc(9 * var(--e)); }
 .vez { font-size: 17px; text-anchor: end; }
 #som { display: none; place-items: center; width: 44px; height: 44px; margin: 0 -10px 0 6px; }
@@ -573,11 +569,8 @@ main { position: relative; isolation: isolate; }
 #som[aria-pressed=true] .des, #som[aria-pressed=false] .lig { display: none; }
 #som[aria-pressed=false] { color: #a3a6ad; }
 [data-luz="fim"] #som { visibility: hidden; }
-@media (max-width: 699.98px) { #lista { --k: .9; --vao: 66px; } .etapa label > input + span { padding-right: 84px; } .campo, .envia { min-height: 58px; } }
-@media (max-width: 699.98px) and (max-height: 720px) { #lista { --k: .74; --vao: 57px; --fig: 55px; } .etapa label > input + span { padding-right: 74px; } .campo, .envia { min-height: 54px; } }
-@media (max-width: 699.98px) and (max-height: 600px) { #lista { --k: .64; --vao: 52px; --fig: 50px; } .campo, .envia { min-height: 49px; } }
-@media (max-width: 359px) { .fig { right: 9px; } .etapa label > input + span { padding-right: 66px; } .no-contato #som { display: none; } }
-@media (min-width: 700px) { #lista { --fig: 86px; } .fig { right: 20px; } .etapa label > input + span { padding-right: 104px; } }
-@media (min-width: 700px) and (min-aspect-ratio: 11/10) and (max-height: 760px) { #lista { --fig: 74px; } }
-@media (min-width: 1600px) and (min-height: 900px) { #lista { --fig: 112px; } .etapa label > input + span { padding-right: 130px; } }
-@media (min-width: 560px) and (max-height: 500px) { #lista { --fig: 46px; } .fig { right: 10px; } .etapa label > input + span { padding-right: 62px; } #som { height: 36px; } }
+@media (max-width: 699.98px) { #lista { --k: .9; } }
+@media (max-width: 699.98px) and (max-height: 720px) { #lista { --k: .74; } }
+@media (max-width: 699.98px) and (max-height: 600px) { #lista { --k: .64; } }
+@media (max-width: 359px) { .no-contato #som { display: none; } }
+@media (min-width: 560px) and (max-height: 500px) { #som { height: 36px; } }
