@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var raiz = document.documentElement, menos = matchMedia("(prefers-reduced-motion: reduce)");
-  // Quem pede menos movimento no aparelho vê a capa parada; a classe "move" existe só para a prévia, que anima sempre.
+  // A classe "move" no <html> liga a animação para todo mundo, até com movimento reduzido no aparelho (pedido de Fellipe). Sem ela, a capa respeita o aparelho.
   var calmo = window.calmo = { get matches() { return menos.matches && !raiz.classList.contains("move"); } };
   var capa = document.querySelector(".capa"), cena = capa.querySelector(".cena"), quadro = cena.querySelector(".quadro"), cartaz = capa.querySelector(".cartaz");
   var logo = capa.querySelector(".logo"), faixa = capa.querySelector(".faixa"), pauta = document.getElementById("groove");
@@ -97,6 +97,14 @@
       F.fillStyle = g; F.fillRect(x - r, y - r, 2 * r, 2 * r);
     });
   }
+  // A luz grande pisca no máximo 2,6 vezes por segundo (o limite seguro é 3): batida que chega antes disso não acende os feixes.
+  var golpe = { t: -1e6, b: 0, c: 0 };
+  function pisca(t, db, dc) {
+    var ms = 60000 / BPM, quando = t - Math.min(db.d, dc.d) * ms, junto = .02;
+    if (quando - golpe.t >= 380) golpe = { t: quando, b: db.d <= dc.d + junto ? db.v : 0, c: dc.d <= db.d + junto ? dc.v : 0 };
+    var d = Math.max(0, t - golpe.t) / ms;
+    return { b: Math.exp(-d * 3.4) * Math.pow(golpe.b, 1.6), c: d < .22 ? (1 - d / .22) * Math.pow(golpe.c, 2) : 0 };
+  }
   // última batida de uma peça: há quantos tempos e com que força
   function desde(pos, p) {
     for (var n = Math.floor(pos * 4 + 1e-6); n >= 0 && n > pos * 4 - 9; n--) { var e = LEVADA[n % PASSOS]; if (e && e[p]) return { d: pos - n / 4, v: e[p] }; }
@@ -187,7 +195,8 @@
     cresce += (nv - cresce) * Math.min(1, dt / 140);
     var bumbo = Math.exp(-db.d * 3.4) * Math.pow(db.v, 1.6), caixa = dc.d < .22 ? (1 - dc.d / .22) * Math.pow(dc.v, 2) : 0;
     F.setTransform(G.e, 0, 0, G.e, 0, 0); F.clearRect(0, 0, G.w, G.h);
-    feixes(calmo.matches ? .5 : (.5 + .5 * Math.sin(t / 1000 * 1.2)) * (1 - som) + cresce * 1.6, bumbo, caixa);
+    var cl = pisca(t, db, dc);
+    feixes(calmo.matches ? .5 : (.5 + .5 * Math.sin(t / 1000 * 1.2)) * (1 - som) + cresce * 1.6, cl.b, cl.c);
     if (!calmo.matches) corre(passeio, som, bumbo, caixa);
     var p = calmo.matches ? 0 : Math.max(0, Math.min(1, (scrollY - G.topo) / G.H));
     if (p !== rolou || Math.abs(ax - mx) > .002 || Math.abs(ay - my) > .002) { rolou = p; camadas(p); }
