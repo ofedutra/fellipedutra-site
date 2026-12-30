@@ -31,17 +31,52 @@
   }
   function valor(n) { return form.elements[n].value.trim(); }
 
-  form.addEventListener("input", function (ev) { if (ev.target.name && ev.target.name !== "site") erro(ev.target.name); });
+  // (11) 99999-9999 enquanto a pessoa escreve. Número de outro país, com + na frente, fica como veio.
+  function mascara(v) {
+    var n = v.replace(/\D/g, "");
+    if (/^\s*\+/.test(v) && n.slice(0, 2) !== "55") return v;
+    if (/^\s*\+/.test(v) && n.length < 5) return v;
+    n = n.replace(/^0+/, "");
+    if ((n.length > 11 || /^\s*\+/.test(v)) && n.slice(0, 2) === "55") n = n.slice(2);
+    if (n.length > 11) return v;
+    if (n.length < 3) return n;
+    var corte = n.length > 10 ? 7 : 6;
+    return "(" + n.slice(0, 2) + ") " + n.slice(2, corte) + (n.length > corte ? "-" + n.slice(corte) : "");
+  }
+  var AVISO = { nome: "Escreva seu nome.", whatsapp: "Confira o DDD e o número.", email: "Confira o e-mail ou deixe em branco." };
+  function certo(id) {
+    var v = valor(id);
+    return id === "nome" ? v.length >= 2 : id === "whatsapp" ? !!telefone(v) : !v || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+  }
+  function confere(c) { c.parentNode.classList.toggle("certo", !!c.value.trim() && certo(c.name)); }
+  form.addEventListener("input", function (ev) {
+    var c = ev.target;
+    if (!c.name || c.name === "site") return;
+    erro(c.name);
+    if (!AVISO[c.name]) return;
+    if (c.name === "whatsapp" && c.selectionStart === c.value.length && !/^delete/.test(ev.inputType || "")) c.value = mascara(c.value);
+    confere(c);
+  });
+  // saiu do campo com algo errado: avisa ali mesmo, sem esperar o envio
+  form.addEventListener("focusout", function (ev) {
+    var c = ev.target;
+    if (!AVISO[c.name] || !c.value.trim()) return;
+    if (c.name === "whatsapp" && telefone(c.value)) c.value = mascara(c.value);
+    erro(c.name, certo(c.name) ? "" : AVISO[c.name]); confere(c);
+  });
+  // "seguinte" do teclado vai para o próximo campo; no e-mail, envia
+  form.addEventListener("keydown", function (ev) {
+    var prox = { nome: "whatsapp", whatsapp: "email" }[ev.target.name];
+    if (ev.key === "Enter" && prox && !ev.isComposing) { ev.preventDefault(); form.elements[prox].focus(); }
+  });
 
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     if (enviando) return;
     var tel = telefone(valor("whatsapp")), email = valor("email"), falhas = [];
-    function checa(id, certo, msg) { erro(id, certo ? "" : msg); if (!certo) falhas.push(id); }
+    function checa(id, vale, msg) { erro(id, vale ? "" : msg); if (!vale) falhas.push(id); }
     erro("geral");
-    checa("nome", valor("nome").length >= 2, "Escreva seu nome.");
-    checa("whatsapp", tel, "Confira o número com DDD. Exemplo: 11\u00a099999-9999.");
-    checa("email", !email || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email), "Confira o e-mail ou deixe em branco.");
+    ["nome", "whatsapp", "email"].forEach(function (id) { checa(id, certo(id), AVISO[id]); });
     PERGUNTAS.forEach(function (p) { checa(p, valor(p), "Escolha uma opção."); });
     if (falhas.length) {
       var q = PERGUNTAS.indexOf(falhas[0]);
@@ -71,6 +106,10 @@
 
   function pronto() {
     fim = true; esquece(); pinta();
+    if (document.activeElement) document.activeElement.blur(); // fecha o teclado
+    // mostra o número salvo: quem errou um dígito percebe na hora
+    if (telefone(valor("whatsapp"))) document.getElementById("oks").innerHTML = "Quando abrir, você fica sabendo primeiro, no WhatsApp <b></b>.";
+    var num = document.querySelector("#oks b"); if (num) num.textContent = mascara(valor("whatsapp")).replace(/ /g, "\u00a0");
     form.classList.add("saiu"); ok.hidden = false;
     compasso.classList.add("fechado");
     ajusta(); ok.focus({ preventScroll: true });
@@ -81,6 +120,7 @@
   /* ---------- um compasso, quatro tempos: cada resposta escreve um tempo ---------- */
   var compasso = document.getElementById("compasso"), lista = document.getElementById("lista");
   var tempos = [].slice.call(compasso.querySelectorAll(".tempo")), etapas = [].slice.call(form.querySelectorAll(".etapa"));
+  var passo = document.getElementById("passo"), nota = document.getElementById("nota"), SPAM = nota.textContent;
   var volta = document.getElementById("volta"), segue = document.getElementById("segue");
   var CONTATO = PERGUNTAS.length, GUARDA = "partitura-respostas";
   var atual = 0, retorno = null, espera = 0, setas = false, fim = false, chegou = 0;
@@ -99,7 +139,11 @@
     });
     lista.setAttribute("data-luz", fim ? "fim" : PERGUNTAS.filter(valor).length); // cada resposta acende um facho do palco
     form.classList.toggle("no-contato", atual === CONTATO);
-    volta.hidden = atual === 0 || enviando;
+    lista.classList.toggle("no-contato", atual === CONTATO && !fim);
+    form.classList.remove("indo");
+    passo.textContent = fim ? "" : atual === CONTATO ? "Último passo" : (atual + 1) + " de " + CONTATO;
+    nota.textContent = atual === 0 ? "São 4 toques e o seu contato. Só isso." : SPAM;
+    volta.hidden = atual === 0 || enviando || fim;
     segue.hidden = atual === CONTATO || !valor(PERGUNTAS[atual]);
   }
 
@@ -142,9 +186,10 @@
     vai(Math.min(n, faltando()), teclado);
   }
   // só rola se a etapa não couber inteira onde está
+  function base() { return Math.max(form.getBoundingClientRect().bottom, compasso.getBoundingClientRect().bottom); }
   function mostra() {
-    var r = lista.getBoundingClientRect(), fundo = compasso.getBoundingClientRect().bottom;
-    if (r.top < -8 || fundo > innerHeight) leva(fundo - r.top);
+    var r = lista.getBoundingClientRect(), fundo = base();
+    if (r.top < -8 || fundo > innerHeight || (atual === CONTATO && r.top > 8)) leva(fundo - r.top);
   }
   // tela baixa ou deitada: se compasso e etapa não cabem juntos, mostra a etapa
   function leva(alto) { (alto > innerHeight ? (fim ? ok : etapas[atual]) : lista).scrollIntoView({ block: "start" }); }
@@ -160,6 +205,7 @@
     if (ev.detail && performance.now() - chegou < 350) return ev.preventDefault(); // toque duplo não responde a pergunta seguinte
     clearTimeout(espera); pinta(); guarda();
     if (setas) return; // passear com as setas escolhe, mas não avança
+    form.classList.add("indo"); // a escolhida fica, as outras apagam
     var teclado = ev.target.matches(":focus-visible");
     espera = setTimeout(function () { avanca(teclado); }, 420);
   });
@@ -214,7 +260,7 @@
   // rola sem criar entrada "#lista" no histórico
   document.querySelector(".capa .btn").addEventListener("click", function (ev) {
     ev.preventDefault();
-    leva(compasso.getBoundingClientRect().bottom - lista.getBoundingClientRect().top);
+    leva(base() - lista.getBoundingClientRect().top);
     etapas[atual].querySelector("legend, .perg").focus({ preventScroll: true });
   });
 })();
