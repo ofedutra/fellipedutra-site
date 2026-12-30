@@ -19,11 +19,11 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 9
 .abre { position: relative; }
 .mov .abre { height: 150vh; height: 150svh; }
 .mov .passe { margin-top: -35vh; margin-top: -35svh; background: linear-gradient(180deg, transparent, #000 35vh); }
-/* o logo original, inteiro, é o letreiro de luz do palco. Em pé: logo no topo (mesma altura do /portifolio) e textos embaixo.
+/* o logo original, inteiro, é o letreiro de luz do palco. Em pé: logo no topo (--l é a largura dele) e textos embaixo.
    As caixas abaixo mandam na composição; foto.js lê a posição delas e desenha ali.
    Sem WebGL, ou com menos movimento, as próprias caixas mostram o logo. */
 /* --u é a largura da coluna: símbolo, nome e textos encostam nas mesmas duas bordas (as caixas descontam a sobra do arquivo do logo) */
-.palco { --h: 100vh; --u: clamp(236px, 68vw, 48vh); --s: max(13px, calc(var(--u) * .042)); --k: .0028; --fh: max(calc(var(--h) * 1.12), 160vw); --topo: calc(max(14px, env(safe-area-inset-top, 0px)) + 46px); --linha: calc(var(--h) - 88px - var(--s) * 2.8); --esq: calc((100% - var(--u)) / 2); position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; background: #000; }
+.palco { --h: 100vh; --u: clamp(236px, 68vw, 48vh); --s: max(13px, calc(var(--u) * .042)); --k: .0028; --fh: max(calc(var(--h) * 1.12), 160vw); --l: clamp(196px, 56vw, 40vh); --topo: calc(env(safe-area-inset-top, 0px) + var(--h) * .115); --linha: calc(var(--h) - 88px - var(--s) * 2.8); --esq: calc((100% - var(--u)) / 2); --le: calc((100% - var(--l)) / 2); position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; background: #000; }
 @supports (height: 1svh) { .palco { --h: 100svh; } }
 .foto { position: absolute; inset: 0; }
 .foto img { position: absolute; height: var(--fh); width: auto; max-width: none; aspect-ratio: 1200 / 1798; left: calc(50% - var(--fh) * .3437); top: calc(var(--h) * .5 - var(--fh) * .5); }
@@ -37,8 +37,8 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 9
 .logo { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
 .foto.viva ~ .logo { visibility: hidden; }
 .logo i { position: absolute; background: url(img/logo.png?v=2) no-repeat; }
-.simbolo { left: calc(var(--esq) - var(--u) * .0112); width: calc(var(--u) * .437); top: var(--topo); aspect-ratio: 430 / 330; background-size: 232.56% auto !important; filter: drop-shadow(0 0 22px rgba(255,46,154,.75)) drop-shadow(0 0 60px rgba(110,80,255,.7)); }
-.nome { left: calc(var(--esq) + var(--u) * .4766); width: calc(var(--u) * .5285); top: calc(var(--topo) + var(--u) * .0152); aspect-ratio: 520 / 240; background-size: 192.31% auto !important; background-position: 100% 15% !important; filter: drop-shadow(0 0 26px rgba(140,80,255,.6)); }
+.simbolo { left: calc(var(--le) - var(--l) * .0112); width: calc(var(--l) * .437); top: var(--topo); aspect-ratio: 430 / 330; background-size: 232.56% auto !important; filter: drop-shadow(0 0 22px rgba(255,46,154,.75)) drop-shadow(0 0 60px rgba(110,80,255,.7)); }
+.nome { left: calc(var(--le) + var(--l) * .4766); width: calc(var(--l) * .5285); top: calc(var(--topo) + var(--l) * .0152); aspect-ratio: 520 / 240; background-size: 192.31% auto !important; background-position: 100% 15% !important; filter: drop-shadow(0 0 26px rgba(140,80,255,.6)); }
 
 h1 { position: absolute; z-index: 3; left: var(--esq); width: var(--u); top: var(--linha); display: flex; align-items: flex-end; align-items: last baseline; justify-content: space-between; font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; white-space: nowrap; user-select: none; }
 .l1 { font: 500 var(--s)/1.4 'Plus Jakarta Sans', system-ui, sans-serif; color: rgba(255,255,255,.86); transform: translate3d(calc(var(--x, 0) * var(--u) * var(--k) - var(--p, 0) * 110vw), calc(var(--y, 0) * var(--u) * .002 + var(--p, 0) * var(--p, 0) * 70vh), 0); }
@@ -57,7 +57,7 @@ h1 { position: absolute; z-index: 3; left: var(--esq); width: var(--u); top: var
 @keyframes pinga { 50% { transform: translateY(6px); } }
 
 @media (min-aspect-ratio: 1/1) {
-  .palco { --u: clamp(250px, 31vw, 80vh); --s: max(13px, calc(var(--u) * .038)); --k: .0035; --fh: max(158vh, 112vw); --topo: calc((var(--h) - var(--u) * .428) / 2); --linha: calc(var(--topo) + var(--u) * .344); --esq: max(5vw, env(safe-area-inset-left, 0px)); min-height: 340px; }
+  .palco { --u: clamp(250px, 31vw, 80vh); --s: max(13px, calc(var(--u) * .038)); --k: .0035; --fh: max(158vh, 112vw); --topo: calc((var(--h) - var(--u) * .428) / 2); --linha: calc(var(--topo) + var(--u) * .344); --esq: max(5vw, env(safe-area-inset-left, 0px)); --l: var(--u); --le: var(--esq); min-height: 340px; }
   .foto img { left: auto; right: 0; top: calc(56vh - var(--fh) * .52); -webkit-mask: linear-gradient(90deg, transparent 2%, #000 34%); mask: linear-gradient(90deg, transparent 2%, #000 34%); }
   .foto::after { background: linear-gradient(180deg, transparent 72%, rgba(0,0,0,.75)); }
   .desce { left: auto; right: max(calc(5vw - 14px), env(safe-area-inset-right, 0px)); bottom: calc(5vw - 14px); }
