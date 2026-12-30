@@ -40,7 +40,7 @@
     function checa(id, certo, msg) { erro(id, certo ? "" : msg); if (!certo) falhas.push(id); }
     erro("geral");
     checa("nome", valor("nome").length >= 2, "Escreva seu nome.");
-    checa("whatsapp", tel, "Confira o número com DDD. Exemplo: 11 99999-9999.");
+    checa("whatsapp", tel, "Confira o número com DDD. Exemplo: 11\u00a099999-9999.");
     checa("email", !email || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email), "Confira o e-mail ou deixe em branco.");
     PERGUNTAS.forEach(function (p) { checa(p, valor(p), "Escolha uma opção."); });
     if (falhas.length) {
@@ -63,7 +63,7 @@
     }).catch(function () {
       erro("geral", "Não consegui salvar agora. Suas respostas continuam aqui: tente de novo em instantes.");
       if (document.activeElement) document.activeElement.blur(); // fecha o teclado, que cobriria o aviso
-      document.getElementById("e-geral").scrollIntoView({ block: "center" });
+      document.getElementById("e-geral").scrollIntoView({ block: "nearest" });
     }).finally(function () {
       clearTimeout(t); enviando = false; btn.disabled = false; btn.textContent = "Entrar na lista de espera"; if (!fim) pinta();
     });
@@ -97,6 +97,8 @@
       if (agora) t.setAttribute("aria-current", "step"); else t.removeAttribute("aria-current");
       t.setAttribute("aria-label", etapas[i].querySelector("legend").textContent + (v ? " Resposta: " + v + "." : ""));
     });
+    lista.setAttribute("data-luz", fim ? "fim" : PERGUNTAS.filter(valor).length); // cada resposta acende um facho do palco
+    form.classList.toggle("no-contato", atual === CONTATO);
     volta.hidden = atual === 0 || enviando;
     segue.hidden = atual === CONTATO || !valor(PERGUNTAS[atual]);
   }
@@ -141,7 +143,7 @@
   }
   // só rola se a etapa não couber inteira onde está
   function mostra() {
-    var r = lista.getBoundingClientRect(), fundo = (fim ? ok : etapas[atual].querySelector(".espacos")).getBoundingClientRect().bottom;
+    var r = lista.getBoundingClientRect(), fundo = compasso.getBoundingClientRect().bottom;
     if (r.top < -8 || fundo > innerHeight) leva(fundo - r.top);
   }
   // tela baixa ou deitada: se compasso e etapa não cabem juntos, mostra a etapa
@@ -190,6 +192,9 @@
   pinta();
   if (atual > 0) lista.scrollIntoView({ behavior: "instant", block: "start" });
 
+  // fumaça e fachos param quando a seção sai da tela
+  if (window.IntersectionObserver) new IntersectionObserver(function (v) { lista.classList.toggle("longe", !v[0].isIntersecting); }).observe(lista);
+
   // Letra ampliada pelo aparelho ou fonte que não carregou: as linhas do pôster encolhem até caber.
   function ajusta() {
     var largo = matchMedia("(min-width: 700px)").matches;
@@ -209,7 +214,7 @@
   // rola sem criar entrada "#lista" no histórico
   document.querySelector(".capa .btn").addEventListener("click", function (ev) {
     ev.preventDefault();
-    leva(etapas[atual].querySelector(".espacos").getBoundingClientRect().bottom - lista.getBoundingClientRect().top);
+    leva(compasso.getBoundingClientRect().bottom - lista.getBoundingClientRect().top);
     etapas[atual].querySelector("legend, .perg").focus({ preventScroll: true });
   });
 })();

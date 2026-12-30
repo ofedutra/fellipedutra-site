@@ -136,10 +136,10 @@
       trechos.push({ c: comp[b], el: toca.length ? null : notas[b][0] });
     });
     ev.sort(function (a, b) { return a.t - b.t; });
-    return { ev: ev, trechos: trechos, total: trechos.length * 4, bpm: +svg.dataset.bpm, repete: "repete" in svg.dataset, escreve: "escreve" in svg.dataset, pagina: "pagina" in svg.dataset, kit: svg.dataset.kit || "worship", ordem: (svg.dataset.ordem || "").split(","), ensaio: svg.dataset.ensaio && svg.dataset.ensaio.split(";").map(function (e) { e = e.split(":"); return { t: +e[0], nome: e[1] }; }), cur: svg.querySelector(".cur") };
+    return { ev: ev, trechos: trechos, total: trechos.length * 4, bpm: +svg.dataset.bpm, repete: "repete" in svg.dataset, pagina: "pagina" in svg.dataset, kit: svg.dataset.kit || "worship", ordem: (svg.dataset.ordem || "").split(","), ensaio: svg.dataset.ensaio && svg.dataset.ensaio.split(";").map(function (e) { e = e.split(":"); return { t: +e[0], nome: e[1] }; }), cur: svg.querySelector(".cur") };
   }
   Peca.prototype.limpa = function () {
-    this.ev.forEach(function (e) { e.els.forEach(function (n) { n.classList.remove("on", "por"); }); });
+    this.ev.forEach(function (e) { e.els.forEach(function (n) { n.classList.remove("on"); }); });
     (this.trechos || []).forEach(function (k) { if (k.el) k.el.classList.remove("on"); });
     this.host.classList.remove("tocando");
     if (this.pag != null) this.folha(null);
@@ -147,14 +147,14 @@
   // Um quadro: pos = tempos desde o início, já no relógio do som.
   Peca.prototype.quadro = function (pos) {
     if (pos < 0) return;
-    var volta = this.repete ? pos % this.total : pos, eu = this, ult = 0;
+    var volta = this.repete ? pos % this.total : pos, ult = 0;
     this.host.classList.add("tocando");
     if (this.pagina && document.documentElement.classList.contains("motion")) return; // a faixa de capa.js desenha no lugar do svg
     // desliga antes de ligar: no ritornelo o mesmo desenho aparece em dois momentos
     this.ev.forEach(function (e) { var i = volta - e.t; if (i >= 0) ult = e.t; if (i < 0 || i >= .3) e.els.forEach(function (n) { n.classList.remove("on"); }); });
     this.ev.forEach(function (e) {
       var i = volta - e.t;
-      e.els.forEach(function (n) { if (i >= 0 && i < .3) n.classList.add("on"); if (eu.escreve && !calmo.matches) n.classList.toggle("por", i < 0); });
+      e.els.forEach(function (n) { if (i >= 0 && i < .3) n.classList.add("on"); });
     });
     if (!this.trechos) return;
     var k = Math.min(this.trechos.length - 1, Math.floor(volta / 4)), c = this.trechos[k].c, t = (calmo.matches ? ult : volta) - k * 4;
@@ -179,8 +179,19 @@
     if (this.nome) b.setAttribute("aria-label", sim ? "Parar" : this.nome); else b.textContent = sim ? "Parar" : this.texto;
   };
   Peca.prototype.alterna = function () { if (tocando === this) this.para(); else this.toca(); };
+  // iPhone no silencioso corta o som de páginas. Quem tocou no play quer ouvir: pede ao aparelho para tratar como música.
+  // iOS 16.4+ tem audioSession; antes disso (ou dentro de outra página, como na prévia) um áudio mudo em repetição faz o mesmo papel.
+  var apple = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1), mudo;
+  function abreSom() {
+    var a = navigator.audioSession, ok = false;
+    try { if (a) { a.type = "playback"; ok = a.type === "playback"; } } catch (e) {}
+    if (!apple || (ok && window.top === window)) return;
+    if (!mudo) { mudo = new Audio("silencio.wav"); mudo.loop = true; mudo.setAttribute("playsinline", ""); }
+    var p = mudo.play(); if (p) p.catch(function () {});
+  }
   Peca.prototype.toca = function () {
     if (tocando) tocando.para();
+    abreSom();
     var A = window.AudioContext || window.webkitAudioContext, eu = this;
     if (!ctx) { ctx = new A({ latencyHint: "interactive" }); montaMesa(); ctx.onstatechange = function () { if (ctx.state !== "running" && tocando && tocando.saida) tocando.para(); }; }
     tocando = this; this.rotulo(true);
@@ -221,6 +232,7 @@
     var s = this.saida; this.saida = null;
     if (s) { if (!fim) { s.gain.setTargetAtTime(0, ctx.currentTime, .015); s.eco.gain.setTargetAtTime(0, ctx.currentTime, .015); } setTimeout(function () { s.disconnect(); s.eco.disconnect(); }, fim ? 3400 : 150); }
     this.limpa(); this.rotulo(false);
+    if (mudo) setTimeout(function () { if (!tocando) mudo.pause(); }, fim ? 3400 : 150);
   };
   // Gancho para a capa (capa.js): tempo do groove agora, no relógio do som; null quando não está soando.
   Peca.prototype.agora = function () { return tocando === this && this.saida ? (ctx.currentTime - (ctx.outputLatency || ctx.baseLatency || 0) - this.inicio) * this.bpm / 60 : null; };

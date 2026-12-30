@@ -117,19 +117,19 @@
   function corre(pos, forca, bumbo, caixa) {
     var W = trilho.width, e = G.u * G.et, m = W / 2, i;
     T.setTransform(1, 0, 0, 1, 0, 0); T.clearRect(0, 0, W, trilho.height);
-    T.fillStyle = "rgba(255,255,255,.5)"; for (i = 0; i < 5; i++) T.fillRect(0, Math.round((TOPO + i * 10) * e), W, Math.max(1, 1.1 * e));
+    T.fillStyle = "rgba(255,255,255,.72)"; for (i = 0; i < 5; i++) T.fillRect(0, Math.round((TOPO + i * 10) * e), W, Math.max(1, Math.round(1.2 * e)));
     var n = ORDEM.length, k0 = Math.floor((pos - m / e / BEAT) / 4), k1 = Math.floor((pos + m / e / BEAT) / 4), k;
-    if (tocava) { k0 = Math.max(0, k0); k1 = Math.min(n - 1, k1); } // tocando, a música tem começo e fim; parada, a faixa dá a volta
+    // a pauta vai de ponta a ponta da tela e nunca acaba: antes do começo e depois do fim a música dá a volta
     function onde(t) { return m + (t - pos) * BEAT * e; }
-    function passa(l) {
-      for (k = k0; k <= k1; k++) {
+    function passa(l, de) {
+      for (k = Math.max(k0, de); k <= k1; k++) {
         var r = ((k % n) + n) % n; if (GRUPO[r] && GRUPO[r].de !== r) continue; // a pausa longa não tem barra no meio
         T.drawImage(l[ORDEM[r]], Math.round(onde(k * 4) - ANTES * e), 0);
       }
     }
-    T.globalAlpha = .92; passa(G.branco);
+    T.globalAlpha = .92; passa(G.branco, k0);
     if (forca > .01) { // depois do marcador a nota já soou: fica verde
-      T.save(); T.beginPath(); T.rect(0, 0, m, trilho.height); T.clip(); T.globalAlpha = forca; passa(G.lima); T.restore();
+      T.save(); T.beginPath(); T.rect(0, 0, m, trilho.height); T.clip(); T.globalAlpha = forca; passa(G.lima, tocava ? 0 : k0); T.restore();
     }
     T.globalAlpha = 1; pausas(k0, k1, onde, m, e, forca);
     var bate = Math.max(bumbo, caixa, forca * .25), r = 34 * e, g = T.createLinearGradient(m - r, 0, m + r, 0), a = bate * .5;
@@ -159,7 +159,7 @@
       }
       T.font = "400 " + 21 * e + "px Anton, sans-serif";
       for (i = 0; i < 4; i++) {
-        var x = onde(k * 4 + i), soa = forca > .5 && passeio >= k * 4 + i;
+        var x = onde(k * 4 + i), soa = forca > .5 && k >= 0 && passeio >= k * 4 + i;
         T.fillStyle = soa ? "rgb(" + LIMA + ")" : "rgba(255,255,255,.75)"; T.fillText(i ? i + 1 : r - g.de + 1, x, (TOPO + 63) * e);
       }
     }
@@ -167,14 +167,15 @@
   // As marcas de ensaio em cima da pauta: chegam com o compasso e ficam presas à esquerda até a próxima parte chegar
   function ensaio(m, e, forca) {
     var preso = trilho.width * (G.W < 700 ? .1 : .16), base = Math.floor(passeio / TOTAL) * TOTAL, l = [], i;
-    T.font = "400 " + 23 * e + "px Anton, sans-serif"; T.textAlign = "center"; T.textBaseline = "alphabetic";
-    for (i = tocava ? 0 : -1; i < (tocava ? 1 : 2); i++) ENSAIO.forEach(function (s) { l.push({ x: m + (base + i * TOTAL + s.t - passeio) * BEAT * e - 6 * e, w: T.measureText(s.nome).width + 14 * e, s: s }); });
+    T.font = "400 " + 16 * e + "px Anton, sans-serif"; T.textAlign = "center"; T.textBaseline = "alphabetic";
+    for (i = -1; i < 2; i++) ENSAIO.forEach(function (s) { l.push({ x: m + (base + i * TOTAL + s.t - passeio) * BEAT * e - 6 * e, w: T.measureText(s.nome).width + 14 * e, s: s }); });
     l.forEach(function (a, i) {
       var prox = l[i + 1] ? l[i + 1].x : 1e9; if (prox <= preso) return; // já saiu
       var x = a.x < preso ? Math.min(preso, prox - a.w - 10 * e) : a.x; if (x > trilho.width) return;
-      var viva = forca > .5 && a.x <= m && prox > m, y = 2 * e, h = 29 * e;
-      T.fillStyle = viva ? "rgb(" + LIMA + ")" : "#fff"; T.fillRect(x, y, a.w, h);
-      T.fillStyle = "#0b0b0c"; T.fillText(a.s.nome, x + a.w / 2, y + 23.6 * e);
+      var viva = forca > .5 && a.x <= m && prox > m, y = 8 * e, h = 22 * e;
+      // só o contorno e a letra, como na partitura impressa: discreta parada, verde enquanto a parte soa
+      T.fillStyle = T.strokeStyle = viva ? "rgb(" + LIMA + ")" : "rgba(255,255,255,.72)"; T.lineWidth = 1.3 * e;
+      T.strokeRect(x, y, a.w, h); T.fillText(a.s.nome, x + a.w / 2, y + 17.2 * e);
     });
   }
 
