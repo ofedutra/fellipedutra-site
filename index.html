@@ -3,20 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Fellipe Dutra</title>
 <meta name="description" content="Fellipe Dutra, baterista. Site novo em breve.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.ico">
 <link rel="canonical" href="https://fellipedutra.com/">
+<link rel="preload" href="img/cover2.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="soon.css">
+<link rel="stylesheet" href="soon.css?v=2">
+<script src="soon.js?v=2" defer></script>
 </head>
 <body>
 <main>
-  <img class="logo" src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340">
-  <p class="soon">Em breve</p>
-  <nav aria-label="Links"><a href="/portifolio">Portfólio</a><a href="https://instagram.com/ofedutra" rel="noopener noreferrer">Instagram</a></nav>
+
+  <section class="abre" aria-labelledby="t">
+    <div class="foto" aria-hidden="true"><img src="img/cover2.jpg" alt="" width="1200" height="1798" fetchpriority="high"><i class="luz a"></i><i class="luz b"></i></div>
+    <div class="vulto" aria-hidden="true"></div>
+
+    <img class="logo" src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340">
+
+    <div class="lado">
+      <ul class="lista">
+        <li>Bateria</li><li>Fé</li><li>Palco</li><li>Humor</li><li>Aulas</li>
+      </ul>
+      <h1 id="t" aria-label="Meu site novo chega em breve">
+        <span class="l1" aria-hidden="true"><span>Meu site</span> <b>novo</b></span>
+        <span class="l2" aria-hidden="true"><i>c</i><i>h</i><i>e</i><i>g</i><i>a</i></span>
+        <span class="l3" aria-hidden="true"><span>em breve</span></span>
+      </h1>
+      <nav aria-label="Links"><a class="bt" data-ir href="/portifolio">Portfólio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="lk" href="https://instagram.com/ofedutra" rel="noopener noreferrer">Instagram</a></nav>
+    </div>
+
+    <a class="desce" href="#ingresso" aria-label="Ver o ingresso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
+  </section>
+
+  <section class="passe" id="ingresso" aria-label="Ingresso do site novo">
+    <div class="ceu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="chao" aria-hidden="true"><i></i></div>
+    <p class="giga" aria-hidden="true"><span>Em</span><span>breve</span></p>
+    <div class="cena">
+      <div class="ing">
+        <div class="papel">
+          <img class="ilogo" src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340" loading="lazy">
+          <p class="tit">Site<br>novo</p>
+          <p class="sub">Em breve</p>
+          <p class="est" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
+          <p class="quem">Baterista e professor<br>Santo André, SP</p>
+          <div class="barras" aria-hidden="true"></div>
+          <div class="pica" aria-hidden="true"></div>
+          <a class="bt" data-ir href="/portifolio">Ver portfólio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          <a class="lk" href="https://instagram.com/ofedutra" rel="noopener noreferrer">@ofedutra</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
+
+<!-- quadro final antes de ir para /portifolio: igual ao primeiro quadro da abertura de lá, para a passagem continuar sem corte -->
+<div class="sai" aria-hidden="true"><div><img src="img/logo.png?v=2" alt="" width="1000" height="340"><p>Em breve</p><div class="sn"><span>Portfólio</span><span>Instagram</span></div></div></div>
 </body>
 </html>
