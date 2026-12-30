@@ -43,11 +43,11 @@
   function montaMesa() {
     var comp = ctx.createDynamicsCompressor(), geral = ctx.createGain();
     comp.threshold.value = -14; comp.ratio.value = 3; comp.attack.value = .006; comp.release.value = .14;
-    geral.gain.value = .64; comp.connect(geral); geral.connect(ctx.destination); mesa.seco = comp;
+    geral.gain.value = .62; comp.connect(geral); geral.connect(ctx.destination); mesa.seco = comp;
   }
 
   /* ---------- som: batidas gravadas, com mais de uma versão por peça para não soar repetido ---------- */
-  var baixa = null, grava = null, GV = { b: .84, c: .9, S: .74, B: .84, C: .9, P: .95, h: .48, H: .66, p: 1.05, t: .9, m: .8, s: .74 };
+  var baixa = null, grava = null, GV = { b: .84, c: .9, B: .84, C: .9, o: .62, O: .62, r: .85, h: .48, H: .66, p: 1.05, t: .9, m: .8, s: .74 };
   function busca() { // baixa o arquivo das gravações uma vez; se falhar, a próxima tentativa recomeça
     return baixa = baixa || new Promise(function (ok, ruim) {
       if (window.BATERIA) return ok(window.BATERIA);
@@ -75,11 +75,18 @@
   }
   var giro = {};
   var VOL = { b: .8, c: .8, h: .5, H: .72, p: .55, t: .62, m: .64, s: .7 }, PAN = { h: -.22, H: -.22, p: .25, t: -.15, m: .1, s: .28 };
+  // contagem nos compassos de pausa: um toque curto e baixo, como de baqueta
+  function clique(quando) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle"; o.frequency.value = 1900; g.gain.setValueAtTime(0, quando); g.gain.linearRampToValueAtTime(.16, quando + .001); g.gain.exponentialRampToValueAtTime(.0005, quando + .045);
+    o.connect(g); g.connect(saida); o.start(quando); o.stop(quando + .06);
+  }
   // v = força escrita na partitura (0 a 1, padrão 1): abaixo de .62 entra a gravação da peça tocada de leve
   function bate(p, quando, v) {
+    if (p === "x") return clique(quando);
     var forca = Math.pow(10, ((v || 1) - 1) * .85);
     if (mesa.kit) {
-      var leve = p.toUpperCase(); if (v && v < (p === "p" ? .95 : .62) && p !== "h" && mesa.kit[leve]) p = leve;
+      var leve = p.toUpperCase(); if (v && v < .62 && p !== "h" && mesa.kit[leve]) p = leve;
       var o = mesa.kit[p], x = o[(giro[p] = (giro[p] || 0) + 1) % o.length], n = ctx.createBufferSource(), vol = ctx.createGain();
       n.buffer = x.b; vol.gain.value = GV[p] * forca * (.95 + Math.random() * .1); n.connect(vol); vol.connect(saida); n.start(quando, x.de); return;
     }
@@ -96,24 +103,24 @@
   function leSvg(svg) {
     var comp = svg.dataset.c.split(";").map(function (c) { return c.split(",").map(Number); }), ev = [], trechos = [], notas = {};
     svg.querySelectorAll(".nt,.tv").forEach(function (e) { (notas[e.dataset.b] = notas[e.dataset.b] || []).push(e); });
-    var antes = null;
+    var antes = null, forca = svg.dataset.forca && svg.dataset.forca.split(",").map(function (f) { return f.split("-").map(Number); });
     (svg.dataset.ordem || comp.map(function (_, i) { return i; }).join()).split(",").forEach(function (b, k) {
-      var toca = notas[b].filter(function (e) { return e.dataset.s; });
+      var toca = notas[b].filter(function (e) { return "s" in e.dataset; });
       if (toca.length) antes = toca;
       antes.forEach(function (e) {
         var t = e.dataset.t;
-        ev.push({ t: k * 4 + +t, som: e.dataset.s, v: e.dataset.v && e.dataset.v.split(","), els: toca.length ? notas[b].filter(function (o) { return o.dataset.t === t; }) : [] });
+        ev.push({ t: k * 4 + +t, f: forca && forca[k][0] + (forca[k][1] - forca[k][0]) * t / 4, som: e.dataset.s, v: e.dataset.v && e.dataset.v.split(","), els: toca.length ? notas[b].filter(function (o) { return o.dataset.t === t; }) : [] });
       });
       trechos.push({ c: comp[b], el: toca.length ? null : notas[b][0] });
     });
     ev.sort(function (a, b) { return a.t - b.t; });
-    return { ev: ev, trechos: trechos, total: trechos.length * 4, bpm: +svg.dataset.bpm, repete: "repete" in svg.dataset, escreve: "escreve" in svg.dataset, pagina: +svg.dataset.pagina, cur: svg.querySelector(".cur") };
+    return { ev: ev, trechos: trechos, total: trechos.length * 4, bpm: +svg.dataset.bpm, repete: "repete" in svg.dataset, escreve: "escreve" in svg.dataset, pagina: "pagina" in svg.dataset, ordem: (svg.dataset.ordem || "").split(","), ensaio: svg.dataset.ensaio && svg.dataset.ensaio.split(";").map(function (e) { e = e.split(":"); return { t: +e[0], nome: e[1] }; }), cur: svg.querySelector(".cur") };
   }
   Peca.prototype.limpa = function () {
     this.ev.forEach(function (e) { e.els.forEach(function (n) { n.classList.remove("on", "por"); }); });
     (this.trechos || []).forEach(function (k) { if (k.el) k.el.classList.remove("on"); });
     this.host.classList.remove("tocando");
-    if (this.pag) { this.pag = 0; var vb = this.host.viewBox.baseVal; vb.x = 0; vb.width = 381; }
+    if (this.pag != null) this.folha(null);
   };
   // Um quadro: pos = tempos desde o início, já no relógio do som.
   Peca.prototype.quadro = function (pos) {
@@ -131,8 +138,17 @@
     var k = Math.min(this.trechos.length - 1, Math.floor(volta / 4)), c = this.trechos[k].c, t = (calmo.matches ? ult : volta) - k * 4;
     this.trechos.forEach(function (x, j) { if (x.el && j !== k) x.el.classList.remove("on"); });
     if (this.trechos[k].el) this.trechos[k].el.classList.add("on");
-    if (this.pagina && this.pag !== k) { this.pag = k; var vb = this.host.viewBox.baseVal; vb.x = k && k * this.pagina + 37; vb.width = k ? 344 : 381; } // capa parada: um compasso por vez
+    if (this.pagina && this.pag !== k) this.folha(k); // capa parada: um compasso por vez
     if (this.cur) this.cur.setAttribute("transform", "translate(" + (c[0] + Math.max(0, t) * c[1]).toFixed(2) + " " + c[2] + ")");
+  };
+  // Mostra só o compasso k da partitura, com a marca de ensaio em cima; null = como a página abriu.
+  Peca.prototype.folha = function (k) {
+    var vb = this.host.viewBox.baseVal, x = k == null ? 0 : this.trechos[k].c[0], t = this.host.querySelector(".ens"), nome = this.ensaio[0].nome;
+    this.pag = k; vb.x = x > 60 ? x - 13 : 0; vb.width = x > 60 ? 342 : 381;
+    this.ensaio.forEach(function (e) { if (k != null && e.t <= k * 4) nome = e.nome; });
+    var b = k == null ? "0" : this.ordem[k]; // o svg é mais largo que o compasso: esconde os vizinhos
+    this.host.querySelectorAll(".fx").forEach(function (g) { g.style.display = g.dataset.b === b ? "" : "none"; });
+    t.textContent = nome; t.setAttribute("x", vb.x + (vb.x ? 7 : 49));
   };
   Peca.prototype.rotulo = function (sim) {
     var b = this.botao;
@@ -157,13 +173,13 @@
     setTimeout(function () { if (ctx.state !== "running") falhou(); }, 1500);
   };
   Peca.prototype.comeca = function () {
-    var eu = this, beat = 60 / this.bpm, inicio = this.inicio = ctx.currentTime + (this.repete ? .6 : .09), n = 0, tot = this.total;
+    var eu = this, beat = 60 / this.bpm, inicio = this.inicio = ctx.currentTime + (this.pagina ? .6 : this.repete ? .3 : .09), n = 0, tot = this.total;
     saida = this.saida = ctx.createGain(); saida.connect(mesa.seco); if (!mesa.kit) saida.connect(mesa.sala);
     function agenda() { // só enfileira; a hora exata de cada batida é a do AudioContext
       for (;;) {
         var volta = Math.floor(n / eu.ev.length), e = eu.ev[n % eu.ev.length], q = inicio + (volta * tot + e.t) * beat;
         if ((volta && !eu.repete) || q > ctx.currentTime + .25) return;
-        if (q >= ctx.currentTime - .02) e.som.split("").forEach(function (p, i) { bate(p, Math.max(q, ctx.currentTime), e.v ? +e.v[i] : 1); });
+        if (q >= ctx.currentTime - .02) e.som.split("").forEach(function (p, i) { bate(p, Math.max(q, ctx.currentTime), (e.v ? +e.v[i] : 1) * (e.f || 1)); });
         n++;
       }
     }
@@ -208,7 +224,7 @@
     op.botao = b; op.host = svg;
     var p = liga(op);
     svg.addEventListener("click", function () { p.alterna(); });
-    if (op.repete) { window.groove = p; if (!document.documentElement.classList.contains("motion")) p.mostra(); }
+    if (op.pagina) { window.groove = p; if (!document.documentElement.classList.contains("motion")) p.mostra(); }
   });
   // O compasso que as respostas escreveram, tocado na confirmação.
   var comp = document.getElementById("compasso");
