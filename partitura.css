@@ -167,8 +167,8 @@ html:not(.js) .fundo { bottom: auto; height: 100vh; }
 
 /* o compasso: quatro tempos, escritos pelas respostas */
 .compasso { position: relative; display: flex; flex: none; margin-top: 2px; padding-bottom: 24px; }
-.compasso .n { height: calc(118 * var(--e)); }
-.compasso .linhas { position: absolute; left: calc(-1 * var(--pad)); top: calc(42 * var(--e)); width: calc(100% + 2 * var(--pad)); height: calc(40 * var(--e)); }
+.compasso .n { height: calc(94 * var(--e)); }
+.compasso .linhas { position: absolute; left: calc(-1 * var(--pad)); top: calc(46 * var(--e)); width: calc(100% + 2 * var(--pad)); height: calc(40 * var(--e)); }
 .compasso .l { stroke: rgba(255,255,255,.55); }
 .linhas .l { vector-effect: non-scaling-stroke; stroke-width: 1px; }
 .clave { flex: none; width: calc(44 * var(--e)); position: relative; }
@@ -177,9 +177,13 @@ html:not(.js) .fundo { bottom: auto; height: 100vh; }
 .tempo { container-type: inline-size; position: relative; display: block; width: 100%; text-align: left; color: #8f9298; }
 .tempo:disabled { cursor: default; }
 .tempo svg { width: calc(84 * var(--e)); }
-/* o "e" cai no meio do tempo, qualquer que seja a largura do compasso */
-.tempo .mv { transform: translateX(calc(50cqi / var(--k) - 39px)); }
-.tempo .tr { width: calc(50cqi / var(--k) + 1.6px); }
+/* as semicolcheias se espalham pelo tempo, qualquer que seja a largura do compasso */
+.tempo .m1 { transform: translateX(calc(25cqi / var(--k) - 19.5px)); }
+.tempo .m2 { transform: translateX(calc(50cqi / var(--k) - 39px)); }
+.tempo .m3 { transform: translateX(calc(75cqi / var(--k) - 58.5px)); }
+.tempo .w1 { width: calc(25cqi / var(--k) + 1.6px); }
+.tempo .w2 { width: calc(50cqi / var(--k) + 1.6px); }
+.tempo .w3 { width: calc(75cqi / var(--k) + 1.6px); }
 .tempo b { position: absolute; z-index: 1; left: calc(12 * var(--e)); top: 100%; translate: -50% 0; font: 400 17px/22px var(--anton); }
 .tempo .g { display: none; }
 .tempo.cheio { color: var(--lime); }
@@ -208,14 +212,9 @@ legend:focus-visible, .perg:focus-visible { outline: none; }
 .espacos label:not(.campo > label) { position: relative; display: block; min-height: var(--vao); }
 .etapa input[type=radio] { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .etapa label > input + span { position: relative; display: flow-root; align-content: center; height: 100%; min-height: var(--vao); padding: 8px 48px 8px 20px; border-radius: 12px; background: #fff; color: #0b0b0c; font-weight: 800; font-size: 18px; line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; transition: background-color .15s, transform .15s; }
-/* a nota que a resposta escreve */
-.etapa input + span::before, .etapa input + span::after { content: ""; position: absolute; opacity: 0; }
-.etapa input + span::before { right: 22px; top: calc(50% + 4px); width: 19px; height: 13px; border-radius: 50%; background: #0b0b0c; rotate: -22deg; }
-.etapa input + span::after { right: 22px; top: calc(50% - 21px); width: 2.5px; height: 31px; background: #0b0b0c; }
 @media (hover: hover) { .etapa label:hover > input + span { background: var(--lime); } }
 .etapa label:active > input + span { transform: scale(.98); }
 .etapa input:checked + span { background: var(--lime); }
-.etapa input:checked + span::before, .etapa input:checked + span::after { opacity: 1; animation: nota .28s cubic-bezier(.2,1.5,.4,1); }
 .etapa input[type=radio]:focus-visible + span { outline: 3px solid #0b0b0c; outline-offset: -7px; box-shadow: 0 0 0 3px #fff; }
 .etapa input[type=radio]:checked:focus-visible + span { box-shadow: 0 0 0 3px var(--lime); }
 
@@ -320,8 +319,6 @@ noscript .nota { min-height: 0; }
   .espacos { grid-template-columns: 1fr 1fr; margin-top: 24px; }
   .espacos > label:nth-child(3):last-child { grid-column: 1 / -1; }
   .etapa label > input + span { padding-left: 26px; font-size: 22px; }
-  .etapa input + span::before { right: 28px; width: 26px; height: 18px; top: calc(50% + 6px); }
-  .etapa input + span::after { right: 28px; width: 3px; height: 42px; top: calc(50% - 28px); }
   .campo > label, .campo .erro { padding: 16px 26px 0; font-size: 15px; line-height: 20px; }
   .campo input { padding: 38px 26px 10px; font-size: 21px; }
   /* em meia largura o aviso pode ter duas linhas: o texto digitado desce */
@@ -532,7 +529,7 @@ main { position: relative; isolation: isolate; }
   #form { grid-template-columns: minmax(0, 1fr) auto; }
   .nota, .geral { grid-column: 1; }
   /* contato: a cena sai da frente e os campos sobem, para o teclado não cobrir o botão */
-  .no-contato .compasso { display: none; }
+  .no-contato .compasso { order: 3; margin-top: 18px; margin-bottom: auto; }
   .no-contato .fundo img { opacity: .22; }
   .js .no-contato .etapa:not(.on) { display: none; }
   .no-contato .nota, .no-contato .geral { padding-top: 6px; }
@@ -562,3 +559,25 @@ main { position: relative; isolation: isolate; }
 @media (min-width: 560px) and (max-height: 500px) { .compasso { order: 3; } #passo { font-size: 20px; } .topo { min-height: 36px; } #volta { height: 36px; } }
 #form { grid-template-columns: minmax(0, 1fr) auto; }
 .nota, .geral { grid-column: 1; }
+
+/* a figura de cada opção: é ela que entra no compasso */
+.ab { fill: none; stroke: currentColor; stroke-width: 1.7; }
+.fig { position: absolute; right: 14px; top: 50%; width: auto; height: var(--fig, 64px); translate: 0 -50%; color: #0b0b0c; pointer-events: none; transition: opacity .2s; }
+.fig .l { stroke: rgba(11,11,12,.45); }
+.indo .etapa.on input:not(:checked) ~ .fig { opacity: .4; }
+.etapa label > input + span { padding-right: 76px; }
+.compasso ol { padding-right: calc(9 * var(--e)); }
+.vez { font-size: 17px; text-anchor: end; }
+#som { display: none; place-items: center; width: 44px; height: 44px; margin: 0 -10px 0 6px; }
+.audio #som { display: grid; }
+#som[aria-pressed=true] .des, #som[aria-pressed=false] .lig { display: none; }
+#som[aria-pressed=false] { color: #a3a6ad; }
+[data-luz="fim"] #som { visibility: hidden; }
+@media (max-width: 699.98px) { #lista { --k: .9; --vao: 66px; } .etapa label > input + span { padding-right: 84px; } .campo, .envia { min-height: 58px; } }
+@media (max-width: 699.98px) and (max-height: 720px) { #lista { --k: .74; --vao: 57px; --fig: 55px; } .etapa label > input + span { padding-right: 74px; } .campo, .envia { min-height: 54px; } }
+@media (max-width: 699.98px) and (max-height: 600px) { #lista { --k: .64; --vao: 52px; --fig: 50px; } .campo, .envia { min-height: 49px; } }
+@media (max-width: 359px) { .fig { right: 9px; } .etapa label > input + span { padding-right: 66px; } .no-contato #som { display: none; } }
+@media (min-width: 700px) { #lista { --fig: 86px; } .fig { right: 20px; } .etapa label > input + span { padding-right: 104px; } }
+@media (min-width: 700px) and (min-aspect-ratio: 11/10) and (max-height: 760px) { #lista { --fig: 74px; } }
+@media (min-width: 1600px) and (min-height: 900px) { #lista { --fig: 112px; } .etapa label > input + span { padding-right: 130px; } }
+@media (min-width: 560px) and (max-height: 500px) { #lista { --fig: 46px; } .fig { right: 10px; } .etapa label > input + span { padding-right: 62px; } #som { height: 36px; } }

@@ -113,7 +113,7 @@
     form.classList.add("saiu"); ok.hidden = false;
     compasso.classList.add("fechado");
     ajusta(); ok.focus({ preventScroll: true });
-    mostra();
+    mostra(); setTimeout(function () { soa(4); }, 450);
     if (atual > piso && !mexeu) history.go(piso - atual); // confirmado: o próximo "voltar" sai da página
   }
 
@@ -133,6 +133,10 @@
     tempos.forEach(function (t, i) {
       var v = valor(PERGUNTAS[i]), agora = i === atual && !fim;
       t.classList.toggle("cheio", !!v);
+      if (t.dataset.fig !== v) { // a figura da opção escolhida entra no tempo da pergunta
+        t.dataset.fig = v; var g = t.querySelector(".g"), de = v && etapas[i].querySelector("input:checked").parentNode.querySelector(".fig .g");
+        g.textContent = ""; if (de) [].forEach.call(de.childNodes, function (x) { g.appendChild(x.cloneNode(true)); });
+      }
       t.disabled = fim || enviando || i > f;
       if (agora) t.setAttribute("aria-current", "step"); else t.removeAttribute("aria-current");
       t.setAttribute("aria-label", etapas[i].querySelector("legend").textContent + (v ? " Resposta: " + v + "." : ""));
@@ -203,12 +207,23 @@
   form.addEventListener("click", function (ev) {
     if (ev.target.type !== "radio" || enviando) return;
     if (ev.detail && performance.now() - chegou < 350) return ev.preventDefault(); // toque duplo não responde a pergunta seguinte
-    clearTimeout(espera); pinta(); guarda();
+    clearTimeout(espera); pinta(); guarda(); soa(1);
     if (setas) return; // passear com as setas escolhe, mas não avança
     form.classList.add("indo"); // a escolhida fica, as outras apagam
     var teclado = ev.target.matches(":focus-visible");
     espera = setTimeout(function () { avanca(teclado); }, 420);
   });
+  // cada resposta toca o groove escrito até ali; o alto-falante no topo desliga
+  var som = document.getElementById("som"), ligado = true;
+  try { ligado = localStorage.getItem("partitura-som") !== "nao"; } catch (e) {}
+  function soa(vezes) { if (ligado && window.meuGroove) window.meuGroove.toca(vezes); }
+  function alto() { som.setAttribute("aria-pressed", ligado); }
+  som.addEventListener("click", function () {
+    ligado = !ligado; alto(); try { localStorage.setItem("partitura-som", ligado ? "sim" : "nao"); } catch (e) {}
+    if (ligado) soa(1); else if (window.meuGroove) window.meuGroove.para();
+  });
+  alto();
+  if (window.IntersectionObserver) new IntersectionObserver(function (v, o) { if (v[0].isIntersecting && window.meuGroove) { o.disconnect(); window.meuGroove.prepara(); } }).observe(lista);
   volta.addEventListener("click", function (ev) { retorno = null; vai(atual - 1, ev.detail === 0); });
   segue.addEventListener("click", function (ev) { avanca(ev.detail === 0); });
   tempos.forEach(function (t, i) {
