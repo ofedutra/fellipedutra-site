@@ -42,12 +42,15 @@
   }
   function montaMesa() {
     var comp = ctx.createDynamicsCompressor(), geral = ctx.createGain();
-    comp.threshold.value = -14; comp.ratio.value = 3; comp.attack.value = .006; comp.release.value = .14;
-    geral.gain.value = .62; comp.connect(geral); geral.connect(ctx.destination); mesa.seco = comp;
+    comp.threshold.value = -14; comp.ratio.value = 3; comp.attack.value = .012; comp.release.value = .16;
+    geral.gain.value = .8; comp.connect(geral);
+    var teto = ctx.createDynamicsCompressor(); // segura só os picos
+    teto.threshold.value = -4; teto.knee.value = 3; teto.ratio.value = 20; teto.attack.value = .001; teto.release.value = .08;
+    var fim = ctx.createGain(); fim.gain.value = .86; geral.connect(teto); teto.connect(fim); fim.connect(ctx.destination); mesa.seco = comp;
   }
 
   /* ---------- som: batidas gravadas, com mais de uma versão por peça para não soar repetido ---------- */
-  var baixa = null, grava = null, GV = { b: .84, c: .9, B: .84, C: .9, o: .62, O: .62, r: .85, h: .48, H: .66, p: 1.05, t: .9, m: .8, s: .74 };
+  var baixa = null, grava = null;
   function busca() { // baixa o arquivo das gravações uma vez; se falhar, a próxima tentativa recomeça
     return baixa = baixa || new Promise(function (ok, ruim) {
       if (window.BATERIA) return ok(window.BATERIA);
@@ -65,11 +68,23 @@
       return { b: b, de: Math.max(0, i / b.sampleRate - .0015) };
     });
   }
-  function prepara() {
+  // sala: eco curto de ambiente, igual para todas as peças, para soarem no mesmo lugar
+  function ambiente(seg) {
+    var R = ctx.sampleRate, ir = ctx.createBuffer(2, Math.ceil(seg * R), R), pre = Math.round(.018 * R);
+    for (var c = 0; c < 2; c++) for (var d = ir.getChannelData(c), i = pre, lp = 0, hp = 0; i < d.length; i++) {
+      var x = i / R, a = .62 - .4 * Math.min(1, x / seg); // o agudo morre antes do grave
+      lp += a * (Math.random() * 2 - 1 - lp); hp += .035 * (lp - hp); d[i] = (lp - hp) * Math.exp(-6.2 * x / seg);
+    }
+    return ir;
+  }
+  function prepara() { // nomes das gravações: peça, camada de força (0 = mais leve) e versão
     return grava = grava || busca().then(function (js) {
-      var nomes = Object.keys(js);
-      return Promise.all(nomes.map(function (n) { return abre(js[n]); })).then(function (v) {
-        var k = {}; v.forEach(function (x, i) { (k[nomes[i][0]] = k[nomes[i][0]] || []).push(x); }); mesa.kit = k;
+      var nomes = Object.keys(js.som);
+      return Promise.all(nomes.map(function (n) { return abre(js.som[n]); })).then(function (v) {
+        var k = {}; v.forEach(function (x, i) { var p = nomes[i][0], c = +nomes[i][1]; k[p] = k[p] || []; (k[p][c] = k[p][c] || []).push(x); });
+        var eco = ctx.createConvolver(), nivel = ctx.createGain();
+        eco.buffer = ambiente(js.sala[0]); nivel.gain.value = js.sala[1]; eco.connect(nivel); nivel.connect(mesa.seco);
+        mesa.kit = { som: k, vol: js.vol, envio: js.sala[2], eco: eco };
       });
     }).catch(function () { grava = null; });
   }
@@ -86,9 +101,13 @@
     if (p === "x") return clique(quando);
     var forca = Math.pow(10, ((v || 1) - 1) * .85);
     if (mesa.kit) {
-      var leve = p.toUpperCase(); if (v && v < .62 && p !== "h" && mesa.kit[leve]) p = leve;
-      var o = mesa.kit[p], x = o[(giro[p] = (giro[p] || 0) + 1) % o.length], n = ctx.createBufferSource(), vol = ctx.createGain();
-      n.buffer = x.b; vol.gain.value = GV[p] * forca * (.95 + Math.random() * .1); n.connect(vol); vol.connect(saida); n.start(quando, x.de); return;
+      if (p === "h") { p = "H"; v = (v || 1) * .72; forca = Math.pow(10, (v - 1) * .85); }
+      var K = mesa.kit, cam = K.som[p], c = v && v < .74 ? 0 : cam.length - 1, o = cam[c], id = p + c, x = o[(giro[id] = (giro[id] || 0) + 1) % o.length];
+      var n = ctx.createBufferSource(), vol = ctx.createGain(), eco = ctx.createGain();
+      // mão de gente: força e tempo variam um pouco, mais nos pratos do que no bumbo
+      var solto = "Hor".indexOf(p) >= 0 ? 1 : .4; quando += (p === "c" ? .003 : 0) + Math.random() * .006 * solto;
+      n.buffer = x.b; vol.gain.value = K.vol[p] * forca * (1 + (Math.random() - .5) * .2 * solto); eco.gain.value = K.envio[p];
+      n.connect(vol); vol.connect(saida); vol.connect(eco); eco.connect(saida.eco); n.start(quando, x.de); return;
     }
     var f = ctx.createBufferSource(), g = ctx.createGain(), fim = g;
     f.buffer = kit[p]; g.gain.value = VOL[p] * forca; f.connect(g);
@@ -156,14 +175,16 @@
     if (this.nome) b.setAttribute("aria-label", sim ? "Parar" : this.nome); else b.textContent = sim ? "Parar" : this.texto;
   };
   Peca.prototype.alterna = function () { if (tocando === this) this.para(); else this.toca(); };
-  Peca.prototype.toca = function () {
+  // de = tempo da partitura em que começa a soar
+  Peca.prototype.toca = function (de) {
     if (tocando) tocando.para();
+    this.de = de || 0;
     var A = window.AudioContext || window.webkitAudioContext, eu = this;
     if (!ctx) { ctx = new A({ latencyHint: "interactive" }); montaMesa(); ctx.onstatechange = function () { if (ctx.state !== "running" && tocando && tocando.saida) tocando.para(); }; }
     tocando = this; this.rotulo(true);
     var vez = eu.vez = {};
     function falhou() { if (tocando === eu && eu.vez === vez && !eu.saida) eu.para(); } // o navegador não liberou o som: o botão volta ao normal
-    var solto = ctx.resume(), som = mesa.kit ? null : Promise.race([prepara(), new Promise(function (ok) { setTimeout(ok, 2500); })]);
+    var solto = ctx.resume(), som = mesa.kit ? null : Promise.race([prepara(), new Promise(function (ok) { setTimeout(ok, 8000); })]);
     solto.then(function () { return som; }).then(function () {
       if (tocando !== eu || eu.vez !== vez) return;
       if (ctx.state !== "running") return falhou();
@@ -173,8 +194,8 @@
     setTimeout(function () { if (ctx.state !== "running") falhou(); }, 1500);
   };
   Peca.prototype.comeca = function () {
-    var eu = this, beat = 60 / this.bpm, inicio = this.inicio = ctx.currentTime + (this.pagina ? .6 : this.repete ? .3 : .09), n = 0, tot = this.total;
-    saida = this.saida = ctx.createGain(); saida.connect(mesa.seco); if (!mesa.kit) saida.connect(mesa.sala);
+    var eu = this, beat = 60 / this.bpm, inicio = this.inicio = ctx.currentTime + (this.pagina ? .6 : this.repete ? .3 : .09) - this.de * beat, n = 0, tot = this.total;
+    saida = this.saida = ctx.createGain(); saida.connect(mesa.seco); saida.eco = ctx.createGain(); if (mesa.kit) saida.eco.connect(mesa.kit.eco); else saida.connect(mesa.sala);
     function agenda() { // só enfileira; a hora exata de cada batida é a do AudioContext
       for (;;) {
         var volta = Math.floor(n / eu.ev.length), e = eu.ev[n % eu.ev.length], q = inicio + (volta * tot + e.t) * beat;
@@ -183,6 +204,7 @@
         n++;
       }
     }
+    while (n < this.ev.length && this.ev[n].t < this.de) n++;
     clearInterval(this.fila); agenda(); this.fila = setInterval(agenda, 40);
     (function anda() {
       if (tocando !== eu) return;
@@ -196,7 +218,7 @@
     if (tocando !== this) return;
     tocando = null; clearInterval(this.fila); cancelAnimationFrame(this.raf);
     var s = this.saida; this.saida = null;
-    if (s) { if (!fim) s.gain.setTargetAtTime(0, ctx.currentTime, .015); setTimeout(function () { s.disconnect(); }, fim ? 3400 : 150); }
+    if (s) { if (!fim) { s.gain.setTargetAtTime(0, ctx.currentTime, .015); s.eco.gain.setTargetAtTime(0, ctx.currentTime, .015); } setTimeout(function () { s.disconnect(); s.eco.disconnect(); }, fim ? 3400 : 150); }
     this.limpa(); this.rotulo(false);
   };
   // Gancho para a capa (capa.js): tempo do groove agora, no relógio do som; null quando não está soando.
