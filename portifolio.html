@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-33p1XWaWvD9QJRhIvxDexNuixGJPsgDh8bG+wAVRlYo='; style-src 'self' 'sha256-xadceOVShfKQrOoRLAaU3oCnnY0AlJk+kuDnwN2PIDY='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-33p1XWaWvD9QJRhIvxDexNuixGJPsgDh8bG+wAVRlYo='; style-src 'self' 'sha256-m2p4/UOl3k6K5scJJSYEKtClRBnZHTOi9vezdXXd/ng='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -84,8 +84,9 @@ button { font: inherit; color: inherit; }
 /* capa como a referência Musical Profile: foto grande, nome condensado, carrossel de cartões e três botões em pílula */
 .cover { --pt: clamp(150px, calc(100vh - 312px), 640px); position: relative; margin-top: 0; padding-top: var(--pt); }
 @supports (height: 100svh) { .cover { --pt: clamp(150px, calc(100svh - 312px), 640px); } }
-.tlogo { position: absolute; z-index: 3; top: calc(max(14px, env(safe-area-inset-top, 0px)) + 46px); left: 50%; translate: -50% 0; width: 188px; height: auto; opacity: .95; filter: drop-shadow(0 2px 8px rgba(0,0,0,.55)); pointer-events: none; }
-@media (min-width: 700px) { .tlogo { width: 220px; } }
+/* logo aceso (o mesmo da Em breve): --lg é a largura do logo; a imagem tem 15% de brilho em volta. Fica logo acima dos artistas, longe do rosto no vídeo. A .sai da Em breve usa as mesmas medidas */
+.tlogo { --lg: clamp(200px, 60vw, 300px); position: absolute; z-index: 3; top: calc(var(--pt) - 108px - var(--lg) * .429); left: 50%; translate: -50% 0; width: calc(var(--lg) * 1.3); max-width: none; height: auto; pointer-events: none; }
+@media (min-width: 700px) { .tlogo { --lg: 340px; } }
 @media (max-height: 700px) { html .cover .photo, html .cover .cvid { --p: .88; } }
 .cover .photo, .cover .cvid { display: block; position: absolute; top: 0; left: -16px; z-index: 0; width: calc(100% + 32px); max-width: none; margin: 0; --p: .62; height: min(calc(var(--pt) + 312px), max(calc(var(--pt) + 120px), calc((1 - var(--p)) * 149.83vw + var(--p) * (var(--pt) + 120px)))); object-fit: cover; object-position: 50% 100%; -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, #000 88%, transparent 100%); filter: contrast(1.06) brightness(1.18); }
 .srh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -706,6 +707,8 @@ html.dp .wrap { transform: none; }
 }
 
 .cover .cvid { object-position: 50% 32%; filter: none; opacity: 1; transition: opacity .7s ease; pointer-events: none; background: transparent; }
+.cover .cvid.ph { top: calc(var(--pt) * -.15); } /* a foto sobe para o rosto ficar acima do logo (igual na .sai da Em breve) */
+@media (min-width: 700px) { .cover .cvid.ph { object-position: 50% 51%; } }
 .cover .cvid.lo { opacity: 0; }
 .cover .cvid.lo.on { opacity: 1; }
 .cover .cvid::-webkit-media-controls, .cover .cvid::-webkit-media-controls-panel, .cover .cvid::-webkit-media-controls-start-playback-button, .cover .cvid::-webkit-media-controls-overlay-play-button, .cover .cvid::-webkit-media-controls-play-button, .cover .cvid::-webkit-media-controls-enclosure { display: none !important; -webkit-appearance: none; opacity: 0 !important; pointer-events: none !important; }
@@ -1026,7 +1029,7 @@ html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0; pointer-even
 
   <section id="inicio" aria-label="Fe Dutra">
     <div class="cover">
-      <img class="tlogo" src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340">
+      <img class="tlogo" src="img/logo-luz.webp" alt="Fellipe Dutra" width="1300" height="640" fetchpriority="high">
       <img class="cvid ph" src="img/cover2.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async"><video class="cvid lo" src="img/capa.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <h1 class="srh">Fellipe Dutra, baterista</h1>
       <div class="flow" id="flow" tabindex="0" aria-label="Artistas do palco, deslize para o lado"></div>

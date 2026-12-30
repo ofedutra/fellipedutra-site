@@ -87,8 +87,9 @@
         if (sai.classList.contains("on")) return;
         var de = (a.closest(".passe") ? $(".ilogo") : $(".logo")).getBoundingClientRect(), pra = alvo.getBoundingClientRect();
         sai.classList.add("on");
+        var k = de.width / (pra.width / 1.3), m = pra.width * 150 / 1300; // a imagem acesa tem 150 px de brilho em volta
         alvo.animate([
-          { transformOrigin: "0 0", transform: "translate(" + (de.left - pra.left) + "px," + (de.top - pra.top) + "px) scale(" + de.width / pra.width + ")" },
+          { transformOrigin: "0 0", transform: "translate(" + (de.left - m * k - pra.left) + "px," + (de.top - m * k - pra.top) + "px) scale(" + k + ")" },
           { transformOrigin: "0 0", transform: "none" }
         ], { duration: 620, easing: "cubic-bezier(.65,0,.25,1)" });
         setTimeout(function () { location.href = a.href; }, 640);
