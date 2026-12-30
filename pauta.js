@@ -293,23 +293,24 @@
   // O groove que as respostas escrevem: cada tempo do compasso é a figura da opção escolhida.
   var comp = document.getElementById("compasso"), meu = new Peca({ botao: document.getElementById("ouvir"), host: comp, vigia: document.getElementById("lista"), bpm: 92, repete: false, total: 0, ev: [] });
   pecas.push(meu);
-  function le(vezes) {
-    var ev = [], tempos = comp.querySelectorAll(".tempo.cheio").length;
-    for (var v = 0; v < vezes; v++) comp.querySelectorAll(".tempo").forEach(function (q, i) {
+  function le(so) { // so = um tempo só (0 a 3); sem ele, o compasso inteiro
+    var ev = [];
+    comp.querySelectorAll(".tempo").forEach(function (q, i) {
+      if (so != null) { if (i !== so) return; i = 0; }
       q.querySelectorAll(".g .nt").forEach(function (e) {
         var t = e.dataset.t;
-        ev.push({ t: v * 4 + i + +t, som: e.dataset.s, v: e.dataset.v.split(","), els: [].filter.call(q.querySelectorAll(".g .nt,.g .tv"), function (o) { return o.dataset.t === t; }) });
+        ev.push({ t: i + +t, som: e.dataset.s, v: e.dataset.v.split(","), els: [].filter.call(q.querySelectorAll(".g .nt,.g .tv"), function (o) { return o.dataset.t === t; }) });
       });
     });
     ev.sort(function (a, b) { return a.t - b.t; });
-    meu.ev = ev; meu.total = vezes > 1 ? vezes * 4 : tempos;
+    meu.ev = ev; meu.total = so == null ? 4 : 1;
   }
   window.meuGroove = {
     prepara: function () { contexto(); prepara("worship"); },
-    toca: function (vezes) { meu.para(); le(vezes); meu.discreto = true; if (meu.ev.length) meu.toca(); }, // vezes: 1 = o que já foi escrito; 4 = o ritornelo do fim
+    toca: function (so) { meu.para(); le(so); meu.discreto = true; if (meu.ev.length) meu.toca(); },
     para: function () { meu.para(); }
   };
-  meu.botao.addEventListener("click", function () { if (tocando === meu) return meu.para(); le(4); meu.discreto = false; meu.toca(); });
+  meu.botao.addEventListener("click", function () { if (tocando === meu) return meu.para(); le(); meu.discreto = false; meu.toca(); });
   // as gravações descem depois que a página abriu, para o primeiro play sair na hora sem pesar no carregamento
   function adianta() { if (!(navigator.connection && navigator.connection.saveData)) setTimeout(function () { busca("worship").catch(function () {}); }, 1200); }
   if (document.readyState === "complete") adianta(); else addEventListener("load", adianta);

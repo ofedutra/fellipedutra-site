@@ -113,7 +113,7 @@
     form.classList.add("saiu"); ok.hidden = false;
     compasso.classList.add("fechado");
     ajusta(); ok.focus({ preventScroll: true });
-    mostra(); setTimeout(function () { soa(4); }, 450);
+    mostra(); setTimeout(function () { soa(); }, 700);
     if (atual > piso && !mexeu) history.go(piso - atual); // confirmado: o próximo "voltar" sai da página
   }
 
@@ -251,20 +251,20 @@
   form.addEventListener("click", function (ev) {
     if (ev.target.type !== "radio" || enviando) return;
     if (ev.detail && performance.now() - chegou < 350) return ev.preventDefault(); // toque duplo não responde a pergunta seguinte
-    clearTimeout(espera); pinta(); guarda(); soa(1);
+    clearTimeout(espera); pinta(); guarda(); soa(PERGUNTAS.indexOf(ev.target.name));
     if (setas) return; // passear com as setas escolhe, mas não avança
     form.classList.add("indo"); // a escolhida fica, as outras apagam
     var teclado = ev.target.matches(":focus-visible");
     espera = setTimeout(function () { avanca(teclado); }, 420);
   });
-  // cada resposta toca o groove escrito até ali; o alto-falante no topo desliga
+  // cada resposta soa só o tempo que acabou de escrever; o groove inteiro, só depois do envio. O alto-falante no topo desliga
   var som = document.getElementById("som"), ligado = true;
   try { ligado = localStorage.getItem("partitura-som") !== "nao"; } catch (e) {}
-  function soa(vezes) { if (ligado && window.meuGroove) window.meuGroove.toca(vezes); }
+  function soa(tempo) { if (ligado && window.meuGroove) window.meuGroove.toca(tempo); }
   function alto() { som.setAttribute("aria-pressed", ligado); }
   som.addEventListener("click", function () {
     ligado = !ligado; alto(); try { localStorage.setItem("partitura-som", ligado ? "sim" : "nao"); } catch (e) {}
-    if (ligado) soa(1); else if (window.meuGroove) window.meuGroove.para();
+    if (!ligado && window.meuGroove) window.meuGroove.para();
   });
   alto();
   if (window.IntersectionObserver) new IntersectionObserver(function (v, o) { if (v[0].isIntersecting && window.meuGroove) { o.disconnect(); window.meuGroove.prepara(); } }).observe(lista);
