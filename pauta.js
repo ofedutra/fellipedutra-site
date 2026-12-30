@@ -189,18 +189,24 @@
     if (!mudo) { mudo = new Audio("silencio.wav"); mudo.loop = true; mudo.setAttribute("playsinline", ""); }
     var p = mudo.play(); if (p) p.catch(function () {});
   }
+  function contexto() {
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "interactive" }); montaMesa();
+    ctx.onstatechange = function () { if (ctx.state !== "running" && tocando && tocando.saida) tocando.para(); };
+  }
   Peca.prototype.toca = function () {
     if (tocando) tocando.para();
-    abreSom();
-    var A = window.AudioContext || window.webkitAudioContext, eu = this;
-    if (!ctx) { ctx = new A({ latencyHint: "interactive" }); montaMesa(); ctx.onstatechange = function () { if (ctx.state !== "running" && tocando && tocando.saida) tocando.para(); }; }
+    if (!this.discreto) abreSom(); // discreto: som que a pessoa não pediu respeita o celular no silencioso
+    var eu = this;
+    contexto();
     tocando = this; this.rotulo(true);
-    var vez = eu.vez = {};
+    var vez = eu.vez = {}, pedido = performance.now();
     function falhou() { if (tocando === eu && eu.vez === vez && !eu.saida) eu.para(); } // o navegador não liberou o som: o botão volta ao normal
     var solto = ctx.resume(), som = kits[this.kit] ? null : Promise.race([prepara(this.kit), new Promise(function (ok) { setTimeout(ok, 8000); })]);
     solto.then(function () { return som; }).then(function () {
       if (tocando !== eu || eu.vez !== vez) return;
       if (ctx.state !== "running") return falhou();
+      if (eu.discreto && performance.now() - pedido > 700) return eu.para(); // as gravações demoraram: a batida atrasada só confunde
       if (!kits[eu.kit] && !kit.b) sintetiza();
       eu.comeca();
     }).catch(falhou);
@@ -284,11 +290,27 @@
     svg.addEventListener("click", function () { p.alterna(); });
     if (op.pagina) { window.groove = p; estilos(p); if (!document.documentElement.classList.contains("motion")) p.mostra(); }
   });
-  // O compasso que as respostas escreveram, tocado na confirmação.
-  var comp = document.getElementById("compasso");
-  liga({ botao: document.getElementById("ouvir"), host: comp, bpm: 92, repete: false, total: 4, ev: [].map.call(comp.querySelectorAll(".nt"), function (e) {
-    return { t: +e.dataset.t, som: e.dataset.s, els: [].filter.call(comp.querySelectorAll(".nt,.tv"), function (o) { return o.dataset.t === e.dataset.t; }) };
-  }) });
+  // O groove que as respostas escrevem: cada tempo do compasso é a figura da opção escolhida.
+  var comp = document.getElementById("compasso"), meu = new Peca({ botao: document.getElementById("ouvir"), host: comp, vigia: document.getElementById("lista"), bpm: 92, repete: false, total: 0, ev: [] });
+  pecas.push(meu);
+  function le(so) { // so = um tempo só (0 a 3); sem ele, o compasso inteiro
+    var ev = [];
+    comp.querySelectorAll(".tempo").forEach(function (q, i) {
+      if (so != null) { if (i !== so) return; i = 0; }
+      q.querySelectorAll(".g .nt").forEach(function (e) {
+        var t = e.dataset.t;
+        ev.push({ t: i + +t, som: e.dataset.s, v: e.dataset.v.split(","), els: [].filter.call(q.querySelectorAll(".g .nt,.g .tv"), function (o) { return o.dataset.t === t; }) });
+      });
+    });
+    ev.sort(function (a, b) { return a.t - b.t; });
+    meu.ev = ev; meu.total = so == null ? 4 : 1;
+  }
+  window.meuGroove = {
+    prepara: function () { contexto(); prepara("worship"); },
+    toca: function (so) { meu.para(); le(so); meu.discreto = true; if (meu.ev.length) meu.toca(); },
+    para: function () { meu.para(); }
+  };
+  meu.botao.addEventListener("click", function () { if (tocando === meu) return meu.para(); le(); meu.discreto = false; meu.toca(); });
   // as gravações descem depois que a página abriu, para o primeiro play sair na hora sem pesar no carregamento
   function adianta() { if (!(navigator.connection && navigator.connection.saveData)) setTimeout(function () { busca("worship").catch(function () {}); }, 1200); }
   if (document.readyState === "complete") adianta(); else addEventListener("load", adianta);
@@ -296,7 +318,7 @@
   document.addEventListener("visibilitychange", function () { if (document.hidden) cala(); });
   addEventListener("pagehide", cala);
   if (window.IntersectionObserver) {
-    var olho = new IntersectionObserver(function (v) { v.forEach(function (e) { if (!e.isIntersecting && tocando && tocando.host === e.target) cala(); }); });
-    pecas.map(function (p) { return p.host; }).concat(folhas).forEach(function (h) { olho.observe(h); });
+    var olho = new IntersectionObserver(function (v) { v.forEach(function (e) { if (!e.isIntersecting && tocando && (tocando.vigia || tocando.host) === e.target) cala(); }); });
+    pecas.map(function (p) { return p.vigia || p.host; }).concat(folhas).forEach(function (h) { olho.observe(h); });
   }
 })();
