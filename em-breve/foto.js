@@ -2,7 +2,7 @@
 // deixam o shader mover cada plano separado, balançar o prato e passar luz por trás.
 // O logo (símbolo + nome) é uma peça só: mesma luz, mesmo volume, mesmo movimento.
 window.FotoViva = function (caixa, img, simbolo, nome) {
-  var cv = document.createElement("canvas"), gl = cv.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
+  var cv = document.createElement("canvas"), gl = cv.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
   if (!gl) return null;
   var VS = "attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;v.y=1.-v.y;gl_Position=vec4(a,0.,1.);}";
   var FS = [
@@ -96,8 +96,8 @@ window.FotoViva = function (caixa, img, simbolo, nome) {
   mapa.onload = chegou; mapa.src = "img/cover2-mapa.png";
   marca.onload = chegou; marca.src = "img/logo.png?v=2";
   if (img.complete && img.naturalWidth) chegou(); else img.addEventListener("load", chegou);
-  cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); api.pronta = false; caixa.classList.remove("viva"); });
-  cv.addEventListener("webglcontextrestored", function () { if (inicia()) { cv.width = 0; mede(); if (falta < 1) texturas(); } });
+  cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); api.pronta = false; api.caiu = true; caixa.classList.remove("viva"); });
+  cv.addEventListener("webglcontextrestored", function () { if (!api.caiu && inicia()) { cv.width = 0; mede(); if (falta < 1) texturas(); } });
   var q = {};
   function lugar(n, e) { var a = caixa.getBoundingClientRect(), b = e.getBoundingClientRect(); q[n] = [b.left - a.left, b.top - a.top, b.width, b.height]; }
   function mede() {
@@ -115,6 +115,43 @@ window.FotoViva = function (caixa, img, simbolo, nome) {
     gl.uniform2f(U.par, s.x, s.y); gl.uniform2f(U.toque, s.tx, s.ty);
     gl.uniform1f(U.t, s.t); gl.uniform1f(U.zoom, s.zoom); gl.uniform1f(U.luz, s.luz); gl.uniform1f(U.bate, s.bate); gl.uniform1f(U.h, s.h); gl.uniform1f(U.tensao, s.tensao);
     gl.drawArrays(gl.TRIANGLES, 0, 3); caixa.classList.add("viva");
+  };
+  return api;
+};
+
+// Sem placa de vídeo (aceleração gráfica desligada no navegador): a mesma cena em planos recortados da foto,
+// que se movem separados só com transform e opacity. Recortes gerados por planos.py.
+window.FotoPlanos = function (caixa, img, logo) {
+  var d = document, cx = d.createElement("div"), api = { pronta: false }, falta = 4, P = [], F = [];
+  function chegou() { if (!--falta) { api.pronta = true; } }
+  function plano(src, prof) {
+    var i = d.createElement("img"); i.alt = ""; i.onload = i.onerror = chegou; i.src = src; cx.appendChild(i); P.push([i, prof]);
+  }
+  cx.className = "planos";
+  plano("img/cover2-fundo.webp", .12);
+  var fx = d.createElement("div"); fx.className = "feixes";
+  for (var n = 0; n < 3; n++) { F.push(d.createElement("i")); fx.appendChild(F[n]); }
+  cx.appendChild(fx);
+  plano("img/cover2-pessoa.webp", .5); plano("img/cover2-frente.webp", .8);
+  var aceso = d.createElement("img"); aceso.className = "aceso"; aceso.alt = ""; aceso.onload = aceso.onerror = chegou; aceso.src = "img/logo-luz.webp"; logo.appendChild(aceso);
+  caixa.insertBefore(cx, img.nextSibling);
+  api.desenha = function (s) {
+    if (!api.pronta) return;
+    var W = P[0][0].offsetWidth, en = Math.exp(-s.h * 2.4), luz = Math.min(1, s.luz);
+    P.forEach(function (o, i) {
+      var k = o[1] - .42, z = s.zoom + s.tensao * k + (i ? .03 : .08) + Math.sin(s.t * .8) * k * .07;
+      o[0].style.transform = "translate3d(" + (-s.x * k * W * 2.4).toFixed(2) + "px," + (-s.y * k * W * 2).toFixed(2) + "px,0) scale(" + z.toFixed(4) + ")" + (i === 2 ? " rotate(" + (en * Math.sin(s.h * 30) * .5 + Math.sin(s.t * 1.1) * .3).toFixed(3) + "deg)" : "");
+    });
+    F[0].style.transform = "rotate(" + (24 + Math.sin(s.t * .8) * 30).toFixed(2) + "deg)";
+    F[1].style.transform = "rotate(" + (-12 + Math.sin(s.t * .7 + 1) * 30).toFixed(2) + "deg)";
+    F[2].style.transform = "rotate(" + (Math.sin(s.t * .6 + 2) * 42).toFixed(2) + "deg)";
+    fx.style.opacity = (.55 + s.bate * .45).toFixed(3);
+    cx.style.opacity = luz.toFixed(3);
+    var op = Math.max(0, Math.min(1, 2.6 - s.p * 3.2));
+    logo.style.opacity = (op * luz).toFixed(3);
+    logo.style.transform = "translate3d(" + (-s.x * 260).toFixed(2) + "px," + (-s.y * 260).toFixed(2) + "px,0) scale(" + (1 + s.p * s.p * 2 + en * Math.sin(s.h * 22) * .012 + s.bate * .016).toFixed(4) + ")";
+    aceso.style.opacity = ((.45 + .55 * s.bate) * (.35 + .65 * s.enche)).toFixed(3);
+    caixa.classList.add("plana");
   };
   return api;
 };
