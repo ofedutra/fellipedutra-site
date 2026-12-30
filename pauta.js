@@ -1,0 +1,174 @@
+/* Toca a notação que já está desenhada no HTML: som sintetizado em WebAudio e luz nas notas, no mesmo relógio (AudioContext).
+   Cada <svg data-c> traz os compassos (x do tempo 1, largura de um tempo, y do sistema); cada .nt traz compasso, tempo e peças. */
+(function () {
+  "use strict";
+  /* ---------- som: cada peça é sintetizada uma vez em memória ---------- */
+  var ctx = null, saida, kit = {};
+  function sintetiza() {
+    var R = ctx.sampleRate, PI2 = Math.PI * 2;
+    function faz(seg, fn) {
+      var b = ctx.createBuffer(1, Math.ceil(seg * R), R), d = b.getChannelData(0), pico = 0, i;
+      var st = {};
+      for (i = 0; i < d.length; i++) { d[i] = fn(i / R, st); pico = Math.max(pico, Math.abs(d[i])); }
+      for (i = 0; i < d.length; i++) d[i] *= Math.min(1, (d.length - i) / (R * .01)) / pico;
+      return b;
+    }
+    function rui() { return Math.random() * 2 - 1; }
+    // passa-altas e passa-baixas de um polo, por nota
+    function pa(st, k, v, f) { var a = 1 / (1 + PI2 * f / R), o = a * ((st[k] || 0) + v - (st[k + "i"] || 0)); st[k + "i"] = v; return st[k] = o; }
+    function pb(st, k, v, f) { var a = 1 - Math.exp(-PI2 * f / R); return st[k] = (st[k] || 0) + a * (v - (st[k] || 0)); }
+    function metal(t, fs) { var o = 0; for (var i = 0; i < fs.length; i++) o += (t * fs[i]) % 1 < .5 ? 1 : -1; return o / fs.length; }
+    var M = [2437, 3271, 4119, 5333, 6089, 7411];
+    kit.b = faz(.42, function (t, s) {
+      var f = 56 * t + 7.5 * (1 - Math.exp(-t * 26)) / 1.15; // queda rápida de afinação
+      var c = Math.sin(PI2 * f) * Math.exp(-t * 12) + pb(s, "a", rui(), 3800) * 1.1 * Math.exp(-t * 210) + Math.sin(PI2 * 2100 * t) * .3 * Math.exp(-t * 190);
+      return Math.tanh(c * 1.9);
+    });
+    kit.c = faz(.34, function (t, s) {
+      var n = rui(), corpo = Math.sin(PI2 * (196 * t + .7 * (1 - Math.exp(-t * 60)))) * Math.exp(-t * 24) + .5 * Math.sin(PI2 * 331 * t) * Math.exp(-t * 34);
+      var est = pb(s, "b", pa(s, "a", n, 1500), 8200) * (.95 * Math.exp(-t * 17) + .7 * Math.exp(-t * 120));
+      return Math.tanh((corpo * .75 + est * 1.25) * 1.5);
+    });
+    function chim(q, seg) { return faz(seg, function (t, s) { return pa(s, "b", pa(s, "a", metal(t, M) * .8 + rui() * .55, 7200), 7200) * (Math.exp(-t * q) + .5 * Math.exp(-t * 260)); }); }
+    kit.h = chim(58, .11); kit.H = chim(36, .16);
+    kit.p = faz(1.7, function (t, s) { return pa(s, "b", pa(s, "a", metal(t, M) * .45 + rui(), 2600), 3400) * (Math.exp(-t * 2.7) + .8 * Math.exp(-t * 32)); });
+    function tom(f, q) { return faz(.5, function (t, s) { return Math.tanh(1.5 * (Math.sin(PI2 * (f * t + 1.5 * (1 - Math.exp(-t * 24)) * f / 150)) * Math.exp(-t * q) + .22 * Math.sin(PI2 * f * 1.59 * t) * Math.exp(-t * q * 2) + .45 * Math.sin(PI2 * Math.max(3 * f, 330) * t) * Math.exp(-t * q * 1.6) + pb(s, "a", rui(), 4200) * .6 * Math.exp(-t * 170))); }); }
+    kit.t = tom(168, 9); kit.m = tom(126, 8); kit.s = tom(84, 6.5);
+    var comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.ratio.value = 3; comp.attack.value = .006; comp.release.value = .14;
+    var geral = ctx.createGain(); geral.gain.value = .56; comp.connect(geral); geral.connect(ctx.destination);
+    var sala = ctx.createConvolver(), ir = ctx.createBuffer(2, Math.ceil(R * .38), R);
+    for (var c = 0; c < 2; c++) for (var d = ir.getChannelData(c), i = 0, lp = 0; i < d.length; i++) { lp += .38 * (rui() - lp); d[i] = lp * Math.exp(-i / R * 15); }
+    sala.buffer = ir;
+    var molhado = ctx.createGain(); molhado.gain.value = .3; sala.connect(molhado); molhado.connect(comp);
+    kit.seco = comp; kit.sala = sala;
+  }
+  var VOL = { b: .8, c: .8, h: .5, H: .72, p: .55, t: .62, m: .64, s: .7 }, PAN = { h: -.22, H: -.22, p: .25, t: -.15, m: .1, s: .28 };
+  function bate(p, quando) {
+    var f = ctx.createBufferSource(), g = ctx.createGain(), fim = g;
+    f.buffer = kit[p]; g.gain.value = VOL[p]; f.connect(g);
+    if (PAN[p] && ctx.createStereoPanner) { fim = ctx.createStereoPanner(); fim.pan.value = PAN[p]; g.connect(fim); }
+    fim.connect(saida); f.start(quando);
+  }
+
+  /* ---------- transporte: um só som por vez ---------- */
+  var tocando = null, calmo = matchMedia("(prefers-reduced-motion: reduce)");
+  function Peca(op) { for (var k in op) this[k] = op[k]; this.nome = op.botao.getAttribute("aria-label"); this.texto = op.botao.textContent; }
+  // Lê os compassos de um svg na ordem em que soam. Compasso de repetição (sem peças) toca o anterior.
+  function leSvg(svg) {
+    var comp = svg.dataset.c.split(";").map(function (c) { return c.split(",").map(Number); }), ev = [], trechos = [], notas = {};
+    svg.querySelectorAll(".nt,.tv").forEach(function (e) { (notas[e.dataset.b] = notas[e.dataset.b] || []).push(e); });
+    var antes = null;
+    (svg.dataset.ordem || comp.map(function (_, i) { return i; }).join()).split(",").forEach(function (b, k) {
+      var toca = notas[b].filter(function (e) { return e.dataset.s; });
+      if (toca.length) antes = toca;
+      antes.forEach(function (e) {
+        var t = e.dataset.t;
+        ev.push({ t: k * 4 + +t, som: e.dataset.s, els: toca.length ? notas[b].filter(function (o) { return o.dataset.t === t; }) : [] });
+      });
+      trechos.push({ c: comp[b], el: toca.length ? null : notas[b][0] });
+    });
+    ev.sort(function (a, b) { return a.t - b.t; });
+    return { ev: ev, trechos: trechos, total: trechos.length * 4, bpm: +svg.dataset.bpm, repete: "repete" in svg.dataset, escreve: "escreve" in svg.dataset, cur: svg.querySelector(".cur") };
+  }
+  Peca.prototype.limpa = function () {
+    this.ev.forEach(function (e) { e.els.forEach(function (n) { n.classList.remove("on", "por"); }); });
+    (this.trechos || []).forEach(function (k) { if (k.el) k.el.classList.remove("on"); });
+    this.host.classList.remove("tocando");
+  };
+  // Um quadro: pos = tempos desde o início, já no relógio do som.
+  Peca.prototype.quadro = function (pos) {
+    if (pos < 0) return;
+    var volta = this.repete ? pos % this.total : pos, eu = this, ult = 0;
+    this.host.classList.add("tocando");
+    // desliga antes de ligar: no ritornelo o mesmo desenho aparece em dois momentos
+    this.ev.forEach(function (e) { var i = volta - e.t; if (i >= 0) ult = e.t; if (i < 0 || i >= .3) e.els.forEach(function (n) { n.classList.remove("on"); }); });
+    this.ev.forEach(function (e) {
+      var i = volta - e.t;
+      e.els.forEach(function (n) { if (i >= 0 && i < .3) n.classList.add("on"); if (eu.escreve && !calmo.matches) n.classList.toggle("por", i < 0); });
+    });
+    if (!this.trechos) return;
+    var k = Math.min(this.trechos.length - 1, Math.floor(volta / 4)), c = this.trechos[k].c, t = (calmo.matches ? ult : volta) - k * 4;
+    this.trechos.forEach(function (x, j) { if (x.el && j !== k) x.el.classList.remove("on"); });
+    if (this.trechos[k].el) this.trechos[k].el.classList.add("on");
+    if (this.cur) this.cur.setAttribute("transform", "translate(" + (c[0] + Math.max(0, t) * c[1]).toFixed(2) + " " + c[2] + ")");
+  };
+  Peca.prototype.rotulo = function (sim) {
+    var b = this.botao;
+    b.classList.toggle("on", sim);
+    if (this.nome) b.setAttribute("aria-label", sim ? "Parar" : this.nome); else b.textContent = sim ? "Parar" : this.texto;
+  };
+  Peca.prototype.alterna = function () { if (tocando === this) this.para(); else this.toca(); };
+  Peca.prototype.toca = function () {
+    if (tocando) tocando.para();
+    var A = window.AudioContext || window.webkitAudioContext, eu = this;
+    if (!ctx) { ctx = new A({ latencyHint: "interactive" }); sintetiza(); ctx.onstatechange = function () { if (ctx.state !== "running" && tocando && tocando.saida) tocando.para(); }; }
+    tocando = this; this.rotulo(true);
+    var vez = eu.vez = {};
+    function falhou() { if (tocando === eu && eu.vez === vez && !eu.saida) eu.para(); } // o navegador não liberou o som: o botão volta ao normal
+    ctx.resume().then(function () { if (tocando === eu && eu.vez === vez) eu.comeca(); }, falhou);
+    setTimeout(falhou, 1500);
+  };
+  Peca.prototype.comeca = function () {
+    var eu = this, beat = 60 / this.bpm, inicio = ctx.currentTime + .09, n = 0, tot = this.total;
+    saida = this.saida = ctx.createGain(); saida.connect(kit.seco); saida.connect(kit.sala);
+    function agenda() { // só enfileira; a hora exata de cada batida é a do AudioContext
+      for (;;) {
+        var volta = Math.floor(n / eu.ev.length), e = eu.ev[n % eu.ev.length], q = inicio + (volta * tot + e.t) * beat;
+        if ((volta && !eu.repete) || q > ctx.currentTime + .25) return;
+        if (q >= ctx.currentTime - .02) e.som.split("").forEach(function (p) { bate(p, Math.max(q, ctx.currentTime)); });
+        n++;
+      }
+    }
+    clearInterval(this.fila); agenda(); this.fila = setInterval(agenda, 40);
+    (function anda() {
+      if (tocando !== eu) return;
+      var atraso = ctx.outputLatency || ctx.baseLatency || 0, pos = (ctx.currentTime - atraso - inicio) / beat;
+      if (!eu.repete && pos >= tot) return eu.para(true);
+      eu.quadro(pos);
+      eu.raf = requestAnimationFrame(anda);
+    })();
+  };
+  Peca.prototype.para = function (fim) {
+    if (tocando !== this) return;
+    tocando = null; clearInterval(this.fila); cancelAnimationFrame(this.raf);
+    var s = this.saida; this.saida = null;
+    if (s) { if (!fim) s.gain.setTargetAtTime(0, ctx.currentTime, .015); setTimeout(function () { s.disconnect(); }, fim ? 2000 : 150); }
+    this.limpa(); this.rotulo(false);
+  };
+  // Uma passada em silêncio ao abrir a página, para mostrar que a pauta toca.
+  Peca.prototype.mostra = function () {
+    if (calmo.matches) return;
+    var eu = this, t0 = performance.now() + 700, beat = 60000 / this.bpm;
+    (function anda(agora) {
+      if (tocando) { if (tocando !== eu) eu.limpa(); return; }
+      var pos = (agora - t0) / beat;
+      if (pos >= 4) return eu.limpa();
+      eu.quadro(pos); requestAnimationFrame(anda);
+    })(performance.now());
+  };
+
+  if (!window.AudioContext && !window.webkitAudioContext) return;
+  document.documentElement.classList.add("audio");
+  var pecas = [];
+  function liga(op) { var p = new Peca(op); pecas.push(p); op.botao.addEventListener("click", function () { p.alterna(); }); return p; }
+  document.querySelectorAll("[data-toca]").forEach(function (b) {
+    var svg = document.getElementById(b.dataset.toca), op = leSvg(svg);
+    op.botao = b; op.host = svg;
+    var p = liga(op);
+    svg.addEventListener("click", function () { p.alterna(); });
+    if (op.repete) p.mostra();
+  });
+  // O compasso que as respostas escreveram, tocado na confirmação.
+  var comp = document.getElementById("compasso");
+  liga({ botao: document.getElementById("ouvir"), host: comp, bpm: 92, repete: false, total: 4, ev: [].map.call(comp.querySelectorAll(".nt"), function (e) {
+    return { t: +e.dataset.t, som: e.dataset.s, els: [].filter.call(comp.querySelectorAll(".nt,.tv"), function (o) { return o.dataset.t === e.dataset.t; }) };
+  }) });
+  function cala() { if (tocando) tocando.para(); }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) cala(); });
+  addEventListener("pagehide", cala);
+  if (window.IntersectionObserver) {
+    var olho = new IntersectionObserver(function (v) { v.forEach(function (e) { if (!e.isIntersecting && tocando && tocando.host === e.target) cala(); }); });
+    pecas.forEach(function (p) { olho.observe(p.host); });
+  }
+})();
