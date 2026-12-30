@@ -48,9 +48,9 @@ button { font: inherit; color: inherit; }
 /* capa como a referência Musical Profile: foto grande, nome condensado, carrossel de cartões e três botões em pílula */
 .cover { --pt: clamp(150px, calc(100vh - 312px), 640px); position: relative; margin-top: 0; padding-top: var(--pt); }
 @supports (height: 100svh) { .cover { --pt: clamp(150px, calc(100svh - 312px), 640px); } }
-html.ii .tlogo { opacity: 0; transition: none; }
-.tlogo { position: absolute; z-index: 3; top: calc(max(14px, env(safe-area-inset-top, 0px)) + 46px); left: 50%; translate: -50% 0; width: 188px; height: auto; opacity: .95; filter: drop-shadow(0 2px 8px rgba(0,0,0,.55)); pointer-events: none; }
-@media (min-width: 700px) { .tlogo { width: 220px; } }
+/* logo aceso (o mesmo da Em breve): --lg é a largura do logo; a imagem tem 15% de brilho em volta. A .sai da Em breve usa as mesmas medidas */
+.tlogo { --lg: clamp(196px, 56vw, 280px); position: absolute; z-index: 3; top: calc(max(14px, env(safe-area-inset-top, 0px)) + 62px - var(--lg) * .15); left: 50%; translate: -50% 0; width: calc(var(--lg) * 1.3); max-width: none; height: auto; pointer-events: none; }
+@media (min-width: 700px) { .tlogo { --lg: 300px; } }
 @media (max-height: 700px) { html .cover .photo, html .cover .cvid { --p: .88; } }
 .cover .photo, .cover .cvid { display: block; position: absolute; top: 0; left: -16px; z-index: 0; width: calc(100% + 32px); max-width: none; margin: 0; --p: .62; height: min(calc(var(--pt) + 312px), max(calc(var(--pt) + 120px), calc((1 - var(--p)) * 149.83vw + var(--p) * (var(--pt) + 120px)))); object-fit: cover; object-position: 50% 100%; -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, #000 88%, transparent 100%); filter: contrast(1.06) brightness(1.18); }
 .srh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
@@ -473,49 +473,12 @@ html { -webkit-tap-highlight-color: transparent; }
 .rf .sel svg { position: absolute; left: 100%; top: 100%; width: 4.4cqw; height: 4.4cqw; margin: 1.4cqw 0 0 -2.6cqw; fill: #2d8cff; stroke: #2d8cff; }
 .rf .sel em { position: absolute; right: -12px; top: 100%; margin: 6cqw 0 0 0; padding: .9cqw 2.2cqw; background: #2d8cff; color: #fff; font: 500 max(7px, 3.1cqw)/1.1 'Poppins', sans-serif; font-style: normal; white-space: nowrap; }
 
-/* abertura com o logo + rodapé */
-.intro { position: fixed; inset: 0; z-index: 200; background: #000; overflow: hidden; transition: background-color 1s ease .1s;
-  animation: introout .85s cubic-bezier(.76,0,.24,1) 7s forwards; }
-.intro.mv { background-color: transparent; }
-.intro::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,.55) 62%, rgba(0,0,0,.92) 100%), url(img/cover2.jpg) center 42% / cover no-repeat #000; animation: introfade 1.4s ease both; transition: opacity 1s ease .1s; }
-.intro.mv::before { opacity: 0; }
-html.fh .intro::before { animation: none; }
-@keyframes introfade { from { opacity: 0; } to { opacity: 1; } }
-.intro .ib { line-height: normal; position: absolute; inset: 0; display: grid; place-items: end center; padding: max(24px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(120px, calc(env(safe-area-inset-bottom, 0px) + 104px)) max(24px, env(safe-area-inset-left, 0px)); font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; color: #fff; }
-.intro .im { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
-.intro .ilw { position: relative; width: min(70vw, 340px); aspect-ratio: 1000 / 340; }
-.intro .il { position: absolute; left: 0; top: 0; width: 100%; height: auto; opacity: 0; filter: blur(12px); }
-.intro .isoon { margin: 0; font-size: 17px; font-weight: 300; letter-spacing: .45em; text-indent: .45em; text-transform: uppercase; color: rgba(255,255,255,.72); opacity: 0; transition: opacity .5s ease; }
-.intro .isoon::before { content: ""; display: block; width: 28px; height: 1px; margin: 0 auto 14px; background: rgba(255,255,255,.35); }
-.intro .inav { display: flex; gap: 22px; opacity: 0; transition: opacity .5s ease; }
-.intro .inav span { color: rgba(255,255,255,.6); font-size: 15px; font-weight: 400; letter-spacing: .02em; padding: 8px 2px; border-bottom: 1px solid transparent; }
-html.fh .intro .isoon, html.fh .intro .inav { opacity: 1; }
-html.fh .intro.go .il, html.fh .intro .il { animation: none; opacity: 1; filter: none; }
-html.fh .intro.mv .isoon, html.fh .intro.mv .inav { opacity: 0; }
-@media (min-aspect-ratio: 1/1) {
-  .intro::before { background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,.55) 62%, rgba(0,0,0,.94) 100%), url(img/cover2.jpg) center 67% / cover no-repeat #000; }
-  .intro .im { gap: 10px; } .intro .ilw { width: min(30vw, 400px); } .intro .isoon { font-size: 21px; } .intro .isoon::before { margin-bottom: 12px; }
-}
-.intro.go .il { animation: intrologo .7s cubic-bezier(.16,.84,.3,1) .3s forwards; }
-.intro.mv .il { animation: none; opacity: 1; filter: none; transition: left .9s cubic-bezier(.65,0,.25,1), top .9s cubic-bezier(.65,0,.25,1), width .9s cubic-bezier(.65,0,.25,1); }
-@keyframes intrologo { to { opacity: 1; filter: blur(0); } }
-@keyframes ilout { from { opacity: 1; filter: blur(0); } to { opacity: 0; filter: blur(6px); } }
-@keyframes introout { 0% { transform: none; visibility: visible; } 99% { visibility: visible; } 100% { transform: translateY(-100%); visibility: hidden; } }
-html.ii { overflow: hidden; }
-html.ii .cover .cvid { animation: none; }
-html.ii .flow { opacity: 0; animation: none; }
-html.io .cover .photo, html.io .cover .cvid { animation: none; }
-html.ii.fl .flow { opacity: 1; animation: flrise .8s cubic-bezier(.22,.7,.3,1) .35s both; }
-.cover .photo, .cover .cvid { animation-delay: 1.2s; }
-html.ni .intro { display: none; }
-html.ni .cover .photo, html.ni .cover .cvid { animation-delay: 0s; }
-html.ni .flow { animation-delay: .35s; }
+/* rodapé */
 .lgf { max-width: 460px; margin: 0 auto; padding: 40px 24px 16px; text-align: center; }
 .lgf p.fq::after { content: ""; display: block; height: 1px; margin: 22px -24px 0; background: linear-gradient(90deg, transparent, var(--line), transparent); }
 .lgf img { width: min(46%, 190px); height: auto; display: block; margin: 0 auto; }
 .lgf p { margin: 18px 0 0; color: var(--muted); font: 600 12px/1.6 var(--body); letter-spacing: .14em; text-transform: uppercase; }
 .lgf p.fq { max-width: 300px; margin: 0 auto 28px; color: var(--text); opacity: .85; font: 200 16px/1.45 var(--body); letter-spacing: .005em; -webkit-font-smoothing: antialiased; text-transform: none; text-wrap: balance; }
-@media (prefers-reduced-motion: reduce) { .intro { display: none; } .cover .photo, .cover .cvid { animation-delay: 0s; } .flow { animation-delay: 0s; } }
 
 .offer { position: relative; margin: 6px 0 0; height: 172px; border-radius: 22px; overflow: hidden; background: #111; color: #fff; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
 .offer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -714,7 +677,7 @@ html.dp .wrap { transform: none; }
 .cover { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .flow img { -webkit-user-drag: none; pointer-events: none; }
 
-.cover .cvid, html.io .cover .cvid, html.ni .cover .cvid { animation: none; transition: opacity .7s ease; }
+.cover .cvid { animation: none; transition: opacity .7s ease; }
 .det .pls { margin-top: 2px; }
 .det .plk { margin-bottom: 8px; }
 .det .plper { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 36px; margin: 6px 0 4px; font-size: 13px; font-weight: 500; color: var(--dm); }
@@ -978,7 +941,7 @@ html.dp .wrap { transform: none; }
 .fwa.ig, .fwa.yt { background: #121215; color: #fff; box-shadow: 0 10px 28px -8px rgba(0,0,0,.75), inset 0 0 0 .5px rgba(255,255,255,.22); }
 .fwa .i { width: 24px; height: 24px; }
 .fwa[hidden] { display: none; }
-html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0; pointer-events: none; translate: 0 14px; }
+html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0; pointer-events: none; translate: 0 14px; }
 
 .vcom { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0 0 14px; }
 .vcom:empty { display: none; }
@@ -1023,57 +986,13 @@ html.ii .fwb, html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
 </svg>
 
-<div class="intro" aria-hidden="true"><div class="ib"><div class="im"><div class="ilw"><img class="il" src="img/logo.png?v=2" alt="" width="1000" height="340" fetchpriority="high" decoding="sync"></div><p class="isoon">Em breve</p><div class="inav"><span>Portfólio</span><span>Instagram</span></div></div></div></div>
-<script>(function () {
-  var h = document.documentElement;
-  if (/nointro/.test(location.hash)) { h.classList.add("ni"); return; }
-  var back = false;
-  try {
-    var sv = +localStorage.getItem("fdintro"); back = !!sv && Date.now() - sv < 600000;
-    var rf = document.referrer; if (rf) { var ru = new URL(rf); if (ru.origin === location.origin && /^\/(index\.html)?$/.test(ru.pathname)) { h.classList.add("fh"); back = false; } }
-    var mark = function () { try { localStorage.setItem("fdintro", String(Date.now())); } catch (e) {} };
-    mark(); document.addEventListener("visibilitychange", mark); window.addEventListener("pagehide", mark); setInterval(mark, 60000);
-  } catch (e) {}
-  if (back) { h.classList.add("ni"); return; }
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  h.classList.add("ii");
-  var done = false, it = null;
-  function finish() { if (done) return; done = true; h.classList.add("io"); h.classList.remove("ii"); if (it && it.parentNode) it.parentNode.removeChild(it); }
-  document.addEventListener("DOMContentLoaded", function () {
-    it = document.querySelector(".intro"); var il = it.querySelector(".il"), v = document.querySelector(".cover video.cvid"), started = false;
-    function move() {
-      if (done) return; h.style.scrollBehavior = "auto"; window.scrollTo(0, 0);
-      h.classList.add("fl"); var tl = document.querySelector(".tlogo");
-      it.classList.add("mv");
-      if (!il || !tl) { setTimeout(finish, 1000); return; }
-      var a = il.getBoundingClientRect();
-      il.style.cssText += ";position:fixed;bottom:auto;translate:none;transition:none;left:" + a.left + "px;top:" + a.top + "px;width:" + a.width + "px";
-      var t0 = 0, D = 900;
-      function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-      function step(now) {
-        if (done) return; if (!t0) t0 = now;
-        var x = Math.min(1, (now - t0) / D), e = ease(x), t = tl.getBoundingClientRect();
-        il.style.left = (a.left + (t.left - a.left) * e) + "px"; il.style.top = (a.top + (t.top - a.top) * e) + "px"; il.style.width = (a.width + (t.width - a.width) * e) + "px";
-        il.style.opacity = String(1 - .05 * e); il.style.filter = "drop-shadow(0 2px 8px rgba(0,0,0," + (.55 * e).toFixed(3) + "))";
-        if (x < 1) requestAnimationFrame(step); else finish();
-      }
-      requestAnimationFrame(step);
-    }
-    function start() {
-      if (started || done) return; started = true; it.classList.add("go");
-      setTimeout(function () { var t0 = Date.now(); (function w() { if (done) return; if (!v || v.classList.contains("on") || Date.now() - t0 > 2500) move(); else setTimeout(w, 100); })(); }, h.classList.contains("fh") ? 1000 : 1600);
-    }
-    if (il.complete && il.naturalWidth) start(); else { il.addEventListener("load", start); il.addEventListener("error", finish); }
-    setTimeout(function () { if (!started) finish(); }, 6000);
-  });
-})();</script>
 <div class="fwb" id="fwb"><a class="fwa ig" id="fixIg" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener noreferrer" aria-label="Chamar no Instagram"><svg class="i"><use href="#i-ig"/></svg></a><a class="fwa yt" id="fixYt" href="https://www.youtube.com/@ofedutra" target="_blank" rel="noopener noreferrer" aria-label="Canal no YouTube"><svg class="i"><use href="#i-yt"/></svg></a><a class="fwa" id="fixWa" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chamar no WhatsApp" hidden><svg class="i"><use href="#i-wa"/></svg></a></div>
 <main class="wrap">
 
   <section id="inicio" aria-label="Fe Dutra">
     <div class="cover">
-      <img class="tlogo" src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340">
-      <img class="cvid ph" src="img/cover2.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="async"><video class="cvid lo" src="img/capa.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      <img class="tlogo" src="img/logo-luz.webp" alt="Fellipe Dutra" width="1300" height="640" fetchpriority="high">
+      <img class="cvid ph" src="img/cover2.jpg" alt="" aria-hidden="true" fetchpriority="high" decoding="sync"><video class="cvid lo" src="img/capa.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <h1 class="srh">Fellipe Dutra, baterista</h1>
       <div class="flow" id="flow" tabindex="0" aria-label="Artistas do palco, deslize para o lado"></div>
       <p class="ft" id="flowT"></p>

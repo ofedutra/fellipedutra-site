@@ -7,10 +7,10 @@
   d.addEventListener("DOMContentLoaded", function () {
     var $ = function (s) { return d.querySelector(s); }, $$ = function (s) { return [].slice.call(d.querySelectorAll(s)); };
     var abre = $(".abre"), palco = $(".palco"), passe = $(".passe"), sai = $(".sai"), caixa = $(".foto");
-    var letras = $$(".l3 i"), giga = $$(".giga i");
+    var giga = $$(".giga i");
     var deitado = matchMedia("(min-aspect-ratio: 1/1)"), foto = null, ligado = false;
     // cada variável vai só em quem usa, para não recalcular a página toda a cada quadro
-    var emX = $$(".l1, .l3"), emP = $$(".l1, .l3, .desce"), emPasse = $$(".fundo, .gira, .brilho");
+    var emP = $$(".desce"), emPasse = $$(".fundo, .gira, .brilho");
     var mx = 0, my = 0, ax = 0, ay = 0, p = 0, q = 0, alvoP = 0, alvoQ = 0, t0 = 0, hit = -9, tempo = -1;
     var B = .6; // 100 bpm
 
@@ -20,9 +20,6 @@
 
     function golpe(agora) {
       hit = agora;
-      if (letras[0].animate) letras.forEach(function (l, i) {
-        l.animate([{ transform: "none" }, { transform: "translateY(-.13em) rotate(" + (i % 2 ? 3 : -3) + "deg)", offset: .25 }, { transform: "translateY(.03em)", offset: .6 }, { transform: "none" }], { duration: 520, delay: i * 38, easing: "ease-out" });
-      });
     }
     function rola() {
       if (!ligado) return;
@@ -60,7 +57,7 @@
       abre.classList.toggle("fora", !verA); passe.classList.toggle("fora", !verP); palco.classList.toggle("sumiu", p > .3);
       palco.style.opacity = lim((.97 - q) / .4, 0, 1).toFixed(3);
       if (verA) {
-        poe(emX, "--x", X); poe(emX, "--y", Y); poe(emP, "--p", p.toFixed(4));
+        poe(emP, "--p", p.toFixed(4));
       }
       if (verP) { poe(emPasse, "--x", X); poe(emPasse, "--y", Y); emPasse[0].style.setProperty("--b", Bt); }
       if (b !== tempo) {
@@ -81,20 +78,27 @@
     }
     if (mov) inicia(); else chegou();
 
-    // saída: o logo vai ao lugar onde a abertura do /portifolio começa
+    // saída: o logo voa para o lugar que ocupa no topo do /portifolio
     $$("a[data-ir]").forEach(function (a) {
       a.addEventListener("click", function (e) {
-        var alvo = sai.querySelector("img");
+        var alvo = sai.querySelector(".sl");
         if (!mov || !alvo.animate || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         if (sai.classList.contains("on")) return;
-        var de = (a.closest(".passe") ? $(".ilogo") : $(".logo")).getBoundingClientRect(), pra = alvo.getBoundingClientRect();
+        var pra = alvo.getBoundingClientRect(), emPe = matchMedia("(max-aspect-ratio: 1/1)").matches, de;
+        if (emPe) { // celular: volta para a foto com o logo embaixo, como na abertura, e ele sobe até o topo do portfólio
+          var s = $(".simbolo").getBoundingClientRect(), o = palco.getBoundingClientRect();
+          de = { left: s.left - o.left, top: s.top - o.top, width: s.width / .43 };
+        } else de = $(".ilogo").getBoundingClientRect();
         sai.classList.add("on");
+        var k = de.width / (pra.width / 1.3), m = pra.width * 150 / 1300; // a imagem acesa tem 150 px de brilho em volta
+        var ini = "translate(" + (de.left - m * k - pra.left) + "px," + (de.top - m * k - pra.top) + "px) scale(" + k + ")", T = emPe ? 1250 : 620;
         alvo.animate([
-          { transformOrigin: "0 0", transform: "translate(" + (de.left - pra.left) + "px," + (de.top - pra.top) + "px) scale(" + de.width / pra.width + ")" },
-          { transformOrigin: "0 0", transform: "none" }
-        ], { duration: 620, easing: "cubic-bezier(.65,0,.25,1)" });
-        setTimeout(function () { location.href = a.href; }, 640);
+          { transformOrigin: "0 0", transform: ini, offset: 0 },
+          { transformOrigin: "0 0", transform: ini, offset: emPe ? .3 : 0, easing: "cubic-bezier(.65,0,.25,1)" },
+          { transformOrigin: "0 0", transform: "none", offset: 1 }
+        ], { duration: T });
+        setTimeout(function () { location.href = a.href; }, T + 20);
       });
     });
     addEventListener("pageshow", function (e) { if (e.persisted) sai.classList.remove("on"); });
