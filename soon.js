@@ -11,7 +11,7 @@
     var itens = $$(".lista li"), letras = $$(".l2 i"), giga = $$(".giga i"), n = 2;
     var deitado = matchMedia("(min-aspect-ratio: 1/1)"), foto = null, ligado = false, volta = 0;
     // cada variável vai só em quem usa, para não recalcular a página toda a cada quadro
-    var emX = $$("h1, .l1, .l2, .l3, .vulto"), emP = $$(".l1, .l2, .l3, .vulto, .logo, .lista, .lado nav, .desce"), emPasse = $$(".fundo, .gira, .brilho");
+    var emX = $$("h1, .l1, .l2, .l3, .vulto"), emP = $$(".l1, .l2, .l3, .vulto, .logo, .lista, .desce"), emPasse = $$(".fundo, .gira, .brilho");
     var mx = 0, my = 0, ax = 0, ay = 0, p = 0, q = 0, alvoP = 0, alvoQ = 0, t0 = 0, hit = -9, tempo = -1;
     var B = .6; // 100 bpm
 
