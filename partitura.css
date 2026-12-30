@@ -47,7 +47,7 @@ h1, h2, legend, .perg, .grito, .okt, .cobre b { font-family: var(--anton); font-
 /* capa: a foto de Fellipe no palco ocupa o quadro inteiro. No celular o título entra na fumaça, em cima, e a pauta corre
    embaixo; no computador o texto fica à esquerda e a foto à direita. --t é a largura do título. --ox/--oy: enquadramento
    da foto (capa.js lê os dois para acertar a luz nos feixes). */
-.capa { --t: min(100vw - 2 * var(--lado), 62vh); --t: min(100vw - 2 * var(--lado), 62svh); --ox: 74%; --oy: 100%; position: relative; display: flex; flex-direction: column; align-items: center; height: 100vh; height: 100svh; min-height: 620px; max-height: 1300px; padding: max(14px, env(safe-area-inset-top, 0px)) 0 14px; overflow: hidden; overflow: clip; isolation: isolate; --s: .68px; }
+.capa { --t: min(100vw - 2 * var(--lado), 62vh); --t: min(100vw - 2 * var(--lado), 62svh); --ox: 74%; --oy: 100%; position: relative; display: flex; flex-direction: column; align-items: center; height: 100vh; height: 100svh; min-height: 620px; max-height: 1300px; padding: max(14px, env(safe-area-inset-top, 0px)) 0 14px; overflow: hidden; overflow: clip; isolation: isolate; --s: .86px; }
 .cena { position: absolute; z-index: -2; inset: 0; transform-origin: 50% 60%; }
 .quadro { position: absolute; left: 0; right: 0; top: 0; height: 89%; }
 .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--ox) var(--oy); }
@@ -73,7 +73,7 @@ h1 > span, .okt > span { display: block; position: relative; white-space: nowrap
 /* faixa corrente: o groove passa pelo marcador do play */
 .faixa { position: relative; z-index: 2; flex: none; width: 100%; margin-bottom: 70px; height: calc(144 * var(--s)); }
 .pauta-capa { position: absolute; z-index: 2; left: 50%; top: 0; height: 100%; width: calc(381 * var(--s)); overflow: hidden; translate: -50% 0; color: #fff; }
-.trilho { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask: linear-gradient(90deg, transparent, #000 15%, #000 80%, transparent); mask: linear-gradient(90deg, transparent, #000 15%, #000 80%, transparent); }
+.trilho { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .motion .pauta-capa { opacity: 0; width: 100%; translate: none; left: 0; }
 .dica { position: absolute; z-index: 1; left: 50%; bottom: calc(100% - 5px); display: none; translate: -50% 0; }
 .audio .dica { display: block; }
@@ -109,7 +109,7 @@ h1 > span, .okt > span { display: block; position: relative; white-space: nowrap
 
 @media (max-height: 700px) and (max-width: 699.98px) {
   .logo img { width: 104px; }
-  .capa { padding-top: 8px; padding-bottom: 10px; }
+  .capa { --s: .76px; padding-top: 8px; padding-bottom: 10px; }
   .cartaz { --y: 1; margin-top: 2px; }
   .btn { min-height: 50px; }
   .sub { margin-top: 7px; font-size: 14px; }
@@ -265,7 +265,7 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   :root { --faixa: 100%; --k: 1.8; --q: 46px; --vao: 68px; }
   main, .creditos { max-width: calc(760px + 2 * var(--lado)); }
   .cartaz, #ok { --y: 1; }
-  .capa { --s: .74px; --oy: 12%; }
+  .capa { --s: 1.1px; --oy: 12%; }
   .sub { font-size: 18px; }
   .logo img { width: 150px; }
   .selo { font-size: 3.1cqw; }
@@ -339,8 +339,10 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   .sub { margin-top: 16px; font-size: clamp(14px, 1.45vw, 21px); }
   .faixa { position: absolute; left: 0; bottom: 68px; margin: 0; }
 }
+@media (min-width: 700px) and (min-aspect-ratio: 11/10) and (max-height: 800px) { .capa { --s: .88px; --t: min(41vw, 72svh); } }
+@media (min-width: 1600px) and (min-height: 900px) { .capa { --s: 1.3px; } }
 @media (min-width: 700px) and (min-aspect-ratio: 11/10) and (max-height: 620px) {
-  .capa { --s: .56px; --t: min(43vw, 80svh); min-height: 470px; padding-top: 10px; padding-bottom: calc(144 * var(--s) + 62px); }
+  .capa { --s: .66px; --t: min(43vw, 80svh); min-height: 470px; padding-top: 10px; padding-bottom: calc(144 * var(--s) + 62px); }
   .logo img { width: 96px; }
   .chama { margin-top: 10px; }
   .btn { min-height: 44px; font-size: 15px; }
