@@ -29,7 +29,6 @@ h1, h2, legend, .perg, .grito, .okt, .cobre b { font-family: var(--anton); font-
 .nt { transition: color .12s; }
 .nt.on { color: var(--lime); transition: none; }
 .nt.on .c { fill: currentColor; }
-.por { opacity: 0; }
 .cur { fill: var(--lime); opacity: 0; }
 .tocando .cur { opacity: 1; }
 .tempo .nt.on { color: #fff; }

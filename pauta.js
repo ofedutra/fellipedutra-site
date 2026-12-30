@@ -136,10 +136,10 @@
       trechos.push({ c: comp[b], el: toca.length ? null : notas[b][0] });
     });
     ev.sort(function (a, b) { return a.t - b.t; });
-    return { ev: ev, trechos: trechos, total: trechos.length * 4, bpm: +svg.dataset.bpm, repete: "repete" in svg.dataset, escreve: "escreve" in svg.dataset, pagina: "pagina" in svg.dataset, kit: svg.dataset.kit || "worship", ordem: (svg.dataset.ordem || "").split(","), ensaio: svg.dataset.ensaio && svg.dataset.ensaio.split(";").map(function (e) { e = e.split(":"); return { t: +e[0], nome: e[1] }; }), cur: svg.querySelector(".cur") };
+    return { ev: ev, trechos: trechos, total: trechos.length * 4, bpm: +svg.dataset.bpm, repete: "repete" in svg.dataset, pagina: "pagina" in svg.dataset, kit: svg.dataset.kit || "worship", ordem: (svg.dataset.ordem || "").split(","), ensaio: svg.dataset.ensaio && svg.dataset.ensaio.split(";").map(function (e) { e = e.split(":"); return { t: +e[0], nome: e[1] }; }), cur: svg.querySelector(".cur") };
   }
   Peca.prototype.limpa = function () {
-    this.ev.forEach(function (e) { e.els.forEach(function (n) { n.classList.remove("on", "por"); }); });
+    this.ev.forEach(function (e) { e.els.forEach(function (n) { n.classList.remove("on"); }); });
     (this.trechos || []).forEach(function (k) { if (k.el) k.el.classList.remove("on"); });
     this.host.classList.remove("tocando");
     if (this.pag != null) this.folha(null);
@@ -147,14 +147,14 @@
   // Um quadro: pos = tempos desde o início, já no relógio do som.
   Peca.prototype.quadro = function (pos) {
     if (pos < 0) return;
-    var volta = this.repete ? pos % this.total : pos, eu = this, ult = 0;
+    var volta = this.repete ? pos % this.total : pos, ult = 0;
     this.host.classList.add("tocando");
     if (this.pagina && document.documentElement.classList.contains("motion")) return; // a faixa de capa.js desenha no lugar do svg
     // desliga antes de ligar: no ritornelo o mesmo desenho aparece em dois momentos
     this.ev.forEach(function (e) { var i = volta - e.t; if (i >= 0) ult = e.t; if (i < 0 || i >= .3) e.els.forEach(function (n) { n.classList.remove("on"); }); });
     this.ev.forEach(function (e) {
       var i = volta - e.t;
-      e.els.forEach(function (n) { if (i >= 0 && i < .3) n.classList.add("on"); if (eu.escreve && !calmo.matches) n.classList.toggle("por", i < 0); });
+      e.els.forEach(function (n) { if (i >= 0 && i < .3) n.classList.add("on"); });
     });
     if (!this.trechos) return;
     var k = Math.min(this.trechos.length - 1, Math.floor(volta / 4)), c = this.trechos[k].c, t = (calmo.matches ? ult : volta) - k * 4;
