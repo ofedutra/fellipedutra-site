@@ -4,8 +4,7 @@
 (function () {
   "use strict";
   var raiz = document.documentElement, menos = matchMedia("(prefers-reduced-motion: reduce)");
-  // Quem pede menos movimento no aparelho vê a página parada; a classe "move" (botão "Ligar animação", no fim) libera.
-  try { if (localStorage.getItem("movimento")) raiz.classList.add("move"); } catch (e) {}
+  // Quem pede menos movimento no aparelho vê a capa parada; a classe "move" existe só para a prévia, que anima sempre.
   var calmo = window.calmo = { get matches() { return menos.matches && !raiz.classList.contains("move"); } };
   var capa = document.querySelector(".capa"), cena = capa.querySelector(".cena"), foto = capa.querySelector(".foto"), cartaz = capa.querySelector(".cartaz");
   var logo = capa.querySelector(".logo"), faixa = capa.querySelector(".faixa"), pauta = document.getElementById("groove");
@@ -188,12 +187,4 @@
   if (window.IntersectionObserver) new IntersectionObserver(function (v) { visto = v[v.length - 1].isIntersecting; if (visto) acorda(); }).observe(capa);
   document.addEventListener("visibilitychange", acorda);
   if (rato.matches) addEventListener("pointermove", function (e) { if (visto && !calmo.matches) { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
-  if (calmo.matches) {
-    var b = document.createElement("button"); b.type = "button"; b.className = "mover"; b.textContent = "Ligar animação";
-    b.addEventListener("click", function () {
-      document.documentElement.classList.add("move"); try { localStorage.setItem("movimento", "1"); } catch (e) {}
-      b.remove(); poeTrilho(); refaz(); acorda();
-    });
-    capa.appendChild(b);
-  }
 })();
