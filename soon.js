@@ -1,6 +1,6 @@
 (function () {
   var d = document, r = d.documentElement;
-  // o sistema pede menos movimento? respeita (data-mov="sim" força, usado só na prévia)
+  // o sistema pede menos movimento? respeita , a não ser com data-mov="sim" no <html> (pedido do Fellipe)
   var mov = r.dataset.mov === "sim" || !matchMedia("(prefers-reduced-motion: reduce)").matches;
   r.classList.add("js"); r.classList.toggle("mov", mov);
 
