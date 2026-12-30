@@ -7,18 +7,16 @@
   d.addEventListener("DOMContentLoaded", function () {
     var $ = function (s) { return d.querySelector(s); }, $$ = function (s) { return [].slice.call(d.querySelectorAll(s)); };
     var abre = $(".abre"), palco = $(".palco"), passe = $(".passe"), sai = $(".sai"), caixa = $(".foto");
-    var itens = $$(".lista li"), letras = $$(".l2 i"), giga = $$(".giga i"), n = 2;
+    var letras = $$(".l3 i"), giga = $$(".giga i");
     var deitado = matchMedia("(min-aspect-ratio: 1/1)"), foto = null, ligado = false;
     // cada variável vai só em quem usa, para não recalcular a página toda a cada quadro
-    var emX = $$("h1, .l1, .l2, .l3, .vulto"), emP = $$(".l1, .l2, .l3, .vulto, .logo, .lista, .desce"), emPasse = $$(".fundo, .gira, .brilho");
+    var emX = $$(".l1, .l3"), emP = $$(".l1, .l3, .desce"), emPasse = $$(".fundo, .gira, .brilho");
     var mx = 0, my = 0, ax = 0, ay = 0, p = 0, q = 0, alvoP = 0, alvoQ = 0, t0 = 0, hit = -9, tempo = -1;
     var B = .6; // 100 bpm
 
-    function marca() { itens.forEach(function (li, i) { li.classList.toggle("on", i === n); }); }
     function poe(els, k, v) { for (var i = 0; i < els.length; i++) els[i].style.setProperty(k, v); }
     function lim(v, a, b) { return Math.max(a, Math.min(b, v)); }
     function chegou() { passe.classList.add("viu"); }
-    marca();
 
     function golpe(agora) {
       hit = agora;
@@ -62,25 +60,23 @@
       abre.classList.toggle("fora", !verA); passe.classList.toggle("fora", !verP); palco.classList.toggle("sumiu", p > .3);
       palco.style.opacity = lim((.97 - q) / .4, 0, 1).toFixed(3);
       if (verA) {
-        poe(emX, "--x", X); poe(emX, "--y", Y); poe(emP, "--p", p.toFixed(4)); emX[4].style.setProperty("--b", Bt);
-        if (foto) { foto.tela.style.setProperty("--x", X); foto.tela.style.setProperty("--y", Y); }
+        poe(emX, "--x", X); poe(emX, "--y", Y); poe(emP, "--p", p.toFixed(4));
       }
       if (verP) { poe(emPasse, "--x", X); poe(emPasse, "--y", Y); emPasse[0].style.setProperty("--b", Bt); }
       if (b !== tempo) {
         tempo = b;
-        if (verA && b > 3 && b % 2 === 0) { n = (n + 1) % itens.length; marca(); }
         if (verA && b >= 4 && b % 8 === 4 && p < .3) golpe(t);
         if (verP && giga[0].animate) giga[b % giga.length].animate([{ transform: "none" }, { transform: "translateY(-.09em) scaleY(1.06)", offset: .3 }, { transform: "none" }], { duration: 560, easing: "ease-out" });
       }
       if (foto && verA) {
         var e = curva((t - .15) / 2.4), D = deitado.matches;
-        foto.desenha({ t: t, x: ax * (D ? .045 : .034), y: ay * (D ? .03 : .024), py: D ? .54 : .52, zoom: (D ? 1.1 : 1.2) + (1 - e) * .42 + Math.sin(t * .25) * .02 + p * .3 + q * .5, tensao: (1 - e) * .14 + p * .08 + q * .08, luz: acende(t), bate: pulso, h: Math.max(0, t - hit), tx: .62, ty: .2 });
+        foto.desenha({ t: t, x: ax * (D ? .05 : .04), y: ay * (D ? .034 : .028), D: D, p: p, enche: curva((t - .62) / 1.1), zoom: 1.03 + (1 - e) * .3 + Math.sin(t * .25) * .02 + p * .3 + q * .5, tensao: (1 - e) * .14 + p * .08 + q * .08, luz: acende(t), bate: pulso, h: Math.max(0, t - hit), tx: .62, ty: .2 });
       }
     }
 
     function inicia() {
       ligado = true; t0 = performance.now(); hit = -9; tempo = -1;
-      if (!foto && window.FotoViva) foto = FotoViva(caixa, caixa.querySelector("img"));
+      if (!foto && window.FotoViva) foto = FotoViva(caixa, caixa.querySelector("img"), $(".simbolo"), $(".nome"));
       rola(); p = alvoP; q = alvoQ; requestAnimationFrame(quadro);
     }
     if (mov) inicia(); else chegou();
