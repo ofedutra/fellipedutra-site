@@ -446,3 +446,65 @@ noscript .nota { min-height: 0; }
   html:not(.move) { scroll-behavior: auto; }
   html:not(.move) *, html:not(.move) *::before, html:not(.move) *::after { animation: none !important; transition: none !important; }
 }
+
+/* fotos de Fellipe atrás dos títulos: fundo no verde da página, Fellipe em preto e branco, sem espaço próprio */
+.quem, .cobre, .antes { position: relative; isolation: isolate; }
+.atras { position: absolute; z-index: -1; left: 50%; width: 100vw; translate: -50% 0; pointer-events: none; }
+.atras img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.junto { white-space: nowrap; }
+.borda { display: none; }
+.sobre p, .cobre li p { color: #e6e7e9; }
+.cobre h2 { color: #fff; font-size: 46px; line-height: 1.04; text-wrap: balance; }
+.cobre b { color: var(--lime); font-size: 30px; }
+.cobre .play { background: var(--lime); border-color: var(--lime); color: #0b0b0c; }
+.cobre .play.on { background: #fff; border-color: #fff; }
+@media (max-width: 699.98px) { .borda { display: inline; } .ex .l { stroke: rgba(255,255,255,.6); } }
+main { position: relative; isolation: isolate; }
+.quem, .cobre, .antes { isolation: auto; }
+/* celular: o rosto aparece entre o fim da seção de cima e o título, que entra por cima do peito */
+.atras { top: -90px; height: 560px; -webkit-mask: linear-gradient(transparent, #000 100px, #000 50%, transparent 96%); mask: linear-gradient(transparent, #000 100px, #000 50%, transparent 96%); }
+.quem { padding-top: 34px; }
+.quem .sub { margin-bottom: 178px; }
+.quem .atras { top: 14px; }
+.f-olhos img { object-position: 50% 0; }
+.cobre { padding-top: 160px; }
+.cobre li { padding-top: 24px; }
+.cobre .play { top: 26px; }
+#ex-palco { margin-bottom: -16px; }
+.f-ri img { object-position: 60% 0; }
+.antes { padding-top: 194px; }
+.antes .atras { top: -68px; }
+/* fundo claro e camisa branca: escurece onde entram as notas de cima e o título */
+.f-um img { object-position: 50% 0; }
+.f-um::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.2) 24%, transparent 40%, rgba(0,0,0,.72) 58%, rgba(0,0,0,.85)); }
+#lista { margin-top: 28px; }
+@media (max-width: 359px) { .cobre h2 { font-size: 38px; } .cobre b { font-size: 26px; } }
+/* tablet e computador: texto à esquerda, foto à direita, saindo da borda da tela */
+@media (min-width: 700px) {
+  .sobre p { display: block; max-width: 56%; }
+  .sobre .sub { max-width: none; }
+  .grito { font-size: 60px; margin: 0 0 20px; }
+  .atras, .quem .atras { left: calc(50% - 60px); width: calc(50vw + 60px); translate: none; height: 720px; -webkit-mask: linear-gradient(transparent, #000 130px, #000 64%, transparent), linear-gradient(90deg, transparent, #000 34%); -webkit-mask-composite: source-in; mask: linear-gradient(transparent, #000 130px, #000 64%, transparent) intersect, linear-gradient(90deg, transparent, #000 34%); }
+  .quem { padding-top: 60px; }
+  .quem .sub { margin-bottom: 72px; }
+  .quem .atras { top: 70px; }
+  .cobre { padding-top: 120px; }
+  .cobre .atras { top: -40px; }
+  .cobre h2 { max-width: 60%; font-size: 60px; }
+  .cobre ul { padding-top: 48px; }
+  .cobre li { padding-top: 30px; }
+  .cobre li p { font-size: 17px; }
+  .antes { padding-top: 90px; }
+  .antes .atras { top: -40px; height: 640px; }
+  .f-um::after { background: linear-gradient(rgba(0,0,0,.7), transparent 30%); }
+  #lista { margin-top: 48px; }
+}
+@media (min-width: 1100px) {
+  main, .creditos { max-width: calc(1080px + 2 * var(--lado)); }
+  .grito, .cobre h2 { font-size: 80px; }
+  .atras, .quem .atras { height: 820px; }
+  .antes .atras { height: 700px; }
+  .cobre .atras { top: -84px; }
+  .cobre b { font-size: 40px; }
+  .cobre li p { font-size: 18px; }
+}
