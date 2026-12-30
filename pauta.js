@@ -179,8 +179,19 @@
     if (this.nome) b.setAttribute("aria-label", sim ? "Parar" : this.nome); else b.textContent = sim ? "Parar" : this.texto;
   };
   Peca.prototype.alterna = function () { if (tocando === this) this.para(); else this.toca(); };
+  // iPhone no silencioso corta o som de páginas. Quem tocou no play quer ouvir: pede ao aparelho para tratar como música.
+  // iOS 16.4+ tem audioSession; antes disso (ou dentro de outra página, como na prévia) um áudio mudo em repetição faz o mesmo papel.
+  var apple = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1), mudo;
+  function abreSom() {
+    var a = navigator.audioSession, ok = false;
+    try { if (a) { a.type = "playback"; ok = a.type === "playback"; } } catch (e) {}
+    if (!apple || (ok && window.top === window)) return;
+    if (!mudo) { mudo = new Audio("silencio.wav"); mudo.loop = true; mudo.setAttribute("playsinline", ""); }
+    var p = mudo.play(); if (p) p.catch(function () {});
+  }
   Peca.prototype.toca = function () {
     if (tocando) tocando.para();
+    abreSom();
     var A = window.AudioContext || window.webkitAudioContext, eu = this;
     if (!ctx) { ctx = new A({ latencyHint: "interactive" }); montaMesa(); ctx.onstatechange = function () { if (ctx.state !== "running" && tocando && tocando.saida) tocando.para(); }; }
     tocando = this; this.rotulo(true);
@@ -221,6 +232,7 @@
     var s = this.saida; this.saida = null;
     if (s) { if (!fim) { s.gain.setTargetAtTime(0, ctx.currentTime, .015); s.eco.gain.setTargetAtTime(0, ctx.currentTime, .015); } setTimeout(function () { s.disconnect(); s.eco.disconnect(); }, fim ? 3400 : 150); }
     this.limpa(); this.rotulo(false);
+    if (mudo) setTimeout(function () { if (!tocando) mudo.pause(); }, fim ? 3400 : 150);
   };
   // Gancho para a capa (capa.js): tempo do groove agora, no relógio do som; null quando não está soando.
   Peca.prototype.agora = function () { return tocando === this && this.saida ? (ctx.currentTime - (ctx.outputLatency || ctx.baseLatency || 0) - this.inicio) * this.bpm / 60 : null; };
