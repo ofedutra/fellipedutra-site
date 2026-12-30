@@ -110,7 +110,7 @@
     setTimeout(falhou, 1500);
   };
   Peca.prototype.comeca = function () {
-    var eu = this, beat = 60 / this.bpm, inicio = ctx.currentTime + .09, n = 0, tot = this.total;
+    var eu = this, beat = 60 / this.bpm, inicio = this.inicio = ctx.currentTime + .09, n = 0, tot = this.total;
     saida = this.saida = ctx.createGain(); saida.connect(kit.seco); saida.connect(kit.sala);
     function agenda() { // só enfileira; a hora exata de cada batida é a do AudioContext
       for (;;) {
@@ -136,13 +136,17 @@
     if (s) { if (!fim) s.gain.setTargetAtTime(0, ctx.currentTime, .015); setTimeout(function () { s.disconnect(); }, fim ? 2000 : 150); }
     this.limpa(); this.rotulo(false);
   };
+  // Gancho para a capa (capa.js): tempo do groove agora, no relógio do som; null quando não está soando.
+  Peca.prototype.agora = function () { return tocando === this && this.saida ? (ctx.currentTime - (ctx.outputLatency || ctx.baseLatency || 0) - this.inicio) * this.bpm / 60 : null; };
+  Peca.prototype.ativo = function () { return tocando === this || this.mudo != null; };
   // Uma passada em silêncio ao abrir a página, para mostrar que a pauta toca.
   Peca.prototype.mostra = function () {
     if (calmo.matches) return;
-    var eu = this, t0 = performance.now() + 700, beat = 60000 / this.bpm;
+    var eu = this, t0 = performance.now() + 1500, beat = 60000 / this.bpm;
     (function anda(agora) {
-      if (tocando) { if (tocando !== eu) eu.limpa(); return; }
+      if (tocando) { eu.mudo = null; if (tocando !== eu) eu.limpa(); return; }
       var pos = (agora - t0) / beat;
+      eu.mudo = pos >= 4 || pos < 0 ? null : pos;
       if (pos >= 4) return eu.limpa();
       eu.quadro(pos); requestAnimationFrame(anda);
     })(performance.now());
@@ -157,7 +161,7 @@
     op.botao = b; op.host = svg;
     var p = liga(op);
     svg.addEventListener("click", function () { p.alterna(); });
-    if (op.repete) p.mostra();
+    if (op.repete) { window.groove = p; p.mostra(); }
   });
   // O compasso que as respostas escreveram, tocado na confirmação.
   var comp = document.getElementById("compasso");

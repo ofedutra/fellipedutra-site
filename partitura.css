@@ -73,6 +73,28 @@ h1 > span, .okt > span { display: block; position: relative; white-space: nowrap
 .btn { display: flex; align-items: center; justify-content: center; min-height: 58px; margin-top: 16px; padding: 0 28px; border-radius: 12px; background: var(--lime); color: #0b0b0c; font: 800 17px/1.2 var(--body); letter-spacing: -.01em; text-align: center; text-decoration: none; }
 .btn:hover, .envia:hover { background: #d8ff33; }
 
+/* movimento da capa (capa.js): portal atrás da foto, pista da pauta e entrada */
+.palco-t, .palco-f { position: absolute; z-index: 0; pointer-events: none; max-width: none; }
+.palco-f { z-index: 2; }
+.motion .capa { clip-path: inset(0 -100vw); }
+.motion .l2, .motion .l3 { z-index: auto; }
+.motion .l2::before, .motion .l3::before { z-index: 1; }
+.motion .l3::before { bottom: -60vh; }
+.motion .para, .motion .l3 .alta { z-index: 3; }
+.motion .pe { background: none; }
+.motion .foto { will-change: transform; }
+/* entrada: ele começa em contraluz e a luz chega; o título abre em três fatias */
+.foto { animation: contraluz 1.3s cubic-bezier(.5,0,.3,1) both; }
+@keyframes contraluz { 0%, 30% { filter: brightness(0); } }
+.l1 .alta, .l3 .alta { animation: fatias .95s .06s cubic-bezier(.7,0,.2,1) backwards; }
+.l3 .alta { animation-delay: .24s; }
+@keyframes fatias {
+  0% { clip-path: polygon(-2% -4%, -2% -4%, -2% 34%, -2% 34%, -2% 67%, -2% 67%, -2% 104%, -2% 104%); }
+  35% { clip-path: polygon(-2% -4%, 62% -4%, 62% 34%, 18% 34%, 18% 67%, -2% 67%, -2% 104%, -2% 104%); }
+  70% { clip-path: polygon(-2% -4%, 102% -4%, 102% 34%, 82% 34%, 82% 67%, 56% 67%, 56% 104%, -2% 104%); }
+  100% { clip-path: polygon(-2% -4%, 102% -4%, 102% 34%, 102% 34%, 102% 67%, 102% 67%, 102% 104%, -2% 104%); }
+}
+
 /* texto */
 main { padding-bottom: max(56px, env(safe-area-inset-bottom, 0px)); }
 .sobre { padding-top: 60px; }
