@@ -7,10 +7,10 @@
   d.addEventListener("DOMContentLoaded", function () {
     var $ = function (s) { return d.querySelector(s); }, $$ = function (s) { return [].slice.call(d.querySelectorAll(s)); };
     var abre = $(".abre"), palco = $(".palco"), passe = $(".passe"), sai = $(".sai"), caixa = $(".foto");
-    var letras = $$(".l3 i"), giga = $$(".giga i");
+    var giga = $$(".giga i");
     var deitado = matchMedia("(min-aspect-ratio: 1/1)"), foto = null, ligado = false;
     // cada variável vai só em quem usa, para não recalcular a página toda a cada quadro
-    var emX = $$(".l1, .l3"), emP = $$(".l1, .l3, .desce"), emPasse = $$(".fundo, .gira, .brilho");
+    var emP = $$(".desce"), emPasse = $$(".fundo, .gira, .brilho");
     var mx = 0, my = 0, ax = 0, ay = 0, p = 0, q = 0, alvoP = 0, alvoQ = 0, t0 = 0, hit = -9, tempo = -1;
     var B = .6; // 100 bpm
 
@@ -20,9 +20,6 @@
 
     function golpe(agora) {
       hit = agora;
-      if (letras[0].animate) letras.forEach(function (l, i) {
-        l.animate([{ transform: "none" }, { transform: "translateY(-.13em) rotate(" + (i % 2 ? 3 : -3) + "deg)", offset: .25 }, { transform: "translateY(.03em)", offset: .6 }, { transform: "none" }], { duration: 520, delay: i * 38, easing: "ease-out" });
-      });
     }
     function rola() {
       if (!ligado) return;
@@ -60,7 +57,7 @@
       abre.classList.toggle("fora", !verA); passe.classList.toggle("fora", !verP); palco.classList.toggle("sumiu", p > .3);
       palco.style.opacity = lim((.97 - q) / .4, 0, 1).toFixed(3);
       if (verA) {
-        poe(emX, "--x", X); poe(emX, "--y", Y); poe(emP, "--p", p.toFixed(4));
+        poe(emP, "--p", p.toFixed(4));
       }
       if (verP) { poe(emPasse, "--x", X); poe(emPasse, "--y", Y); emPasse[0].style.setProperty("--b", Bt); }
       if (b !== tempo) {

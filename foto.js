@@ -28,7 +28,7 @@ window.FotoViva = function (caixa, img, simbolo, nome) {
     "c+=c*m.g*(en*.9+bate*.1);",
     "vec2 z=(u-ROSTO)*vec2(1.,F.y/F.x);c*=1.+.45*exp(-dot(z,z)*14.);",
     "float vis=mix(smoothstep(0.,.05,u0.x)*smoothstep(1.,.95,u0.x),smoothstep(.02,.36,u0.x),D);",
-    "float alto=px.y/res.y;c*=vis*mix((smoothstep(.9,.64,alto)*.94+.06)*mix(.3,1.,smoothstep(.1,.36,alto)),smoothstep(1.12,.72,alto),D);",
+    "float alto=px.y/res.y;c*=vis*mix((smoothstep(1.03,.74,alto)*.94+.06)*mix(.3,1.,smoothstep(.1,.36,alto)),smoothstep(1.12,.72,alto),D);",
     "float aS=clamp(2.6-p*3.2,0.,1.);float larg=qn.x+qn.z-qs.x;vec2 cs=qs.xy+vec2(larg,qs.w)*.5;float es=1.+p*p*2.+en*sin(h*22.)*.012+bate*.004;",
     "vec2 pl=(px-cs-par*larg*.07)/es+cs,ls=(pl-qs.xy)/qs.zw,ln=(pl-qn.xy)/qn.zw;",
     "vec2 hl=min(brilho(ls,qs.zw,0.)+brilho(ln,qn.zw,1.),vec2(1.))*aS;float lig=luz*(.35+.65*enche);",
