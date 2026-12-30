@@ -47,6 +47,10 @@
     function quadro(agora) {
       if (!ligado) return;
       requestAnimationFrame(quadro);
+      if (foto && foto.caiu) foto = planos();
+      // a entrada só começa quando a cena está pronta (ou depois de 2,5 s, com a foto simples)
+      var espera = foto && !foto.pronta && agora - chamou < 2500 && !comecou;
+      caixa.classList.toggle("espera", !!espera); if (espera) t0 = agora; else comecou = true;
       var t = (agora - t0) / 1000;
       // deriva própria: nunca fica parado, nem sem mouse
       var gx = lim(mx + Math.sin(t * .62) * .55, -1.1, 1.1), gy = lim(my + Math.cos(t * .47) * .45, -1.1, 1.1);
@@ -71,9 +75,11 @@
       }
     }
 
+    var chamou = 0, comecou = false;
+    function planos() { return window.FotoPlanos ? FotoPlanos(caixa, caixa.querySelector("img"), $(".logo")) : null; }
     function inicia() {
-      ligado = true; t0 = performance.now(); hit = -9; tempo = -1;
-      if (!foto && window.FotoViva) foto = FotoViva(caixa, caixa.querySelector("img"), $(".simbolo"), $(".nome"));
+      ligado = true; t0 = chamou = performance.now(); hit = -9; tempo = -1;
+      if (!foto && window.FotoViva) foto = FotoViva(caixa, caixa.querySelector("img"), $(".simbolo"), $(".nome")) || planos();
       rola(); p = alvoP; q = alvoQ; requestAnimationFrame(quadro);
     }
     if (mov) inicia(); else chegou();
