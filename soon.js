@@ -78,6 +78,27 @@
     }
     if (mov) inicia(); else chegou();
 
+    // o canhoto do ingresso solta do picote e cai por cima da passagem, sem atrasar o toque
+    var ing = $(".ing"), canh = $(".canh"), solto = [];
+    function mede() { ing.style.setProperty("--ch", canh.offsetHeight + "px"); }
+    mede(); addEventListener("resize", mede); if (d.fonts && d.fonts.ready) d.fonts.ready.then(mede);
+    function rasga(T) {
+      var r = canh.getBoundingClientRect(), w = canh.offsetWidth, h = canh.offsetHeight, t = d.createElement("div"), c = d.createElement("div"), i, f, x;
+      t.className = "toco"; t.setAttribute("aria-hidden", "true"); t.inert = true; t.appendChild(canh.cloneNode(true));
+      t.style.cssText = "left:" + (r.left + (r.width - w) / 2) + "px;top:" + (r.top + (r.height - h) / 2) + "px;width:" + w + "px;--m:12px;--base:#6a4aa8";
+      d.body.appendChild(t); ing.classList.add("foi"); solto = [t, c];
+      t.animate([
+        { transform: "perspective(800px) rotate(-1deg)", easing: "cubic-bezier(.2,.7,.4,1)" },
+        { transform: "perspective(800px) translate(6px,-16px) rotate(7deg) rotateX(-22deg)", offset: .24, easing: "cubic-bezier(.5,0,.85,.7)" },
+        { transform: "perspective(800px) translate(-22px," + (innerHeight - r.top + 260) + "px) rotate(-16deg) rotateX(48deg) rotateY(-18deg)" }
+      ], { duration: T, fill: "forwards" }).onfinish = function () { t.remove(); };
+      c.className = "picos"; c.setAttribute("aria-hidden", "true"); d.body.appendChild(c);
+      for (i = 0; i < 11; i++) {
+        f = d.createElement("i"); x = r.left + r.width * (i + .6) / 11; f.style.left = x + "px"; f.style.top = r.top + "px"; c.appendChild(f);
+        f.animate([{ opacity: 1, transform: "none" }, { opacity: 1, offset: .7 }, { opacity: 0, transform: "translate(" + ((i * 37 % 11) * 9 - 45) + "px," + (70 + i * 53 % 110) + "px) rotate(" + (i % 2 ? 1 : -1) * (160 + i * 41 % 200) + "deg)" }], { duration: T * .92, delay: i * 8, fill: "both", easing: "cubic-bezier(.2,.4,.7,1)" });
+      }
+    }
+
     // saída: o logo voa para o lugar que ocupa no topo do /portifolio
     $$("a[data-ir]").forEach(function (a) {
       a.addEventListener("click", function (e) {
@@ -90,6 +111,7 @@
           var s = $(".simbolo").getBoundingClientRect(), o = palco.getBoundingClientRect();
           de = { left: s.left - o.left, top: s.top - o.top, width: s.width / .43 };
         } else de = $(".ilogo").getBoundingClientRect();
+        rasga(emPe ? 760 : 600);
         sai.classList.add("on");
         var k = de.width / (pra.width / 1.3), m = pra.width * 150 / 1300; // a imagem acesa tem 150 px de brilho em volta
         var ini = "translate(" + (de.left - m * k - pra.left) + "px," + (de.top - m * k - pra.top) + "px) scale(" + k + ")", T = emPe ? 1250 : 620;
@@ -101,6 +123,6 @@
         setTimeout(function () { location.href = a.href; }, T + 20);
       });
     });
-    addEventListener("pageshow", function (e) { if (e.persisted) sai.classList.remove("on"); });
+    addEventListener("pageshow", function (e) { if (!e.persisted) return; sai.classList.remove("on"); ing.classList.remove("foi"); solto.forEach(function (x) { x.remove(); }); solto = []; });
   });
 })();

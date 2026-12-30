@@ -89,22 +89,55 @@ h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: i
 .gira { transform-style: preserve-3d; transform: rotateY(calc(var(--x, 0) * 20deg)) rotateX(calc(var(--y, 0) * -11deg)); }
 .folha { position: absolute; left: 0; right: 0; top: 0; height: 300%; background: linear-gradient(180deg, #ff8ac8, #b48bff 16.6%, #7fe6ff 33.3%, #b48bff 50%, #ff8ac8 66.6%, #b48bff 83.3%, #7fe6ff); animation: folha 8s linear infinite; }
 @keyframes folha { to { transform: translateY(-66.6%); } }
-.ing { position: relative; overflow: hidden; width: min(76vw, 304px); padding: 13px; border-radius: 24px; background: #b48bff; animation: balanca 7s ease-in-out infinite;
-  -webkit-mask: radial-gradient(circle 13px at 50% 0, transparent 97%, #000) 50% 0 / 33.34% 51% repeat-x, radial-gradient(circle 13px at 50% 100%, transparent 97%, #000) 50% 100% / 33.34% 51% repeat-x; mask: radial-gradient(circle 13px at 50% 0, transparent 97%, #000) 50% 0 / 33.34% 51% repeat-x, radial-gradient(circle 13px at 50% 100%, transparent 97%, #000) 50% 100% / 33.34% 51% repeat-x; }
+.ing { position: relative; width: min(78vw, 304px); --m: 12px; --base: #6a4aa8; animation: balanca 7s ease-in-out infinite; }
 @keyframes balanca { 0%, 100% { transform: rotateY(-8deg) rotateX(3deg) rotate(-2.4deg); } 50% { transform: rotateY(8deg) rotateX(-2deg) rotate(-2.4deg) translateY(-12px); } }
-.papel { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 22px 18px 8px; border-radius: 13px; background: radial-gradient(120% 50% at 50% 0, #35103a, transparent), radial-gradient(120% 45% at 50% 100%, #241a66, transparent), #08050f; text-align: center; }
+/* papel laminado, impresso: corpo e canhoto presos por um picote. Mordidas e furos são recorte de verdade.
+   Granulado, retícula, rasgo e código de barras (lê "SITE NOVO") saem de ingresso.py, na branch fonte */
+.corpo, .ing::before { border-radius: 22px 22px 0 0;
+  --k: radial-gradient(circle var(--m) at 50% 0, #0000 97%, #000) 50% 0 / 33.34% 100%, radial-gradient(circle var(--m) at 0 100%, #0000 97%, #000), radial-gradient(circle var(--m) at 100% 100%, #0000 97%, #000), radial-gradient(circle 2.5px at 50% 100%, #0000 90%, #000) 50% 0 / 10px 100%;
+  -webkit-mask: var(--k); -webkit-mask-composite: source-in; mask: var(--k); mask-composite: intersect; }
+.corpo { position: relative; overflow: hidden; padding: 14px 14px 9px; background: #b48bff; }
+.canh { position: relative; transform-origin: 0 0; transition: transform .22s cubic-bezier(.2,.8,.2,1); }
+.cf, .canh::before { border-radius: 0 0 22px 22px;
+  --k: radial-gradient(circle var(--m) at 50% 100%, #0000 97%, #000) 50% 0 / 33.34% 100%, radial-gradient(circle var(--m) at 0 0, #0000 97%, #000), radial-gradient(circle var(--m) at 100% 0, #0000 97%, #000), radial-gradient(circle 2.5px at 50% 0, #0000 90%, #000) 50% 0 / 10px 100%;
+  -webkit-mask: var(--k); -webkit-mask-composite: source-in; mask: var(--k); mask-composite: intersect; }
+.cf { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 17px 20px 12px; background: linear-gradient(100deg, #8fd8ff, #c9a2ff 55%, #ff8ac8); color: #12061f; }
+.cf > a, .barras { position: relative; } .cf > a { z-index: 1; }
+/* espessura do papel: a mesma forma, 3 px abaixo */
+.ing::before, .canh::before { content: ""; position: absolute; inset: 0; background: var(--base); transform: translate(1px, 3px); }
+.ing::before { bottom: var(--ch, 166px); }
+/* granulado do papel laminado */
+.corpo::after, .cf::after { content: ""; position: absolute; inset: 0; background: url(img/ingresso-grao.webp) 0 0 / 120px; pointer-events: none; }
+.papel { position: relative; z-index: 1; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 18px 12px 13px; border-radius: 11px; background: radial-gradient(120% 60% at 50% 0, #35103a, transparent), radial-gradient(120% 55% at 50% 100%, #241a66, transparent), #08050f; text-align: center; }
 .papel > * { position: relative; }
-.papel > .brilho { z-index: 2; position: absolute; inset: -30%; pointer-events: none; background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.28) 49%, rgba(160,220,255,.2) 53%, transparent 60%); transform: translateX(calc(var(--x, 0) * 70%)); }
-.ilogo { width: 128px; height: auto; }
-.tit { margin-top: 12px; font: 400 84px/.94 'Anton', Impact, sans-serif; text-transform: uppercase; text-shadow: 0 0 26px rgba(200,140,255,.4); }
-.est { display: flex; gap: 14px; margin: 14px 0 12px; }
+/* a foto do palco impressa em pontos */
+.papel > .ret { position: absolute; inset: 0; opacity: .58; background: linear-gradient(170deg, #3aa0ff, #a56bff 40%, #ff2e9a 66%, rgba(255,46,154,.12) 84%); -webkit-mask: url(img/ingresso-reticula.webp) 50% 0 / cover no-repeat; mask: url(img/ingresso-reticula.webp) 50% 0 / cover no-repeat; }
+/* luz que passa pelo papel quando ele vira */
+.ing .brilho { z-index: 2; position: absolute; inset: -30%; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.3) 48%, rgba(160,220,255,.16) 54%, transparent 62%); transform: translateX(calc(var(--x, 0) * 70%)); }
+.cf .brilho { background: linear-gradient(105deg, transparent 36%, rgba(255,255,255,.7) 48%, rgba(255,255,255,.25) 56%, transparent 66%); }
+.ilogo { width: 136px; height: auto; }
+.tit { margin-top: 12px; font: 400 100px/.95 'Anton', Impact, sans-serif; letter-spacing: -.005em; text-transform: uppercase; text-shadow: 0 0 26px rgba(200,140,255,.4); }
+.est { display: flex; gap: 14px; margin: 13px 0 9px; }
 .est i { width: 14px; height: 14px; background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); opacity: .3; animation: tempo 2s linear infinite; }
 .est i:nth-child(2) { animation-delay: .5s; } .est i:nth-child(3) { animation-delay: 1s; } .est i:nth-child(4) { animation-delay: 1.5s; }
 @keyframes tempo { 0% { opacity: 1; transform: scale(1.35); } 25%, 100% { opacity: .3; transform: none; } }
 .quem { font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.82); }
-.barras { width: 78%; height: 34px; margin-top: 14px; background: repeating-linear-gradient(90deg, #fff 0 3px, transparent 3px 5px, #fff 5px 6px, transparent 6px 9px, #fff 9px 13px, transparent 13px 15px, #fff 15px 17px, transparent 17px 21px); }
-.pica { align-self: stretch; margin: 14px -18px; border-top: 2px dashed rgba(255,255,255,.35); }
-.papel .bt { align-self: stretch; background: linear-gradient(100deg, #8fd8ff, #c9a2ff 55%, #ff8ac8); color: #12061f; }
+.barras { align-self: stretch; height: 26px; margin: 0 4px 12px; background: url(img/ingresso-barras.svg) 0 0 / 100% 100% no-repeat; }
+.cf .bt { align-self: stretch; background: #0b0714; color: #fff; }
+.cf .lk { z-index: 3; margin-bottom: -6px; color: #12061f; font-weight: 700; }
+/* dedo ou mouse no botão: o canhoto começa a rasgar. Ao tocar, sai de vez enquanto a passagem já começa */
+.cena:has(.bt:active) .canh { transform: translate(1px, 4px) rotate(2.2deg); }
+@media (hover: hover) { .canh:has(.bt:hover) { transform: translate(0, 3px) rotate(1.4deg); } .cf .lk:hover { color: #000; } }
+.corpo + .canh::after, .ing::after { content: ""; position: absolute; left: var(--m); right: var(--m); height: 6px; opacity: 0; pointer-events: none; }
+.canh::after { top: -5px; background: url(img/ingresso-rasgo-c.svg) 0 0 / 140px 6px repeat-x; }
+.ing::after { bottom: calc(var(--ch, 166px) - 5px); background: url(img/ingresso-rasgo-b.svg) 0 0 / 140px 6px repeat-x; }
+.ing:has(.bt:active)::after, .ing.foi::after, .toco .canh::after { opacity: 1; }
+@media (hover: hover) { .ing:has(.bt:hover)::after { opacity: 1; } }
+.ing.foi .canh { visibility: hidden; }
+.toco { position: fixed; z-index: 21; pointer-events: none; transform-origin: 0 0; }
+.toco .canh::after { content: ""; position: absolute; left: 12px; right: 12px; height: 6px; }
+.picos i { position: fixed; z-index: 21; width: 6px; height: 5px; background: #b48bff; clip-path: polygon(0 20%, 60% 0, 100% 55%, 40% 100%); pointer-events: none; }
+.picos i:nth-child(3n) { background: #f4f1e8; } .picos i:nth-child(3n + 1) { background: #ff8ac8; }
 
 @media (min-aspect-ratio: 1/1) {
   .passe { padding-block: 40px; grid-template-columns: auto auto auto; justify-content: center; align-items: center; column-gap: 0; }
@@ -126,9 +159,11 @@ h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: i
 
 .fora * { animation-play-state: paused !important; }
 /* telas baixas */
-@media (max-aspect-ratio: 1/1) and (max-height: 700px) { .passe { padding-block: 24px 32px; } .cena { margin-top: 25vw; } .tit { font-size: 62px; } .barras { display: none; } .papel { padding-top: 16px; } .pica { margin-block: 10px; } }
-@media (min-aspect-ratio: 1/1) and (max-height: 640px) { .est, .barras { display: none; } .tit { font-size: 58px; } .quem { margin-top: 10px; } .passe { padding-block: 14px; } .papel { padding-top: 14px; } .pica { margin-block: 10px; } }
-@media (min-aspect-ratio: 1/1) and (max-height: 430px) { .quem { display: none; } .papel > .lk { display: none; } .tit { font-size: 50px; } }
+@media (max-aspect-ratio: 1/1) and (max-height: 760px) { .passe { padding-block: 20px 26px; } .tit { font-size: 80px; margin-top: 8px; } .est { margin-block: 10px 6px; } .barras { height: 20px; margin-bottom: 10px; } .papel { padding-block: 14px 10px; } .quem { font-size: 14px; } .cf { padding-block: 14px 8px; } }
+@media (max-aspect-ratio: 1/1) and (max-height: 610px) { .tit { font-size: 60px; } .est { display: none; } .quem { margin-top: 8px; } .barras { height: 14px; } }
+@media (min-aspect-ratio: 1/1) and (max-height: 700px) { .est { display: none; } .tit { font-size: 70px; } .quem { margin-top: 8px; } .barras { height: 18px; } .passe { padding-block: 14px; } .papel { padding-block: 14px 10px; } }
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) { .ilogo { width: 104px; } .quem, .barras { display: none; } .tit { margin-top: 6px; font-size: 50px; } .cf { padding-block: 14px 4px; } }
+@media (min-aspect-ratio: 1/1) and (max-height: 380px) { .cf .lk { display: none; } .cf { padding-bottom: 14px; } }
 /* sem .mov: sistema pede menos movimento, ou não há JavaScript */
 html:not(.mov) *, html:not(.mov) *::before, html:not(.mov) *::after { animation: none !important; transition: none !important; }
 html:not(.mov) .foto img { filter: brightness(1.3); } html:not(.mov) .chao i { transform: rotateX(62deg); } html:not(.mov) .ing { transform: rotate(-2.4deg); } html:not(.mov) .brilho { display: none; }
