@@ -1,28 +1,29 @@
-/* Movimento da capa: a luz da cena (portal, batentes, chão) e a faixa do groove, no relógio do som (window.groove, em pauta.js).
-   O cenário é imagem pronta; aqui só entram luz, as 5 linhas da pauta no chão e as notas. Sem este arquivo a capa continua inteira.
+/* Movimento da capa: os feixes de luz da foto e a faixa do groove, no relógio do som (window.groove, em pauta.js).
+   A foto é imagem pronta; aqui só entram a luz por cima dela e as notas. Sem este arquivo a capa continua inteira.
    Só canvas, transform e opacity; para fora da tela e com a aba oculta. Com movimento reduzido, um quadro parado. */
 (function () {
   "use strict";
   var raiz = document.documentElement, menos = matchMedia("(prefers-reduced-motion: reduce)");
   // Quem pede menos movimento no aparelho vê a capa parada; a classe "move" existe só para a prévia, que anima sempre.
   var calmo = window.calmo = { get matches() { return menos.matches && !raiz.classList.contains("move"); } };
-  var capa = document.querySelector(".capa"), cena = capa.querySelector(".cena"), foto = capa.querySelector(".foto"), cartaz = capa.querySelector(".cartaz");
+  var capa = document.querySelector(".capa"), cena = capa.querySelector(".cena"), quadro = cena.querySelector(".quadro"), cartaz = capa.querySelector(".cartaz");
   var logo = capa.querySelector(".logo"), faixa = capa.querySelector(".faixa"), pauta = document.getElementById("groove");
   var rato = matchMedia("(hover: hover) and (pointer: fine)");
   var luz = document.createElement("canvas"), trilho = document.createElement("canvas"), F = luz.getContext("2d"), T = trilho.getContext("2d");
   if (!F || !T || !window.Path2D) return;
   luz.className = "luz"; trilho.className = "trilho"; trilho.setAttribute("aria-hidden", "true");
-  cena.appendChild(luz);
+  quadro.appendChild(luz);
   function poeTrilho() { faixa.appendChild(trilho); document.documentElement.classList.add("motion"); }
   if (!calmo.matches) poeTrilho();
 
   // A partitura, lida do svg da página: os compassos diferentes, a ordem em que soam e a força de cada um.
-  // LEVADA guarda, por semicolcheia tocada, { peça: força }. O chão é a pauta deitada: 1º espaço à esquerda, prato além da 5ª linha.
-  var LEVADA, LUGAR = { b: -1.5, s: -.5, c: .5, m: 1, t: 1.5, o: 1.5, r: 2, H: 2.5, p: 2.5 }, PRATO = "Horp";
+  // LEVADA guarda, por semicolcheia tocada, { peça: força }.
+  var LEVADA;
   var ORDEM, PAUSA, BPM, FORCA, TOTAL, PASSOS, ENSAIO, GRUPO, X1, formas, ALTO = 144, TOPO = 78, ANTES = 16; // altura da faixa e posição da 5ª linha, nas unidades do svg; folga antes do tempo 1
   function forcaEm(t) { var k = Math.min(ORDEM.length - 1, Math.max(0, Math.floor(t / 4))), f = FORCA[k]; return f[0] + (f[1] - f[0]) * (t / 4 - k); }
-  var K = .8, LONGE = 7, LIMA = "201,243,29", BEAT = +pauta.dataset.c.split(",")[1], G = {}, dpr = Math.min(2, devicePixelRatio || 1);
-  var IMG = { h: 1080, w: 1920, hor: .72, portal: 300, foco: .7 }; // medidas de img/partitura-cena.webp
+  var LIMA = "201,243,29", BEAT = +pauta.dataset.c.split(",")[1], G = {}, dpr = Math.min(2, devicePixelRatio || 1);
+  // medidas da foto (img/partitura-foto.webp) e dos feixes de luz que aparecem nela, em fração da largura e da altura
+  var FOTO = { w: 1440, h: 2157 }, NO = [.42, .5], FEIXES = [[0, .155], [.42, .165], [1, .15]];
 
   /* ---------- o compasso, lido do próprio svg da página ---------- */
   function le() {
@@ -67,64 +68,34 @@
   }
 
   function mede() {
-    var W = capa.clientWidth, H = capa.clientHeight, s = Math.max(W / IMG.w, H / IMG.h), f = faixa.offsetHeight;
-    var hor = IMG.hor * IMG.h * s - (IMG.h * s - H) * IMG.foco, u = f / ALTO;
-    G = { W: W, H: H, vx: W / 2, vy: hor, pl: IMG.portal * s, s: s, topo: capa.getBoundingClientRect().top + scrollY, fh: f, u: u };
-    G.chega = Math.max(hor + 50, H - f - 26); G.h = G.chega - hor; G.passo = Math.max(W * .19, G.pl * .42);
-    G.e = Math.min(dpr, 1.5); luz.width = Math.round(W * G.e); luz.height = Math.round(H * G.e);
+    var W = capa.clientWidth, H = capa.clientHeight, f = faixa.offsetHeight, u = f / ALTO, w = quadro.offsetWidth, h = quadro.offsetHeight;
+    var s = Math.max(w / FOTO.w, h / FOTO.h), css = getComputedStyle(capa), pc = function (n) { return parseFloat(css.getPropertyValue(n)) / 100; };
+    G = { W: W, H: H, w: w, h: h, fw: FOTO.w * s, fh: FOTO.h * s, topo: capa.getBoundingClientRect().top + scrollY, u: u };
+    G.x = (w - G.fw) * pc("--ox"); G.y = (h - G.fh) * pc("--oy");
+    G.e = .5; luz.width = Math.round(w * G.e); luz.height = Math.round(h * G.e); // luz é borrada: meia resolução basta
     G.et = dpr; trilho.width = Math.round(W * dpr); trilho.height = Math.round(f * dpr);
     G.branco = ladrilhos("#fff", u * dpr); G.lima = ladrilhos("rgb(" + LIMA + ")", u * dpr);
   }
   function vai(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
 
-  /* ---------- luz ---------- */
-  function portal(resp, bumbo, caixa) {
-    var m = G.vx, w = G.pl, x = m - w / 2, hz = G.vy, g, n = .05 + resp * .05 + bumbo * .34;
-    // o painel acende de baixo para cima; atrás do título quase nada, para o branco continuar legível
-    g = F.createLinearGradient(0, 0, 0, hz);
-    g.addColorStop(0, "rgba(" + LIMA + ",0)"); g.addColorStop(.68, "rgba(" + LIMA + "," + n * .1 + ")"); g.addColorStop(.84, "rgba(" + LIMA + "," + n * .7 + ")"); g.addColorStop(1, "rgba(240,255,170," + n + ")");
-    F.fillStyle = g; F.fillRect(x, 0, w, hz);
-    // clarão que vaza para a fumaça
-    var r = w * (1.5 + bumbo * .5), a = resp * .05 + bumbo * .26;
-    if (a > .004) {
-      F.save(); F.translate(m, hz); F.scale(1.5, 1);
-      g = F.createRadialGradient(0, 0, w * .2, 0, 0, r); g.addColorStop(0, "rgba(" + LIMA + "," + a + ")"); g.addColorStop(.45, "rgba(" + LIMA + "," + a * .35 + ")"); g.addColorStop(1, "rgba(" + LIMA + ",0)");
-      F.fillStyle = g; F.fillRect(-r, -r, 2 * r, r + G.h * .8); F.restore();
-    }
-    // reflexo no chão
-    g = F.createLinearGradient(0, hz, 0, G.H); g.addColorStop(0, "rgba(" + LIMA + "," + (.1 + n * .9) + ")"); g.addColorStop(1, "rgba(" + LIMA + ",0)");
-    F.fillStyle = g; F.beginPath(); F.moveTo(x, hz); F.lineTo(x + w, hz); F.lineTo(x + w * 1.12, G.H); F.lineTo(x - w * .12, G.H); F.fill();
-    // batentes: fio de luz; a caixa corta em branco
-    var fio = 1.4 + caixa * 5, cor = caixa > .02 ? "255,255,255" : "232,255,140";
-    g = F.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, "rgba(" + cor + "," + (.05 + caixa * .09) + ")"); g.addColorStop(.68, "rgba(" + cor + "," + (.08 + caixa * .1) + ")"); g.addColorStop(.84, "rgba(" + cor + "," + (.4 + caixa * .6) + ")"); g.addColorStop(1, "rgba(" + cor + "," + (.5 + resp * .15 + caixa * .5) + ")");
-    F.fillStyle = g; F.fillRect(x - fio / 2, 0, fio, hz); F.fillRect(x + w - fio / 2, 0, fio, hz);
-    if (caixa > .02) { g = F.createLinearGradient(0, 0, G.W, 0); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(.5, "rgba(255,255,255," + caixa * .9 + ")"); g.addColorStop(1, "rgba(255,255,255,0)"); F.fillStyle = g; F.fillRect(0, hz - 1, G.W, 2); }
-  }
-
-  /* ---------- chão: a pauta deitada ---------- */
-  function X(l, z) { return G.vx + l * G.passo / z; }
-  function Y(z) { return G.vy + G.h / z; }
-  function some(y) { return vai(G.vy + 2, G.vy + G.h * .35, y) * (1 - vai(G.chega, G.H - G.fh * .5, y)); }
-  function chao(forca) {
-    var z0 = 14, z1 = G.h / (G.H - G.vy), y0 = Y(z0), g = F.createLinearGradient(0, y0, 0, G.H), i, k;
-    for (i = 0; i <= 10; i++) { var y = y0 + (G.H - y0) * i / 10; g.addColorStop(i / 10, "rgba(236,255,170," + ((.62 + forca * .3) * some(y)).toFixed(3) + ")"); }
-    F.fillStyle = g;
-    for (k = -2; k <= 2; k++) { var e = 1.3 / z1; F.beginPath(); F.moveTo(X(k, z0) - .3, y0); F.lineTo(X(k, z0) + .3, y0); F.lineTo(X(k, z1) + e, G.H); F.lineTo(X(k, z1) - e, G.H); F.fill(); }
-  }
-  function cabeca(p, x, y, r) {
-    var v = r * Math.min(.42, G.h / G.passo * .75);
-    if (PRATO.indexOf(p) >= 0) { F.lineWidth = Math.max(.8, r * .13); F.beginPath(); F.moveTo(x - r * .8, y - v); F.lineTo(x + r * .8, y + v); F.moveTo(x + r * .8, y - v); F.lineTo(x - r * .8, y + v); F.stroke(); }
-    else { F.beginPath(); F.ellipse(x, y, r, v, -.12, 0, 6.2832); F.fill(); }
-  }
-  function notas(pos, alfa, toca) {
-    var n = Math.ceil((pos + (LONGE - 1) / K) * 4), ult = Math.ceil((pos - .4) * 4);
-    for (; n >= ult; n--) {
-      var e = LEVADA[((n % PASSOS) + PASSOS) % PASSOS]; if (!e) continue;
-      var d = n / 4 - pos, z = Math.max(.75, 1 + d * K), y = Y(z), a = alfa * vai(LONGE * .85, LONGE * .4, z) * some(y) * (d < 0 ? 1 - vai(0, .38, -d) : 1);
-      if (a < .01) continue;
-      F.fillStyle = F.strokeStyle = "rgba(" + (toca && d <= 0 ? "255,255,255" : "222,255,90") + "," + a.toFixed(3) + ")";
-      for (var p in e) cabeca(p, X(LUGAR[p], z), y, G.passo * .2 / z);
-    }
+  /* ---------- luz: os feixes da própria foto acendem com o bumbo e estouram em branco com a caixa ---------- */
+  function feixes(resp, bumbo, caixa) {
+    var nx = G.x + NO[0] * G.fw, ny = G.y + NO[1] * G.fh, a = resp * .1 + bumbo * .75, g;
+    FEIXES.forEach(function (f, i) {
+      var x = G.x + f[0] * G.fw, y = G.y + f[1] * G.fh, forte = Math.min(1, a * (1 + (i === 1 ? -.35 : 0)) + caixa * .5);
+      [[.05, .1], [.018, .3], [.006, .9]].forEach(function (k) { // halo largo, halo curto e o fio de luz
+        g = F.createLinearGradient(nx, ny, x, y); var cor = caixa > .15 ? "240,255,190" : LIMA;
+        g.addColorStop(.1, "rgba(" + cor + ",0)"); g.addColorStop(.3, "rgba(" + cor + "," + (forte * k[1]).toFixed(3) + ")"); g.addColorStop(1, "rgba(" + cor + "," + (forte * k[1] * .5).toFixed(3) + ")");
+        F.strokeStyle = g; F.lineWidth = Math.max(1, G.fw * k[0]); F.beginPath(); F.moveTo(nx, ny); F.lineTo(x, y); F.stroke();
+      });
+    });
+    // clarão na fumaça e nos pratos
+    [[.42, .2, .42, bumbo * .34 + resp * .06], [.78, .6, .3, caixa * .4 + bumbo * .1]].forEach(function (c) {
+      if (c[3] < .005) return;
+      var x = G.x + c[0] * G.fw, y = G.y + c[1] * G.fh, r = c[2] * G.fw;
+      g = F.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, "rgba(" + LIMA + "," + c[3].toFixed(3) + ")"); g.addColorStop(1, "rgba(" + LIMA + ",0)");
+      F.fillStyle = g; F.fillRect(x - r, y - r, 2 * r, 2 * r);
+    });
   }
   // última batida de uma peça: há quantos tempos e com que força
   function desde(pos, p) {
@@ -215,18 +186,16 @@
     var db = vivo ? desde(pos, "b") : { d: 99, v: 0 }, dc = vivo ? desde(pos, "c") : db, nv = vivo ? nivel(pos) : 0;
     cresce += (nv - cresce) * Math.min(1, dt / 140);
     var bumbo = Math.exp(-db.d * 3.4) * Math.pow(db.v, 1.6), caixa = dc.d < .22 ? (1 - dc.d / .22) * Math.pow(dc.v, 2) : 0;
-    F.setTransform(G.e, 0, 0, G.e, 0, 0); F.clearRect(0, 0, G.W, G.H);
-    portal(calmo.matches ? .5 : (.5 + .5 * Math.sin(t / 1000 * 1.2)) * (1 - som) + cresce * 2.6, bumbo, caixa);
-    chao(som); notas(passeio, .4 + .55 * som, toca);
+    F.setTransform(G.e, 0, 0, G.e, 0, 0); F.clearRect(0, 0, G.w, G.h);
+    feixes(calmo.matches ? .5 : (.5 + .5 * Math.sin(t / 1000 * 1.2)) * (1 - som) + cresce * 1.6, bumbo, caixa);
     if (!calmo.matches) corre(passeio, som, bumbo, caixa);
     var p = calmo.matches ? 0 : Math.max(0, Math.min(1, (scrollY - G.topo) / G.H));
     if (p !== rolou || Math.abs(ax - mx) > .002 || Math.abs(ay - my) > .002) { rolou = p; camadas(p); }
   }
-  // a cena cresce e sobe mais devagar que o texto; Fellipe, mais perto, cresce mais; o mouse desloca cada plano num tanto
+  // a foto cresce e sobe mais devagar que o texto; o mouse desloca cada plano num tanto
   function camadas(p) {
     var H = G.H;
     cena.style.transform = "translate3d(" + (-ax * Math.min(9, G.W * .011)).toFixed(2) + "px," + (-ay * 5 + p * H * .28).toFixed(2) + "px,0) scale(" + ((rato.matches ? 1.025 : 1) + p * .5).toFixed(4) + ")";
-    foto.style.transform = "translate3d(" + (ax * 9).toFixed(2) + "px," + (ay * 5 + p * H * .13).toFixed(2) + "px,0) scale(" + (1 + p * .62).toFixed(4) + ")";
     cartaz.style.transform = p || rato.matches ? "translate3d(" + (-ax * 3).toFixed(2) + "px," + (-p * H * .1).toFixed(2) + "px,0)" : "";
     logo.style.opacity = 1 - vai(.02, .2, p);
   }
@@ -244,7 +213,7 @@
   function acorda() { if (calmo.matches) return; if (!raf && visto && !document.hidden) { ultimo = performance.now(); raf = requestAnimationFrame(anda); } }
   function refaz() { mede(); rolou = -1; if (calmo.matches) desenha(9999, 0); else if (!raf) desenha(9999, 0); }
 
-  // outro estilo: a faixa e o chão passam a ler a partitura nova, do começo
+  // outro estilo: a faixa passa a ler a partitura nova, do começo
   window.capaLe = function (svg) { pauta = svg; le(); passeio = 0; falta = 0; tocava = false; refaz(); };
   le(); mede();
   if (calmo.matches) desenha(9999, 0); else raf = requestAnimationFrame(anda);
