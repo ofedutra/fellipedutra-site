@@ -1,5 +1,6 @@
 // Foto da abertura em 2.5D: um mapa de profundidade (R), o prato (G) e o fundo (B)
 // deixam o shader mover cada plano separado, balançar o prato e passar luz por trás.
+// O logo (símbolo + nome) é uma peça só: mesma luz, mesmo volume, mesmo movimento.
 window.FotoViva = function (caixa, img, simbolo, nome) {
   var cv = document.createElement("canvas"), gl = cv.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
   if (!gl) return null;
@@ -28,30 +29,20 @@ window.FotoViva = function (caixa, img, simbolo, nome) {
     "vec2 z=(u-ROSTO)*vec2(1.,F.y/F.x);c*=1.+.45*exp(-dot(z,z)*14.);",
     "float vis=mix(smoothstep(0.,.05,u0.x)*smoothstep(1.,.95,u0.x),smoothstep(.02,.36,u0.x),D);",
     "float alto=px.y/res.y;c*=vis*mix(smoothstep(.86,.6,alto)*.94+.06,smoothstep(1.12,.72,alto),D);",
-    "float aS=clamp(2.6-p*3.2,0.,1.);vec2 cs=qs.xy+qs.zw*.5;float es=1.+p*p*2.+en*sin(h*22.)*.012+bate*.004;",
-    "vec2 ls=(px-cs-vec2(-par.x,-par.y)*qs.z*.06)/(qs.zw*es)+.5;",
-    "vec2 ln=(px-qn.xy-vec2(par.x,par.y)*qn.z*.14-vec2(0.,p*p*res.y*.7))/qn.zw;",
-    "float tapa=smoothstep(.4,.7,1.-m.b)*(1.-smoothstep(.3,.7,m.g))*smoothstep(.405,.422,u.x)*smoothstep(.38,.392,u.y);",
-    "vec2 hs=brilho(ls,qs.zw,0.)*aS,hn=brilho(ln,qn.zw,1.)*aS;float lig=luz*(.35+.65*enche);",
-    "vec3 cor=tom(ls.x*.9+ls.y*.5);float pulsa=.84+.22*bate+en*.3;",
-    "c*=1.-(1.-D)*.62*smoothstep(1.25,.75,ls.y)*m.g;",
-    "c+=(c*2.6+.07)*cor*hs.y*pulsa*lig*mix(1.,.4,tapa);",
+    "float aS=clamp(2.6-p*3.2,0.,1.);float larg=qn.x+qn.z-qs.x;vec2 cs=qs.xy+vec2(larg,qs.w)*.5;float es=1.+p*p*2.+en*sin(h*22.)*.012+bate*.004;",
+    "vec2 pl=(px-cs-par*larg*.07)/es+cs,ls=(pl-qs.xy)/qs.zw,ln=(pl-qn.xy)/qn.zw;",
+    "vec2 hl=min(brilho(ls,qs.zw,0.)+brilho(ln,qn.zw,1.),vec2(1.))*aS;float lig=luz*(.35+.65*enche);",
+    "vec3 cor=tom((pl.x-qs.x)/larg*1.3+ls.y*.3);float pulsa=.84+.22*bate+en*.3;",
+    "c+=(c*2.2+.06)*cor*hl.y*pulsa*lig;",
     "vec2 cel=fract(px/mix(4.,6.,D))-.5;float led=smoothstep(.34,.12,length(cel));",
-    "c+=cor*(hs.y*.5+hs.x*1.)*(.5+1.*led)*pulsa*lig*(1.-tapa)*mix(1.-.55*m.g,1.,D);",
-    "c+=cor*(hn.y*.2+hn.x*.16)*pulsa*lig;",
-    "float face=marca(ls,vec2(12.),vec2(430.,330.)),lat=0.;vec2 dir=vira*qs.z/qs.zw;",
-    "if(hs.y>.004)for(int i=1;i<9;i++){float f=float(i)/8.;lat=max(lat,marca(ls-dir*f,vec2(12.),vec2(430.,330.))*(1.-f*.6));}",
-    "float passo=max(3.,qs.z/150.);vec2 g=fract((ls-.5)*qs.zw/passo)-.5;float pt=smoothstep(.62,.2,length(g));",
+    "c+=cor*(hl.y*.36+hl.x*.7)*(.5+led)*pulsa*lig;",
+    "float face=max(marca(ls,vec2(12.),vec2(430.,330.)),marca(ln,vec2(492.,27.),vec2(520.,240.))),lat=0.;vec2 dir=vira*qs.z*.8;",
+    "if(hl.y>.004)for(int i=1;i<9;i++){float f=float(i)/8.;lat=max(lat,max(marca(ls-dir*f/qs.zw,vec2(12.),vec2(430.,330.)),marca(ln-dir*f/qn.zw,vec2(492.,27.),vec2(520.,240.)))*(1.-f*.6));}",
     "float sobe=smoothstep(0.,.18,enche*1.2-(1.-ls.y));",
-    "vec3 cf=mix(vec3(1.),mix(cor,vec3(1.),.35),clamp((1.-brilho(ls,qs.zw,0.).x)*1.1,0.,1.)*.55+.3*(1.-sobe))*mix(.9,1.06,pt)*mix(.35,1.,sobe);",
-    "float vS=aS*(1.-tapa);",
-    "c=mix(c,cor*.85*luz*lat,step(.02,lat)*smoothstep(.02,.3,lat)*vS*(1.-face));",
-    "c=mix(c,cf*min(luz,1.25)*(1.06+.05*bate),face*vS);",
-    "float fn=marca(ln,vec2(492.,27.),vec2(520.,240.)),ln2=0.;vec2 dn=vira*.45*qn.z/qn.zw;",
-    "if(hn.y>.004)for(int i=1;i<5;i++){ln2=max(ln2,marca(ln-dn*float(i)*.25,vec2(492.,27.),vec2(520.,240.)));}",
-    "c=mix(c,tom(ln.x*.9+.5)*.62*luz,ln2*aS*(1.-fn));",
-    "c=mix(c,vec3(min(luz,1.)),fn*aS);",
-    "float lz=mix(luz,1.,max(face*vS,fn*aS));c*=lz;",
+    "vec3 cf=mix(vec3(1.),mix(cor,vec3(1.),.35),.3*(1.-sobe))*mix(.35,1.,sobe);",
+    "c=mix(c,cor*.85*luz*lat,smoothstep(.02,.3,lat)*aS*(1.-face));",
+    "c=mix(c,cf*min(luz,1.25)*(1.03+.05*bate),face*aS);",
+    "float lz=mix(luz,1.,face*aS);c*=lz;",
     "c+=(rnd(px*dp+fract(t))-.5)*.025;gl_FragColor=vec4(c,1.);}"
   ].join("\n");
   function sh(tipo, src) { var s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return s; }
