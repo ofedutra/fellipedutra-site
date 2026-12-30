@@ -55,7 +55,7 @@ h1 { position: absolute; z-index: 3; left: var(--esq); width: var(--u); top: var
 @keyframes pinga { 50% { transform: translateY(6px); } }
 
 @media (min-aspect-ratio: 1/1) {
-  .palco { --u: clamp(250px, 31vw, 80vh); --s: max(13px, calc(var(--u) * .038)); --k: .0035; --fh: max(158vh, 112vw); --topo: calc(var(--h) * .19); --linha: calc(var(--topo) + var(--u) * .344); --esq: max(5vw, env(safe-area-inset-left, 0px)); --l: var(--u); --le: var(--esq); min-height: 340px; }
+  .palco { --u: clamp(250px, 41vw, 96vh); --s: max(13px, calc(var(--u) * .038)); --k: .0035; --fh: max(158vh, 112vw); --topo: calc((var(--h) - var(--u) * .45) / 2); --linha: calc(var(--topo) + var(--u) * .344); --esq: max(5vw, env(safe-area-inset-left, 0px)); --l: var(--u); --le: var(--esq); min-height: 340px; }
   .foto img { left: auto; right: 0; top: calc(56vh - var(--fh) * .52); -webkit-mask: linear-gradient(90deg, transparent 2%, #000 34%); mask: linear-gradient(90deg, transparent 2%, #000 34%); }
   .foto::after { background: linear-gradient(180deg, transparent 72%, rgba(0,0,0,.75)); }
   h1 { flex-direction: row; align-items: flex-end; align-items: last baseline; justify-content: space-between; gap: 0; text-align: left; }
