@@ -1,15 +1,14 @@
 (function () {
-  var d = document, r = d.documentElement, pediu = null;
-  try { pediu = localStorage.getItem("fdmov"); } catch (e) {}
-  // o sistema pede menos movimento? respeita, a não ser que a pessoa ligue no botão
-  var mov = pediu === "1" || (pediu !== "0" && (r.dataset.mov === "sim" || !matchMedia("(prefers-reduced-motion: reduce)").matches));
+  var d = document, r = d.documentElement;
+  // o sistema pede menos movimento? respeita (data-mov="sim" força, usado só na prévia)
+  var mov = r.dataset.mov === "sim" || !matchMedia("(prefers-reduced-motion: reduce)").matches;
   r.classList.add("js"); r.classList.toggle("mov", mov);
 
   d.addEventListener("DOMContentLoaded", function () {
     var $ = function (s) { return d.querySelector(s); }, $$ = function (s) { return [].slice.call(d.querySelectorAll(s)); };
-    var abre = $(".abre"), palco = $(".palco"), passe = $(".passe"), sai = $(".sai"), liga = $(".liga"), caixa = $(".foto");
+    var abre = $(".abre"), palco = $(".palco"), passe = $(".passe"), sai = $(".sai"), caixa = $(".foto");
     var itens = $$(".lista li"), letras = $$(".l2 i"), giga = $$(".giga i"), n = 2;
-    var deitado = matchMedia("(min-aspect-ratio: 1/1)"), foto = null, ligado = false, volta = 0;
+    var deitado = matchMedia("(min-aspect-ratio: 1/1)"), foto = null, ligado = false;
     // cada variável vai só em quem usa, para não recalcular a página toda a cada quadro
     var emX = $$("h1, .l1, .l2, .l3, .vulto"), emP = $$(".l1, .l2, .l3, .vulto, .logo, .lista, .desce"), emPasse = $$(".fundo, .gira, .brilho");
     var mx = 0, my = 0, ax = 0, ay = 0, p = 0, q = 0, alvoP = 0, alvoQ = 0, t0 = 0, hit = -9, tempo = -1;
@@ -52,7 +51,7 @@
 
     function quadro(agora) {
       if (!ligado) return;
-      volta = requestAnimationFrame(quadro);
+      requestAnimationFrame(quadro);
       var t = (agora - t0) / 1000;
       // deriva própria: nunca fica parado, nem sem mouse
       var gx = lim(mx + Math.sin(t * .62) * .55, -1.1, 1.1), gy = lim(my + Math.cos(t * .47) * .45, -1.1, 1.1);
@@ -82,22 +81,8 @@
     function inicia() {
       ligado = true; t0 = performance.now(); hit = -9; tempo = -1;
       if (!foto && window.FotoViva) foto = FotoViva(caixa, caixa.querySelector("img"));
-      rola(); p = alvoP; q = alvoQ; volta = requestAnimationFrame(quadro);
+      rola(); p = alvoP; q = alvoQ; requestAnimationFrame(quadro);
     }
-    function para() {
-      ligado = false; cancelAnimationFrame(volta); caixa.classList.remove("viva"); chegou();
-      emX.concat(emP, emPasse).forEach(function (el) { ["--x", "--y", "--p", "--b"].forEach(function (k) { el.style.removeProperty(k); }); });
-      palco.style.opacity = ""; palco.classList.remove("sumiu"); abre.classList.remove("fora"); passe.classList.remove("fora");
-    }
-    function rotulo() { var s = mov ? "Pausar animação" : "Ligar animação"; liga.setAttribute("aria-label", s); liga.title = s; liga.querySelector("span").textContent = s; }
-    liga.hidden = false; rotulo();
-    liga.addEventListener("click", function () {
-      var noPasse = passe.getBoundingClientRect().top < innerHeight / 2;
-      mov = !mov; try { localStorage.setItem("fdmov", mov ? "1" : "0"); } catch (e) {}
-      r.classList.toggle("mov", mov); rotulo();
-      r.style.scrollBehavior = "auto"; scrollTo(0, noPasse ? passe.offsetTop : 0); r.style.scrollBehavior = "";
-      if (mov) inicia(); else para();
-    });
     if (mov) inicia(); else chegou();
 
     // saída: o logo vai ao lugar onde a abertura do /portifolio começa
