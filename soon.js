@@ -85,14 +85,20 @@
         if (!mov || !alvo.animate || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         if (sai.classList.contains("on")) return;
-        var de = (a.closest(".passe") ? $(".ilogo") : $(".logo")).getBoundingClientRect(), pra = alvo.getBoundingClientRect();
+        var pra = alvo.getBoundingClientRect(), emPe = matchMedia("(max-aspect-ratio: 1/1)").matches, de;
+        if (emPe) { // celular: volta para a foto com o logo embaixo, como na abertura, e ele sobe até o topo do portfólio
+          var s = $(".simbolo").getBoundingClientRect(), o = palco.getBoundingClientRect();
+          de = { left: s.left - o.left, top: s.top - o.top, width: s.width / .43 };
+        } else de = $(".ilogo").getBoundingClientRect();
         sai.classList.add("on");
         var k = de.width / (pra.width / 1.3), m = pra.width * 150 / 1300; // a imagem acesa tem 150 px de brilho em volta
+        var ini = "translate(" + (de.left - m * k - pra.left) + "px," + (de.top - m * k - pra.top) + "px) scale(" + k + ")", T = emPe ? 1250 : 620;
         alvo.animate([
-          { transformOrigin: "0 0", transform: "translate(" + (de.left - m * k - pra.left) + "px," + (de.top - m * k - pra.top) + "px) scale(" + k + ")" },
-          { transformOrigin: "0 0", transform: "none" }
-        ], { duration: 620, easing: "cubic-bezier(.65,0,.25,1)" });
-        setTimeout(function () { location.href = a.href; }, 640);
+          { transformOrigin: "0 0", transform: ini, offset: 0 },
+          { transformOrigin: "0 0", transform: ini, offset: emPe ? .3 : 0, easing: "cubic-bezier(.65,0,.25,1)" },
+          { transformOrigin: "0 0", transform: "none", offset: 1 }
+        ], { duration: T });
+        setTimeout(function () { location.href = a.href; }, T + 20);
       });
     });
     addEventListener("pageshow", function (e) { if (e.persisted) sai.classList.remove("on"); });
