@@ -19,14 +19,14 @@ a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 9
 .abre { position: relative; }
 .mov .abre { height: 150vh; height: 150svh; }
 .mov .passe { margin-top: -35vh; margin-top: -35svh; background: linear-gradient(180deg, transparent, #000 35vh); }
-/* o logo original, inteiro, é o letreiro de luz do palco.
+/* o logo original, inteiro, é o letreiro de luz do palco. Em pé: logo no topo (mesma altura do /portifolio) e textos embaixo.
    As caixas abaixo mandam na composição; foto.js lê a posição delas e desenha ali.
    Sem WebGL, ou com menos movimento, as próprias caixas mostram o logo. */
 /* --u é a largura da coluna: símbolo, nome e textos encostam nas mesmas duas bordas (as caixas descontam a sobra do arquivo do logo) */
-.palco { --h: 100vh; --u: clamp(236px, 68vw, 48vh); --s: max(13px, calc(var(--u) * .042)); --k: .0028; --fh: max(calc(var(--h) * 1.12), 160vw); --topo: calc(var(--h) - 90px - var(--u) * .477); --linha: calc(var(--topo) + var(--u) * .359); --esq: calc((100% - var(--u)) / 2); position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; background: #000; }
+.palco { --h: 100vh; --u: clamp(236px, 68vw, 48vh); --s: max(13px, calc(var(--u) * .042)); --k: .0028; --fh: max(calc(var(--h) * 1.12), 160vw); --topo: calc(max(14px, env(safe-area-inset-top, 0px)) + 46px); --linha: calc(var(--h) - 88px - var(--s) * 2.8); --esq: calc((100% - var(--u)) / 2); position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; background: #000; }
 @supports (height: 1svh) { .palco { --h: 100svh; } }
 .foto { position: absolute; inset: 0; }
-.foto img { position: absolute; height: var(--fh); width: auto; max-width: none; aspect-ratio: 1200 / 1798; left: calc(50% - var(--fh) * .3437); top: calc(var(--h) * .44 - var(--fh) * .5); }
+.foto img { position: absolute; height: var(--fh); width: auto; max-width: none; aspect-ratio: 1200 / 1798; left: calc(50% - var(--fh) * .3437); top: calc(var(--h) * .5 - var(--fh) * .5); }
 .foto canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .foto.viva canvas { opacity: 1; } .foto.viva img { visibility: hidden; }
 .foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.72) 0, rgba(0,0,0,.55) 30%, transparent 42%, transparent 58%, rgba(0,0,0,.86) 74%, #000 88%); }
