@@ -167,14 +167,15 @@
   // As marcas de ensaio em cima da pauta: chegam com o compasso e ficam presas à esquerda até a próxima parte chegar
   function ensaio(m, e, forca) {
     var preso = trilho.width * (G.W < 700 ? .1 : .16), base = Math.floor(passeio / TOTAL) * TOTAL, l = [], i;
-    T.font = "400 " + 23 * e + "px Anton, sans-serif"; T.textAlign = "center"; T.textBaseline = "alphabetic";
+    T.font = "400 " + 16 * e + "px Anton, sans-serif"; T.textAlign = "center"; T.textBaseline = "alphabetic";
     for (i = -1; i < 2; i++) ENSAIO.forEach(function (s) { l.push({ x: m + (base + i * TOTAL + s.t - passeio) * BEAT * e - 6 * e, w: T.measureText(s.nome).width + 14 * e, s: s }); });
     l.forEach(function (a, i) {
       var prox = l[i + 1] ? l[i + 1].x : 1e9; if (prox <= preso) return; // já saiu
       var x = a.x < preso ? Math.min(preso, prox - a.w - 10 * e) : a.x; if (x > trilho.width) return;
-      var viva = forca > .5 && a.x <= m && prox > m, y = 2 * e, h = 29 * e;
-      T.fillStyle = viva ? "rgb(" + LIMA + ")" : "#fff"; T.fillRect(x, y, a.w, h);
-      T.fillStyle = "#0b0b0c"; T.fillText(a.s.nome, x + a.w / 2, y + 23.6 * e);
+      var viva = forca > .5 && a.x <= m && prox > m, y = 8 * e, h = 22 * e;
+      // só o contorno e a letra, como na partitura impressa: discreta parada, verde enquanto a parte soa
+      T.fillStyle = T.strokeStyle = viva ? "rgb(" + LIMA + ")" : "rgba(255,255,255,.72)"; T.lineWidth = 1.3 * e;
+      T.strokeRect(x, y, a.w, h); T.fillText(a.s.nome, x + a.w / 2, y + 17.2 * e);
     });
   }
 
