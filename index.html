@@ -3,20 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Fellipe Dutra</title>
 <meta name="description" content="Fellipe Dutra, baterista. Site novo em breve.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.ico">
 <link rel="canonical" href="https://fellipedutra.com/">
+<link rel="preload" href="img/cover2.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="img/logo.png?v=2" as="image">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="soon.css">
+<link rel="stylesheet" href="soon.css?v=6">
+<script src="foto.js?v=6"></script>
+<script src="soon.js?v=6"></script>
 </head>
 <body>
 <main>
-  <img class="logo" src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340">
-  <p class="soon">Em breve</p>
-  <nav aria-label="Links"><a href="/portifolio">Portfólio</a><a href="https://instagram.com/ofedutra" rel="noopener noreferrer">Instagram</a></nav>
+
+  <section class="abre" aria-labelledby="t"><div class="palco">
+    <div class="foto" aria-hidden="true"><img src="img/cover2.jpg" alt="" width="1200" height="1798" fetchpriority="high"></div>
+    <div class="logo" role="img" aria-label="Fellipe Dutra"><i class="simbolo"></i><i class="nome"></i></div>
+
+    <h1 id="t" aria-label="Baterista e professor, mais de 40 artistas pelo Brasil. Site novo em breve">
+      <span class="l1" aria-hidden="true"><span>Baterista e professor<br>+ de 40 artistas</span></span>
+      <span class="l3" aria-hidden="true"><i>e</i><i>m</i> <i>b</i><i>r</i><i>e</i><i>v</i><i>e</i></span>
+    </h1>
+
+    <a class="desce" href="#ingresso" aria-label="Ver o ingresso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
+  </div></section>
+
+  <section class="passe" id="ingresso" aria-label="Ingresso do site novo">
+    <div class="fundo" aria-hidden="true"></div>
+    <div class="ceu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="chao" aria-hidden="true"><i></i></div>
+    <p class="giga" aria-hidden="true"><span><i>E</i><i>m</i></span><span><i>b</i><i>r</i><i>e</i><i>v</i><i>e</i></span></p>
+    <div class="cena">
+      <div class="gira"><div class="ing"><i class="folha" aria-hidden="true"></i>
+        <div class="papel"><i class="brilho" aria-hidden="true"></i>
+          <img class="ilogo" src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340" loading="lazy">
+          <p class="tit">Site<br>novo</p>
+          <p class="est" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
+          <p class="quem">Baterista e professor<br>Santo André, SP</p>
+          <div class="barras" aria-hidden="true"></div>
+          <div class="pica" aria-hidden="true"></div>
+          <a class="bt" data-ir href="/portifolio">Ver portfólio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          <a class="lk" href="https://instagram.com/ofedutra" rel="noopener noreferrer">@ofedutra</a>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
 </main>
+
+<!-- quadro final antes de ir para /portifolio: igual ao primeiro quadro da abertura de lá, para a passagem continuar sem corte -->
+<div class="sai" aria-hidden="true"><div><img src="img/logo.png?v=2" alt="" width="1000" height="340"><p>Em breve</p><div class="sn"><span>Portfólio</span><span>Instagram</span></div></div></div>
 </body>
 </html>
