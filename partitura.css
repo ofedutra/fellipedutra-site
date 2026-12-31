@@ -262,9 +262,9 @@ h1 > span, .okt > span { display: block; position: relative; white-space: nowrap
   .cobre li p { font-size: 18px; }
 }
 
-/* ===== lista de espera: a tela é o palco (ele de frente), a partitura sai impressa num ingresso e cada resposta solta um pouco o canhoto.
-   --k notação; --q pergunta; --vao altura de cada resposta; --pad margem; --can canhoto; --r canto e --m furo do ingresso ===== */
-#lista { --k: 1; --e: calc(var(--k) * 1px); --q: 36px; --vao: 58px; --folga: 8px; --pad: var(--lado); --can: 56px; --r: 14px; --m: 9px; position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100vw; min-height: 100vh; min-height: 100svh; margin: 18px 0 0 calc(50% - 50vw); padding: 8px var(--pad) max(10px, env(safe-area-inset-bottom, 0px)); overflow: hidden; overflow: clip; }
+/* ===== lista de espera: a tela é o palco (ele de frente), a pauta corre embaixo e cada resposta escreve um tempo.
+   --k notação; --q pergunta; --vao altura de cada resposta; --pad margem ===== */
+#lista { --k: 1.05; --e: calc(var(--k) * 1px); --q: 36px; --vao: 58px; --folga: 8px; --pad: var(--lado); position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100vw; min-height: 100vh; min-height: 100svh; margin: 18px 0 0 calc(50% - 50vw); padding: 8px var(--pad) max(10px, env(safe-area-inset-bottom, 0px)); overflow: hidden; overflow: clip; }
 
 /* o palco: P&B e verde como a capa, a meia-luz, e cada resposta acende um facho */
 .fundo { position: absolute; z-index: -1; inset: 0; isolation: isolate; overflow: hidden; pointer-events: none; }
@@ -304,38 +304,16 @@ html:not(.js) .fundo { bottom: auto; height: 100vh; }
 [data-luz="fim"] #som { visibility: hidden; }
 #passo { margin-left: 10px; font: 400 22px/1 var(--anton); text-transform: uppercase; white-space: nowrap; color: var(--lime); }
 
-/* o ingresso: corpo e canhoto recortados de verdade, com furos e picote */
-.ingresso { position: relative; flex: none; margin-top: auto; padding: 13px var(--can) 8px 0; }
-.papel, .cf { --furos: radial-gradient(circle var(--m) at var(--a) 0, #0000 97%, #000), radial-gradient(circle var(--m) at var(--a) 100%, #0000 97%, #000), radial-gradient(circle var(--m) at var(--b) 50%, #0000 97%, #000), radial-gradient(circle 2.4px at var(--a) 50%, #0000 90%, #000) 0 1px / 100% 10px; -webkit-mask: var(--furos); -webkit-mask-composite: source-in; mask: var(--furos); mask-composite: intersect; }
-.papel { --a: 100%; --b: 0; position: absolute; inset: 0 var(--can) 0 0; overflow: hidden; border-radius: var(--r) 0 0 var(--r); background: url(img/ingresso-grao.webp) 0 0 / 120px, linear-gradient(100deg, #161a2c, #20163a); }
-.ret { position: absolute; right: 0; top: 0; width: 210px; aspect-ratio: 556 / 744; background: url(img/ingresso-reticula.webp) 0 0 / 100%; opacity: .05; transition: opacity .6s; -webkit-mask: linear-gradient(90deg, transparent, #000 60%); mask: linear-gradient(90deg, transparent, #000 60%); }
-[data-luz="1"] .ret { opacity: .09; }
-[data-luz="2"] .ret { opacity: .13; }
-[data-luz="3"] .ret { opacity: .17; }
-:is([data-luz="4"], [data-luz="fim"]) .ret { opacity: .22; }
-.canh { position: absolute; z-index: 3; top: 0; bottom: 0; right: 0; width: calc(var(--can) + .5px); color: #0b0b0c; pointer-events: none; transform-origin: 0 100%; transition: transform .5s cubic-bezier(.2,1.4,.4,1); }
-.cf { --a: 0; --b: 100%; position: absolute; inset: 0; display: flex; align-items: center; gap: 5px; padding: 15px 0 15px 8px; border-radius: 0 var(--r) var(--r) 0; background: url(img/ingresso-grao.webp) 0 0 / 120px, linear-gradient(90deg, rgba(0,0,0,.2), transparent 12px), var(--lime); }
-.barra { align-self: stretch; width: 11px; background: url(img/partitura-barras.svg) 0 0 / 100% 100% no-repeat; }
-.cf b { writing-mode: vertical-rl; rotate: 180deg; font: 400 24px/1 var(--anton); text-transform: uppercase; letter-spacing: .03em; }
-/* a borda rasgada aparece dos dois lados assim que ele começa a soltar */
-.ingresso::after, .canh::after { content: ""; position: absolute; top: var(--m); bottom: var(--m); width: 6px; opacity: 0; }
-.ingresso::after { right: calc(var(--can) - 6px); background: url(img/partitura-rasgo-corpo.svg) 0 0 / 6px 120px repeat-y; }
-.canh::after { left: -5px; background: url(img/partitura-rasgo-canhoto.svg) 0 0 / 6px 120px repeat-y; }
-#lista:not([data-luz="0"]) :is(.canh, .ingresso)::after { opacity: 1; }
-[data-luz="1"] .canh { transform: rotate(.6deg); }
-[data-luz="2"] .canh { transform: rotate(1.2deg); }
-[data-luz="3"] .canh { transform: rotate(1.8deg); }
-[data-luz="4"] .canh { transform: rotate(2.5deg); }
-.cabeca { position: relative; display: flex; align-items: center; height: 18px; padding: 0 16px 0 17px; font-weight: 600; font-size: 10px; line-height: 1; letter-spacing: .13em; text-transform: uppercase; color: #b9b8cc; white-space: nowrap; }
-.cabeca b { min-width: 0; padding: 4px 4px 4px 0; overflow: hidden; text-overflow: ellipsis; font: 400 24px/1.1 var(--mao); letter-spacing: 0; text-transform: none; color: #fff; }
-[data-luz="fim"] .cabeca span { display: none; } /* no lugar do rótulo entra o nome da pessoa */
+/* a pauta que se escreve corre de ponta a ponta, como a da capa, sobre a foto que escurece */
+.escrita { position: relative; flex: none; margin-top: auto; padding-top: 14px; }
+.escrita::before { content: ""; position: absolute; z-index: -1; inset: -46px calc(-1 * var(--pad)) -30px; background: linear-gradient(transparent, rgba(0,0,0,.82) 32%, #000 75%); pointer-events: none; }
 
-/* a pauta do ingresso: começa vazia e cada resposta escreve um tempo */
+/* começa vazia e cada resposta escreve um tempo */
 .compasso { position: relative; display: flex; padding-bottom: 22px; }
 .compasso .n { height: calc(94 * var(--e)); }
-.compasso .linhas { position: absolute; left: 0; top: calc(46 * var(--e)); width: 100%; height: calc(40 * var(--e)); }
-.compasso .l { vector-effect: non-scaling-stroke; stroke: rgba(236,235,255,.55); stroke-width: 1px; }
-.clave { position: relative; flex: none; width: calc(44 * var(--e)); margin-left: 13px; }
+.compasso .linhas { position: absolute; left: calc(-1 * var(--pad)); top: calc(46 * var(--e)); width: calc(100% + 2 * var(--pad)); height: calc(40 * var(--e)); }
+.compasso .l { vector-effect: non-scaling-stroke; stroke: rgba(255,255,255,.7); stroke-width: 1px; }
+.clave { position: relative; flex: none; width: calc(44 * var(--e)); }
 .compasso ol { position: relative; flex: 1; display: flex; min-width: 0; padding-right: calc(9 * var(--e)); }
 .compasso li { flex: 1; min-width: 0; }
 .tempo { container-type: inline-size; position: relative; display: block; width: 100%; text-align: left; color: var(--lime); }
@@ -354,11 +332,6 @@ html:not(.js) .fundo { bottom: auto; height: 100vh; }
 .tempo.cheio b { opacity: 1; }
 .js .tempo .g { animation: imprime .34s cubic-bezier(.2,.9,.3,1); }
 @keyframes imprime { from { opacity: 0; transform: translateY(-13px); } }
-/* o laço de caneta espera a próxima nota */
-.tempo::after { content: ""; position: absolute; left: calc(-3 * var(--e)); top: calc(29 * var(--e)); width: calc(34 * var(--e)); height: calc(68 * var(--e)); background: url(img/partitura-laco.svg) 0 0 / 100% 100% no-repeat; opacity: 0; transform: scale(1.25) rotate(8deg); transition: opacity .16s, transform .32s cubic-bezier(.2,1.5,.4,1); pointer-events: none; }
-.tempo[aria-current=step]:not(.cheio)::after { opacity: 1; transform: none; }
-.anota { position: absolute; z-index: 1; left: calc(13px + 82 * var(--e)); top: calc(66 * var(--e)); translate: 0 -50%; rotate: -3deg; font: 400 calc(23 * var(--e))/1 var(--mao); color: var(--rosa); opacity: 0; transition: opacity .2s; pointer-events: none; }
-.js [data-luz="0"] .anota { opacity: 1; }
 .final { position: relative; flex: none; width: calc(14 * var(--e)); color: #8f9298; }
 .final .dois, .fechado .final .um { display: none; }
 .fechado .final { color: var(--lime); }
@@ -429,41 +402,16 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
 .pote { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .js .saiu, .js .saiu .etapa, .js .saiu .nota { visibility: hidden !important; }
 
-/* confirmado: o canhoto rasga e cai, e no lugar dele fica o play do que a pessoa escreveu */
-[data-luz="fim"] .ingresso { animation: chega .5s cubic-bezier(.2,.9,.3,1) both; }
+/* confirmado: a pauta fecha com a barra final e ganha o play do que a pessoa escreveu */
+[data-luz="fim"] .escrita { animation: chega .5s cubic-bezier(.2,.9,.3,1) both; }
 @keyframes chega { from { opacity: 0; transform: translateY(26px); } }
-[data-luz="fim"] .canh { animation: destaca 1s .55s linear both; }
-@keyframes destaca {
-  0% { transform: perspective(700px) rotate(2.5deg); animation-timing-function: cubic-bezier(.2,.7,.4,1); }
-  28% { transform: perspective(700px) translate(-6px, -34px) rotate(13deg) rotateY(-24deg); animation-timing-function: cubic-bezier(.45,0,.8,.7); }
-  62% { transform: perspective(700px) translate(-30px, 90px) rotate(4deg) rotateY(38deg) rotateX(18deg); animation-timing-function: cubic-bezier(.3,.3,.8,.8); }
-  80% { opacity: 1; }
-  100% { opacity: 0; transform: perspective(700px) translate(-14px, 330px) rotate(30deg) rotateY(-30deg) rotateX(-14deg); }
-}
-.brilho { position: absolute; top: -30%; bottom: -30%; left: 0; width: 34%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.2) 45%, rgba(255,255,255,.07) 70%, transparent); transform: translateX(-140%) rotate(16deg); }
-[data-luz="fim"] .brilho { animation: reluz 1.1s .6s ease-in-out both; }
-@keyframes reluz { to { transform: translateX(400%) rotate(16deg); } }
-.picos { position: absolute; z-index: 3; top: 0; bottom: 0; right: var(--can); width: 0; pointer-events: none; }
-.picos i { position: absolute; width: 5px; height: 4px; background: var(--lime); clip-path: polygon(0 20%, 60% 0, 100% 55%, 40% 100%); opacity: 0; }
-.picos i:nth-child(3n) { width: 4px; background: #f4f1e8; }
-.picos i:nth-child(1) { top: 6%; --x: -30px; --y: 70px; --g: 200deg; }
-.picos i:nth-child(2) { top: 17%; --x: 22px; --y: 120px; --g: -260deg; }
-.picos i:nth-child(3) { top: 28%; --x: -14px; --y: 95px; --g: 170deg; }
-.picos i:nth-child(4) { top: 39%; --x: 34px; --y: 80px; --g: -300deg; }
-.picos i:nth-child(5) { top: 50%; --x: -38px; --y: 130px; --g: 240deg; }
-.picos i:nth-child(6) { top: 61%; --x: 10px; --y: 74px; --g: -190deg; }
-.picos i:nth-child(7) { top: 72%; --x: -22px; --y: 110px; --g: 320deg; }
-.picos i:nth-child(8) { top: 83%; --x: 28px; --y: 64px; --g: -220deg; }
-.picos i:nth-child(9) { top: 92%; --x: -8px; --y: 100px; --g: 280deg; }
-[data-luz="fim"] .picos i { animation: pico .75s .66s cubic-bezier(.2,.5,.7,1) both; }
-@keyframes pico { 0%, 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--g)); } }
-.ouve { position: absolute; z-index: 2; inset: 0 0 0 auto; display: none; width: calc(var(--can) - 8px); }
-.audio [data-luz="fim"] .ouve { display: block; animation: brota .45s 1s cubic-bezier(.2,1.5,.4,1) both; }
+.fechado .linhas { width: calc(100% + var(--pad)); }
+.ouve { display: none; align-items: center; gap: 14px; margin-top: 12px; }
+.audio [data-luz="fim"] .ouve { display: flex; animation: brota .45s .6s cubic-bezier(.2,1.5,.4,1) both; }
 @keyframes brota { from { opacity: 0; transform: scale(.7); } }
-#ouvir { width: 100%; height: 100%; border: 0; border-radius: 12px; background: var(--lime); color: #0b0b0c; }
+#ouvir { width: 56px; height: 56px; border: 0; background: var(--lime); color: #0b0b0c; }
 #ouvir.on { background: #fff; }
-.ouve p { position: absolute; right: 38px; top: calc(100% + 12px); font: 400 23px/1 var(--mao); white-space: nowrap; rotate: -2deg; transform-origin: 100% 50%; }
-.seta { position: absolute; right: 0; top: calc(100% + 5px); width: 32px; height: 24px; fill: none; stroke: var(--lime); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ouve p { font: 400 25px/1 var(--mao); rotate: -2deg; }
 
 #ok { container-type: inline-size; align-self: end; padding: 66px 0 18px; outline: none; --y: 1.2; }
 .o1 { font-size: 26cqw; height: calc(.86em * var(--y)); }
@@ -479,8 +427,9 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
 @media (max-width: 699.98px) {
   #p-preco legend { font-size: calc(var(--q) * .84); } /* a pergunta mais longa cabe em duas linhas */
   [data-luz="fim"] .fundo img { transform: translateY(24px); }
-  /* contato: os campos sobem, para o teclado não cobrir o botão, e o ingresso desce com a cena */
-  .no-contato .ingresso { order: 3; margin: 20px 0 auto; }
+  /* contato: os campos sobem, para o teclado não cobrir o botão, e a pauta desce com a cena */
+  .no-contato .escrita { order: 3; margin: 20px 0 auto; }
+  .no-contato .escrita::before { bottom: -70px; background: linear-gradient(transparent, rgba(0,0,0,.8) 30%, rgba(0,0,0,.8) 62%, transparent); }
   .no-contato .palco { padding-top: 12px; }
   .js .no-contato .etapa:not(.on) { display: none; }
   .no-contato .perg { font-size: min(29px, 7.45vw); }
@@ -489,7 +438,7 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
 }
 @media (max-width: 699.98px) and (max-height: 720px) {
   #lista { --k: .82; --q: 32px; --vao: 54px; --folga: 7px; padding-top: 4px; padding-bottom: 6px; }
-  .ingresso { padding-top: 10px; padding-bottom: 5px; }
+  .escrita { padding-top: 10px; padding-bottom: 5px; }
   .fundo img { top: -128px; height: 100vw; }
   [data-luz="fim"] .fundo img { transform: translateY(34px); }
   .palco { padding-top: 22px; }
@@ -498,13 +447,11 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   .oks { margin-top: 14px; font-size: 17px; }
 }
 @media (max-width: 699.98px) and (max-height: 600px) {
-  #lista { --k: .64; --q: 27px; --vao: 48px; --folga: 5px; --can: 52px; --m: 8px; }
+  #lista { --k: .64; --q: 27px; --vao: 48px; --folga: 5px; }
   #lista h2 { font-size: 20px; }
   #passo { font-size: 20px; }
   .topo { min-height: 40px; }
-  .ingresso { padding-top: 7px; padding-bottom: 2px; }
-  .cabeca { height: 14px; font-size: 9px; }
-  .cabeca b { font-size: 20px; }
+  .escrita { padding-top: 7px; padding-bottom: 2px; }
   .compasso { padding-bottom: 18px; }
   .tempo b { font-size: 14px; line-height: 18px; }
   .fundo img { top: -88px; }
@@ -521,27 +468,17 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   .no-contato #som { display: none; }
 }
 
-/* tablet e computador: respostas em pares e o ingresso por último, na largura dos cards */
+/* tablet e computador: respostas em pares e a pauta por último */
 @media (min-width: 700px) {
-  #lista { --k: 1.45; --q: 58px; --vao: 92px; --folga: 12px; --pad: max(var(--lado), calc(50vw - 380px)); --can: 100px; --r: 20px; --m: 12px; margin-top: 48px; padding-top: 34px; }
+  #lista { --k: 1.45; --q: 58px; --vao: 92px; --folga: 12px; --pad: max(var(--lado), calc(50vw - 380px)); margin-top: 48px; padding-top: 34px; }
   #lista h2 { font-size: 44px; }
   #passo { font-size: 32px; }
   .fundo img { top: -13vw; height: max(56svh, 100vw); object-position: 40% 0; }
   .fundo::after { background: linear-gradient(#000, rgba(0,0,0,.5) 60px, transparent 150px), linear-gradient(transparent 28%, rgba(0,0,0,.7) 43%, rgba(0,0,0,.94) 53%, #000 62%); }
-  .ingresso { order: 3; margin: 20px 0 14px; padding-top: 18px; }
-  .cabeca { height: 24px; padding: 0 30px 0 34px; font-size: 12px; }
-  .cabeca b { font-size: 32px; }
-  .clave { margin-left: 24px; }
-  .anota { left: calc(24px + 82 * var(--e)); }
+  .escrita { order: 3; margin: 20px 0 14px; padding-top: 18px; }
   .compasso { padding-bottom: 32px; }
   .tempo b { font-size: 24px; line-height: 30px; }
-  .ret { width: 380px; }
-  .cf { gap: 11px; padding: 20px 0 20px 14px; }
-  .barra { width: 22px; }
-  .cf b { font-size: 38px; }
-  #ouvir i { scale: 1.7; }
-  .ouve p { right: 0; top: auto; bottom: calc(100% + 16px); font-size: 30px; padding-right: 48px; }
-  .seta { right: 4px; top: auto; bottom: calc(100% + 8px); width: 36px; height: 28px; transform: scaleY(-1); }
+  .ouve p { font-size: 30px; }
   .palco { margin-top: auto; padding-top: 14px; }
   .js .etapa { justify-content: flex-end; }
   .espacos { flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; }
@@ -555,7 +492,7 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   #ok { width: 100%; max-width: 480px; padding: 22px 0 44px; --y: 1; }
   .oks { font-size: 22px; }
 }
-/* tela deitada: ele à esquerda, a conversa à direita, o ingresso atravessa embaixo */
+/* tela deitada: ele à esquerda, a conversa à direita, a pauta atravessa embaixo */
 @media (min-width: 700px) and (min-aspect-ratio: 11/10) {
   #lista { --q: clamp(34px, 3.6vw, 54px); --vao: 84px; max-height: 1300px; padding-top: clamp(14px, 3.4svh, 40px); }
   .topo, .palco { width: 60%; margin-left: auto; }
@@ -568,36 +505,26 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   .campo input { padding-bottom: 8px; }
   .envia { padding: 6px 4px; font-size: clamp(19px, 1.75vw, 24px); }
 }
-@media (min-width: 1100px) { #lista { --pad: calc(50vw - 480px); --can: 116px; } }
+@media (min-width: 1100px) { #lista { --pad: calc(50vw - 480px); } }
 @media (min-width: 700px) and (min-aspect-ratio: 11/10) and (max-height: 820px) {
   #lista { --k: 1.1; --q: clamp(32px, 3.2vw, 44px); --vao: 70px; }
   #lista h2 { font-size: 34px; }
   #passo { font-size: 28px; }
-  .ingresso { margin-top: 12px; padding-top: 12px; }
+  .escrita { margin-top: 12px; padding-top: 12px; }
   .campo { --pt: 8px; --pi: 26px; }
   .campo input { padding-bottom: 5px; }
 }
 /* celular deitado: pergunta de um lado, respostas do outro */
 @media (min-width: 560px) and (max-height: 500px) {
-  #lista { --k: .68; --q: 24px; --vao: 48px; --folga: 7px; --can: 62px; --r: 14px; --m: 9px; padding-top: 6px; padding-bottom: 6px; }
+  #lista { --k: .68; --q: 24px; --vao: 48px; --folga: 7px; padding-top: 6px; padding-bottom: 6px; }
   #lista h2, #passo { font-size: 20px; }
   .topo, .palco { width: 100%; }
   .topo, #volta, #som { min-height: 36px; height: 36px; }
   .fundo img { opacity: .55; }
-  .ingresso { order: 3; margin: 4px 0 0; padding: 8px var(--can) 0 0; }
-  .cabeca { height: 14px; padding-left: 24px; font-size: 9px; }
-  .cabeca b { font-size: 20px; }
-  .clave { margin-left: 14px; }
-  .anota { left: calc(14px + 82 * var(--e)); }
+  .escrita { order: 3; margin: 4px 0 0; padding-top: 4px; }
   .compasso { padding-bottom: 19px; }
   .tempo b { font-size: 14px; line-height: 18px; }
-  .ret { width: 200px; }
-  .cf { gap: 6px; padding: 14px 0 14px 9px; }
-  .barra { width: 12px; }
-  .cf b { font-size: 24px; }
-  #ouvir i { scale: 1; }
-  .ouve p { bottom: calc(100% + 10px); padding-right: 40px; font-size: 23px; }
-  .seta { bottom: calc(100% + 5px); width: 32px; height: 24px; }
+  .ouve p { font-size: 23px; }
   .palco { padding-top: 4px; }
   .js .etapa.etapa { display: grid; grid-template-columns: minmax(0, 32fr) minmax(0, 68fr); column-gap: 20px; align-items: end; }
   .espacos { grid-template-columns: 1fr 1fr; margin-top: 0; }

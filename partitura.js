@@ -106,7 +106,6 @@
 
   function pronto() {
     fim = true; esquece(); pinta();
-    document.getElementById("dono").textContent = valor("nome"); // o ingresso sai no nome da pessoa
     if (document.activeElement) document.activeElement.blur(); // fecha o teclado
     // mostra o número salvo: quem errou um dígito percebe na hora
     if (telefone(valor("whatsapp"))) document.getElementById("oks").innerHTML = "Quando abrir, você fica sabendo primeiro, no WhatsApp <b></b>.";
