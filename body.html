@@ -1281,22 +1281,19 @@ html { overflow-x: clip; }
 }
 @media (hover: hover) { .det:not(.conv) .toc > *:hover { background: rgba(0,0,0,.08); } .det:not(.conv) .toc #ctaIg:hover { background: #262c42; } .det:not(.conv) .tab .o:not(.on):hover, #detAula .pl:not(.on):hover, #detAula .op:not(.on):hover { background: rgba(255,255,255,.05); } .det:not(.conv) .tab .o:not(.on):hover { background: var(--pp); } }
 @media (prefers-reduced-motion: reduce) { .det:not(.conv) .tab .o { transition: none; } }
-/* ===== telas de dentro em conversa (31/12/2026): o caminho 5 que Fellipe escolheu. A foto do bilhete chega como a primeira mensagem ===== */
+/* ===== telas de dentro em conversa (31/12/2026): o caminho 5 que Fellipe escolheu. A foto do bilhete vai direto para a redondinha do topo (pedido dele: sem foto grande) ===== */
 .det.conv { --jak: 'Plus Jakarta Sans', system-ui, sans-serif; --fala: #262b3e; --top: #1b1f2e; --dg: #11141f; --cor: var(--lime); display: flex; flex-direction: column; overflow: hidden; background: none; color: #fff; font-family: var(--jak); transition: none; }
 .det.conv[hidden] { display: flex !important; pointer-events: none; opacity: 0; } .det.conv[hidden]:not(.pronta) { visibility: hidden; } .det.conv[hidden] * { pointer-events: none !important; } .det .motor[hidden] { display: none !important; }
 .det.conv::before { content: ""; position: absolute; z-index: 0; inset: 0; background: var(--dg); } .det.conv.pronta::before { will-change: opacity; }
 .conv > * { position: relative; z-index: 1; }
 /* topo */
-.ctop { z-index: 3 !important; flex: none; display: flex; align-items: center; gap: 11px; padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px 8px; background: var(--top); }
+.ctop { z-index: 3 !important; flex: none; display: flex; align-items: center; gap: 11px; padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px 8px; } .ctop::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--top); }
 .conv .ctop .dback { position: static; flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; box-shadow: none; color: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; } .ctop .dback .i { width: 26px; height: 26px; }
-.ctop img { flex: none; width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+.ctop img { flex: none; width: 46px; height: 46px; border-radius: 50%; object-fit: cover; transform-origin: 0 0; }
 .ctop p { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; } .ctop small { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; letter-spacing: 0; color: #b5b3c4; }
 /* conversa */
-.fio { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 18px 16px 14px; scrollbar-width: none; } .fio::-webkit-scrollbar { display: none; } .conv.vem .fio { overflow: visible; }
-.conv .fio .dhero { position: relative; inset: auto; z-index: 1; width: min(74vw, 330px); height: auto; margin: 0 0 9px; overflow: visible; background: none; } .conv .dhero::after { content: none; }
-.conv .dhero > img { display: block; width: 100%; height: auto; border-radius: 6px 20px 20px 20px; transform-origin: 0 0; } .conv.pronta .dhero > img { will-change: transform, opacity; }
+.fio { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 18px 16px 14px; scrollbar-width: none; } .fio::-webkit-scrollbar { display: none; }
 .conv .dsheet { position: static; width: auto; max-width: none; min-height: 0; margin: 0 !important; padding: 0 !important; border-radius: 0; background: none; box-shadow: none; color: inherit; opacity: 1; transform: none; transition: none; }
-.ctit { display: none; }
 .falas { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; } .falas > * { zoom: 1; animation: chega .3s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes chega { from { opacity: 0; transform: translateY(12px); } }
 .fl { box-sizing: border-box; max-width: 84%; margin: 0; padding: 12px 16px; border: 0; border-radius: 6px 20px 20px 20px; background: var(--fala); color: #fff; font: 500 17px/1.38 var(--jak); letter-spacing: -.01em; text-align: left; text-wrap: pretty; overflow-wrap: anywhere; }
@@ -1312,19 +1309,35 @@ html { overflow-x: clip; }
 .acoes > a { box-sizing: border-box; flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; min-height: 56px; padding: 0 16px; border-radius: 99px; background: var(--cor); color: #0b0b0c; font: 800 17px/1.2 var(--jak); letter-spacing: -.01em; text-decoration: none; transition: transform .14s; } .acoes > a[hidden] { display: none; } .acoes > a:active { transform: scale(.97); } .acoes > a .i { width: 22px; height: 22px; } .acoes > #ctaIg { background: var(--fala); color: #fff; }
 .conv :is(button, a):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 @media (max-width: 359px) { .fl { font-size: 16px; } .esc > button { padding: 0 14px; font-size: 15.5px; } .acoes > a { padding: 0 10px; font-size: 15.5px; } }
-/* computador: a foto e o título de um lado, a conversa do outro */
+/* computador: a mesma conversa, numa coluna no meio */
 @media (min-width: 900px) {
-  .det.conv { --fw: min(50vw, 900px); padding-left: var(--fw); }
-  .conv .ctop { padding: 18px 40px; background: var(--dg); } .conv .ctop .dback { position: fixed; z-index: 5; top: 24px; left: 24px; width: 48px; height: 48px; background: #0b0b0c; }
-  .fio { padding: 28px 40px 20px; } .fl { max-width: 78%; font-size: 18px; } .fl.minha2 { align-self: flex-end; border-radius: 20px 20px 6px 20px; background: var(--cor); color: #0b0b0c; } .fl.recado { font-size: 17px; } .esc > button { min-height: 52px; padding: 0 20px; font-size: 17px; }
-  .conv .fio .dhero { position: absolute; top: 0; left: 0; width: var(--fw); margin: 0; } .conv .dhero > img { border-radius: 0; } .conv .dhero::after { content: ""; display: block; position: absolute; inset: 40% 0 -1px; background: linear-gradient(transparent, var(--dg)); opacity: 0; } .conv.open .dhero::after { opacity: 1; transition: opacity .25s ease .2s; }
-  .conv > .fio { position: static; }
-  .ctit { display: block; position: absolute; z-index: 2; left: 40px; top: calc(var(--fw) * .43); width: calc(var(--fw) - 80px); margin: 0; font: 400 calc((var(--fw) - 80px) / 5.42)/.98 Anton, Impact, sans-serif; letter-spacing: 0; text-transform: uppercase; color: #fff; } .ctit em { font-style: normal; color: var(--cor); }
-  .resp.tem, .resp.fim { padding: 14px 40px 28px; } .conv .resp input, .resp .env { height: 58px; } .resp .env { width: 58px; } .acoes > a { min-height: 62px; font-size: 18px; }
+  .det.conv { --lado: max(40px, calc(50% - 370px)); }
+  .conv .ctop { padding: 16px var(--lado) 16px calc(var(--lado) - 12px); } .ctop img { width: 54px; height: 54px; } .ctop p { font-size: 20px; } .ctop small { font-size: 15px; }
+  .fio { padding: 28px var(--lado) 20px; } .fl { max-width: 78%; font-size: 18px; } .fl.minha2 { align-self: flex-end; border-radius: 20px 20px 6px 20px; background: var(--cor); color: #0b0b0c; } .fl.recado { font-size: 17px; } .esc > button { min-height: 52px; padding: 0 20px; font-size: 17px; }
+  .resp.tem, .resp.fim { padding: 14px var(--lado) 28px; } .conv .resp input, .resp .env { height: 58px; } .resp .env { width: 58px; } .acoes > a { min-height: 62px; font-size: 18px; }
 }
 @media (hover: hover) { .esc > button:hover { background: color-mix(in srgb, var(--cor) 12%, transparent); } .esc > .fraca:hover { background: rgba(255,255,255,.08); } .fl.minha[type]:hover { background: color-mix(in srgb, var(--cor) 84%, #fff); } }
 .acoes { display: flex; gap: 10px; width: 100%; margin: 6px 0; }
 .pontos { display: flex; gap: 5px; align-items: center; min-height: 47px; } .pontos i { width: 8px; height: 8px; border-radius: 50%; background: #b5b3c4; animation: ponto .9s infinite ease-in-out; } .pontos i:nth-child(2) { animation-delay: .13s; } .pontos i:nth-child(3) { animation-delay: .26s; } @keyframes ponto { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-5px); opacity: 1; } }
+/* ===== visual do Direct (31/12/2026), escolhido por Fellipe: "1 mas da cor da conversa que a pessoa mandar é verde" ===== */
+.det.conv { --jak: -apple-system, 'Inter', system-ui, sans-serif; --dg: #000; --top: #000; --fala: #26262a; }
+.conv .ctop { gap: 10px; padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px 6px; } .ctop::before { border-bottom: 1px solid #1c1c1f; } .ctop img { width: 42px; height: 42px; } .ctop p { font-size: 16px; font-weight: 600; } .ctop small { margin-top: 1px; font-size: 13px; font-weight: 400; color: #a0a0a6; }
+.fio { padding: 14px 14px 10px; } .falas { gap: 3px; } .falas::before { content: "Hoje"; align-self: center; margin: 0 0 9px; font: 500 12.5px/1 var(--jak); color: #9a9aa2; }
+.fl { padding: 10px 14px; font-size: 16px; font-weight: 400; line-height: 1.32; letter-spacing: -.012em; }
+.fl:not(.minha, .minha2) { position: relative; max-width: 74%; margin-left: 38px; border-radius: 5px 20px 20px 5px; }
+.fl:not(.minha, .minha2):not(.fl:not(.minha, .minha2) + .fl) { border-top-left-radius: 20px; }
+.fl:not(.minha, .minha2):not(:has(+ .fl:not(.minha, .minha2))) { border-bottom-left-radius: 20px; }
+.fl:not(.minha, .minha2):not(:has(+ .fl:not(.minha, .minha2)))::before { content: ""; position: absolute; left: -38px; bottom: 0; width: 28px; height: 28px; border-radius: 50%; background: url(img/card-contato-cor.jpg) 79% 35% / auto 100%; }
+.fl.minha, .fl.minha2 { max-width: 78%; margin: 11px 0; border-radius: 20px; font-size: 16px; font-weight: 500; }
+.esc, .falas > .acoes { margin: 9px 0; }
+.resp.tem { position: relative; padding: 8px 12px calc(16px + env(safe-area-inset-bottom, 0px)); } .conv .resp input { height: 50px; padding: 0 74px 0 18px; border-width: 1px; background: #1d1d20; font-size: 16px; font-weight: 400; } .conv .resp input::placeholder { font-weight: 400; } .conv .resp input:focus { border-color: #4a4a50; }
+.resp .env, .conv .resp .env { position: absolute; right: 17px; top: 11px; width: 56px; height: 44px; border-radius: 99px; }
+.acoes > a { min-height: 52px; font-size: 16px; font-weight: 700; }
+@media (min-width: 900px) {
+  .conv .ctop { padding: 14px var(--lado) 14px calc(var(--lado) - 12px); } .ctop img { width: 50px; height: 50px; } .ctop p { font-size: 18px; } .ctop small { font-size: 14px; }
+  .fio { padding: 24px var(--lado) 16px; } .fl, .fl.minha, .fl.minha2 { font-size: 17px; max-width: 66%; }
+  .resp.tem { padding: 10px var(--lado) 26px; } .conv .resp input { height: 54px; } .resp .env, .conv .resp .env { right: calc(var(--lado) + 5px); top: 15px; }
+}
 /* ===== Quero ser aluno, opção 3 (31/12/2026): comparar os planos lado a lado ===== */
 #detAula { --r: .44; --sobe: .25; }
 #detAula > .dhero > img { object-position: 50% 6% !important; } #detAula > .dhero::after { background: linear-gradient(180deg, transparent 44%, color-mix(in srgb, var(--dg) 66%, transparent) 74%, var(--dg) 100%); }
@@ -1465,7 +1478,7 @@ html { overflow-x: clip; }
 
 <div class="det conv" id="detShow" role="dialog" aria-modal="true" aria-label="Agendamento" hidden>
   <div class="ctop"><button type="button" class="dback" data-detclose aria-label="Voltar"><svg class="i"><use href="#i-l"/></svg></button><img src="img/card-contato-cor.jpg" alt="" width="768" height="400" style="object-position:79% 35%"><p>Fellipe Dutra<small>Agendamento, resposta automática</small></p></div>
-  <div class="fio"><div class="dhero"><img src="img/card-contato-cor.jpg" alt="" width="768" height="400"></div><h2 class="ctit"><em>Agendamento</em></h2><div class="dsheet"><div class="falas" role="log" aria-live="polite" aria-label="Conversa"></div></div></div>
+  <div class="fio"><div class="dsheet"><div class="falas" role="log" aria-live="polite" aria-label="Conversa"></div></div></div>
   <form class="resp tem" novalidate><input id="cx" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" maxlength="400" aria-label="Escreva sua resposta" placeholder="Escreva aqui"><button type="submit" class="env" aria-label="Enviar"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></form>
   <div class="motor" hidden><input id="sn"><input id="dt"><input id="ev"><p id="pvShow"></p><p class="nota" id="noteShow">Abre direto no meu chat. A mensagem já vai escrita.</p><div id="acoes" class="acoes"><a id="ctaWa" href="#" target="_blank" rel="noopener noreferrer" hidden><svg class="i"><use href="#i-wa"/></svg><span class="ig-t">WhatsApp</span></a><a id="ctaIg" href="https://ig.me/m/ofedutra" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-ig"/></svg><span class="ig-t">Instagram</span></a></div></div>
 </div>
@@ -1527,6 +1540,7 @@ html { overflow-x: clip; }
     if (sel.tipo) m += " Tipo: " + sel.tipo + ".";
     if (ev) m += " Evento/cidade: " + ev + ".";
     if (sel.data) m += " Data: " + sel.data + ".";
+    if (sel.verba) m += " Orçamento: " + sel.verba + ".";
     if (sel.obs && sel.obs.length) m += " Obs.: " + sel.obs.join("; ") + ".";
     if (sel.duvidas && sel.duvidas.length) m += " Também quero saber: " + sel.duvidas.join(" ") + (/[?!.]$/.test(sel.duvidas[sel.duvidas.length - 1]) ? "" : "?");
     return m + " Pode me passar disponibilidade e valores?";
@@ -1701,6 +1715,22 @@ html { overflow-x: clip; }
       if (x < zero) { if (temAno) { r.erro = "passou"; return null; } x = new Date(a + 1, me - 1, d); }
       return x;
     }
+    /* ---- dinheiro: "800 reais", "R$ 1.500", "2 mil", "mil e duzentos", "entre 800 e 1200", "até mil" ---- */
+    var PAL = { cem: 100, cento: 100, duzentos: 200, trezentos: 300, quatrocentos: 400, quinhentos: 500, seiscentos: 600, setecentos: 700, oitocentos: 800, novecentos: 900 }, UNI = { um: 1, dois: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7, oito: 8, nove: 9, dez: 10 }, pc = Object.keys(PAL).join("|"), pu = Object.keys(UNI).join("|"), noDin = st.espera === "verba" || st.espera === "teto";
+    var rv = "(?:r\\$ ?)?(?:\\d{1,3}(?:\\.\\d{3})+(?:,\\d{2})?|\\d+(?:[.,]\\d{1,2})?)(?: ?(?:mil\\b|k\\b)(?: e (?:\\d{3}|" + pc + ")\\b)?)?|(?:(?:" + pu + ") )?mil\\b(?: e (?:\\d{3}|" + pc + ")\\b)?|(?:" + pc + ")\\b(?: e cinquenta)?";
+    function vale(x) { var a = /(\d[\d.,]*)/.exec(x), k = 0, e = / e (\d{3}|[a-z]+)$/.exec(x); if (/\bmil\b|\dk| k\b/.test(x)) { var u = new RegExp("(" + pu + ") mil").exec(x), b = /(\d[\d.,]*) ?(?:mil|k)/.exec(x); k = (b ? parseFloat(b[1].replace(",", ".")) : u ? UNI[u[1]] : 1) * 1000; if (e) k += +e[1] || PAL[e[1]] || 0; return Math.round(k); } if (a) return Math.round(parseFloat(a[1].replace(/\.(?=\d{3})/g, "").replace(",", "."))); var w = x.split(" "); return (PAL[w[0]] || 0) + (/ e cinquenta/.test(x) ? 50 : 0); }
+    var fala$ = /r\$|\breais\b|\breal\b|\bmil\b(?! (?:pessoas|convidados|vezes))|\bconto|\bpila\b|\borcamento\b|\bverba\b|\bcache de\b|\bpag(?:ar|o|amos)\b|\b(?:faz|fecha|rola|fazer|fechar|toca|tocar) por\b/.test(n), pedeP = /\b(?:cobra|custa|quanto|sai por|preco)\b/.test(n) && /\?/.test(n);
+    if ((noDin || fala$) && !pedeP && !/\b(?:dolar(?:es)?|euros?|usd)\b|us\$/.test(n)) {
+      var fim$ = "(?! ?(?:pessoas|convidados|horas?\\b|h\\b|hs\\b|anos|musicas|km|dias?\\b|de (?:jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)|[/:\\d]))", unid = "(?: ?(?:reais|real|contos?|pila)\\b)?";
+      if ((m = new RegExp("(?:\\b(?:entre|de|uns|umas)? ?)(" + rv + ")" + unid + " ?(?:e|a|ate|ou|-) ?(" + rv + ")" + fim$ + unid).exec(livre))) { var v1 = vale(m[1]), v2 = vale(m[2]); if (/\bmil\b|\dk/.test(m[2]) && v1 < 100) v1 *= 1000; if (v1 >= 50 && v2 >= 50 && !(/mil$/.test(m[1]) && v2 < 1000) && (noDin || /r\$|\breais\b|\bmil\b|\bconto|\borcamento\b|\bverba\b/.test(n))) { r.din = Math.min(v1, v2); r.dinTeto = Math.max(v1, v2); some(m.index, m[0].length); } }
+      if (!r.din) {
+        /* vale o número com "R$", "reais" ou "mil"; número solto só quando a conversa está falando de dinheiro */
+        var g$ = new RegExp("(^|[^a-z\\d/.,:])(" + rv + ")" + fim$ + unid, "g"), solto = noDin || /\borcamento\b|\bverba\b|\bcache de\b|\bpag|\bpor \d/.test(n), bom = null, x$;
+        while ((x$ = g$.exec(livre))) { var v3 = vale(x$[2].trim().replace(/^r\$ ?/, "")), marca = /r\$|reais|\breal\b|\bmil\b|\dk|conto|pila/.test(x$[0]); if (v3 >= 50 && (marca || solto) && (!bom || marca && !bom.marca)) bom = { v: v3, marca: marca, i: x$.index + x$[1].length, l: x$[0].length - x$[1].length }; g$.lastIndex = x$.index + x$[0].length; }
+        if (bom) { if (/\bate (?:uns |umas )?$|\bmaximo (?:de |e |uns )?$/.test(livre.slice(0, bom.i)) || /\bno maximo\b|\be o maximo\b|\blimite\b/.test(n)) r.dinMax = true; r.din = bom.v; some(bom.i, bom.l); } else r.dinRuim = noDin && /^\W*\d{1,2}\W*$/.test(n);
+      }
+      if (r.din && /\b(?:a mais|mais uns?|mais)\b/.test(n) && st.verba && r.din < st.verba) r.din = st.verba + r.din;
+    }
     /* ---- data ---- */
     var ds = [], aprox = null;
     if (!/\d\s?[\/.]\s?\d{1,2}\s*(?:e|a|ate|ou|-)\s/.test(n) && (m = acha("\\b(\\d{1,2})\\s*(e|a|ate|ou|-)\\s*(?:o )?(?:dia )?(\\d{1,2})\\s*(?:de\\s+|\\/\\s*)" + "(?:" + rm + "|(\\d{1,2})\\b)(?:\\s*(?:de|\\/)\\s*(\\d{4}|\\d{2})\\b)?"))) { i = m[4] ? mes(m[4]) : +m[5]; var a1 = dia(+m[1], i, m[6]), a2 = dia(+m[3], i, m[6]); if (a1 && a2) ds.push(dd(a1.getDate()) + " " + (m[2] === "-" ? "a" : m[2] === "ate" ? "a" : m[2]) + " " + pt(a2)); }
@@ -1741,8 +1771,8 @@ html { overflow-x: clip; }
     if (r.data || r.dia) acha("\\b(?:n?o )?dia\\b(?= ?\\u0001|$)"), acha("\\u0001 ?no dia\\b");
     livre = livre.replace(/jxneiro/g, "janeiro");
     /* ---- tipo ---- */
-    var t = livre.replace(/\bnao (?:e|sera|vai ser|seria)(?: mais)? (?:um |uma |o |a )?[a-z]+/g, " ").replace(/\b(?:salao|salon|casa|espaco|centro|local|lugar) (?:de |para |pra )(?:festas?|shows?|eventos?|casamentos?)/g, function (x) { return x.replace(/./g, " "); });
-    [[/\bcasamentos?\b|\bcasorio\b|\bcasar\b|\bmatrimonio\b|\b(?:sou|somos|da|do|dos) (?:a |o |os )?(?:noiv[oa]s?)\b|\bnoivos\b/, "Casamento"], [/\bfesta junina\b|\barraial\b/, "Festa junina"], [/\bbodas\b/, "Bodas"], [/\bgrava(?:cao|coes|r|ndo|mos)\b|\bestudio\b|\bclipe\b/, "Gravação"], [/\b(?:festa de )?(?:15|quinze) anos\b|\bdebutante\b/, "Festa de 15 anos"], [/\baniversario\b|\bniver\b/, "Festa de aniversário"], [/\bformatura\b|\bcolacao de grau\b/, "Formatura"], [/\bconfraternizacao\b/, "Confraternização"], [/\bcorporativ[oa]\b|\b(?:festa|evento) da? (?:empresa|firma)\b/, "Evento corporativo"], [/\bbatizado\b/, "Batizado"], [/\bcha revelacao\b/, "Chá revelação"], [/\bworkshop\b|\bpalestra\b/, "Workshop"], [/\bcultos?\b|\blouvor\b|\bcongresso\b|\bretiro\b/, null], [/\bturne\b/, "Turnê"], [/\bfestival\b/, "Festival"], [/\bensaios?\b/, "Ensaio"], [/\b(?:barzinho|bar|pub)\b/, "Show em bar"], [/\bshows?\b|\bapresentac(?:ao|oes)\b|\bgig\b/, "Show"], [/\bchurrasco\b/, "Churrasco"], [/\bfestas?\b|\bbalada\b/, "Festa"]].some(function (x) { var k = x[0].exec(t); if (!k) return false; r.tipo = x[1] || o.substr(k.index, 1).toUpperCase() + o.substr(k.index + 1, k[0].length - 1).toLowerCase(); return true; });
+    var t = livre.replace(/\bshow de (?:horror|horrores|grosseria|bola)\b/g, " ").replace(/\bnao (?:e|sera|vai ser|seria)(?: mais)? (?:um |uma |o |a )?[a-z]+/g, " ").replace(/\b(?:salao|salon|casa|espaco|centro|local|lugar) (?:de |para |pra )(?:festas?|shows?|eventos?|casamentos?)/g, function (x) { return x.replace(/./g, " "); });
+    [[/\bcasamentos?\b|\bcasorio\b|\bcasar\b|\bmatrimonio\b|\b(?:sou|somos|da|do|dos) (?:a |o |os )?(?:noiv[oa]s?)\b|\bnoivos\b/, "Casamento"], [/\bfesta junina\b|\barraial\b/, "Festa junina"], [/\bbodas\b/, "Bodas"], [/\bgrava(?:cao|coes|r|ndo|mos)\b|\bestudio\b|\bclipe\b/, "Gravação"], [/\b(?:festa de )?(?:15|quinze) anos\b|\bdebutante\b/, "Festa de 15 anos"], [/\baniversario\b|\bniver\b|\b(?:faco|faz|fazendo|completa|completo) \d{1,3} anos\b/, "Festa de aniversário"], [/\bformatura\b|\bcolacao de grau\b/, "Formatura"], [/\bconfraternizacao\b/, "Confraternização"], [/\bcorporativ[oa]\b|\b(?:festa|evento) da? (?:empresa|firma)\b/, "Evento corporativo"], [/\bbatizado\b/, "Batizado"], [/\bcha revelacao\b/, "Chá revelação"], [/\bworkshop\b|\bpalestra\b/, "Workshop"], [/\bcultos?\b|\blouvor\b|\bcongresso\b|\bretiro\b/, null], [/\bturne\b/, "Turnê"], [/\bfestival\b/, "Festival"], [/\b(?:rodeio|quermesse|inauguracao|luau|feijoada|desfile|feira|exposicao|sarau|coquetel|lancamento|bloco|micareta|missa|cerimonia|recepcao|pool party|torneio|campeonato|corrida|convencao|premiacao|live|musical|peca|jam|roda de samba|pagode|cruzeiro|happy hour|noivado|bar mitzvah|bat mitzvah|cha de (?:bebe|panela|cozinha)|jantar|almoco|encontro|acampamento|vigilia|conferencia|seminario|audicao|recital|concerto|orquestra|podcast|freela|velorio|halloween|cavalgada|exibicao|competicao|oficina|abertura|sunset|rave)\b/, null], [/\bensaios?\b/, "Ensaio"], [/\b(?:barzinho|bar|pub)\b/, "Show em bar"], [/\bshows?\b|\bapresentac(?:ao|oes)\b|\bgig\b/, "Show"], [/\bchurrasco\b/, "Churrasco"], [/\bfestas?\b|\bbalada\b/, "Festa"]].some(function (x) { var k = x[0].exec(t); if (!k) return false; r.tipo = x[1] || o.substr(k.index, 1).toUpperCase() + o.substr(k.index + 1, k[0].length - 1).toLowerCase(); return true; });
     /* ---- nome ---- */
     var naoNome = /^(noiv[oa]s?|mae|pai|irm[ao]s?|amig[oa]s?|produtora?|cantora?|music[oa]|guitarrista|baixista|tecladista|vocalista|cerimonialista|organizadora?|responsavel|dono|dona|pastora?|assessora?|empresari[oa]|de|do|da|dos|das|um|uma|eu|fa|seu|sua|muito|casad[oa]|formand[oa]|aniversariante|lider|baterista|contratante|segunda|sexta)$/;
     function pegaNome(ini) {
@@ -1766,18 +1796,18 @@ html { overflow-x: clip; }
     var pl = /\b(?:no|na|em|num|numa|pro|pra)\s+((?:(?:um|uma|o|a|meu|minha|nosso|nossa) )?(?:teatro|igreja|salao|chacara|sitio|fazenda|buffet|bufe|clube|praia|hotel|espaco|casa|barzinho|bar|pub|estudio|parque|praca|ginasio|escola|colegio|faculdade|restaurante|quadra|arena|centro|shopping|condominio|haras|pousada|cervejaria|sesc|sesi|galpao|predio|empresa|catedral|paroquia|capela)\b[^,.;!?\u0001]*(?:, (?:em |no |na )?(?:CID)\b)?)/.source.replace("CID", CID);
     if ((m = new RegExp(pl).exec(livre))) { i = m.index + m[0].length - m[1].length; var pe = m[1], cort = / (?:e (?:quero|preciso|queria|meu|sou)|mas|pra|para|com|que|as \d|das \d|dia|no dia|quanto|qual|voce|vc|me chamo|meu nome|sou) ?.*$/.exec(pe); if (cort) pe = pe.slice(0, cort.index); pe = pe.replace(/ (?:em|no|na|de|do|da|e|as|no dia|dia)\s*$/, ""); r.local = /^(?:casa|bar|estudio|barzinho|pub|centro|igreja|empresa)$/.test(pe.trim()) ? "" : o.substr(i, pe.length).trim(); }
     if (!r.local || !new RegExp("\\b(?:" + CID + ")\\b").test(r.local.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase())) { m = new RegExp("\\b(?:em|pra|para|no|la em|aqui em|cidade de)\\s+((?:" + CID + ")\\b(?:\\s*[,/-]?\\s*(?:sp|rj|mg|pr|sc|rs)\\b)?)").exec(livre); if (m && !(/^no /.test(m[0]) && !/^(abc|rio de janeiro)/.test(m[1]))) r.local = (r.local ? r.local + ", " : "") + caps(o.substr(m.index + m[0].length - m[1].length, m[1].length)); }
-    if (!r.local && (m = new RegExp("(?:^|, ?)(" + CID + ")\\s*(?=,|$)").exec(livre)) && /,/.test(livre)) r.local = caps(o.substr(m.index + m[0].indexOf(m[1]), m[1].length));
+    if (!r.local && (m = new RegExp("(?:^|, ?)(" + CID + ")\\s*(?=,|$)").exec(livre)) && (noDin || /,/.test(livre))) r.local = caps(o.substr(m.index + m[0].indexOf(m[1]), m[1].length));
     if (!r.local && (m = /(?:^|\s)[Ee]m ([A-ZÀ-Ý][\wà-ÿ]+(?: (?:d[aeo]s? )?[A-ZÀ-Ý][\wà-ÿ]+)*)/.exec(o)) && livre.substr(m.index + m[0].length - m[1].length, m[1].length).indexOf("\u0001") < 0) r.local = m[1];
     function caps(x) { return /^(sp|rj|mg|abc)$/i.test(x) ? x.toUpperCase() : x === x.toLowerCase() ? x.replace(/(^| )(?!d[aeo]s? )([a-zà-ÿ])/g, function (z, a, b) { return a + b.toUpperCase(); }) : x; }
     if ((m = /\bo (?:local|lugar) (?:e|sera|vai ser) (?:n[oa] |em |o |a )?([^.;!?\u0001]{2,60})/.exec(livre))) { r.local = o.substr(m.index + m[0].length - m[1].length, m[1].length).trim(); r.certo = true; }
     r.caps = caps; r.lugar = /^\W*(?:n?o |n?a |em |num |numa )?(?:teatro|igreja|salao|chacara|sitio|fazenda|buffet|bufe|clube|praia|hotel|espaco|estudio|parque|praca|ginasio|escola|colegio|faculdade|restaurante|quadra|arena|shopping|condominio|haras|pousada|sesc|sesi|galpao|catedral|paroquia|capela)\b/.test(n);
     /* ---- perguntas e jeitos de falar ---- */
-    var fr = o.match(/[^.!?\n]+[?!.]*/g) || [], ehP = /\?|^\W*(?:e )?(?:quanto|qual|quais|como (?:e|funciona|faz|faco|voce|que)|onde|quem|por ?que|pq|(?:voce|vc|vcs|voces) (?:toca|faz|vai|leva|tem|atende|canta|aceita|viaja|consegue|pode|esta|ta|cobra)|tem como|da pra|sera que|aceita|gostaria de saber|queria saber|quero saber)\b/;
+    var fr = o.match(/[^.!?\n]+[?!.]*/g) || [], ehP = /\?|^\W*(?:e )?(?:quanto|qual|quais|como (?:e|funciona|faz|faco|voce|que)|onde|quem|por ?que|pq|(?:voce|vc|vcs|voces) (?:toca|faz|vai|leva|tem|atende|canta|aceita|viaja|consegue|pode|esta|ta|cobra)|tem como|sera que|aceita|gostaria de saber|queria saber|quero saber)\b/;
     r.pergunta = false;
     fr.forEach(function (f) {
       var x = f.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(), p = ehP.test(x), antes = r.perg.length;
       function tem(k) { if (r.perg.indexOf(k) < 0) r.perg.push(k); }
-      if (/\bquanto (?:custa|fica|sai|cobra|e\b|seria|voce|vc|vai|ta|esta|daria)|\bprecos?\b|\bvalor(?:es)?\b|\borcamento\b|\bcache\b|\bcobra\b|\bcustos?\b|^quanto\b(?! tempo)/.test(x)) { if (/\d{3}|\bmil\b/.test(x) && !p) { r.verba = f.trim(); tem("verba"); } else tem("preco"); }
+      if (/\bquanto (?:custa|fica|sai|cobra|e\b|seria|voce|vc|vai|ta|esta|daria)|\bprecos?\b|\bvalor(?:es)?\b|\borcamento\b|\bcache\b|\bcobra\b|\bcustos?\b|^quanto\b(?! tempo)/.test(x)) { if (!r.din) tem("preco"); }
       if (/\bdisponi|\b(?:sua|tua|a) agenda\b|\b(?:esta|ta|tem|estaria) (?:livre|data|vaga|horario)\b/.test(x)) tem("agenda");
       if (/\baulas?\b|\baprender\b|\bmentoria\b|\bser (?:seu )?alun[oa]\b|\bensina\b/.test(x)) tem("aula");
       if (/\brobos?\b|\bbot\b|\binteligencia artificial\b|\bautomatic|\bchat ?gpt\b|\bpessoa de verdade\b|\be voce mesmo\b|\bvoce e real\b|\bhumano\b|\batendente\b|\b(?:e|uma) ia\b|\bquem (?:e|esta falando|responde|ta falando)\b/.test(x)) tem("robo");
@@ -1787,7 +1817,7 @@ html { overflow-x: clip; }
       if (/\brecomec|\bcomec(?:a|ar) (?:tudo )?de novo|\breinicia|\bapaga(?:r)? tudo|\blimpar? tudo/.test(x)) tem("zera");
       if (/\bdesist|\bnao quero mais\b|\bdeixa pra la\b|\bcancela/.test(x)) tem("desiste");
       if (/^\W*(?:tchau|ate mais|ate logo|falou)\W*$/.test(x)) tem("tchau");
-      if (p) { r.pergunta = true; if (/tudo (?:bem|bom|certo|joia)|como (?:vai|esta|voce esta)\b/.test(x) && x.length < 40) { tem("bem"); } else if (r.perg.length === antes && !(r.data || r.tipo || r.local || r.dia || r.erro) || (r.perg.length === antes && /\b(?:leva|levar|precisa|toca (?!em|dia|no|na)|repertorio|estilo|musicas?|equipamento|som|bateria|contrato|nota fiscal|pix|cartao|paga|parcela|tempo|horas|ensaia|banda|canta)\b/.test(x))) r.diz.push(["duvida", f.trim()]); }
+      if (p) { r.pergunta = true; if (/tudo (?:bem|bom|certo|joia)|como (?:vai|esta|voce esta)\b/.test(x) && x.length < 40) { tem("bem"); } else if (r.perg.length === antes && !(r.din || r.data || r.tipo || r.local || r.dia || r.erro) || (r.perg.length === antes && /\b(?:leva|levar|precisa|toca (?!em|dia|no|na)|repertorio|estilo|musicas?|equipamento|som|bateria|contrato|nota fiscal|pix|cartao|paga|parcela|tempo|horas|ensaia|banda|canta)\b/.test(x))) r.diz.push(["duvida", f.trim()]); }
     });
     if (/^\W*(?:oi+e?|ola+|opa+|e ?a[ie]|eai|bom dia|boa tarde|boa noite|salve|fala(?:a+)?|hey|hello|alo)\b/.test(n)) r.oi = true;
     if (/\btudo (?:bem|bom|certo|joia)\b|\bbeleza\b|\bblz\b/.test(n)) r.oi = true;
@@ -1796,10 +1826,26 @@ html { overflow-x: clip; }
     r.naoSei = /\bnao (?:sei|decidi|defini|temos|tenho|tem|marquei|marcamos|fechei|fechamos|lembro|escolhi|faco ideia|quero (?:dizer|falar|informar))|\bainda nao\b|\ba (?:definir|combinar|confirmar)\b|\bsem (?:data|local|lugar)\b|\bindefinid|\bpul[ao]r?\b|\btanto faz\b|\bdepois (?:eu )?(?:vejo|te (?:falo|digo|passo)|falo|digo)|\bprefiro nao\b|\bsei la\b|\bqualquer (?:dia|data|lugar|um)\b|\bnao importa\b|\bnenhuma ideia\b|^\W*(?:nao|n|nada|nenhum[oa]?)\W*$/.test(n);
     r.sim = /^\W*(?:sim|s|ok|okay|certo|isso|isso mesmo|ta|ta bom|ta otimo|pode ser|claro|perfeito|show de bola|beleza|blz|otimo|massa|legal|joia|top|fechou|combinado|uhum|aham|so isso|e isso|so|nao obrigad[oa]|esta certo|ta certo|correto|entendi|bora|pronto)\W*$/.test(n);
     r.muda = /\bna verdade\b|\bcorrig|\berrei\b|\berrado|\btroca|\bmud(?:a|ar|ei|ou|amos|e)\b|\baltera|\bquer dizer\b|\bnao e\b|\balias\b|\bdigo\b|\bmelhor\b/.test(n);
-    if (r.muda) r.campo = /\b(?:data|dia|horario|hora)\b/.test(n) ? "data" : /\b(?:local|lugar|cidade|endereco)\b/.test(n) ? "local" : /\bnome\b/.test(n) ? "nome" : /\b(?:tipo|evento)\b/.test(n) ? "tipo" : null;
+    if (r.muda) r.campo = /\b(?:data|dia|horario|hora)\b/.test(n) ? "data" : /\b(?:local|lugar|cidade|endereco)\b/.test(n) ? "local" : /\bnome\b/.test(n) ? "nome" : /\borcamento\b|\bverba\b/.test(n) ? "verba" : /\b(?:tipo|evento)\b/.test(n) ? "tipo" : null;
     r.vazio = !/[a-z0-9]/.test(n); r.riso = /^\W*(?:k{2,}|(?:ha|he|hua|ja){2,}h?|rs+)\W*$/.test(n);
     r.ruido = !r.vazio && !r.riso && (/^[^aeiouy\d]{4,}$/.test(n.replace(/\W/g, "")) || /(.)\1{4,}/.test(n) || /\basdf|\bqwer/.test(n));
-    r.feio = /\b(?:porra|caralho|merda|puta|foda-?se|cu|vsf|vtnc|fdp|idiota|otario|burro)\b/.test(n);
+    r.feio = /\b(?:porra|caralho|merda|bosta|puta|foda-?se|fuder|foder|cu|vsf|vtnc|fdp|krl|pqp|idiotas?|otari[oa]s?|burr[oa]s?|imbecil|babaca|trouxa|escrot[oa]|arrombad[oa]|desgraca(?:do|da)?|vagabund[oa]|vai (?:se|tomar|a) (?:lascar|ferrar|no|merda))\b/.test(n);
+    /* o que é conversa, e não dado do evento: reclamação, desabafo, elogio, brincadeira, teste. Nada disso vira resposta de campo nem vai para a mensagem */
+    var vz = "(?:voce|vc|vcs|voces|tu|resposta|respostas|atendimento|robo|chat|conversa|site|isso|isto|tom)";
+    r.social = /\b(?:me matar|me mato|quero morrer|suicid|nao aguento mais viver|tirar minha vida)/.test(n) ? "grave"
+      : /\b(?:grosso|grossa|grosseir[oa]|grosseria|rude|mal ?-?educad[oa]|sem educacao|desrespeit\w*|falta de (?:respeito|educacao)|ignorante|arrogante|estupid[oa]|deboch\w*|debochad[oa]|antipatic[oa]|irritante|insuportavel|ridicul[oa]|pessim[oa]|horrivel|que (?:absurdo|palhacada|atendimento|coisa chata)|nao gostei|detestei|odiei|da sua conta|me (?:respeita|respeite|ofendeu|ofendi)|ofensiv[oa]|decepcionad[oa]|reclamacao|reclamar)\b/.test(n) || new RegExp("\\b" + vz + "\\b.*\\b(?:chat[oa]|sec[oa]|fri[oa]|ruim|lix[oa]|feio|inutil|nao (?:ajuda|ajudou|serve|presta|funciona|responde|respondeu)|robotic[oa]|sem graca)\\b|\\b(?:chat[oa]|sec[oa]|ruim|inutil|robotic[oa]) (?:voce|vc|essa? (?:conversa|resposta|chat|site)|demais)\\b").test(n) ? "queixa"
+      : /\b(?:(?:voce|vc|tu) nao (?:entendeu|entende|ta entendendo|esta entendendo|leu|le|me ouviu)|nao (?:foi|era|e) (?:isso|o que)(?: que)?(?: eu)?(?: (?:disse|falei|perguntei|quis dizer))?|nada a ver|entendeu (?:errado|tudo errado|mal)|nao entendeu(?: nada)?|que resposta (?:e )?essa|como assim|nao respondeu|(?:voce|vc|tu|ta|esta|e) (?:surd[oa]|ceg[oa]))\b/.test(n) ? "errei"
+      : /\b(?:(?:estou|to|tou|ando|fiquei|me sinto) (?:\w+ )?(?:triste|mal|cansad[oa]|exaust[oa]|estressad[oa]|nervos[oa]|ansios[oa]|preocupad[oa]|desesperad[oa]|perdid[oa]|sozinh[oa]|chatead[oa]|irritad[oa]|doente|chorando|sem (?:tempo|cabeca|animo|dinheiro))|dia (?:dificil|ruim|pessimo|horrivel|puxado)|(?:morreu|faleceu)|me separei|terminei (?:o|meu) (?:namoro|casamento|noivado)|levei um fora|que saco|to de saco cheio)\b/.test(n) ? "desabafo"
+      : /\b(?:casa comigo|namora comigo|solteir[oa]|gat[oa]|gostos[oa]|crush|me passa seu (?:numero|telefone))\b/.test(n) && !/festa|despedida/.test(n) ? "flerte"
+      : /\b(?:parabens|sou (?:seu |sua |muito |teu )*fa\b|te admiro|admiro|adoro|arrasa|sensacional|(?:voce|vc) (?:e|toca) (?:muito|demais|bem|bom|incrivel|otimo|fera|foda|massa|lindo|show|brabo|top)|toca (?:muito|demais|pra caramba)|te acompanho|gostei (?:muito|demais|do|da|de|disso|desse|dessa)|curti|amei|muito bom)\b/.test(n) && !/\?/.test(n) ? "elogio"
+      : /^\W*(?:e |so |isso e )*(?:um )?(?:test(?:e|ando|ei)|so olhando|curiosidade|nada nao|to so (?:olhando|vendo|testando))(?: (?:so|aqui|123|o chat|o site|1 2 3))*\W*$/.test(n) ? "teste"
+      : /\b(?:e brincadeira|brincadeirinha|zoeira|to zoando|to brincando|brinks|piada|pegadinha)\b/.test(n) ? "piada" : "";
+    /* tem cara de informação do evento? Só isso pode ir como observação ou dúvida */
+    r.util = /\d{2,}|\b(?:pessoas|convidad\w*|famili\w*|amig[oa]s|banda|cantor[a]?|dj|musicas?|repertorio|som|palco|bateria|batera|baterista|pequen[oa]|grande|surpresa|ar livre|cobert[oa]|noiv\w*|igreja|comunidade|estilo|rock|samba|sertanej[oa]|pagode|mpb|jazz|blues|gospel|pop|forro|axe|funk|autora(?:l|is)|cover|festa|evento|show|cerimonia|recepcao|toc(?:a|ar|am|ando|aria|amos)|horas?|horario|cache|transporte|carro|hosped\w*|hotel|ensai\w*|publico|empresa|escola|criancas?|filh[oa]s?|equipamentos?|microfone|urgente|indic\w*|abertura|intervalo|entrada|jantar|almoco|traje|roupa|contrat\w*|nota fiscal|pagament\w*|paga|pix|sinal|parcel\w*|cartao|reserva\w*|cancel\w*|desconto|estacionamento|energia|chega\w*|leva|levar|cidade|viaja|bar|casamento|aniversario|gravacao|percussao|cajon|partitura|video|foto|instagram|canta|cantar|tempo|antecedencia|substitui\w*|sub|freela)\b/.test(n);
+    /* "hoje eu acordei cansado" não é a data do evento */
+    if (/\bhoje\b/.test(n) && r.data && !r.tipo && !/\d/.test(n) && n.split(" ").length > 2 && !/\b(?:e|eh|sera|ser|para|pra|seria|ja) hoje\b|\bhoje (?:mesmo|a noite|a tarde|as)\b/.test(n) && (r.social || !r.util)) { delete r.data; r.exata = false; delete r.hora; }
+    /* frase falada ("eu acho que…", "você…"), e não o nome de um evento, lugar ou pessoa */
+    r.frase = /\b(?:voce|vc|vcs|voces|tu|te|eu|me|mim|to|tou|estou|esta|ta|tava|foi|fui|era|acho|sei|gosto|gostei|odeio|penso|nao|nunca|isso|isto|que|porque|pq|nossa|credo|aff+|eita|caramba|poxa|puts?|mds|socorro|legal|chato|bobagem|besteira|sua|seu|digo|disse|falei|quero|queria|vou|vai|tenho|posso|pode|longe|nada|algo|coisa)\b/.test(n);
     r.contato = /\S+@\S+\.\S+|\b\(?\d{2}\)?\s?9?\d{4}[- ]?\d{4}\b/.test(o);
     r.txt = o; r.n = n; r.livre = livre;
     /* sobrou história além do que virou resposta? então ela vai junto, como observação */
@@ -1813,30 +1859,53 @@ html { overflow-x: clip; }
   (function () {
     var d = $("#detShow"), fio = $(".fio", d), falas = $(".falas", d), resp = $(".resp", d), cx = $("#cx"), motor = $(".motor", d), acoes = $("#acoes"), st, fila = [], tempo = 0, pontos = null;
     var ORDEM = ["tipo", "data", "local", "nome"];
-    var PERG = { tipo: ["Qual é o evento? Pode escrever do seu jeito.", "E que tipo de evento é?", "Me conta: é casamento, show, gravação, festa ou outra coisa?"], data: ["Que dia vai ser?", "E a data, já tem?", "Qual é o dia? Se ainda não souber, é só me dizer."], local: ["E onde? Me diz o lugar e a cidade.", "E o lugar, qual é?", "Em que cidade vai ser? Se ainda não souber, é só me dizer."], nome: ["Como posso te chamar?", "E o seu nome?", "Qual é o seu nome? Se preferir não dizer, tudo bem."] };
-    function novo() { return { tipo: "", data: "", exata: false, hora: "", local: "", nome: "", obs: [], duvidas: [], foi: {}, vezes: {}, nao: 0, espera: "tipo", dia: 0, fim: false }; }
+    var PERG = { tipo: ["Qual é o evento? Pode escrever do seu jeito.", "Me conta, qual é o evento?", "Pode ser casamento, show, gravação, festa ou outra coisa. O que você está planejando?"], data: ["Você já tem a data?", "E o dia, já sabe qual vai ser?", "Tem alguma data em mente? Se ainda não tiver, tudo bem."], local: ["E onde vai ser? Me conta o lugar e a cidade.", "E o lugar, já sabe qual é?", "Em que cidade vai ser? Se ainda não souber, tudo bem."], verba: ["Quanto você tem de orçamento para isso?", "Tem uma ideia de quanto dá para investir? Se não souber, tudo bem."], teto: ["E até quanto dá para chegar, se precisar?", "Esse é o máximo ou dá para chegar em mais?"], nome: ["Como posso te chamar?", "E o seu nome, qual é?", "Me diz o seu nome? Se preferir não dizer, tudo bem."] };
+    var PULA = { tipo: "Sem problema, a gente vê isso depois.", data: "Tranquilo, a data a gente acerta depois.", local: "Sem problema, o lugar a gente vê depois.", nome: "Sem problema nenhum." };
+    /* conversa que não é dado do evento: acolhe e volta para a pergunta. Na segunda vez, oferece falar direto com Fellipe */
+    var ACOLHE = { queixa: ["Me desculpa, não foi a intenção. Aqui são respostas automáticas e às vezes elas saem secas.", "Você tem razão, me desculpa de verdade. Se preferir, me chama direto. Aí quem responde sou eu.", "Me desculpa mesmo. Direto comigo a conversa vai ser bem melhor."], errei: ["Desculpa, entendi errado.", "Desculpa, ainda não peguei. Se preferir, me chama direto que a gente se entende.", "Desculpa, por aqui eu não estou conseguindo te entender. Me chama direto?"], desabafo: ["Poxa, imagino como é. Vamos com calma, no seu tempo.", "Força aí. Se preferir falar direto comigo, é só me chamar."], flerte: ["Haha, obrigado pelo carinho! Aqui eu cuido só dos eventos."], elogio: ["Muito obrigado! Fico feliz de verdade."], teste: ["Pode testar à vontade!"], piada: ["Haha, boa!"], feio: ["Eita! Desculpa se alguma resposta te irritou.", "Desculpa mesmo. Se preferir, me chama direto e a gente conversa."], fora: ["Essa foge do que eu consigo responder por aqui.", "Dessa eu também não dou conta por aqui. Se quiser, me chama direto."] };
+    function novo() { return { tipo: "", data: "", exata: false, hora: "", local: "", nome: "", verba: 0, teto: 0, verbaDiz: "", pede: false, obs: [], duvidas: [], foi: {}, vezes: {}, nao: 0, espera: "tipo", soc: {}, talvez: "", ult: "", dia: 0, fim: false }; }
+    function reais(v) { return "R$ " + String(v).replace(/\B(?=(\d{3})+$)/g, "."); }
     function copia(x) { return JSON.parse(JSON.stringify(x)); }
     function min(x) { return x.charAt(0).toLowerCase() + x.slice(1); }
     function mai(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
-    function grava() { sel.tipo = st.tipo; sel.data = st.data ? st.data + (st.hora ? (/^\d/.test(st.data) ? " " : ", ") + st.hora : "") : ""; sel.obs = st.obs; sel.duvidas = st.duvidas; $("#ev").value = st.local; $("#sn").value = st.nome; render(); }
+    function grava() { sel.tipo = st.tipo; sel.data = st.data ? st.data + (st.hora ? (/^\d/.test(st.data) ? " " : ", ") + st.hora : "") : ""; sel.verba = st.verba ? (st.maximo ? "até " : "") + reais(st.verba) + (st.teto ? ", podendo chegar a " + reais(st.teto) : st.conversa ? ", dá para conversar" : "") : st.verbaDiz; sel.obs = st.obs; sel.duvidas = st.duvidas; $("#ev").value = st.local; $("#sn").value = st.nome; render(); }
     function desce(ja) { requestAnimationFrame(function () { fio.scrollTo({ top: fio.scrollHeight, behavior: ja ? "auto" : "smooth" }); }); }
-    function bolha(x, c) { var e = document.createElement(c === "minha" ? "button" : "p"); e.className = "fl" + (c ? " " + c : ""); e.textContent = x; if (c === "minha") e.type = "button"; return e; }
+    function bolha(x, c) { var e = document.createElement(c === "minha" ? "button" : "p"); e.className = "fl" + (c ? " " + c : ""); e.textContent = x.replace(/R\$ (?=\d)/g, "R$\u00a0"); if (c === "minha") e.type = "button"; return e; }
     function solta() { clearTimeout(tempo); if (pontos) { pontos.remove(); pontos = null; } fila.forEach(function (e) { falas.appendChild(e); }); fila = []; }
     /* as respostas chegam depois de um instante, com os três pontos; se a pessoa escrever antes, elas entram na hora */
     function fala(l) {
       fila = l.map(function (x, i) { var e = typeof x === "string" ? bolha(x) : x; e.style.animationDelay = i * 110 + "ms"; return e; });
       pontos = document.createElement("p"); pontos.className = "fl pontos"; pontos.setAttribute("aria-hidden", "true"); pontos.innerHTML = "<i></i><i></i><i></i>"; falas.appendChild(pontos); desce(); tempo = setTimeout(function () { solta(); desce(); }, 520);
     }
-    function pergunta(k) { var v = st.vezes[k] || 0; st.vezes[k] = v + 1; st.espera = k; return PERG[k][Math.min(v, 2)]; }
-    function falta() { return ORDEM.filter(function (k) { return !st[k] && !st.foi[k]; })[0]; }
-    function fecho(abre) { st.fim = true; st.espera = ""; return [abre || "Pronto! A sua mensagem ficou assim:", bolha(showMsg(), "minha2 recado"), $("#noteShow").textContent, acoes, "Quer mudar ou acrescentar alguma coisa? É só escrever."]; }
+    function pergunta(k) { var v = st.vezes[k] || 0; st.vezes[k] = v + 1; st.espera = k; return PERG[k][Math.min(v, PERG[k].length - 1)]; }
+    function falta() { if (st.pede && !st.verba && !st.verbaDiz && !st.foi.verba) return "verba"; if (st.verba && !st.teto && !st.maximo && !st.conversa && !st.foi.teto) return "teto"; return ORDEM.filter(function (k) { return !st[k] && !st.foi[k]; })[0]; }
+    function fecho(abre) { st.fim = true; st.espera = ""; return [abre || (st.tipo || st.data || st.local || st.verba || st.duvidas.length || st.obs.length ? "Pronto! A sua mensagem ficou assim:" : "Mesmo sem os detalhes, já dá para a gente conversar. A sua mensagem ficou assim:"), bolha(showMsg(), "minha2 recado"), $("#noteShow").textContent, acoes, "Quer mudar ou acrescentar alguma coisa? É só escrever."]; }
     function junta(l) { return l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " e " + l[l.length - 1]; }
     function anota(l, x) { x = x.replace(/[\s.!]+$/, ""); if (x && l.indexOf(x) < 0 && l.length < 6) l.push(x.slice(0, 160)); }
 
     function responde(txt) {
-      var crua = false, r = entende(txt, st, new Date()), e = st.espera, out = [], novos = [], troca = [], tem = function (k) { return r.perg.indexOf(k) > -1; }, estavaFim = st.fim;
-      if (tem("zera")) { st = novo(); grava(); return ["Combinado, do começo.", pergunta("tipo")]; }
-      function poe(k, v, sobre) { v = v && v.slice(0, 120); if (!v || v === st[k]) return; if (st[k]) { if (!sobre) return; troca.push(k); } else novos.push(k); st[k] = v; delete st.foi[k]; }
+      var crua = false, r = entende(txt, st, new Date()), e = st.espera, out = [], novos = [], troca = [], tem = function (k) { return r.perg.indexOf(k) > -1; }, estavaFim = st.fim; if (r.campo === "verba") r.perg = r.perg.filter(function (k) { return k !== "preco"; });
+      if (tem("zera")) { st = novo(); grava(); return ["Combinado, vamos do começo.", pergunta("tipo")]; }
+      var ult = st.ult; st.ult = ""; /* o que foi anotado na resposta anterior */
+      /* reclamação, desabafo, brincadeira, assunto fora: responde com jeito e não grava nada */
+      var fora = r.diz.filter(function (x) { return !r.util; }).length > 0; if (fora) r.diz = [];
+      var dado = r.tipo || r.data || r.local || r.nome || r.din || r.dia || r.hora || r.contato || r.erro, soc = r.social || (r.feio ? "feio" : fora && !dado && !r.perg.length ? "fora" : ""), diz = "", chama = false;
+      if (soc === "errei" && (dado || r.campo)) soc = "";
+      if (soc && !(soc === "piada" && dado)) {
+        if (soc === "grave") return ["Sinto muito que você esteja passando por isso. Você não precisa enfrentar isso sem ajuda.", "O CVV atende de graça, 24 horas, pelo telefone 188 e em cvv.org.br.", "Se for uma emergência, ligue 192."];
+        var gr = /queixa|feio/.test(soc) ? "queixa" : soc, vz = st.soc[gr] || 0; st.soc[gr] = vz + 1; diz = ACOLHE[soc][Math.min(vz, ACOLHE[soc].length - 1)]; chama = /me chama|irect|direto comigo/.test(diz);
+        if (soc === "errei" && ult && st[ult] && !/surd|ceg|nao respondeu|como assim/.test(r.n)) { st[ult] = ""; if (ult === "data") { st.exata = false; st.hora = ""; } delete st.foi[ult]; }
+        r.diz = [];
+        if (!dado && !tem("preco") && !tem("agenda") && !tem("aula") && !tem("onde") && !tem("envio") && !tem("desiste")) {
+          st.talvez = ""; grava(); out.push(diz); var pf = falta();
+          if (chama) out.push(acoes);
+          if (estavaFim || !pf) { if (!chama) out.push("Se quiser mudar ou acrescentar alguma coisa na mensagem, é só escrever."); return out; }
+          st.fim = false; var pq = pergunta(pf); out.push(chama ? "Ou, se quiser seguir por aqui: " + min(pq.replace(/^E /, "")) : pq); return out;
+        }
+        out.push(diz); r.sobra = 0;
+      }
+      if (st.talvez) { if (r.sim && !r.tipo) { r.tipo = st.talvez; r.sim = false; } st.talvez = ""; if (/^\W*(?:nao|n)\W*$/.test(r.n)) return ["Ah, entendi errado então.", pergunta("tipo")]; }
+      function poe(k, v, sobre) { v = v && v.slice(0, 120); if (!v || v === st[k]) return; if (st[k]) { if (!sobre) return; troca.push(k); } else novos.push(k); st[k] = v; delete st.foi[k]; st.ult = k; }
       /* o que veio na frase, na ordem que vier */
       if (r.contato && !r.data) { anota(st.obs, "contato " + (/\S+@\S+\.\S+|\(?\d{2}\)?\s?9?\d{4}[- ]?\d{4}/.exec(r.txt) || [""])[0]); out.push("Anotei o contato."); }
       poe("tipo", r.tipo, r.muda || e === "tipo" || estavaFim && !r.pergunta);
@@ -1846,19 +1915,34 @@ html { overflow-x: clip; }
       poe("local", r.local && mai(r.local), r.certo || r.muda || e === "local" || estavaFim && !r.pergunta);
       poe("nome", r.nome, true);
       r.diz.forEach(function (x) { anota(st.duvidas, x[1]); });
-      if (tem("verba")) anota(st.obs, r.verba);
+      /* dinheiro: anota o orçamento e até onde dá para ir. Nunca diz preço, não aceita nem recusa: quem decide é Fellipe, no WhatsApp */
+      var din = "", VE = " Vou ver e te respondo no WhatsApp.";
+      if (r.din) {
+        if (e === "teto" && !r.muda && !r.dinTeto) { if (r.din > st.verba) st.teto = r.din; else if (r.din === st.verba) st.maximo = true; else { st.teto = st.verba; st.verba = r.din; } din = (st.teto ? "Anotei: dá para chegar a " + reais(st.teto) + "." : "Certo, " + reais(st.verba) + " no máximo.") + VE; }
+        else { var ja = st.verba; st.verba = r.din; st.teto = r.dinTeto || 0; st.maximo = !!r.dinMax; st.conversa = false; st.verbaDiz = ""; delete st.foi.verba; if (st.teto || st.maximo) delete st.foi.teto; din = (ja ? "Troquei o orçamento para " : "Anotei o orçamento: ") + (st.maximo ? "até " : "") + reais(st.verba) + (st.teto ? " a " + reais(st.teto) : "") + "." + (st.teto || st.maximo ? VE : ""); }
+      } else if (e === "teto" && !r.pergunta && !novos.length && !troca.length) {
+        if (/\bnao sei\b|\bnao tenho certeza\b/.test(r.n)) { st.foi.teto = 1; din = "Tudo bem." + VE; }
+        else if (/\bconvers|\bnegoci|\bdepende|\bflexi|\bda pra (?:ver|subir|chegar)|\baument|\bum pouco mais\b|^\W*(?:sim|da|da sim|claro|talvez|pode ser|acho que sim)\W*$/.test(r.n)) { st.conversa = true; din = "Boa, anotei que dá para conversar." + VE; }
+        else if (r.naoSei || r.sim || /\bmaxim|\blimite|\bso (?:isso|tenho|temos)|\bnao (?:da|passa|consigo|posso|tem como)|\bfixo|\bfechado|\be isso\b|\besse mesmo\b/.test(r.n)) { st.maximo = true; din = "Certo, " + reais(st.verba) + " no máximo." + VE; }
+      } else if (e === "verba" && !novos.length && !troca.length && !r.pergunta && !tem("preco") && !tem("envio")) {
+        if (r.naoSei || /\b(?:voce|vc) (?:que )?(?:me )?(?:diz|fala|sabe|manda)|\bme (?:diz|fala|passa|manda) (?:voce|o preco|o valor)|\bquero saber\b/.test(r.n)) { st.foi.verba = 1; din = "Sem problema, o valor a gente vê no WhatsApp."; }
+        else if (r.dinRuim) { st.foi.verba = (st.vezes.verba || 0) > 2; st.vezes.verba++; if (!st.foi.verba) return ["Não entendi o valor. Quanto é, em reais?"]; }
+        else if (!r.soOi && !r.riso && !r.vazio && !r.ruido && !r.feio && !r.sim && !r.erro && !r.dia && !r.contato && !r.perg.length && r.txt.split(" ").length > 2 && /orcament|valor|\bcar[oa]\b|barat|\bpag|cache|depend|inclu|combin|pouc|muit|apert|limit|simples|dinheiro|grana|econom|justo|preco|flexi|negoci|convers/.test(r.n)) { st.verbaDiz = min(r.txt.replace(/[\s.!]+$/, "")).slice(0, 120); din = "Anotei." + VE; }
+      }
+      if (tem("preco") && !st.verba && !st.verbaDiz && !st.foi.verba) { if ((st.vezes.verba || 0) > 1) st.foi.verba = 1; else st.pede = true; }
 
+      function guarda() { if (r.util) { anota(st.obs, r.txt); out.push("Boa, deixei anotado."); } }
       /* nada disso serviu para a pergunta feita: lê a resposta como ela veio */
-      var achou = novos.length || troca.length, papo = r.soOi || r.riso || r.vazio || r.ruido || r.feio, seco = !achou && !papo && !r.pergunta && !r.perg.length && !r.erro && !r.dia && !r.contato && out.length === 0;
+      var achou = novos.length || troca.length || din, papo = r.soOi || !!soc || r.riso || r.vazio || r.ruido || r.feio, seco = !achou && !papo && !r.pergunta && !r.perg.length && !r.erro && !r.dia && !r.contato && out.length === 0;
       if (seco && r.lugar && (e === "tipo" || e === "nome") && !r.naoSei) { if (!st.local || e === "tipo") poe("local", mai(r.caps(r.cru())), true); else anota(st.obs, r.txt); achou = true; }
-      else if (e && !st[e] && !papo && !r.erro && !r.dia && !r.contato) {
+      else if (e && e !== "verba" && e !== "teto" && !st[e] && !papo && !r.erro && !r.dia && !r.contato) {
         var cru = r.cru();
         if (r.naoSei && !(achou && r.cru().length > 30 && !/data|dia|local|lugar|onde|nome/.test(r.n))) st.foi[e] = 1;
-        else if (e === "local" && !r.pergunta && !tem("envio") && cru.length > 1 && cru.length <= 80 && !r.sim && !r.nome && !(r.data && !cru) && !/^(?:aqui|aqui mesmo|la|ai|perto|por ai)$/.test(r.cru().toLowerCase()) && !/^\W*aqui\W*$/.test(r.n)) { if (/^\W*(?:quando|depois|se|porque|vou|a gente|tambem|e|nao)\b/.test(r.n)) { if (seco) { anota(st.obs, r.txt); out.push("Anotei."); } } else poe("local", mai(r.caps(cru))); }
-        else if (e === "nome" && !r.sim && !achou && !tem("envio")) { var a = r.pegaNome(r.txt.search(/[A-Za-zÀ-ÿ]/)), lim = r.txt.replace(/^\W*(?:(?:é|eh|eu sou|sou|o|a|pode ser)\s+)+/i, ""); a = a || r.pegaNome(r.txt.length - lim.length); if (a && (!r.pergunta || /[,.!]/.test(r.txt)) && !(r.pergunta && r.perg.length && a.length > r.txt.length / 2) && !/^(quanto|qual|voce|você|como|onde|preco|preço|valor)/i.test(a)) poe("nome", a); else if (seco) { anota(st.obs, r.txt); out.push("Anotei."); } }
-        else if (e === "tipo" && seco && !r.sim) { if (/\b(?:preciso|procuro|quero|queria|busco|gostaria|contratar|chamar)\b/.test(r.n) && /\b(?:baterista|batera|musico|voce|vc|tocar?|contratar|agendar)\b/.test(r.n) && cru.length < 60) out.push("Boa, vamos lá."); else if (cru.length > 45) { anota(st.obs, r.txt); st.foi.tipo = 1; out.push("Entendi, anotei tudo."); } else if (cru.length > 2) { poe("tipo", mai(cru)); crua = true; } }
-        else if (e === "data" && seco && !r.sim) { if (/\b(?:antes|depois|semestre|ano|semana|mes|noite|tarde|manha|feriado|ferias|breve|logo|proxim|urgente|quando)/.test(r.n)) poe("data", min(cru || r.txt)); else { anota(st.obs, r.txt); out.push("Anotei."); } }
-      } else if (seco && estavaFim && !r.sim && !r.naoSei && !r.muda && !r.obrigado && !r.oi) { anota(st.obs, r.txt); out.push("Anotei. A mensagem agora está assim:"); }
+        else if (e === "local" && !r.pergunta && !tem("envio") && cru.length > 1 && cru.length <= 80 && !r.sim && !r.nome && !(r.data && !cru) && !/^(?:aqui|aqui mesmo|la|ai|perto|por ai)$/.test(r.cru().toLowerCase()) && !/^\W*aqui\W*$/.test(r.n)) { if (/^\W*(?:quando|depois|se|porque|vou|a gente|tambem|e|nao)\b/.test(r.n)) { if (seco) guarda(); } else if (r.lugar || /[a-zà-ÿ]{2}/i.test(cru) && !r.frase && cru.split(" ").length < 9) poe("local", mai(r.caps(cru))); else if (seco) guarda(); }
+        else if (e === "nome" && !r.sim && !achou && !tem("envio")) { var a = r.pegaNome(r.txt.search(/[A-Za-zÀ-ÿ]/)), lim = r.txt.replace(/^\W*(?:(?:é|eh|eu sou|sou|o|a|pode ser)\s+)+/i, ""); a = /^(?:seu|seo|dona) [A-ZÀ-Ý][a-zà-ÿ]+( [A-ZÀ-Ý][a-zà-ÿ]+)*\W*$/i.test(r.txt) && /^\S+ [A-ZÀ-Ý]/.test(r.txt) ? r.txt.replace(/\W+$/, "") : a || r.pegaNome(r.txt.length - lim.length); if (a && (!r.pergunta || /[,.!]/.test(r.txt)) && !(r.pergunta && r.perg.length && a.length > r.txt.length / 2) && !(r.frase && !/^[A-ZÀ-Ý]/.test(r.txt) && a.length < r.txt.length * .6) && !/\b(?:voce|vc|isso|nao|foi)\b/.test(a.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()) && !/^(quanto|qual|voce|você|como|onde|preco|preço|valor)/i.test(a)) poe("nome", a); else if (seco) guarda(); }
+        else if (e === "tipo" && seco && !r.sim) { if (/\b(?:preciso|procuro|quero|queria|busco|gostaria|contratar|chamar)\b/.test(r.n) && /\b(?:baterista|batera|musico|voce|vc|tocar?|contratar|agendar)\b/.test(r.n) && cru.length < 60) out.push("Boa, vamos lá."); else if (cru.length > 45 && r.util) { anota(st.obs, r.txt); st.foi.tipo = 1; out.push("Que legal! Anotei tudo."); } else if (cru.length > 2 && !r.frase && cru.split(" ").length < 7) { if (/^\W*(?:e|eh|vai ser|sera|seria|para|pra) (?:para |pra )?(?:um|uma|o|a)\b/.test(r.n)) { poe("tipo", mai(cru)); crua = true; } else { st.talvez = mai(cru); return out.concat("Esse eu não conheço! É esse o evento mesmo?"); } } else guarda(); }
+        else if (e === "data" && seco && !r.sim) { if (/\b(?:antes|depois|semestre|ano|semana|mes|noite|tarde|manha|feriado|ferias|breve|logo|proxim|urgente|quando)/.test(r.n)) poe("data", min(cru || r.txt)); else guarda(); }
+      } else if (seco && estavaFim && (r.util || r.txt.split(" ").length > 2) && !r.sim && !r.naoSei && !r.muda && !r.obrigado && !r.oi) { anota(st.obs, r.txt); out.push("Anotei. A mensagem agora está assim:"); }
       if (!e && r.muda && !achou && !r.campo && seco) { out.push("O que você quer mudar: evento, data, lugar ou nome?"); grava(); return out; }
 
       if (achou && !r.pergunta && r.sobra > 2 && !(e === "local" && r.local)) anota(st.obs, r.txt);
@@ -1866,21 +1950,19 @@ html { overflow-x: clip; }
 
       /* reage ao que entendeu */
       var DIZ = { tipo: function () { return min(st.tipo); }, data: function () { return sel.data; }, local: function () { return st.local; }, nome: function () { return st.nome; } };
-      grava(); achou = novos.length || troca.length;
+      grava(); achou = novos.length || troca.length || din;
       var sn = novos.filter(function (k) { return k !== "nome"; });
-      if (r.soOi || tem("bem")) out.push(tem("bem") ? "Tudo certo por aqui!" : "Oi!");
-      if (novos.indexOf("nome") > -1) out.push("Prazer, " + st.nome.replace(/^((?:sr|sra|dr|dra|prof|profa|pr)\.? \S+).*$/i, "$1\u0002").replace(/^([^\u0002 ]+) [^\u0002]*$/, "$1").replace("\u0002", "") + "!" + (sn.length ? " Anotei: " + junta(sn.map(function (k) { return DIZ[k](); })) + "." : ""));
-      else if (sn.length === 1 && sn[0] === "tipo" && !crua) out.push(st.tipo + ", boa!");
+      if (r.soOi || tem("bem")) out.push(tem("bem") ? "Tudo ótimo! Que bom que você veio." : "Oi, que bom que você veio!");
+      if (novos.indexOf("nome") > -1) out.push("Prazer, " + st.nome.replace(/^((?:sr|sra|dr|dra|prof|profa|pr|seu|seo|dona)\.? \S+).*$/i, "$1\u0002").replace(/^([^\u0002 ]+) [^\u0002]*$/, "$1").replace("\u0002", "") + "!" + (sn.length ? " Anotei: " + junta(sn.map(function (k) { return DIZ[k](); })) + "." : ""));
+      else if (sn.length === 1 && sn[0] === "tipo" && !crua) out.push(/velorio|velório|missa|funeral|enterro/i.test(st.tipo) ? "Está anotado." : st.tipo + ", que legal!");
       else if (sn.length) out.push("Anotei: " + junta(sn.map(function (k) { return DIZ[k](); })) + ".");
       if (troca.length) out.push("Troquei para " + junta(troca.map(function (k) { return DIZ[k](); })) + ".");
-      if (r.feio) out.push("Opa, vamos com calma.");
-      if (r.riso) out.push("Boa!");
-      if (tem("preco") && tem("agenda")) out.push("Valor e disponibilidade eu te passo no WhatsApp."); else if (tem("preco")) out.push("O valor eu te passo no WhatsApp, junto com a disponibilidade."); else if (tem("agenda")) out.push("A minha agenda eu confirmo no WhatsApp.");
-      if (tem("verba")) out.push("Anotei o orçamento.");
+      if (r.riso) out.push("Haha!");
+      if (din) out.push(din); if (tem("preco") && falta() === "verba") out.push(e === "verba" ? "Eu fecho o valor depois de ver os detalhes, no WhatsApp." : "O valor eu te passo no WhatsApp" + (tem("agenda") ? ", e a agenda também" : "") + ". Para eu já ir vendo:"); else if (tem("preco")) out.push("O valor eu te passo no WhatsApp, junto com a disponibilidade." + (st.verba || st.verbaDiz ? " O seu orçamento já está anotado." : "")); else if (tem("agenda")) out.push("A minha agenda eu confirmo no WhatsApp.");
       if (tem("aula")) out.push("Para aula ou mentoria, volte e toque em Quero ser aluno. Aqui eu cuido dos eventos.");
       if (tem("robo")) out.push("Aqui são respostas automáticas do site. No WhatsApp quem responde sou eu.");
       if (tem("onde")) out.push("Sou de Santo André, SP."); if (tem("viaja")) { if (!st.local) out.push("Me diz a cidade que eu te respondo sobre isso no WhatsApp."); else out.push("Isso eu te respondo no WhatsApp."); anota(st.duvidas, (r.txt.match(/[^.!?]*\?/) || [r.txt])[0].trim()); }
-      if (r.diz.length) out.push(r.diz.length > 1 ? "Essas eu te respondo no WhatsApp. Já anotei." : "Essa eu te respondo no WhatsApp. Já anotei.");
+      if (r.diz.length) out.push(r.diz.length > 1 ? "Boas perguntas! Essas eu te respondo no WhatsApp, já deixei anotadas." : "Boa pergunta! Essa eu te respondo no WhatsApp, já deixei anotada.");
       if (r.obrigado && !achou) out.push("Eu que agradeço!");
       if (tem("desiste")) { out.push("Tudo bem. Se mudar de ideia, é só escrever aqui."); grava(); return out; }
       if (tem("tchau")) out.push("Até mais!");
@@ -1889,17 +1971,19 @@ html { overflow-x: clip; }
       if (r.dia && !r.data) { if (e === "data" && st.dia === r.dia) { st.data = "dia " + r.dia; grava(); } else { st.dia = r.dia; st.espera = "data"; out.push("Dia " + r.dia + " de qual mês?"); return out; } }
       if (st.dia && !st.data && st.foi.data) { st.data = "dia " + st.dia; st.dia = 0; grava(); }
 
-      if (tem("envio")) { ORDEM.forEach(function (k) { if (!st[k]) st.foi[k] = 1; }); return out.concat(fecho("Pode mandar por aqui. A sua mensagem ficou assim:")); }
-      if (r.muda && r.campo && !achou && (st[r.campo] || st.foi[r.campo])) { st[r.campo] = ""; if (r.campo === "data") { st.exata = false; st.hora = ""; } delete st.foi[r.campo]; st.vezes[r.campo] = 0; grava(); out.push("Sem problema."); }
+      if (tem("envio")) { ORDEM.concat("verba", "teto").forEach(function (k) { if (!st[k]) st.foi[k] = 1; }); return out.concat(fecho("Pode mandar por aqui. A sua mensagem ficou assim:")); }
+      if (r.muda && r.campo === "verba" && !achou) { st.verba = st.teto = 0; st.maximo = st.conversa = false; st.verbaDiz = ""; st.pede = true; delete st.foi.verba; delete st.foi.teto; st.vezes.verba = st.vezes.teto = 0; grava(); out.push("Sem problema."); }
+      else if (r.muda && r.campo && !achou && (st[r.campo] || st.foi[r.campo])) { st[r.campo] = ""; if (r.campo === "data") { st.exata = false; st.hora = ""; } delete st.foi[r.campo]; st.vezes[r.campo] = 0; grava(); out.push("Sem problema."); }
+      if ((e === "verba" || e === "teto") && !din && (st.vezes[e] || 0) > 1) st.foi[e] = 1;
       var f = falta();
       if (f) {
         /* sem avanço duas vezes na mesma pergunta: segue em frente, sem prender a pessoa */
-        if (e === f && !achou && !r.pergunta && !r.perg.length && !r.soOi) { st.nao++; if (!out.length) out.push(r.sim && e !== "nome" ? "Certo." : "Não entendi bem."); if (st.nao > 2) { st.foi[f] = 1; st.nao = 0; out = ["Sem problema, isso a gente vê no WhatsApp."]; f = falta(); } } else st.nao = 0;
-        if (f && e && e !== f && st.foi[e] && !achou && !out.length) out.push("Tudo bem.");
+        if (e === f && !achou && !r.pergunta && !r.perg.length && !r.soOi) { st.nao++; if (!out.length) out.push(r.sim && e !== "nome" ? "Combinado." : "Desculpa, não peguei essa."); if (st.nao > 2) { st.foi[f] = 1; st.nao = 0; out = ["Sem problema, isso a gente vê no WhatsApp."]; f = falta(); } } else st.nao = 0;
+        if (f && e && e !== f && st.foi[e] && !achou && !out.length) out.push(PULA[e] || "Tudo bem.");
         if (f) { out.push(pergunta(f)); return out; }
       }
-      if (estavaFim && !achou && !out.length) return [r.sim || r.naoSei || r.obrigado ? "Então é só tocar em WhatsApp ou Instagram para me mandar." : "Não entendi bem. Se quiser mudar algo, escreva por exemplo: a data é 20 de março."];
-      if (estavaFim && !achou && !r.diz.length && !tem("verba") && !tem("viaja") && !r.contato && !r.hora && !/agora está assim/.test(out.join())) return out;
+      if (estavaFim && !achou && !out.length) return [r.sim || r.naoSei || r.obrigado ? "Então é só tocar em WhatsApp ou Instagram para me mandar." : "Desculpa, não peguei essa. Se quiser mudar algo, escreva por exemplo: a data é 20 de março."];
+      if (estavaFim && !achou && !r.diz.length && !tem("viaja") && !r.contato && !r.hora && !/agora está assim/.test(out.join())) return out;
       if (estavaFim) { if (!/agora está assim/.test(out.join())) out.push("A mensagem agora está assim:"); var l = out.pop(); return out.concat(fecho(l).slice(0, 2), [acoes]); }
       return out.concat(fecho());
     }
@@ -1947,24 +2031,22 @@ var paradas = null;
   Array.prototype.forEach.call(document.querySelectorAll(".offer"), function (o) { ["pointerdown", "pointerenter", "keydown"].forEach(function (t) { o.addEventListener(t, function () { apronta(o); }, { passive: true }); }); });
   /* no computador, a faixa reservada para a barra de rolagem continua as cores do canhoto */
   function beira(d) { document.documentElement.style.backgroundColor = d ? getComputedStyle(d).getPropertyValue("--dg") : ""; }
-  /* a foto sai da conversa para viajar; se ela já rolou para fora da vista, a tela só aparece e some */
-  function livre(d) { var x = d.querySelector(".fio"); if (x && x.scrollTop < 60) { x.scrollTop = 0; d.classList.add("vem"); } }
   function openDet(id, card) {
     if (detBusy || detOpen) return; var d = document.getElementById(id); if (!d) return;
-    detBusy = true; detSrc = card; lastD = document.activeElement; var ci = card.querySelector("img"), m = d.querySelector(".dhero > img"), f = d.querySelectorAll(".dsheet, .ctop, .resp, .ctit"), l;
+    detBusy = true; detSrc = card; lastD = document.activeElement; var ci = card.querySelector("img"), m = d.querySelector(".ctop > img, .dhero > img"), f = d.querySelectorAll(".dsheet, .ctop > :not(img), .resp"), l;
     card.style.transition = ci.style.transition = "none"; card.classList.remove("prs"); reto(card);
     clearTimeout(d._p); d.classList.add("pronta"); var de = passagem(m, card); requestAnimationFrame(function () { requestAnimationFrame(function () { solta(card); }); }); d.hidden = false; if (d.scrollTop) d.scrollTop = 0;
-    l = [mexe(d, [{ opacity: 0 }, { opacity: 1 }], 200, "linear", 0, "::before"), mexe(m, [{ transform: de }, { transform: "none" }], 440, "cubic-bezier(.3,.75,.1,1)"), mexe(m, [{ opacity: 0 }, { opacity: 1 }], 90)];
+    l = [mexe(d, [{ opacity: 0 }, { opacity: 1 }], 200, "linear", 0, "::before"), mexe(m, [{ transform: de }, { transform: "none" }], 440, "cubic-bezier(.3,.75,.1,1)"), mexe(m, [{ opacity: 0 }, { opacity: 1 }], 90)]; if (d.querySelector(".ctop")) l.push(mexe(d.querySelector(".ctop"), [{ opacity: 0 }, { opacity: 1 }], 200, "linear", 60, "::before"));
     Array.prototype.forEach.call(f, function (e) { l.push(mexe(e, [{ opacity: 0 }, { opacity: 1 }], 200, "linear", 130)); if (!d.classList.contains("conv")) l.push(mexe(e, [{ transform: "translateY(34px)" }, { transform: "none" }], 400, "cubic-bezier(.2,.8,.2,1)", 90)); });
-    d.classList.add("open"); livre(d);
-    setTimeout(function () { limpa(l); d.classList.remove("vem"); card.style.transition = ci.style.transition = ""; document.body.style.overflow = "hidden"; detOpen = d; detBusy = false; parado(true); beira(d); var b = d.querySelector(".dback"); if (b) b.focus({ preventScroll: true }); }, 500);
+    d.classList.add("open");
+    setTimeout(function () { limpa(l); card.style.transition = ci.style.transition = ""; document.body.style.overflow = "hidden"; detOpen = d; detBusy = false; parado(true); beira(d); var b = d.querySelector(".dback"); if (b) b.focus({ preventScroll: true }); }, 500);
   }
   function closeDet() {
-    if (!detOpen || detBusy) return; detBusy = true; var d = detOpen, card = detSrc, m = d.querySelector(".dhero > img"), f = d.querySelectorAll(".dsheet, .ctop, .resp, .ctit"), l;
-    beira(); var para = passagem(m, card); d.classList.remove("open"); livre(d);
-    l = [mexe(d, [{ opacity: 1 }, { opacity: 0 }], 220, "linear", 70, "::before"), mexe(m, [{ transform: "none" }, { transform: para }], 360, "cubic-bezier(.3,.7,.1,1)"), mexe(m, [{ opacity: 1 }, { opacity: 0 }], 110, "linear", 270)]; Array.prototype.forEach.call(f, function (e) { l.push(mexe(e, [{ opacity: 1 }, { opacity: 0 }], 130)); });
+    if (!detOpen || detBusy) return; detBusy = true; var d = detOpen, card = detSrc, m = d.querySelector(".ctop > img, .dhero > img"), f = d.querySelectorAll(".dsheet, .ctop > :not(img), .resp"), l;
+    beira(); var para = passagem(m, card); d.classList.remove("open");
+    l = [mexe(d, [{ opacity: 1 }, { opacity: 0 }], 220, "linear", 70, "::before"), mexe(m, [{ transform: "none" }, { transform: para }], 360, "cubic-bezier(.3,.7,.1,1)"), mexe(m, [{ opacity: 1 }, { opacity: 0 }], 110, "linear", 270)]; if (d.querySelector(".ctop")) l.push(mexe(d.querySelector(".ctop"), [{ opacity: 1 }, { opacity: 0 }], 200, "linear", 40, "::before")); Array.prototype.forEach.call(f, function (e) { l.push(mexe(e, [{ opacity: 1 }, { opacity: 0 }], 130)); });
     setTimeout(function () { encaixa(card); }, 270);
-    setTimeout(function () { d.hidden = true; d.classList.remove("pronta", "vem"); parado(false); limpa(l); document.body.style.overflow = ""; detOpen = null; detBusy = false; card.focus({ preventScroll: true }); }, 390);
+    setTimeout(function () { d.hidden = true; d.classList.remove("pronta"); parado(false); limpa(l); document.body.style.overflow = ""; detOpen = null; detBusy = false; card.focus({ preventScroll: true }); }, 390);
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-detclose]"), function (b) { b.addEventListener("click", closeDet); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-detgo]"), function (b) { b.addEventListener("click", function () { openDlg(b.getAttribute("data-detgo")); }); });
