@@ -1076,6 +1076,7 @@ html { overflow-x: clip; }
 .offer.volta .canh { animation: encaixa .42s cubic-bezier(.2,.9,.3,1.15); }
 @keyframes encaixa { from { opacity: 0; transform: translate(34px, 6px) rotate(14deg); } }
 .toco { position: fixed; z-index: 67; margin: 0; pointer-events: none; transform-origin: 0 100%; animation: destaca .8s linear both; }
+.toco.voa { transform-origin: 50% 50%; animation: none; will-change: transform; }
 .toco .canh { inset: 0; width: auto; animation: none; visibility: visible; }
 .toco .canh .luz { animation: reluz .8s linear both; }
 @keyframes reluz { from { transform: translateX(-120%) rotate(16deg); } to { transform: translateX(120%) rotate(16deg); } }
@@ -2010,7 +2011,28 @@ html { overflow-x: clip; }
     if (box) { (CONFIG.artistas || []).forEach(function (a, i) { var p = String(a.nome || "").split(/\s+/).filter(Boolean); var t = (p[0] ? p[0][0] : "") + (p[1] ? p[1][0] : ""); var s = document.createElement("span"); s.className = "av2"; s.style.background = cols[i % cols.length]; s.textContent = t.toUpperCase(); box.insertBefore(s, box.querySelector(".dtxt")); }); }
   })();
   document.addEventListener("touchstart", function () {}, { passive: true });
-  function solta(o) { var k = o.querySelector(".canh"), t = document.createElement("div"), q = o.getBoundingClientRect(), w = k.offsetWidth, cs = getComputedStyle(o), v = ["--cor", "--m", "--r"].map(function (p) { return cs.getPropertyValue(p); }), r = { left: q.right - w, top: q.top, width: w, height: q.height }; o.classList.remove("viu", "volta"); t.className = "toco" + (o.classList.contains("o2") ? " o2" : ""); t.setAttribute("aria-hidden", "true"); ["--cor", "--m", "--r"].forEach(function (p, i) { t.style.setProperty(p, v[i]); }); t.style.left = r.left + "px"; t.style.top = r.top + "px"; t.style.width = r.width + "px"; t.style.height = r.height + "px"; t.appendChild(k.cloneNode(true)); document.body.appendChild(t); picota(v[0], r); o.classList.add("foi"); setTimeout(function () { t.remove(); }, 860); }
+  function solta(o, vai) { var k = o.querySelector(".canh"), t = document.createElement("div"), q = o.getBoundingClientRect(), w = k.offsetWidth, cs = getComputedStyle(o), v = ["--cor", "--m", "--r"].map(function (p) { return cs.getPropertyValue(p); }), r = { left: q.right - w, top: q.top, width: w, height: q.height }; o.classList.remove("viu", "volta"); t.className = "toco" + (o.classList.contains("o2") ? " o2" : ""); t.setAttribute("aria-hidden", "true"); ["--cor", "--m", "--r"].forEach(function (p, i) { t.style.setProperty(p, v[i]); }); t.style.left = r.left + "px"; t.style.top = r.top + "px"; t.style.width = r.width + "px"; t.style.height = r.height + "px"; t.appendChild(k.cloneNode(true)); document.body.appendChild(t); picota(v[0], r); o.classList.add("foi"); if (!vai || !voa(t, r, vai)) setTimeout(function () { t.remove(); }, 860); }
+  /* o canhoto não cai mais: rasgado, voa até o botão da tela de dentro, deita, e o botão nasce dele. Só transform e opacity */
+  var voo = null;
+  function destino(d) { var b = d.querySelector(".env, .pcb"), r = b && b.getBoundingClientRect(); return r && r.width && r.bottom <= innerHeight + 2 ? { b: b, r: r } : null; }
+  function voa(t, r, vai) {
+    if (!t.animate) return false;
+    var b = vai.b, q = vai.r, w = r.width, h = r.height, c = Math.cos(.0873), n = Math.sin(.0873), T = 640, POUSO = .86, qs = [], i,
+      x0 = 5 + w / 2 * c + h / 2 * n - w / 2, y0 = 1 - h / 2 * c + w / 2 * n + h / 2, x1 = x0 - 6, y1 = y0 - 30,
+      dx = q.left + q.width / 2 - r.left - w / 2, dy = q.top + q.height / 2 - r.top - h / 2,
+      sx = q.height / w, sy = Math.min(q.width, h * sx) / h, mx = (x1 + dx) / 2 - Math.min(90, innerWidth * .16), my = y1 + (dy - y1) * .3;
+    function qd(x, y, g, gy, a, e) { return "perspective(900px) translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + g.toFixed(1) + "deg) rotateY(" + gy.toFixed(1) + "deg) scale(" + a.toFixed(3) + "," + e.toFixed(3) + ")"; }
+    qs.push({ offset: 0, transform: qd(x0, y0, 5, 0, 1, 1), easing: "cubic-bezier(.2,.7,.5,1)" });
+    for (i = 0; i <= 14; i++) { var u = i / 14, e = u * u * (3 - 2 * u), z = 1 - e, k = e * e; qs.push({ offset: .2 + (POUSO - .2) * u, transform: qd(z * z * x1 + 2 * z * e * mx + e * e * dx, z * z * y1 + 2 * z * e * my + e * e * dy, 11 + 79 * e, -22 * (1 - e) * (1 - e) + 34 * Math.sin(Math.PI * e), 1 + (sx - 1) * k, 1 + (sy - 1) * k) }); }
+    qs.push({ offset: 1, transform: qd(dx, dy, 90, 0, sx, sy) });
+    t.classList.add("voa");
+    var p = T * POUSO, l = [mexe(t, qs, T), mexe(t, [{ opacity: 1 }, { opacity: 0 }], T - p, "linear", p),
+      mexe(b, [{ opacity: 0 }, { opacity: 1 }], 50, "linear", p - 20), mexe(b, [{ transform: "scaleX(" + (h * sy / q.width).toFixed(3) + ")" }, { transform: "scale(1.05,1.08)", offset: .55 }, { transform: "none" }], 300, "cubic-bezier(.3,.7,.3,1)", p - 20)];
+    Array.prototype.forEach.call(b.children, function (f) { l.push(mexe(f, [{ opacity: 0 }, { opacity: 1 }], 130, "linear", p + 70)); });
+    var fim = setTimeout(function () { voo(); }, p + 300);
+    voo = function () { clearTimeout(fim); t.remove(); limpa(l); voo = null; };
+    return true;
+  }
   function picota(cor, r) { var c = document.createElement("div"), n = 9, i, f; c.className = "picos"; c.setAttribute("aria-hidden", "true"); c.style.setProperty("--cor", cor); for (i = 0; i < n; i++) { f = document.createElement("i"); f.style.cssText = "left:" + r.left + "px;top:" + (r.top + r.height * (i + .7) / (n + .4)) + "px;--x:" + ((i * 37 % 11) * 7 - 44) + "px;--y:" + (60 + i * 53 % 90) + "px;--g:" + (i % 2 ? 1 : -1) * (160 + i * 41 % 200) + "deg;animation-delay:" + (n - i) * 9 + "ms"; c.appendChild(f); } document.body.appendChild(c); setTimeout(function () { c.remove(); }, 950); }
   function reto(o) { ["--ix", "--iy", "--lx"].forEach(function (p) { o.style.removeProperty(p); }); }
   (function () { var os = Array.prototype.slice.call(document.querySelectorAll(".offer")), q = 0; function mede() { q = 0; os.forEach(function (o) { var r = o.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) o.style.setProperty("--lx", ((r.top + r.height / 2) / innerHeight * 2 - 1).toFixed(3)); }); } window.addEventListener("scroll", function () { if (!q) q = requestAnimationFrame(mede); }, { passive: true }); mede(); if (window.matchMedia("(hover: hover)").matches) os.forEach(function (o) { o.addEventListener("pointermove", function (e) { if (e.pointerType !== "mouse" || detBusy) return; var r = o.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; o.style.setProperty("--ix", x.toFixed(3)); o.style.setProperty("--iy", y.toFixed(3)); o.style.setProperty("--lx", (-x).toFixed(3)); }); o.addEventListener("pointerleave", function () { reto(o); }); }); })();
@@ -2035,14 +2057,14 @@ var paradas = null;
     if (detBusy || detOpen) return; var d = document.getElementById(id); if (!d) return;
     detBusy = true; detSrc = card; lastD = document.activeElement; var ci = card.querySelector("img"), m = d.querySelector(".ctop > img, .dhero > img"), f = d.querySelectorAll(".dsheet, .ctop > :not(img), .resp"), l;
     card.style.transition = ci.style.transition = "none"; card.classList.remove("prs"); reto(card);
-    clearTimeout(d._p); d.classList.add("pronta"); var de = passagem(m, card); requestAnimationFrame(function () { requestAnimationFrame(function () { solta(card); }); }); d.hidden = false; if (d.scrollTop) d.scrollTop = 0;
+    clearTimeout(d._p); if (d.scrollTop) d.scrollTop = 0; d.classList.add("pronta"); var de = passagem(m, card), vai = destino(d); requestAnimationFrame(function () { requestAnimationFrame(function () { solta(card, vai); }); }); d.hidden = false; if (d.scrollTop) d.scrollTop = 0;
     l = [mexe(d, [{ opacity: 0 }, { opacity: 1 }], 200, "linear", 0, "::before"), mexe(m, [{ transform: de }, { transform: "none" }], 440, "cubic-bezier(.3,.75,.1,1)"), mexe(m, [{ opacity: 0 }, { opacity: 1 }], 90)]; if (d.querySelector(".ctop")) l.push(mexe(d.querySelector(".ctop"), [{ opacity: 0 }, { opacity: 1 }], 200, "linear", 60, "::before"));
     Array.prototype.forEach.call(f, function (e) { l.push(mexe(e, [{ opacity: 0 }, { opacity: 1 }], 200, "linear", 130)); if (!d.classList.contains("conv")) l.push(mexe(e, [{ transform: "translateY(34px)" }, { transform: "none" }], 400, "cubic-bezier(.2,.8,.2,1)", 90)); });
     d.classList.add("open");
     setTimeout(function () { limpa(l); card.style.transition = ci.style.transition = ""; document.body.style.overflow = "hidden"; detOpen = d; detBusy = false; parado(true); beira(d); var b = d.querySelector(".dback"); if (b) b.focus({ preventScroll: true }); }, 500);
   }
   function closeDet() {
-    if (!detOpen || detBusy) return; detBusy = true; var d = detOpen, card = detSrc, m = d.querySelector(".ctop > img, .dhero > img"), f = d.querySelectorAll(".dsheet, .ctop > :not(img), .resp"), l;
+    if (!detOpen || detBusy) return; detBusy = true; if (voo) voo(); var d = detOpen, card = detSrc, m = d.querySelector(".ctop > img, .dhero > img"), f = d.querySelectorAll(".dsheet, .ctop > :not(img), .resp"), l;
     beira(); var para = passagem(m, card); d.classList.remove("open");
     l = [mexe(d, [{ opacity: 1 }, { opacity: 0 }], 220, "linear", 70, "::before"), mexe(m, [{ transform: "none" }, { transform: para }], 360, "cubic-bezier(.3,.7,.1,1)"), mexe(m, [{ opacity: 1 }, { opacity: 0 }], 110, "linear", 270)]; if (d.querySelector(".ctop")) l.push(mexe(d.querySelector(".ctop"), [{ opacity: 1 }, { opacity: 0 }], 200, "linear", 40, "::before")); Array.prototype.forEach.call(f, function (e) { l.push(mexe(e, [{ opacity: 1 }, { opacity: 0 }], 130)); });
     setTimeout(function () { encaixa(card); }, 270);
@@ -2268,18 +2290,23 @@ var paradas = null;
   flow.addEventListener("dragstart", function (e) { e.preventDefault(); });
   flow.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); setFlow(fc + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); setFlow(fc - 1); } });
   setFlow(0);
-  var holdUntil = 0, pressing = 0, flowEl = $("#flow");
-  function hold(ms) { holdUntil = Date.now() + ms; flowEl.classList.remove("auto"); }
-  ["pointerdown", "touchstart"].forEach(function (n) { cvr.addEventListener(n, function () { pressing = 1; hold(60000); }, { passive: true }); });
-  ["pointerup", "pointercancel", "touchend", "touchcancel"].forEach(function (n) { window.addEventListener(n, function () { if (pressing) { pressing = 0; hold(3500); } }, { passive: true }); });
-  ["wheel", "keydown"].forEach(function (n) { cvr.addEventListener(n, function () { hold(3500); }, { passive: true }); });
+  /* troca sozinha a cada 3 s. Só espera quem mexe no carrossel: rolar a página com o dedo em cima da capa (pointercancel) não atrasa nada */
+  var prox = Date.now() + 3000, pressing = 0, flowEl = $("#flow");
+  function hold(ms) { prox = Date.now() + ms; flowEl.classList.remove("auto"); }
+  cvr.addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse" && e.button > 0) return; pressing = Date.now(); }, { passive: true });
+  window.addEventListener("pointerup", function () { if (pressing) { pressing = 0; hold(3500); } }, { passive: true });
+  window.addEventListener("pointercancel", function () { pressing = 0; }, { passive: true });
+  cvr.addEventListener("keydown", function () { hold(3500); });
   setInterval(function () {
-    if (pressing || Date.now() < holdUntil || document.hidden || document.documentElement.classList.contains("ii") || document.body.style.overflow === "hidden") return;
-    var r = flowEl.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
+    var agora = Date.now(); if (pressing && agora - pressing < 10000) return;
+    var r = flowEl.getBoundingClientRect();
+    /* fora da tela ou coberto: para, e volta a trocar 1,2 s depois de reaparecer */
+    if (r.bottom < 0 || r.top > window.innerHeight || document.hidden || document.documentElement.classList.contains("ii") || document.body.style.overflow === "hidden") { prox = agora + 1200; return; }
+    if (agora < prox) return; prox = agora + 3000;
     if (fc < A.length - 1) { flowEl.classList.add("auto"); setFlow(fc + 1); return; }
     flowEl.style.opacity = "0";
     setTimeout(function () { flowEl.classList.add("nt"); setFlow(0); void flowEl.offsetWidth; flowEl.classList.remove("nt"); flowEl.style.opacity = ""; }, 480);
-  }, 3000);
+  }, 200);
   window.addEventListener("scroll", function () { document.documentElement.classList.toggle("fwoff", (window.pageYOffset || 0) > 560); }, { passive: true });
 
   (CONFIG.links || []).forEach(function (l) {
