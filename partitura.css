@@ -166,7 +166,8 @@ h1 > span, .okt > span { display: block; position: relative; white-space: nowrap
 .atras img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--ox, 50%) 0; }
 .atras .pb { filter: grayscale(1) brightness(.42); will-change: opacity; }
 .atras::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 38%, rgba(0,0,0,.5) 66%); }
-.f-retrato { --t: 10px; --h: 545px; --ox: 40%; }
+.f-ciano { --t: 14px; --h: 545px; }
+.f-ciano img { transform: scale(1.3); transform-origin: 64% 22%; }
 .f-ri { --t: -58px; --h: 530px; }
 .f-azul { --t: -72px; --h: 540px; }
 
@@ -231,7 +232,7 @@ h1 > span, .okt > span { display: block; position: relative; white-space: nowrap
   .sobre .sub { max-width: none; font-size: 30px; }
   .grito, .cobre h2 { font-size: 68px; }
   .quem .sub { margin-bottom: 96px; }
-  .f-retrato { --t: 60px; --h: 620px; }
+  .f-ciano { --t: 60px; --h: 620px; }
   .cobre { padding-top: 130px; }
   .cobre h2 { max-width: 62%; }
   .f-ri { --t: -10px; --h: 600px; }
@@ -254,7 +255,7 @@ h1 > span, .okt > span { display: block; position: relative; white-space: nowrap
   .grito, .cobre h2 { font-size: 88px; }
   .antes .grito { font-size: 73px; }
   .quem .sub { margin-bottom: 110px; }
-  .f-retrato { --h: 740px; }
+  .f-ciano { --h: 740px; }
   .f-ri { --h: 700px; }
   .f-azul { --h: 720px; }
   .cobre b { font-size: 40px; }
