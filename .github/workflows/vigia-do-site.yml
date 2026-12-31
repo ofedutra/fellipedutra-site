@@ -17,9 +17,9 @@ jobs:
           set -euo pipefail
           B=https://fellipedutra.com
           fail() { echo "::error::$1"; exit 1; }
-          curl -fsS --max-time 20 "$B/" | grep -q "Fellipe Dutra" || fail "Página inicial fora do ar ou diferente do esperado"
+          curl -fsS --max-time 20 "$B/" | grep "Fellipe Dutra" >/dev/null || fail "Página inicial fora do ar ou diferente do esperado"
           for p in portifolio partitura privacidade; do
-            curl -fsS --max-time 20 "$B/$p" | grep -q "Fellipe Dutra" || fail "/$p fora do ar ou diferente do esperado"
+            curl -fsS --max-time 20 "$B/$p" | grep "Fellipe Dutra" >/dev/null || fail "/$p fora do ar ou diferente do esperado"
           done
           for f in config.js img/logo.png img/compartilhar.jpg fonts/fonts.css favicon.ico; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$B/$f")
