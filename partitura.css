@@ -243,6 +243,7 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
 #segue { grid-column: 2; justify-self: end; color: var(--lime); }
 .nota, .geral { grid-column: 2; grid-row: 2; min-height: 48px; align-content: center; font-size: 13px; line-height: 17px; text-wrap: pretty; }
 .nota { color: #b9bcc2; }
+.nota a { color: inherit; text-underline-offset: 2px; }
 noscript .nota { min-height: 0; }
 .js #form:not(.no-contato) .nota { visibility: hidden; }
 .js [data-luz="0"] #form .nota { visibility: visible; }

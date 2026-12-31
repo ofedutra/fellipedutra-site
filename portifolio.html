@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-97JMZIWjvESAw5yO7pgAFsFEr0xY06xDkvab/TpWEPY='; style-src 'self' 'sha256-uo9Q3VkCFcoy8Y68pwmtylv2vPypvKnr47hE/SVjEBs='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-dkTJ8xI3iXP4fxk+IBbO4rYzhxUFuCe6A8W4cNl17qM='; style-src 'self' 'sha256-9PIJcSppXUBkPCv1OJWN9pYV4fN7pCRMc3tLyYWXpdQ='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fellipe Dutra">
 <meta property="og:description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
-<meta property="og:url" content="https://fellipedutra.com/">
+<meta property="og:url" content="https://fellipedutra.com/portifolio">
 <meta property="og:image" content="https://fellipedutra.com/img/compartilhar.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -1023,6 +1023,7 @@ html { overflow-x: clip; }
 .atras ~ .sh .scr { text-shadow: 0 0 12px #000, 0 1px 2px rgba(0,0,0,.8); }
 .atras ~ .sh h2, .atras ~ .dl .dlh, .lgf p.fq { text-shadow: 0 2px 18px rgba(0,0,0,.6); } #t-st .eu { text-shadow: none; }
 .lgf p.fq { opacity: 1; font-weight: 400; }
+.lgf .priv { display: inline-block; margin-top: 14px; padding: 12px 16px; color: #a3a6ad; font: 500 13px/1.4 var(--body); }
 /* ajuste: a frase manuscrita não encosta mais no acento do título */
 .sh.big .scr, #stream .sh .scr { margin-bottom: 12px; }
 #stream .sh .scr { margin-bottom: 18px; }
@@ -1499,7 +1500,7 @@ html { overflow-x: clip; }
   <div id="list" hidden><a id="rowDm" href="https://ig.me/m/ofedutra"></a></div>
 </main>
 
-<footer class="lgf"><i class="atras a4" aria-hidden="true"><img src="img/f10-ciano-m.webp" srcset="img/f10-ciano-m.webp 800w, img/f10-ciano.webp 1344w" sizes="(min-width: 700px) 700px, 100vw" alt="" width="1344" height="1792" loading="lazy" decoding="async"><img class="pb" src="img/f10-ciano-m.webp" srcset="img/f10-ciano-m.webp 800w, img/f10-ciano.webp 1344w" sizes="(min-width: 700px) 700px, 100vw" alt="" width="1344" height="1792" loading="lazy" decoding="async"></i><p class="fq">O talento não é suficiente se ninguém souber que você existe.</p><img src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340" loading="lazy"></footer>
+<footer class="lgf"><i class="atras a4" aria-hidden="true"><img src="img/f10-ciano-m.webp" srcset="img/f10-ciano-m.webp 800w, img/f10-ciano.webp 1344w" sizes="(min-width: 700px) 700px, 100vw" alt="" width="1344" height="1792" loading="lazy" decoding="async"><img class="pb" src="img/f10-ciano-m.webp" srcset="img/f10-ciano-m.webp 800w, img/f10-ciano.webp 1344w" sizes="(min-width: 700px) 700px, 100vw" alt="" width="1344" height="1792" loading="lazy" decoding="async"></i><p class="fq">O talento não é suficiente se ninguém souber que você existe.</p><img src="img/logo.png?v=2" alt="Fellipe Dutra" width="1000" height="340" loading="lazy"><a class="priv" href="/privacidade">Privacidade</a></footer>
 
 <div class="dlg" id="dAula" role="dialog" aria-modal="true" aria-label="Quero ser aluno" hidden>
   <div class="scrim" data-close></div>
@@ -2109,6 +2110,26 @@ var paradas = null;
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-detclose]"), function (b) { b.addEventListener("click", closeDet); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-detgo]"), function (b) { b.addEventListener("click", function () { openDlg(b.getAttribute("data-detgo")); }); });
+
+  /* o "voltar" do celular fecha a tela aberta em vez de sair do site: cada tela aberta (e o 2º passo da aula) tem a sua entrada no histórico */
+  (function () {
+    if (!window.MutationObserver || !history.pushState) return;
+    var prof = 0, aula = $("#detAula"), p2 = $("#plStep2"), vid = $("#ytm"), art = $("#viewer"), telas = [$("#detShow"), aula, art, vid];
+    function passo2() { return !aula.hidden && !p2.classList.contains("off"); }
+    function quer() { return telas.some(function (t) { return !t.hidden; }) ? (passo2() ? 2 : 1) : 0; }
+    function fecha() { if (detBusy) return setTimeout(fecha, 80); if (detOpen) closeDet(); else if (!art.hidden) closeV(); else if (!vid.hidden) $("#ytx").click(); }
+    try { if (history.state && history.state.tela) history.replaceState(null, ""); } catch (e) {}
+    var mo = new MutationObserver(function () {
+      var q = quer(), d = q - prof; if (!d) return; prof = q;
+      try { if (d < 0) history.go(d); else while (d--) history.pushState({ tela: q - d }, ""); } catch (e) {}
+    });
+    telas.forEach(function (t) { mo.observe(t, { attributes: true, attributeFilter: ["hidden"] }); });
+    mo.observe(p2, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("popstate", function (e) {
+      var n = (e.state && e.state.tela) || 0; if (n >= prof) return; prof = n;
+      if (n === 1 && passo2()) $("#plBack").click(); else if (!n) fecha();
+    });
+  })();
 
   (function () {
     var v = document.querySelector(".cover video.cvid"); if (!v) return;
