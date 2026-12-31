@@ -120,7 +120,7 @@
   /* ---------- um compasso, quatro tempos: cada resposta escreve um tempo ---------- */
   var compasso = document.getElementById("compasso"), lista = document.getElementById("lista");
   var tempos = [].slice.call(compasso.querySelectorAll(".tempo")), etapas = [].slice.call(form.querySelectorAll(".etapa"));
-  var passo = document.getElementById("passo"), nota = document.getElementById("nota"), SPAM = nota.textContent;
+  var passo = document.getElementById("passo"), nota = document.getElementById("nota"), SPAM = nota.innerHTML;
   var volta = document.getElementById("volta"), segue = document.getElementById("segue");
   var CONTATO = PERGUNTAS.length, GUARDA = "partitura-respostas";
   var atual = 0, retorno = null, espera = 0, setas = false, fim = false, chegou = 0;
@@ -190,7 +190,7 @@
     lista.classList.toggle("no-contato", atual === CONTATO && !fim);
     form.classList.remove("indo");
     passo.textContent = fim ? "" : atual === CONTATO ? "Último passo" : (atual + 1) + " de " + CONTATO;
-    nota.textContent = atual === 0 ? "São 4 toques e o seu contato. Só isso." : SPAM;
+    nota.innerHTML = atual === 0 ? "São 4 toques e o seu contato. Só isso." : SPAM;
     volta.hidden = atual === 0 || enviando || fim;
     segue.hidden = atual === CONTATO || !valor(PERGUNTAS[atual]);
   }

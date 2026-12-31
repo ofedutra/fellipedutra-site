@@ -46,7 +46,9 @@ i=h.rfind('<script>'); h=h[:i]+'<script src="config.js"></script>\n'+h[i:]
 import csp; h,_ns,_nt=csp.add(h); print('CSP: scripts',_ns,'styles',_nt)
 open('repo_index.html','w').write(h)
 open('config.js','w').write('window.LINKBIO_CONFIG = '+json.dumps(cfg_obj,ensure_ascii=False,indent=2)+';\n')
-# página /portifolio (e /portfolio): mesma página, servida como portifolio.html (o GitHub Pages abre sem a extensão)
+# página /portifolio (a /portfolio só redireciona para ela), servida como portifolio.html (o GitHub Pages abre sem a extensão)
 _p=h.replace('</head>','<link rel="canonical" href="https://fellipedutra.com/portifolio">\n</head>',1)
 assert _p!=h
+_u='<meta property="og:url" content="https://fellipedutra.com/">'; assert _u in _p
+_p=_p.replace(_u,_u.replace('.com/','.com/portifolio'))
 open('portifolio_index.html','w').write(_p)
