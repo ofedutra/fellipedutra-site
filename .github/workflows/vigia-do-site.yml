@@ -18,6 +18,9 @@ jobs:
           B=https://fellipedutra.com
           fail() { echo "::error::$1"; exit 1; }
           curl -fsS --max-time 20 "$B/" | grep -q "Fellipe Dutra" || fail "Página inicial fora do ar ou diferente do esperado"
+          for p in portifolio partitura privacidade; do
+            curl -fsS --max-time 20 "$B/$p" | grep -q "Fellipe Dutra" || fail "/$p fora do ar ou diferente do esperado"
+          done
           for f in config.js img/logo.png img/compartilhar.jpg fonts/fonts.css favicon.ico; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$B/$f")
             [ "$code" = "200" ] || fail "$f respondeu $code"
@@ -33,3 +36,9 @@ jobs:
           left=$(( ( $(date -d "$end" +%s) - $(date +%s) ) / 86400 ))
           echo "Certificado vence em $left dias"
           [ "$left" -gt 14 ] || { echo "::error::Certificado vence em $left dias"; exit 1; }
+      - name: Conferir o banco da lista de espera
+        run: |
+          set -euo pipefail
+          # chave pública, a mesma da página; a leitura também evita a pausa por falta de uso do Supabase
+          code=$(curl -s -o /dev/null -w '%{http_code}' --retry 2 --max-time 20 -H "apikey: sb_publishable_6lTseMUW47zjoCBnDjcl3A_tM7uIVRo" "https://uzctugowowdqbarqgpkw.supabase.co/rest/v1/artist_stats?select=artist&limit=1")
+          [ "$code" = "200" ] || { echo "::error::Banco do site respondeu $code: lista de espera e mensagens não funcionam"; exit 1; }
