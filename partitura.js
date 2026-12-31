@@ -316,6 +316,24 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusta);
   addEventListener("resize", ajusta);
 
+  // fotos atrás dos títulos: de preto e branco para a cor delas conforme a pessoa rola (o mesmo gesto do portfólio)
+  var fotos = [].slice.call(document.querySelectorAll(".atras")), quadro = 0;
+  function cor() {
+    quadro = 0; var H = innerHeight;
+    fotos.forEach(function (f) {
+      var r = f.getBoundingClientRect(); if (!r.height || r.bottom < -200 || r.top > H + 200) return;
+      var m = r.top + r.height * .42, t = Math.min(1, Math.max(0, (H * .9 - m) / (H * .4)));
+      f.lastElementChild.style.opacity = (1 - t * t * (3 - 2 * t)).toFixed(3);
+    });
+  }
+  function pede() { if (!quadro) quadro = requestAnimationFrame(cor); }
+  addEventListener("scroll", pede, { passive: true }); addEventListener("resize", pede); addEventListener("load", pede); pede();
+  // a caneta anota a partitura quando ela aparece inteira
+  [].forEach.call(document.querySelectorAll(".cobre li"), function (l) {
+    if (!window.IntersectionObserver) return l.classList.add("viu");
+    new IntersectionObserver(function (v, o) { if (v[0].isIntersecting) { o.disconnect(); l.classList.add("viu"); } }, { threshold: .55 }).observe(l.querySelector(".ex"));
+  });
+
   // rola sem criar entrada "#lista" no histórico
   document.querySelector(".capa .btn").addEventListener("click", function (ev) {
     ev.preventDefault();

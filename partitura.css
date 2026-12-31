@@ -1,16 +1,16 @@
 /* Página /partitura: pôster em Anton + um compasso 4/4 que se escreve com as respostas.
    Lista de espera: o contraplano da capa. Lá ele está de costas, aqui de frente, e cada resposta acende um facho. */
-:root { --lime: #c9f31d; --linha: rgba(255,255,255,.42); --muted: #a3a6ad; --body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; --anton: 'Anton', 'Archivo Narrow', Impact, sans-serif; --lado: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); color-scheme: dark; }
+:root { --lime: #c9f31d; --pink: #ff3fa4; --rosa: #ff6db9; --mao: 'Caveat Brush', 'Segoe Script', cursive; --linha: rgba(255,255,255,.42); --muted: #a3a6ad; --body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; --anton: 'Anton', 'Archivo Narrow', Impact, sans-serif; --lado: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); color-scheme: dark; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { overflow-x: hidden; overflow-x: clip; background: #000; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; color: #fff; background: #000; font: 500 16px/1.55 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-x: clip; }
-main { max-width: calc(460px + 2 * var(--lado)); margin: 0 auto; padding-left: var(--lado); padding-right: var(--lado); }
+main { position: relative; isolation: isolate; max-width: calc(460px + 2 * var(--lado)); margin: 0 auto; padding: 0 var(--lado) max(24px, env(safe-area-inset-bottom, 0px)); }
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 h1, h2, p, ul, ol, fieldset { margin: 0; padding: 0; font-weight: inherit; }
 ul, ol { list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-h1, h2, legend, .perg, .grito, .okt, .cobre b { font-family: var(--anton); font-weight: 400; text-transform: uppercase; }
+h1, h2, legend, .perg, .grito, .okt, .com, .cobre b { font-family: var(--anton); font-weight: 400; text-transform: uppercase; }
 .so { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* notação */
@@ -40,8 +40,6 @@ h1, h2, legend, .perg, .grito, .okt, .cobre b { font-family: var(--anton); font-
 .play.on { background: var(--lime); border-color: var(--lime); color: #0b0b0c; }
 .play.on i { width: 15px; height: 15px; margin: 0; border: 0; background: currentColor; }
 .audio svg[data-c] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-
-.pauta-capa .l, .compasso .l { stroke: var(--linha); }
 
 /* capa: a foto de Fellipe no palco ocupa o quadro inteiro. No celular o título entra na fumaça, em cima, e a pauta corre
    embaixo; no computador o texto fica à esquerda e a foto à direita. --t é a largura do título. --ox/--oy: enquadramento
@@ -86,6 +84,10 @@ h1 > span, .okt > span { display: block; position: relative; white-space: nowrap
 .estilos button[aria-pressed=true] { color: var(--lime); }
 @media (hover: hover) { .estilos button[aria-pressed=false]:hover { color: #fff; } }
 
+/* um risco de caneta na pergunta */
+.isca em { position: relative; font-style: normal; white-space: nowrap; }
+.isca em::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: -9px; height: 9px; background: url(img/partitura-risco.svg) 0 0 / 100% 100% no-repeat; }
+
 /* entrada: a cena já está lá e assenta; pontas, título, botão e faixa sobem em sequência curta, saindo do desfoque */
 .cena { animation: assenta 1.4s cubic-bezier(.16,.8,.24,1) backwards; }
 .l1, .l2, .isca, .btn, .faixa { animation: sobe .8s cubic-bezier(.16,.8,.24,1) backwards; }
@@ -108,301 +110,13 @@ h1 > span, .okt > span { display: block; position: relative; white-space: nowrap
   .estilos { height: 44px; }
   .faixa { margin-bottom: 58px; }
 }
-/* texto */
-main { padding-bottom: max(56px, env(safe-area-inset-bottom, 0px)); }
-.sobre { padding-top: 60px; }
-.sobre p { color: #d6d7da; font-size: 17px; }
-/* a frase que abre a leitura, logo depois da capa */
-.sobre .sub { display: block; margin-bottom: 52px; color: #fff; font-weight: 600; font-size: 22px; line-height: 1.35; letter-spacing: -.015em; text-wrap: balance; }
-.grito { display: block; margin-bottom: 16px; color: #fff; font-size: 46px; line-height: 1.04; text-wrap: balance; }
-h2 { font-size: 34px; line-height: 1.05; }
-.cobre { padding-top: 68px; }
-.cobre li { position: relative; padding-top: 34px; }
-.cobre li p { padding-right: 64px; }
-.cobre .play { position: absolute; right: 0; top: 36px; }
-.cobre li p { color: #c3c5ca; }
-.cobre b { display: block; color: #fff; font-size: 27px; line-height: 1.2; }
-.cobre h2 { color: var(--lime); }
-.ex { width: 100%; margin-top: 10px; }
-
-/* lista: a tela inteira é o palco. Foto no fundo, pergunta e respostas na frente, o compasso no chão, de ponta a ponta.
-   --k: tamanho da notação; --q: corpo da pergunta; --vao: altura de cada resposta; --pad: margem da cena. */
-#lista { --k: .9; --e: calc(var(--k) * 1px); --q: 36px; --vao: 58px; --folga: 8px; --pad: var(--lado); position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100vw; min-height: 100vh; min-height: 100svh; margin: 72px 0 0 calc(50% - 50vw); padding: 18px var(--pad) max(10px, env(safe-area-inset-bottom, 0px)); overflow: hidden; overflow: clip; }
-#lista h2 { font-size: 30px; line-height: 1; color: #fff; transition: opacity .3s; }
-/* na confirmação o cartaz já diz "na lista" */
-#lista[data-luz="fim"] h2 { opacity: 0; }
-
-.fundo { position: absolute; z-index: -1; inset: 0; isolation: isolate; overflow: hidden; pointer-events: none; }
-.fundo img { position: absolute; top: 0; left: 0; width: 100%; height: max(56vh, 100vw); height: max(56svh, 100vw); object-fit: cover; object-position: 34% 0; }
-html:not(.js) .fundo { bottom: auto; height: 100vh; }
-/* de cima: junta com a seção anterior; de baixo: chão preto para pergunta, respostas e pauta */
-.fundo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#000, rgba(0,0,0,.5) 60px, transparent 150px), linear-gradient(transparent 28%, rgba(0,0,0,.7) 43%, rgba(0,0,0,.94) 53%, #000 62%); }
-/* a sala começa a meia-luz e abre a cada resposta */
-.penumbra { position: absolute; inset: 0; background: #020300; opacity: .26; transition: opacity .7s ease-out; }
-[data-luz="1"] .penumbra { opacity: .2; }
-[data-luz="2"] .penumbra { opacity: .13; }
-[data-luz="3"] .penumbra { opacity: .06; }
-[data-luz="4"] .penumbra, [data-luz="fim"] .penumbra { opacity: 0; }
-.fachos { position: absolute; inset: 0; mix-blend-mode: screen; }
-.fachos i { position: absolute; top: -8%; left: var(--x); width: 34vmin; height: 86%; margin-left: -17vmin; opacity: 0; transform-origin: 50% 0; rotate: var(--r); }
-.fachos i::before { content: ""; position: absolute; inset: 0; background: conic-gradient(from 168deg at 50% -4%, transparent, rgba(201,243,29,.8) 5deg, #e4ff6b 12deg, rgba(201,243,29,.8) 19deg, transparent 24deg); -webkit-mask: linear-gradient(#000, rgba(0,0,0,.6) 40%, transparent); mask: linear-gradient(#000, rgba(0,0,0,.6) 40%, transparent); }
-.fachos i:nth-child(1) { --x: 6%; --r: -24deg; }
-.fachos i:nth-child(2) { --x: 94%; --r: 27deg; }
-.fachos i:nth-child(3) { --x: 34%; --r: 13deg; }
-.fachos i:nth-child(4) { --x: 70%; --r: -9deg; }
-[data-luz="1"] i:nth-child(-n+1), [data-luz="2"] i:nth-child(-n+2), [data-luz="3"] i:nth-child(-n+3), [data-luz="4"] i, [data-luz="fim"] .fachos i { opacity: .5; animation: acende .7s ease-out, varre 7s .7s ease-in-out infinite alternate; }
-.fachos i:nth-child(even) { animation-direction: normal, alternate-reverse !important; }
-@keyframes acende { from { opacity: 0; } 18% { opacity: 1; } }
-@keyframes varre { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
-.fumaca { position: absolute; left: 30%; top: -6%; width: 78vmin; aspect-ratio: 420 / 514; background: url(img/partitura-fumaca.webp) 0 0 / 100% 100% no-repeat; mix-blend-mode: screen; opacity: .26; transition: opacity .7s; animation: sopra 16s ease-in-out infinite alternate; }
-[data-luz="fim"] .fumaca { opacity: .42; }
-@keyframes sopra { from { transform: translateX(-9%) rotate(-5deg); } to { transform: translateX(9%) scale(1.14) rotate(6deg); } }
-.longe .fundo * { animation-play-state: paused !important; }
-
-/* confirmado: a foto sobe um pouco e o rosto fica acima do cartaz */
-@media (max-aspect-ratio: 11/10) {
-  .fundo img { transition: transform .9s cubic-bezier(.2,.8,.3,1); }
-  [data-luz="fim"] .fundo img { transform: translateY(-5vh); }
-}
-
-/* o compasso: quatro tempos, escritos pelas respostas */
-.compasso { position: relative; display: flex; flex: none; margin-top: 2px; padding-bottom: 24px; }
-.compasso .n { height: calc(94 * var(--e)); }
-.compasso .linhas { position: absolute; left: calc(-1 * var(--pad)); top: calc(46 * var(--e)); width: calc(100% + 2 * var(--pad)); height: calc(40 * var(--e)); }
-.compasso .l { stroke: rgba(255,255,255,.55); }
-.linhas .l { vector-effect: non-scaling-stroke; stroke-width: 1px; }
-.clave { flex: none; width: calc(44 * var(--e)); position: relative; }
-.compasso ol { flex: 1; display: flex; min-width: 0; position: relative; }
-.compasso li { flex: 1; min-width: 0; }
-.tempo { container-type: inline-size; position: relative; display: block; width: 100%; text-align: left; color: #8f9298; }
-.tempo:disabled { cursor: default; }
-.tempo svg { width: calc(84 * var(--e)); }
-/* as semicolcheias se espalham pelo tempo, qualquer que seja a largura do compasso */
-.tempo .m1 { transform: translateX(calc(25cqi / var(--k) - 19.5px)); }
-.tempo .m2 { transform: translateX(calc(50cqi / var(--k) - 39px)); }
-.tempo .m3 { transform: translateX(calc(75cqi / var(--k) - 58.5px)); }
-.tempo .w1 { width: calc(25cqi / var(--k) + 1.6px); }
-.tempo .w2 { width: calc(50cqi / var(--k) + 1.6px); }
-.tempo .w3 { width: calc(75cqi / var(--k) + 1.6px); }
-.tempo b { position: absolute; z-index: 1; left: calc(12 * var(--e)); top: 100%; translate: -50% 0; font: 400 17px/22px var(--anton); }
-.tempo.cheio { color: var(--lime); }
-.tempo.toca { color: #fff; }
-.tempo:focus-visible { outline-offset: -2px; }
-.final { position: relative; flex: none; width: calc(14 * var(--e)); color: #8f9298; }
-.final .dois { display: none; }
-.fechado .final { color: var(--lime); }
-.fechado .final .um { display: none; }
-.fechado .final .dois { display: inline; }
-.fechado .linhas { width: calc(100% + var(--pad)); }
-
-.palco { display: grid; margin-top: auto; padding-top: 14px; }
-.palco > * { grid-area: 1 / 1; min-width: 0; }
-.etapa { position: relative; min-width: 0; border: 0; }
-.etapa + .etapa { margin-top: 40px; }
-legend, .perg { display: block; overflow-wrap: break-word; width: 100%; padding: 0; font-size: var(--q); line-height: 1.12; outline: none; text-wrap: balance; }
-legend:focus-visible, .perg:focus-visible { outline: none; }
-/* respostas: blocos cheios, como o botão da capa */
-.espacos { display: grid; gap: var(--folga); margin-top: 14px; }
-.espacos label:not(.campo > label) { position: relative; display: block; min-height: var(--vao); }
-.etapa input[type=radio] { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.etapa label > input + span { position: relative; display: flow-root; align-content: center; height: 100%; min-height: var(--vao); padding: 8px 48px 8px 20px; border-radius: 12px; background: #fff; color: #0b0b0c; font-weight: 800; font-size: 18px; line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; transition: background-color .15s, transform .15s; }
-@media (hover: hover) { .etapa label:hover > input + span { background: var(--lime); } }
-.etapa label:active > input + span { transform: scale(.98); }
-.etapa input:checked + span { background: var(--lime); }
-.etapa input[type=radio]:focus-visible + span { outline: 3px solid #0b0b0c; outline-offset: -7px; box-shadow: 0 0 0 3px #fff; }
-.etapa input[type=radio]:checked:focus-visible + span { box-shadow: 0 0 0 3px var(--lime); }
-
-/* contato: mesmas quatro peças; três recebem texto, a quarta envia */
-.campo { position: relative; display: flex; flex-direction: column; min-height: var(--vao); border-radius: 12px; background: #fff; color: #0b0b0c; }
-.campo > label { padding: 8px 20px 0; font-weight: 700; font-size: 13.5px; line-height: 17px; }
-.campo > label span { font-weight: 500; color: #55585e; }
-/* o campo cobre o bloco inteiro: tocar em qualquer ponto escreve */
-.campo input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 24px 20px 5px; border: 0; border-radius: inherit; background: none; color: #0b0b0c; caret-color: #0b0b0c; font: 700 18px/1.3 var(--body); letter-spacing: -.01em; outline: none; }
-.campo input::placeholder { color: #6a6d73; font-weight: 500; opacity: 1; }
-.campo input:-webkit-autofill { -webkit-text-fill-color: #0b0b0c; -webkit-box-shadow: 0 0 0 100px #fff inset; }
-.campo:focus-within { box-shadow: 0 0 0 4px var(--lime); }
-.campo:has(.erro:not([hidden])) { box-shadow: 0 0 0 4px #ff8f8f; }
-/* o erro ocupa a linha do rótulo: nada pula */
-.campo .erro { order: -1; margin: 0; padding: 8px 12px 0 20px; color: #b00d1e; font-weight: 700; font-size: 12.8px; line-height: 17px; letter-spacing: -.025em; }
-.campo:has(.erro:not([hidden])) input::placeholder { color: transparent; }
-.campo:has(.erro:not([hidden])) > label { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
-.envia { min-height: var(--vao); padding: 6px 12px; border-radius: 12px; background: var(--lime); color: #0b0b0c; font: 400 25px/1 var(--anton); text-transform: uppercase; letter-spacing: .01em; transition: background-color .15s, transform .15s; }
-.envia:hover { background: #e2ff5c; }
-.envia:active { transform: scale(.98); }
-.envia:focus-visible { outline: 3px solid #0b0b0c; outline-offset: -7px; box-shadow: 0 0 0 3px #fff; }
-.envia:disabled { cursor: default; }
-.erro { color: #ff9b9b; font-weight: 600; font-size: 14px; line-height: 1.4; }
-fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
-
-/* rodapé da etapa: uma linha só, sempre da mesma altura */
-#form { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; align-content: end; column-gap: 20px; }
-.etapas, #form > noscript { grid-column: 1 / -1; }
-.nav { display: contents; }
-.nav button { grid-row: 2; min-width: 48px; min-height: 48px; font-weight: 700; font-size: 16px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-#volta { grid-column: 1; justify-self: start; }
-#segue { grid-column: 2; justify-self: end; color: var(--lime); }
-.nota, .geral { grid-column: 2; grid-row: 2; min-height: 48px; align-content: center; font-size: 13px; line-height: 17px; text-wrap: pretty; }
-.nota { color: #b9bcc2; }
-.nota a { color: inherit; text-underline-offset: 2px; }
-noscript .nota { min-height: 0; }
-.js #form:not(.no-contato) .nota { visibility: hidden; }
-.js [data-luz="0"] #form .nota { visibility: visible; }
-.geral:not([hidden]) + .nota { display: none; }
-.pote { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
-/* com JavaScript: todas as etapas na mesma célula, então a altura é sempre a da maior */
-.js .etapas { display: grid; }
-.js .etapa { grid-area: 1 / 1; margin: 0; display: flex; flex-direction: column; justify-content: flex-end; visibility: hidden; }
-.js .etapa.on { visibility: visible; }
-.js legend { float: left; }
-.js .etapa.on > legend, .js .etapa.on > .perg, .js .etapa.on .espacos > * { animation: entra .3s cubic-bezier(.2,.8,.3,1) both; }
-.js .etapa.on .espacos > :nth-child(1) { animation-delay: .04s; }
-.js .etapa.on .espacos > :nth-child(2) { animation-delay: .08s; }
-.js .etapa.on .espacos > :nth-child(3) { animation-delay: .12s; }
-.js .etapa.on .espacos > :nth-child(4) { animation-delay: .16s; }
-@keyframes entra { from { opacity: 0; transform: translateX(var(--de, 18px)); } }
-.js @keyframes nota { from { opacity: 0; transform: translateY(-16px); } }
-
-.js .saiu, .js .saiu .etapa, .js .saiu .nota { visibility: hidden !important; }
-#ok { container-type: inline-size; align-self: end; outline: none; padding-bottom: 18px; --y: 1.35; }
-.o1 { font-size: 26cqw; height: calc(.86em * var(--y)); }
-.o1 .alta { margin-left: 0; }
-.o2 { font-size: 29.9cqw; height: calc(.86em * var(--y)); margin-top: 4cqw; color: var(--lime); }
-.oks { margin-top: 20px; font-weight: 600; font-size: 19px; line-height: 1.35; letter-spacing: -.02em; text-wrap: balance; }
-.js .okt > span { animation: carimbo .4s cubic-bezier(.2,.9,.3,1) both; }
-.js .okt > .o2 { animation-delay: .12s; }
-@keyframes carimbo { from { opacity: 0; transform: translateY(24px); } }
-
-@media (max-width: 359px) {
-  #lista { --k: .74; }
-  #lista { --q: 30px; }
-  .etapa label > input + span { padding-left: 16px; font-size: 16.5px; }
-  .campo > label { padding-left: 16px; padding-right: 8px; }
-  .campo input { padding-left: 16px; }
-  .campo .erro { padding-left: 16px; padding-right: 6px; font-size: 11.5px; line-height: 13px; }
-  #lista .campo:has(.erro:not([hidden])) input { padding-top: 28px; padding-bottom: 0; }
-}
-/* celular baixo: a foto sobe para o rosto ficar acima da pergunta */
-@media (max-height: 720px) and (max-aspect-ratio: 11/10) {
-  #lista { --q: 32px; --vao: 54px; --folga: 7px; --k: .8; padding-top: 14px; padding-bottom: 6px; }
-  #lista h2 { font-size: 24px; }
-  /* tela baixa: a foto encolhe e vai para a direita, e a pergunta fica embaixo do rosto */
-  .fundo img { left: auto; right: -6vw; top: -10vw; width: 78vw; height: 78vw; -webkit-mask: linear-gradient(90deg, transparent, #000 30%); mask: linear-gradient(90deg, transparent, #000 30%); }
-  .fundo::after { background: linear-gradient(#000, rgba(0,0,0,.35) 40px, transparent 90px), linear-gradient(transparent 17%, rgba(0,0,0,.72) 29%, rgba(0,0,0,.95) 40%, #000 50%); }
-  .palco { padding-top: 6px; }
-  .espacos { margin-top: 10px; }
-  #ok { --y: 1.12; padding-bottom: 8px; }
-  .oks { margin-top: 14px; font-size: 17px; }
-}
-@media (max-height: 600px) and (max-aspect-ratio: 11/10) {
-  #lista { --q: 27px; --vao: 49px; --folga: 6px; --k: .66; }
-  #lista h2 { font-size: 20px; }
-  .fundo img { top: -13vw; width: 70vw; height: 70vw; }
-  .campo > label, .campo .erro { padding-top: 5px; }
-  .campo input { padding-top: 19px; padding-bottom: 2px; font-size: 16px; }
-}
-/* tablet em pé: respostas em dois pares */
 @media (min-width: 700px) {
-  #lista { --k: 1.5; --q: 58px; --vao: 92px; --folga: 12px; --pad: max(var(--lado), 4.5vw); padding-top: 34px; }
-  #lista h2 { font-size: 44px; }
-  .fundo img { object-position: 40% 0; top: -13vw; }
-  .oks { font-size: 22px; }
-  .espacos { grid-template-columns: 1fr 1fr; margin-top: 24px; }
-  .espacos > label:nth-child(3):last-child { grid-column: 1 / -1; }
-  .etapa label > input + span { padding-left: 26px; font-size: 22px; }
-  .campo > label, .campo .erro { padding: 16px 26px 0; font-size: 15px; line-height: 20px; }
-  .campo input { padding: 38px 26px 10px; font-size: 21px; }
-  /* em meia largura o aviso pode ter duas linhas: o texto digitado desce */
-  .campo:has(.erro:not([hidden])) .erro { padding: 11px 16px 0 26px; font-size: 14px; line-height: 17px; }
-  #lista .campo:has(.erro:not([hidden])) input { padding-top: 46px; padding-bottom: 6px; }
-  .envia { font-size: clamp(25px, 1.95vw, 40px); }
-  .nav button { font-size: 17px; }
-  .compasso { padding-bottom: 32px; }
-  .tempo b { font-size: 24px; line-height: 30px; }
-  .nota, .geral { font-size: 14px; }
-  #ok { --y: 1; }
-}
-/* tela deitada: o espelho da capa. Ele à esquerda, a conversa à direita, a pauta atravessa embaixo */
-@media (min-width: 700px) and (min-aspect-ratio: 11/10) {
-  #lista { --k: 1.55; --q: clamp(44px, 4.5vw, 78px); --vao: 100px; --col: 53%; max-height: 1300px; padding-top: clamp(24px, 5svh, 56px); padding-bottom: 14px; }
-  #lista h2, .palco { width: var(--col); margin-left: auto; }
-  .palco { margin-top: auto; margin-bottom: auto; }
-  .fundo img { top: 0; width: 60%; height: 100%; object-position: 50% 30%; -webkit-mask: linear-gradient(90deg, #000 52%, transparent); mask: linear-gradient(90deg, #000 52%, transparent); }
-  .fundo::after { background: linear-gradient(#000, rgba(0,0,0,.35) 60px, transparent 130px), linear-gradient(90deg, transparent 40%, rgba(2,3,0,.46) 62%), linear-gradient(transparent 58%, rgba(0,0,0,.78) 78%, #000 96%); }
-  .fumaca { left: 46%; }
-  .etapa label > input + span { font-size: clamp(19px, 1.7vw, 34px); }
-}
-@media (min-width: 700px) and (min-aspect-ratio: 11/10) and (max-height: 760px) {
-  #lista { --k: 1.1; --q: clamp(36px, 4vw, 52px); --vao: 78px; padding-top: 20px; padding-bottom: 8px; }
-  #lista h2 { font-size: 32px; }
-  .campo > label { padding-top: 11px; }
-  .campo input { padding-top: 31px; padding-bottom: 7px; }
-  .campo:has(.erro:not([hidden])) .erro { padding-top: 7px; font-size: 13px; line-height: 15px; }
-  #lista .campo:has(.erro:not([hidden])) input { padding-top: 36px; padding-bottom: 2px; }
-  .tempo b { font-size: 19px; line-height: 24px; }
-  .compasso { padding-bottom: 26px; }
-  .espacos { margin-top: 16px; }
-  #ok .o1 { font-size: 22cqw; }
-  #ok .o2 { font-size: 25.3cqw; }
-}
-@media (min-width: 1600px) and (min-height: 900px) { #lista { --k: 2; --vao: 124px; --folga: 14px; } .campo > label, .campo .erro { padding-top: 24px; font-size: 17px; } .campo input { padding-top: 50px; padding-bottom: 16px; font-size: 25px; } .campo:has(.erro:not([hidden])) .erro { padding-top: 16px; font-size: 16px; line-height: 20px; } #lista .campo:has(.erro:not([hidden])) input { padding-top: 62px; padding-bottom: 8px; } .oks { font-size: 28px; } .tempo b { font-size: 30px; line-height: 36px; } .compasso { padding-bottom: 38px; } .nota, .geral { font-size: 16px; line-height: 20px; } }
-/* celular deitado: pergunta de um lado, respostas do outro */
-@media (min-width: 560px) and (max-height: 500px) {
-  #lista { --k: .62; --q: 28px; --vao: 52px; --folga: 7px; --col: 100%; padding-top: 10px; }
-  #lista h2 { font-size: 20px; }
-  .fundo img { opacity: .55; }
-  .palco { padding-top: 4px; }
-  .js .etapa.etapa { display: grid; grid-template-columns: minmax(0, 32fr) minmax(0, 68fr); column-gap: 20px; align-items: end; }
-  .espacos { margin-top: 0; grid-template-columns: 1fr 1fr; }
-  .etapa label > input + span { padding: 6px 44px 6px 16px; font-size: 16px; }
-  .campo > label, .campo .erro { padding: 6px 16px 0; font-size: 12.5px; line-height: 16px; }
-  .campo input { padding: 21px 16px 3px; font-size: 16px; }
-  .campo:has(.erro:not([hidden])) .erro { padding: 5px 8px 0 16px; font-size: 11.5px; line-height: 13px; }
-  #lista .campo:has(.erro:not([hidden])) input { padding-top: 30px; padding-bottom: 0; }
-  .envia { font-size: 19px; }
-  .tempo b { font-size: 15px; line-height: 20px; }
-  .oks { font-size: 18px; }
-  .compasso { padding-bottom: 22px; }
-  #ok { display: grid; grid-template-columns: 52% 1fr; column-gap: 24px; align-items: end; }
-  #ok .okt { grid-row: 1 / 3; container-type: inline-size; }
-}
-
-.creditos { max-width: calc(460px + 2 * var(--lado)); margin: 0 auto; padding: 0 var(--lado) max(28px, env(safe-area-inset-bottom, 0px)); color: #85888f; font-size: 13px; line-height: 1.6; }
-.creditos a { color: inherit; text-underline-offset: 2px; }
-
-/* com quem já tocou: nomes do portfólio */
-.sobre .com { display: block; margin-top: 26px; padding-top: 18px; border-top: 1.5px solid var(--linha); font: 400 23px/1.32 var(--anton); text-transform: uppercase; letter-spacing: .01em; color: #fff; text-wrap: pretty; }
-.com b { display: block; margin-bottom: 8px; font-family: var(--body); font-size: 15px; font-weight: 600; line-height: 1.4; letter-spacing: 0; text-transform: none; color: var(--lime); }
-
-@media (max-width: 359px) {
-  .grito { font-size: 38px; }
-}
-@media (min-width: 700px) {
-  main, .creditos { max-width: calc(760px + 2 * var(--lado)); }
   .capa { --s: 1.1px; --oy: 12%; }
   .logo img { width: 150px; }
   .cartaz { margin-top: 22px; }
   .isca { margin-top: 18px; font-size: 28px; }
   .estilos button { font-size: 20px; }
   .dica .play { width: 54px; height: 54px; }
-  .grito { font-size: 76px; margin-bottom: 22px; }
-  .sobre { padding-top: 96px; }
-  .sobre p { font-size: 19px; }
-  .sobre .sub { margin-bottom: 84px; font-size: 30px; }
-  .cobre { padding-top: 110px; }
-  h2 { font-size: 44px; }
-  .cobre li { display: grid; grid-template-columns: 56px 4fr 7fr; gap: 22px; align-items: center; padding-top: 44px; }
-  .cobre b { font-size: 36px; }
-  .cobre .play { position: static; grid-column: 1; }
-  .cobre li p { padding: 0; grid-column: 2; }
-  .ex { grid-column: 3; }
-  .ex { margin: 0; }
-}
-@media (min-width: 1100px) {
-  main, .creditos { max-width: calc(960px + 2 * var(--lado)); }
-  /* título grande à esquerda, texto à direita */
-  .sobre p { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 44px; align-items: end; font-size: 20px; }
-  .grito { margin: 0 0 -.12em; font-size: 74px; }
 }
 /* tela deitada: texto à esquerda, foto à direita, pauta de ponta a ponta embaixo */
 @media (min-width: 700px) and (min-aspect-ratio: 11/10) {
@@ -430,146 +144,398 @@ noscript .nota { min-height: 0; }
   .estilos { height: 44px; }
   .dica .play { width: 44px; height: 44px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  html:not(.move) { scroll-behavior: auto; }
-  html:not(.move) *, html:not(.move) *::before, html:not(.move) *::after { animation: none !important; transition: none !important; }
-}
 
-/* fotos de Fellipe atrás dos títulos: fundo no verde da página, Fellipe em preto e branco, sem espaço próprio */
-.quem, .cobre, .antes { position: relative; isolation: isolate; }
-.atras { position: absolute; z-index: -1; left: 50%; width: 100vw; translate: -50% 0; pointer-events: none; }
-.atras img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* ===== a mesma gráfica do portfólio: rótulo à mão, Anton, pincelada, faixas, marca-texto, fotos na cor delas.
+   O que é só daqui: a caneta do músico por cima da partitura. Verde dá nome, rosa avisa. ===== */
+.scr { display: block; width: fit-content; margin-bottom: 12px; font: 400 27px/1 var(--mao); color: var(--lime); rotate: -4deg; transform-origin: 0 100%; text-shadow: 0 0 12px #000, 0 1px 2px rgba(0,0,0,.8); }
+.brush { display: block; width: 130px; height: 6px; margin-top: 14px; border-radius: 6px; background: var(--lime); rotate: -2deg; }
+.eu { display: inline-block; margin: .26em 0 0 -4px; padding: 2px 14px 0 12px; border-radius: 8px; background: var(--lime); color: #0b0b0c; text-shadow: none; white-space: nowrap; rotate: -2.5deg; transform-origin: 0 50%; }
 .junto { white-space: nowrap; }
-.borda { display: none; }
-.sobre p, .cobre li p { color: #e6e7e9; }
-.cobre h2 { color: #fff; font-size: 46px; line-height: 1.04; text-wrap: balance; }
-.cobre b { color: var(--lime); font-size: 30px; }
-.cobre .play { background: var(--lime); border-color: var(--lime); color: #0b0b0c; }
+
+.tapes { position: relative; z-index: 2; height: 110px; margin-bottom: 4px; overflow: hidden; }
+.tape { position: absolute; left: -10%; right: -10%; display: flex; align-items: center; height: 40px; overflow: hidden; color: #0b0b0c; font: 400 22px/1 var(--anton); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.tape.a { top: 14px; background: var(--lime); rotate: -3deg; }
+.tape.b { top: 56px; background: var(--pink); rotate: 2.5deg; }
+.tape span { flex: none; animation: corre 26s linear infinite; }
+.tape.b span { animation-direction: reverse; }
+@keyframes corre { to { transform: translateX(-100%); } }
+
+/* fotos atrás dos títulos: embaixo na cor delas, por cima a mesma em preto e branco escuro, que some ao rolar (partitura.js) */
+.quem, .cobre, .antes { position: relative; }
+.atras { --l: linear-gradient(#000, #000); position: absolute; z-index: -1; left: 50%; top: var(--t); width: 100vw; height: var(--h); translate: -50% 0; overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(transparent, #000 90px, #000 56%, transparent), var(--l); -webkit-mask-composite: source-in; mask: linear-gradient(transparent, #000 90px, #000 56%, transparent) intersect, var(--l); }
+.atras img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--ox, 50%) 0; }
+.atras .pb { filter: grayscale(1) brightness(.42); will-change: opacity; }
+.atras::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 38%, rgba(0,0,0,.5) 66%); }
+.f-ciano { --t: 14px; --h: 545px; }
+.f-ciano img { transform: scale(1.3); transform-origin: 64% 22%; }
+.f-ri { --t: -58px; --h: 530px; }
+.f-azul { --t: -72px; --h: 540px; }
+
+.sobre p { color: #e6e7e9; font-size: 17px; line-height: 1.5; }
+.sobre .sub { color: #fff; font-weight: 600; font-size: 22px; line-height: 1.35; letter-spacing: -.015em; text-wrap: balance; }
+.grito, .cobre h2 { font-size: min(56px, 14.2vw); line-height: 1; letter-spacing: .005em; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+.grito { display: block; color: #fff; }
+.quem .sub { margin-bottom: 186px; }
+.quem .brush { margin-bottom: 18px; }
+.sobre .com { margin-top: 26px; color: #fff; font-size: min(23px, 5.85vw); line-height: 1.3; letter-spacing: .01em; text-wrap: pretty; }
+.com b { display: block; width: fit-content; margin-bottom: 10px; font: 400 25px/1 var(--mao); letter-spacing: 0; text-transform: none; color: var(--lime); rotate: -2.5deg; transform-origin: 0 100%; }
+.antes { padding-top: 196px; }
+.antes .grito { margin-bottom: 18px; font-size: min(46px, 11.7vw); }
+
+/* as três lições */
+.cobre { padding-top: 182px; }
+.cobre li { position: relative; }
+.cobre li p { padding-right: 66px; color: #e6e7e9; line-height: 1.45; text-wrap: balance; }
+.cobre b { display: block; margin-bottom: 4px; color: var(--lime); font-size: min(31px, 7.8vw); line-height: 1.12; white-space: nowrap; }
+.cobre .play { position: absolute; z-index: 1; right: 0; top: 2px; width: 54px; height: 54px; background: var(--lime); border-color: var(--lime); color: #0b0b0c; }
 .cobre .play.on { background: #fff; border-color: #fff; }
-@media (max-width: 699.98px) { .borda { display: inline; } .ex .l { stroke: rgba(255,255,255,.6); } }
-main { position: relative; isolation: isolate; }
-.quem, .cobre, .antes { isolation: auto; }
-/* celular: o rosto aparece entre o fim da seção de cima e o título, que entra por cima do peito */
-.atras { top: -90px; height: 560px; -webkit-mask: linear-gradient(transparent, #000 100px, #000 50%, transparent 96%); mask: linear-gradient(transparent, #000 100px, #000 50%, transparent 96%); }
-.quem { padding-top: 34px; }
-.quem .sub { margin-bottom: 178px; }
-.quem .atras { top: 14px; }
-.f-olhos img { object-position: 50% 0; }
-.cobre { padding-top: 160px; }
-.cobre li { padding-top: 24px; }
-.cobre .play { top: 26px; }
-#ex-palco { margin-bottom: -16px; }
-.f-ri img { object-position: 60% 0; }
-.antes { padding-top: 194px; }
-.antes .atras { top: -68px; }
-.f-baquetas img { object-position: 50% 0; }
-#lista { margin-top: 28px; }
-@media (max-width: 359px) { .cobre h2 { font-size: 38px; } .cobre b { font-size: 26px; } }
-/* tablet e computador: texto à esquerda, foto à direita, saindo da borda da tela */
+.ex { width: 100%; margin-top: 8px; }
+.ex .l { stroke: rgba(255,255,255,.62); }
+.zero { margin-top: 28px; }
+/* a do meio é uma placa impressa em rosa, com a tinta preta e a leitura em branco */
+.virada { margin: 34px 0 32px; padding: 34px 0 20px; color: #0b0b0c; }
+.virada::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 0; bottom: 0; width: 112vw; translate: -50% 0; rotate: -3deg; background: url(img/ingresso-grao.webp) 0 0 / 120px, var(--pink); background-blend-mode: multiply; }
+.cobre .virada :is(b, p) { color: inherit; }
+.virada p { font-weight: 600; }
+.cobre .virada .play { top: 36px; background: #0b0b0c; border-color: #0b0b0c; color: #fff; }
+.cobre .virada .play.on { background: #fff; border-color: #fff; color: #0b0b0c; }
+.virada .ex .l { stroke: rgba(11,11,12,.72); }
+.virada .nt.on { color: #fff; }
+.virada .cur { fill: #fff; }
+
+/* a caneta */
+.cx path { fill: none; stroke: var(--lime); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.n .cx text { font: 400 20px var(--mao); text-anchor: middle; fill: var(--lime); }
+.cx .ro path { stroke: var(--pink); }
+.n .cx .ro text { fill: var(--rosa); }
+.virada .cx path { stroke: #0b0b0c; }
+.virada .n .cx text { fill: #0b0b0c; }
+.js .cx .k { opacity: 0; transform: translateY(5px) scale(.94); transform-box: fill-box; transform-origin: 0 100%; transition: opacity .22s, transform .34s cubic-bezier(.2,1.5,.4,1); }
+.js .viu .cx .k { opacity: 1; transform: none; }
+.viu .d1 { transition-delay: .18s; } .viu .d2 { transition-delay: .36s; } .viu .d3 { transition-delay: .54s; } .viu .d4 { transition-delay: .72s; }
+
+.creditos { max-width: calc(460px + 2 * var(--lado)); margin: 0 auto; padding: 0 var(--lado) max(24px, env(safe-area-inset-bottom, 0px)); color: #85888f; font-size: 13px; line-height: 1.6; }
+.creditos a { color: inherit; text-underline-offset: 2px; }
+
+/* tablet e computador: a coluna do portfólio (760 e 960), texto à esquerda e foto à direita */
 @media (min-width: 700px) {
-  .sobre p { display: block; max-width: 56%; }
-  .sobre .sub { max-width: none; }
-  .grito { font-size: 60px; margin: 0 0 20px; }
-  .atras, .quem .atras { left: calc(50% - 60px); width: calc(50vw + 60px); translate: none; height: 720px; -webkit-mask: linear-gradient(transparent, #000 130px, #000 64%, transparent), linear-gradient(90deg, transparent, #000 34%); -webkit-mask-composite: source-in; mask: linear-gradient(transparent, #000 130px, #000 64%, transparent) intersect, linear-gradient(90deg, transparent, #000 34%); }
-  .quem { padding-top: 60px; }
-  .quem .sub { margin-bottom: 72px; }
-  .quem .atras { top: 70px; }
-  .cobre { padding-top: 120px; }
-  .cobre .atras { top: -40px; }
-  .cobre h2 { max-width: 60%; font-size: 60px; }
-  .cobre ul { padding-top: 48px; }
-  .cobre li { padding-top: 30px; }
-  .cobre li p { font-size: 17px; }
-  .antes { padding-top: 90px; }
-  .antes .atras { top: -40px; bottom: -48px; height: auto; }
-  #lista { margin-top: 48px; }
+  main, .creditos { max-width: calc(760px + 2 * var(--lado)); }
+  .borda { display: none; }
+  .tapes { height: 164px; margin-bottom: 14px; }
+  .tape { height: 50px; font-size: 28px; }
+  .tape.a { top: 28px; rotate: -1deg; } .tape.b { top: 82px; rotate: .9deg; }
+  .scr { font-size: 34px; }
+  .com b { font-size: 30px; }
+  .brush { width: 170px; height: 7px; }
+  .atras { --l: linear-gradient(90deg, transparent, #000 28%, #000 74%, transparent); left: auto; right: -30px; width: 480px; translate: none; }
+  .sobre p { max-width: 58%; font-size: 19px; }
+  .sobre .sub { max-width: none; font-size: 30px; }
+  .grito, .cobre h2 { font-size: 68px; }
+  .quem .sub { margin-bottom: 96px; }
+  .f-ciano { --t: 60px; --h: 620px; }
+  .cobre { padding-top: 130px; }
+  .cobre h2 { max-width: 62%; }
+  .f-ri { --t: -10px; --h: 600px; }
+  .cobre li { display: grid; grid-template-columns: 54px 5fr 6fr; gap: 22px; align-items: center; }
+  .cobre li p { padding: 0; font-size: 17px; }
+  .cobre b { font-size: 31px; white-space: normal; }
+  .cobre .play, .cobre .virada .play { position: static; }
+  .ex { margin: 0; }
+  .zero { margin-top: 70px; }
+  .virada { margin: 56px 0 64px; padding: 40px 34px 34px; }
+  .virada::before { left: 0; width: 100%; translate: none; rotate: -1deg; border-radius: 16px; }
+  .noite .ex { margin-bottom: 10px; }
+  .antes { padding-top: 130px; }
+  .antes .grito { font-size: 53px; }
+  .f-azul { --t: -10px; --h: 640px; }
 }
 @media (min-width: 1100px) {
-  main, .creditos { max-width: calc(1080px + 2 * var(--lado)); }
-  .grito, .cobre h2 { font-size: 80px; }
-  .atras, .quem .atras { height: 820px; }
-  .cobre .atras { top: -84px; }
+  main, .creditos { max-width: calc(960px + 2 * var(--lado)); }
+  .atras { right: -100px; width: 600px; }
+  .grito, .cobre h2 { font-size: 88px; }
+  .antes .grito { font-size: 73px; }
+  .quem .sub { margin-bottom: 110px; }
+  .f-ciano { --h: 740px; }
+  .f-ri { --h: 700px; }
+  .f-azul { --h: 720px; }
   .cobre b { font-size: 40px; }
   .cobre li p { font-size: 18px; }
 }
 
-/* lista de espera, uso: em cima, voltar, quanto falta e o compasso; embaixo, no alcance do polegar, a pergunta e as respostas */
-.topo { display: flex; align-items: center; gap: 4px; min-height: 44px; }
-.topo h2 { flex: 1; white-space: nowrap; }
-#volta { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -12px; }
-#passo { font: 400 22px/1 var(--anton); text-transform: uppercase; color: var(--lime); font-variant-numeric: tabular-nums; }
-.compasso .linhas .l { stroke: rgba(255,255,255,.6); }
-/* escolheu: a resposta fica e as outras apagam até a próxima pergunta */
-.etapa label > input + span { transition: background-color .15s, transform .15s, opacity .2s; }
-.indo .etapa.on input:not(:checked) + span { opacity: .4; }
-.indo #segue { visibility: hidden; }
-.campo .erro { font-size: 14px; letter-spacing: -.02em; }
-.campo > label { font-size: 14px; }
-.campo.certo::after { content: ""; position: absolute; right: 20px; top: 50%; width: 9px; height: 17px; margin-top: -12px; border: solid #0b0b0c; border-width: 0 3px 3px 0; rotate: 42deg; pointer-events: none; animation: nota .28s cubic-bezier(.2,1.5,.4,1); }
-.campo.certo input { padding-right: 48px; }
-.oks b { font-weight: 800; color: var(--lime); }
-#segue { padding: 0 2px; font-size: 18px; }
-@media (max-width: 699.98px) {
-  #lista { --k: .74; padding-top: 8px; }
-  #lista h2 { font-size: 24px; }
-  .compasso { margin-top: 2px; padding-bottom: 22px; }
-  .fundo img { top: 34px; }
-  .fundo::after { background: linear-gradient(#000, rgba(0,0,0,.72) 90px, transparent 230px), linear-gradient(transparent 34%, rgba(0,0,0,.72) 50%, rgba(0,0,0,.95) 60%, #000 68%); }
-  .nota, .geral { font-size: 14px; line-height: 18px; }
-  #form { grid-template-columns: minmax(0, 1fr) auto; }
-  .nota, .geral { grid-column: 1; }
-  /* contato: a cena sai da frente e os campos sobem, para o teclado não cobrir o botão */
-  .no-contato .compasso { order: 3; margin-top: 18px; margin-bottom: auto; }
-  .no-contato .fundo img { opacity: .22; }
-  .js .no-contato .etapa:not(.on) { display: none; }
-  .no-contato .nota, .no-contato .geral { padding-top: 6px; }
-  .no-contato .palco { margin-top: 0; padding-top: 12px; }
-  .no-contato #form { align-content: start; }
-  .no-contato .etapa.contato { justify-content: flex-start; }
-  .no-contato .perg { font-size: min(29px, 7.45vw); }
-  .fundo img { transition: transform .9s cubic-bezier(.2,.8,.3,1), opacity .4s; }
-}
-@media (max-width: 699.98px) and (max-height: 720px) {
-  #lista { --k: .62; padding-top: 4px; }
-  .fundo img { top: 40px; }
-}
-@media (max-width: 699.98px) and (max-height: 600px) {
-  #lista { --k: .54; }
-  .topo { min-height: 40px; }
-  .no-contato #t-lista { font-size: 19px; }
-  .etapa label > input + span { font-size: 17px; }
-}
-@media (min-width: 700px) {
-  .compasso { order: 3; }
-  #passo { font-size: 32px; }
-  .nota, .geral { font-size: 16px; line-height: 21px; }
-  .campo.certo::after { right: 28px; width: 12px; height: 22px; margin-top: -15px; }
-}
-@media (min-width: 700px) and (min-aspect-ratio: 11/10) { .topo { width: var(--col); margin-left: auto; } #lista .topo h2 { width: auto; margin: 0; } }
-@media (min-width: 560px) and (max-height: 500px) { .compasso { order: 3; } #passo { font-size: 20px; } .topo { min-height: 36px; } #volta { height: 36px; } }
-#form { grid-template-columns: minmax(0, 1fr) auto; }
-.nota, .geral { grid-column: 1; }
+/* ===== lista de espera: a tela é o palco (ele de frente), a pauta corre embaixo e cada resposta escreve um tempo.
+   --k notação; --q pergunta; --vao altura de cada resposta; --pad margem ===== */
+#lista { --k: 1.05; --e: calc(var(--k) * 1px); --q: 36px; --vao: 58px; --folga: 8px; --pad: var(--lado); position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100vw; min-height: 100vh; min-height: 100svh; margin: 18px 0 0 calc(50% - 50vw); padding: 8px var(--pad) max(10px, env(safe-area-inset-bottom, 0px)); overflow: hidden; overflow: clip; }
 
-/* o groove que as respostas escrevem */
-.ab { fill: none; stroke: currentColor; stroke-width: 1.7; }
-.compasso ol { padding-right: calc(9 * var(--e)); }
-#som { display: none; place-items: center; width: 44px; height: 44px; margin: 0 -10px 0 6px; }
+/* o palco: P&B e verde como a capa, a meia-luz, e cada resposta acende um facho */
+.fundo { position: absolute; z-index: -1; inset: 0; isolation: isolate; overflow: hidden; pointer-events: none; }
+html:not(.js) .fundo { bottom: auto; height: 100vh; }
+.fundo img { position: absolute; top: -84px; left: 0; width: 100%; height: 100vw; object-fit: cover; object-position: 34% 0; transition: transform .9s cubic-bezier(.2,.8,.3,1), opacity .4s; }
+.fundo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#000, rgba(0,0,0,.72) 50px, transparent 130px), linear-gradient(transparent 26%, rgba(0,0,0,.94) 40%, #000 46%); }
+.penumbra { position: absolute; inset: 0; background: #020300; opacity: .26; transition: opacity .7s ease-out; }
+[data-luz="1"] .penumbra { opacity: .2; }
+[data-luz="2"] .penumbra { opacity: .13; }
+[data-luz="3"] .penumbra { opacity: .06; }
+:is([data-luz="4"], [data-luz="fim"]) .penumbra { opacity: 0; }
+.fachos { position: absolute; inset: 0; mix-blend-mode: screen; }
+.fachos i { position: absolute; top: -8%; left: var(--x); width: 34vmin; height: 86%; margin-left: -17vmin; opacity: 0; transform-origin: 50% 0; rotate: var(--g); }
+.fachos i::before { content: ""; position: absolute; inset: 0; background: conic-gradient(from 168deg at 50% -4%, transparent, rgba(201,243,29,.8) 5deg, #e4ff6b 12deg, rgba(201,243,29,.8) 19deg, transparent 24deg); -webkit-mask: linear-gradient(#000, rgba(0,0,0,.6) 40%, transparent); mask: linear-gradient(#000, rgba(0,0,0,.6) 40%, transparent); }
+.fachos i:nth-child(1) { --x: 6%; --g: -24deg; }
+.fachos i:nth-child(2) { --x: 94%; --g: 27deg; }
+.fachos i:nth-child(3) { --x: 34%; --g: 13deg; }
+.fachos i:nth-child(4) { --x: 70%; --g: -9deg; }
+[data-luz="1"] .fachos i:nth-child(-n+1), [data-luz="2"] .fachos i:nth-child(-n+2), [data-luz="3"] .fachos i:nth-child(-n+3), :is([data-luz="4"], [data-luz="fim"]) .fachos i { opacity: .5; animation: acende .7s ease-out, varre 7s .7s ease-in-out infinite alternate; }
+@keyframes acende { from { opacity: 0; } 18% { opacity: 1; } }
+@keyframes varre { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+.fumaca { position: absolute; left: 30%; top: -6%; width: 78vmin; aspect-ratio: 420 / 514; background: url(img/partitura-fumaca.webp) 0 0 / 100% 100% no-repeat; mix-blend-mode: screen; opacity: .26; transition: opacity .7s; animation: sopra 16s ease-in-out infinite alternate; }
+[data-luz="fim"] .fumaca { opacity: .42; }
+@keyframes sopra { from { transform: translateX(-9%) rotate(-5deg); } to { transform: translateX(9%) scale(1.14) rotate(6deg); } }
+.longe .fundo * { animation-play-state: paused !important; }
+
+/* em cima: voltar, título, quanto falta, som */
+.topo { display: flex; align-items: center; gap: 4px; min-height: 44px; }
+#lista h2 { flex: 1; font-size: 24px; line-height: 1; white-space: nowrap; transition: opacity .3s; }
+[data-luz="fim"] #t-lista { opacity: 0; } /* o cartaz já diz "na lista" */
+#volta, #som { place-items: center; width: 44px; height: 44px; }
+#volta { display: grid; margin-left: -12px; }
+#som { display: none; margin: 0 -10px 0 6px; }
 .audio #som { display: grid; }
 #som[aria-pressed=true] .des, #som[aria-pressed=false] .lig { display: none; }
 #som[aria-pressed=false] { color: #a3a6ad; }
 [data-luz="fim"] #som { visibility: hidden; }
-@media (max-width: 699.98px) { #lista { --k: .9; } }
-@media (max-width: 699.98px) and (max-height: 720px) { #lista { --k: .74; } }
-@media (max-width: 699.98px) and (max-height: 600px) { #lista { --k: .64; } }
-@media (max-width: 359px) { .no-contato #som { display: none; } }
-@media (min-width: 560px) and (max-height: 500px) { #som { height: 36px; } }
-/* a pauta começa vazia: número e notas chegam com a resposta */
-.tempo b { opacity: 0; transition: opacity .2s; }
+#passo { margin-left: 10px; font: 400 22px/1 var(--anton); text-transform: uppercase; white-space: nowrap; color: var(--lime); }
+
+/* a pauta que se escreve corre de ponta a ponta, como a da capa, sobre a foto que escurece */
+.escrita { position: relative; flex: none; margin-top: auto; padding-top: 14px; }
+.escrita::before { content: ""; position: absolute; z-index: -1; inset: -46px calc(-1 * var(--pad)) -30px; background: linear-gradient(transparent, rgba(0,0,0,.82) 32%, #000 75%); pointer-events: none; }
+
+/* começa vazia e cada resposta escreve um tempo */
+.compasso { position: relative; display: flex; padding-bottom: 22px; }
+.compasso .n { height: calc(94 * var(--e)); }
+.compasso .linhas { position: absolute; left: calc(-1 * var(--pad)); top: calc(46 * var(--e)); width: calc(100% + 2 * var(--pad)); height: calc(40 * var(--e)); }
+.compasso .l { vector-effect: non-scaling-stroke; stroke: rgba(255,255,255,.7); stroke-width: 1px; }
+.clave { position: relative; flex: none; width: calc(44 * var(--e)); }
+.compasso ol { position: relative; flex: 1; display: flex; min-width: 0; padding-right: calc(9 * var(--e)); }
+.compasso li { flex: 1; min-width: 0; }
+.tempo { container-type: inline-size; position: relative; display: block; width: 100%; text-align: left; color: var(--lime); }
+.tempo:disabled { cursor: default; }
+.tempo:focus-visible { outline-offset: -2px; }
+.tempo svg { width: calc(84 * var(--e)); }
+/* as semicolcheias se espalham pelo tempo, qualquer que seja a largura do compasso */
+.tempo .m1 { transform: translateX(calc(25cqi / var(--k) - 19.5px)); }
+.tempo .m2 { transform: translateX(calc(50cqi / var(--k) - 39px)); }
+.tempo .m3 { transform: translateX(calc(75cqi / var(--k) - 58.5px)); }
+.tempo .w1 { width: calc(25cqi / var(--k) + 1.6px); }
+.tempo .w2 { width: calc(50cqi / var(--k) + 1.6px); }
+.tempo .w3 { width: calc(75cqi / var(--k) + 1.6px); }
+.tempo .ab { fill: none; stroke: currentColor; stroke-width: 1.7; }
+.tempo b { position: absolute; z-index: 1; left: calc(12 * var(--e)); top: 100%; translate: -50% 0; font: 400 17px/22px var(--anton); opacity: 0; transition: opacity .2s; }
 .tempo.cheio b { opacity: 1; }
-.ouve { display: flex; align-items: center; gap: 14px; min-height: 56px; margin-top: 14px; }
-.ouve p { font-weight: 700; font-size: 17px; }
-html:not(.audio) .ouve { display: none; }
-#ouvir { width: 56px; height: 56px; background: var(--lime); border-color: var(--lime); color: #0b0b0c; }
-#ouvir.on { background: #fff; border-color: #fff; }
-@media (min-width: 700px) { .ouve p { font-size: 20px; } }
-@media (min-width: 560px) and (max-height: 500px) { .ouve { margin-top: 0; } .ouve p { font-size: 16px; } }
+.js .tempo .g { animation: imprime .34s cubic-bezier(.2,.9,.3,1); }
+@keyframes imprime { from { opacity: 0; transform: translateY(-13px); } }
+.final { position: relative; flex: none; width: calc(14 * var(--e)); color: #8f9298; }
+.final .dois, .fechado .final .um { display: none; }
+.fechado .final { color: var(--lime); }
+.fechado .final .dois { display: inline; }
+
+/* embaixo, no alcance do polegar: pergunta e respostas. Todas as etapas dividem a mesma célula: a altura é a da maior */
+.palco { display: grid; padding-top: 32px; }
+.palco > * { grid-area: 1 / 1; min-width: 0; }
+#form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; align-content: end; column-gap: 20px; }
+.etapas, #form > noscript { grid-column: 1 / -1; }
+.js .etapas { display: grid; }
+.etapa { position: relative; min-width: 0; border: 0; }
+.etapa + .etapa { margin-top: 40px; }
+.js .etapa { grid-area: 1 / 1; display: flex; flex-direction: column; margin: 0; visibility: hidden; }
+.js .etapa.on { visibility: visible; }
+legend, .perg { display: block; width: 100%; padding: 0; font-size: var(--q); line-height: 1.12; overflow-wrap: break-word; text-wrap: balance; outline: none; }
+.js legend { float: left; }
+.espacos { flex: 1; display: grid; grid-auto-rows: 1fr; gap: var(--folga); margin-top: 14px; }
+.contato .espacos { flex: none; }
+.espacos > label { position: relative; display: block; min-height: var(--vao); }
+.etapa input[type=radio] { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.etapa label > input + span { position: relative; display: flow-root; align-content: center; height: 100%; min-height: var(--vao); padding: 8px 20px; border-radius: 12px; background: #fff; color: #0b0b0c; font-weight: 800; font-size: 18px; line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; transition: background-color .15s, transform .15s, opacity .2s; }
+.etapa input:checked + span { background: var(--lime); }
+@media (hover: hover) { .etapa label:hover > input + span { background: var(--lime); } }
+.etapa label:active > input + span, .envia:active { transform: scale(.98); }
+.etapa input[type=radio]:focus-visible + span, .envia:focus-visible { outline: 3px solid #0b0b0c; outline-offset: -7px; box-shadow: 0 0 0 3px #fff; }
+.etapa input[type=radio]:checked:focus-visible + span { box-shadow: 0 0 0 3px var(--lime); }
+/* escolheu: a resposta fica e as outras apagam até a próxima pergunta */
+.indo .etapa.on input:not(:checked) + span { opacity: .4; }
+.indo #segue { visibility: hidden; }
+.js .etapa.on > :is(legend, .perg), .js .etapa.on .espacos > * { animation: entra .3s cubic-bezier(.2,.8,.3,1) both; }
+.js .etapa.on .espacos > :nth-child(1) { animation-delay: .04s; }
+.js .etapa.on .espacos > :nth-child(2) { animation-delay: .08s; }
+.js .etapa.on .espacos > :nth-child(3) { animation-delay: .12s; }
+.js .etapa.on .espacos > :nth-child(4) { animation-delay: .16s; }
+@keyframes entra { from { opacity: 0; transform: translateX(var(--de, 18px)); } }
+
+/* contato: o campo cobre o bloco inteiro e o erro ocupa a linha do rótulo, então nada pula */
+.campo { position: relative; display: flex; flex-direction: column; min-height: var(--vao); border-radius: 12px; background: #fff; color: #0b0b0c; --px: 20px; --pt: 8px; --pi: 24px; }
+.campo > label, .campo .erro { padding: var(--pt) 12px 0 var(--px); font-weight: 700; font-size: 14px; line-height: 17px; }
+.campo > label span { font-weight: 500; color: #55585e; }
+.campo input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: var(--pi) var(--px) 5px; border: 0; border-radius: inherit; background: none; color: #0b0b0c; caret-color: #0b0b0c; font: 700 18px/1.3 var(--body); letter-spacing: -.01em; outline: none; }
+.campo input::placeholder { color: #6a6d73; font-weight: 500; opacity: 1; }
+.campo input:-webkit-autofill { -webkit-text-fill-color: #0b0b0c; -webkit-box-shadow: 0 0 0 100px #fff inset; }
+.campo:focus-within { box-shadow: 0 0 0 4px var(--lime); }
+.campo .erro { order: -1; color: #b00d1e; letter-spacing: -.02em; }
+.campo:has(.erro:not([hidden])) { box-shadow: 0 0 0 4px #ff8f8f; }
+.campo:has(.erro:not([hidden])) input::placeholder { color: transparent; }
+.campo:has(.erro:not([hidden])) > label { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.campo.certo::after { content: ""; position: absolute; right: 20px; top: 50%; width: 9px; height: 17px; margin-top: -12px; border: solid #0b0b0c; border-width: 0 3px 3px 0; rotate: 42deg; pointer-events: none; animation: certo .28s cubic-bezier(.2,1.5,.4,1); }
+.campo.certo input { padding-right: 48px; }
+@keyframes certo { from { opacity: 0; transform: translateY(-16px); } }
+.envia { min-height: var(--vao); padding: 6px 12px; border-radius: 12px; background: var(--lime); color: #0b0b0c; font: 400 25px/1 var(--anton); text-transform: uppercase; letter-spacing: .01em; white-space: nowrap; transition: background-color .15s, transform .15s; }
+.envia:hover { background: #e2ff5c; }
+.envia:disabled { cursor: default; }
+
+/* rodapé da etapa: uma linha só, sempre da mesma altura */
+.erro { color: #ff9b9b; font-weight: 600; font-size: 14px; line-height: 1.4; }
+fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
+.nav { display: contents; }
+#segue { grid-area: 2 / 2; min-width: 48px; min-height: 48px; padding: 0 2px; color: var(--lime); font-weight: 700; font-size: 18px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.nota, .geral { grid-area: 2 / 1; min-height: 48px; align-content: center; font-size: 14px; line-height: 18px; text-wrap: pretty; }
+.nota { color: #b9bcc2; }
+.nota a { color: inherit; text-underline-offset: 2px; }
+.js #form:not(.no-contato) .nota { visibility: hidden; }
+.js [data-luz="0"] #form .nota { visibility: visible; }
+.geral:not([hidden]) + .nota { display: none; }
+.pote { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.js .saiu, .js .saiu .etapa, .js .saiu .nota { visibility: hidden !important; }
+
+/* confirmado: a pauta fecha com a barra final e ganha o play do que a pessoa escreveu */
+[data-luz="fim"] .escrita { animation: chega .5s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes chega { from { opacity: 0; transform: translateY(26px); } }
+.fechado .linhas { width: calc(100% + var(--pad)); }
+.ouve { display: none; align-items: center; gap: 14px; margin-top: 12px; }
+.audio [data-luz="fim"] .ouve { display: flex; animation: brota .45s .6s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes brota { from { opacity: 0; transform: scale(.7); } }
+#ouvir { width: 56px; height: 56px; border: 0; background: var(--lime); color: #0b0b0c; }
+#ouvir.on { background: #fff; }
+.ouve p { font: 400 25px/1 var(--mao); rotate: -2deg; }
+
+#ok { container-type: inline-size; align-self: end; padding: 66px 0 18px; outline: none; --y: 1.2; }
+.o1 { font-size: 26cqw; height: calc(.86em * var(--y)); }
+.o1 .alta { margin-left: 0; }
+.o2 { width: fit-content; height: calc(.86em * var(--y)); margin-top: 4.6cqw; padding: 2cqw 3cqw 2.4cqw; box-sizing: content-box; border-radius: 10px; background: var(--lime); color: #0b0b0c; font-size: 27.6cqw; rotate: -2deg; }
+.oks { margin-top: 20px; font-weight: 600; font-size: 19px; line-height: 1.35; letter-spacing: -.02em; text-wrap: balance; }
+.oks b { font-weight: 800; color: var(--lime); }
+.js .okt > span { animation: carimbo .4s cubic-bezier(.2,.9,.3,1) both; }
+.js .okt > .o2 { animation-delay: .12s; }
+@keyframes carimbo { from { opacity: 0; transform: translateY(24px); } }
+
+/* celular */
+@media (max-width: 699.98px) {
+  #p-preco legend { font-size: calc(var(--q) * .84); } /* a pergunta mais longa cabe em duas linhas */
+  [data-luz="fim"] .fundo img { transform: translateY(24px); }
+  /* contato: os campos sobem, para o teclado não cobrir o botão, e a pauta desce com a cena */
+  .no-contato .escrita { order: 3; margin: 20px 0 auto; }
+  .no-contato .escrita::before { bottom: -70px; background: linear-gradient(transparent, rgba(0,0,0,.8) 30%, rgba(0,0,0,.8) 62%, transparent); }
+  .no-contato .palco { padding-top: 12px; }
+  .js .no-contato .etapa:not(.on) { display: none; }
+  .no-contato .perg { font-size: min(29px, 7.45vw); }
+  .no-contato .fundo img { top: auto; bottom: -40px; height: 56svh; opacity: .8; }
+  .no-contato .fundo::after { background: linear-gradient(#000 46%, rgba(0,0,0,.4) 74%, rgba(0,0,0,.7)); }
+}
+@media (max-width: 699.98px) and (max-height: 720px) {
+  #lista { --k: .82; --q: 32px; --vao: 54px; --folga: 7px; padding-top: 4px; padding-bottom: 6px; }
+  .escrita { padding-top: 10px; padding-bottom: 5px; }
+  .fundo img { top: -128px; height: 100vw; }
+  [data-luz="fim"] .fundo img { transform: translateY(34px); }
+  .palco { padding-top: 22px; }
+  .espacos { margin-top: 10px; }
+  #ok { --y: 1.05; padding: 56px 0 8px; }
+  .oks { margin-top: 14px; font-size: 17px; }
+}
+@media (max-width: 699.98px) and (max-height: 600px) {
+  #lista { --k: .64; --q: 27px; --vao: 48px; --folga: 5px; }
+  #lista h2 { font-size: 20px; }
+  #passo { font-size: 20px; }
+  .topo { min-height: 40px; }
+  .escrita { padding-top: 7px; padding-bottom: 2px; }
+  .compasso { padding-bottom: 18px; }
+  .tempo b { font-size: 14px; line-height: 18px; }
+  .fundo img { top: -88px; }
+  [data-luz="fim"] .fundo img { transform: none; }
+  .palco { padding-top: 12px; }
+  .etapa label > input + span { font-size: 17px; }
+  .campo { --pt: 5px; --pi: 19px; }
+  .campo input { padding-bottom: 2px; font-size: 16px; }
+}
+@media (max-width: 359px) {
+  .etapa label > input + span { padding: 8px 16px; font-size: 16.5px; }
+  .campo { --px: 16px; }
+  .campo .erro { padding-right: 6px; font-size: 13px; }
+  .no-contato #som { display: none; }
+}
+
+/* tablet e computador: respostas em pares e a pauta por último */
+@media (min-width: 700px) {
+  #lista { --k: 1.45; --q: 58px; --vao: 92px; --folga: 12px; --pad: max(var(--lado), calc(50vw - 380px)); margin-top: 48px; padding-top: 34px; }
+  #lista h2 { font-size: 44px; }
+  #passo { font-size: 32px; }
+  .fundo img { top: -13vw; height: max(56svh, 100vw); object-position: 40% 0; }
+  .fundo::after { background: linear-gradient(#000, rgba(0,0,0,.5) 60px, transparent 150px), linear-gradient(transparent 28%, rgba(0,0,0,.7) 43%, rgba(0,0,0,.94) 53%, #000 62%); }
+  .escrita { order: 3; margin: 20px 0 14px; padding-top: 18px; }
+  .compasso { padding-bottom: 32px; }
+  .tempo b { font-size: 24px; line-height: 30px; }
+  .ouve p { font-size: 30px; }
+  .palco { margin-top: auto; padding-top: 14px; }
+  .js .etapa { justify-content: flex-end; }
+  .espacos { flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; }
+  .espacos > label:nth-child(3):last-child { grid-column: 1 / -1; }
+  .etapa label > input + span { padding-left: 26px; font-size: 22px; }
+  .campo { --px: 26px; --pt: 16px; --pi: 38px; }
+  .campo > label, .campo .erro { font-size: 15px; line-height: 20px; }
+  .campo input { padding-bottom: 10px; font-size: 21px; }
+  .campo.certo::after { right: 28px; width: 12px; height: 22px; margin-top: -15px; }
+  .nota, .geral { font-size: 16px; line-height: 21px; }
+  #ok { width: 100%; max-width: 480px; padding: 22px 0 44px; --y: 1; }
+  .oks { font-size: 22px; }
+}
+/* tela deitada: ele à esquerda, a conversa à direita, a pauta atravessa embaixo */
+@media (min-width: 700px) and (min-aspect-ratio: 11/10) {
+  #lista { --q: clamp(34px, 3.6vw, 54px); --vao: 84px; max-height: 1300px; padding-top: clamp(14px, 3.4svh, 40px); }
+  .topo, .palco { width: 60%; margin-left: auto; }
+  .palco { margin-bottom: auto; padding-top: 8px; }
+  .fundo img { top: 0; left: -8vw; width: 60%; height: 100%; object-position: 50% 30%; -webkit-mask: linear-gradient(90deg, #000 52%, transparent); mask: linear-gradient(90deg, #000 52%, transparent); }
+  .fundo::after { background: linear-gradient(#000, rgba(0,0,0,.35) 60px, transparent 130px), linear-gradient(90deg, transparent 40%, rgba(2,3,0,.46) 62%), linear-gradient(transparent 58%, rgba(0,0,0,.78) 78%, #000 96%); }
+  .fumaca { left: 46%; }
+  .etapa label > input + span { padding: 8px 18px 8px 22px; font-size: 19px; }
+  .campo { --px: 22px; --pt: 12px; --pi: 32px; }
+  .campo input { padding-bottom: 8px; }
+  .envia { padding: 6px 4px; font-size: clamp(19px, 1.75vw, 24px); }
+}
+@media (min-width: 1100px) { #lista { --pad: calc(50vw - 480px); } }
+@media (min-width: 700px) and (min-aspect-ratio: 11/10) and (max-height: 820px) {
+  #lista { --k: 1.1; --q: clamp(32px, 3.2vw, 44px); --vao: 70px; }
+  #lista h2 { font-size: 34px; }
+  #passo { font-size: 28px; }
+  .escrita { margin-top: 12px; padding-top: 12px; }
+  .campo { --pt: 8px; --pi: 26px; }
+  .campo input { padding-bottom: 5px; }
+}
+/* celular deitado: pergunta de um lado, respostas do outro */
+@media (min-width: 560px) and (max-height: 500px) {
+  #lista { --k: .68; --q: 24px; --vao: 48px; --folga: 7px; padding-top: 6px; padding-bottom: 6px; }
+  #lista h2, #passo { font-size: 20px; }
+  .topo, .palco { width: 100%; }
+  .topo, #volta, #som { min-height: 36px; height: 36px; }
+  .fundo img { opacity: .55; }
+  .escrita { order: 3; margin: 4px 0 0; padding-top: 4px; }
+  .compasso { padding-bottom: 19px; }
+  .tempo b { font-size: 14px; line-height: 18px; }
+  .ouve p { font-size: 23px; }
+  .palco { padding-top: 4px; }
+  .js .etapa.etapa { display: grid; grid-template-columns: minmax(0, 32fr) minmax(0, 68fr); column-gap: 20px; align-items: end; }
+  .espacos { grid-template-columns: 1fr 1fr; margin-top: 0; }
+  .etapa label > input + span { padding: 4px 12px 4px 16px; font-size: 16px; }
+  .campo { --px: 16px; --pt: 5px; --pi: 19px; }
+  .campo > label, .campo .erro { font-size: 13px; line-height: 16px; }
+  .campo input { padding-bottom: 2px; font-size: 16px; }
+  .envia { font-size: 19px; }
+  .nota, .geral { min-height: 36px; font-size: 13px; line-height: 16px; }
+  #segue { min-height: 40px; }
+  #ok { display: grid; grid-template-columns: 232px 1fr; column-gap: 24px; align-items: end; max-width: none; padding: 26px 0 6px; }
+  #ok .okt { container-type: inline-size; }
+  .oks { font-size: 18px; }
+}
