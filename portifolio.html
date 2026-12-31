@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-dkTJ8xI3iXP4fxk+IBbO4rYzhxUFuCe6A8W4cNl17qM='; style-src 'self' 'sha256-9PIJcSppXUBkPCv1OJWN9pYV4fN7pCRMc3tLyYWXpdQ='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at 'sha256-FOaVGjnS1NDWxVKeeoFAhNP6w5TMtnQRYE/x4iZL6/8='; style-src 'self' 'sha256-6M5FWCD2FceptSgVi4MqnqMuWS7wenX6SyahwHnfxxU='; style-src-attr 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://i.scdn.co https://fellipedutra.goatcounter.com; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://fellipedutra.goatcounter.com https://uzctugowowdqbarqgpkw.supabase.co; frame-src https://open.spotify.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Baterista católico que acompanhou mais de 40 artistas pelo Brasil. Santo André, SP.">
@@ -989,10 +989,16 @@ html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0; pointer-even
 .sv .vt.wd:has(+ .vcom:not(:empty)) { margin-bottom: 16px; }
 .sv .vt.wd { font: 800 25px/1.1 var(--body); font-stretch: 100%; font-variation-settings: normal; letter-spacing: .02em; text-transform: uppercase; margin: 0 0 56px; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
 
-.ytm { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); background: rgba(0,0,0,.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.ytm { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); background: #050507; }
+.ytm .ytp { position: absolute; top: 0; left: 0; width: 100%; height: auto; opacity: .72; -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
+.ytm .ytx, .ytm .ytf { z-index: 1; }
 .ytm[hidden] { display: none; }
 .ytm .ytf { width: min(100%, 920px); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 20px 60px -10px rgba(0,0,0,.8); }
-.ytm iframe { display: block; width: 100%; height: 100%; border: 0; }
+.ytm iframe, .ytm video { display: block; width: 100%; height: 100%; border: 0; }
+.ytm .ytf.pe { position: relative; width: min(100%, calc((100vh - max(120px, 25vh)) * 9 / 16)); width: min(100%, calc((100dvh - max(120px, 25dvh)) * 9 / 16)); aspect-ratio: 9 / 16; align-self: end; }
+@media (max-width: 899px) and (orientation: portrait) { .ytm .ytf:not(.pe) { margin-top: 30vh; } .ytm.vr .ytp { top: -21vw; } }
+@media (min-width: 900px), (orientation: landscape) { .ytm .ytp { left: auto; right: 0; width: auto; height: 100%; -webkit-mask: linear-gradient(90deg, transparent, #000 45%); mask: linear-gradient(90deg, transparent, #000 45%); } .ytm .ytf.pe { width: calc((100vh - 64px) * 9 / 16); align-self: center; } .ytm .ytf:not(.pe) { width: min(62vw, 1100px, calc((100vh - 64px) * 16 / 9)); justify-self: start; margin-left: 3vw; } }
+button.reel, button.yt { border: 0; cursor: pointer; } button.yt { padding: 0; }
 .ytm .ytx { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; cursor: pointer; }
 .ytm .ytx .i { width: 22px; height: 22px; }
 
@@ -1006,6 +1012,9 @@ html.fwoff .fwb, body[style*="overflow: hidden"] .fwb { opacity: 0; pointer-even
 /* ===== foto atrás dos títulos (30/12/2026): a foto sai de trás dos cards de cima, passa por trás do título e some atrás dos cards de baixo.
    Não abre espaço próprio. --w largura da foto, --y quanto dela fica acima do corte, --t e --h posição e altura da faixa ===== */
 html { overflow-x: clip; }
+/* com uma tela aberta, a página de baixo fica parada de verdade: o overflow do body não chega à janela porque o html tem o seu */
+html:has(body[style*="overflow: hidden"]) { overflow: hidden; }
+@media (hover: hover) and (pointer: fine) { #detAula { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.34) var(--dg); scrollbar-gutter: stable; } #detAula::-webkit-scrollbar { display: block; } #detAula::before { right: 11px; } #detAula.open { background: linear-gradient(var(--dg), var(--dg)) 100% 0 / 12px 100% no-repeat; } }
 #inicio, #servicos, #insta, #youtube, #stream, .lgf { position: relative; isolation: isolate; }
 #inicio { z-index: 6; } #servicos { z-index: 5; } #insta { z-index: 4; } #youtube { z-index: 3; } #stream { z-index: 2; } .lgf { z-index: 1; }
 .atras { --v: linear-gradient(180deg, transparent, #000 60px, #000 58%, transparent); --l: linear-gradient(90deg, transparent, #000 34%); position: absolute; z-index: -1; right: calc(50% - 50vw); top: var(--t); width: var(--w); height: var(--h); overflow: hidden; pointer-events: none; -webkit-mask: var(--v), var(--l); -webkit-mask-composite: source-in; mask: var(--v) intersect, var(--l); }
@@ -1471,13 +1480,13 @@ html { overflow-x: clip; }
       <div class="arrows"><button type="button" id="prev" aria-label="Reels anteriores"><svg class="i"><use href="#i-l"/></svg></button><button type="button" id="next" aria-label="Próximos Reels"><svg class="i"><use href="#i-r"/></svg></button></div>
     </div>
     <div class="strip" id="strip" tabindex="0" aria-label="Reels do Instagram, role para o lado">
-      <a class="reel g1" href="https://www.instagram.com/reel/DVt92R8iQO_/" target="_blank" rel="noopener noreferrer" aria-label="Reel: baterista puxando o bumbo"><img src="img/reel-1.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></a>
-      <a class="reel g2" href="https://www.instagram.com/reel/Df-z2APhZHl/" target="_blank" rel="noopener noreferrer" aria-label="Reel: você usa click?"><img src="img/reel-2.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></a>
-      <a class="reel g3" href="https://www.instagram.com/reel/Dexk2-FBXAx/" target="_blank" rel="noopener noreferrer" aria-label="Reel: inimigo do click"><img src="img/reel-3.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></a>
-      <a class="reel g4" href="https://www.instagram.com/reel/Ddr2D9BuCqN/" target="_blank" rel="noopener noreferrer" aria-label="Reel: bateria na missa"><img src="img/reel-4.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></a>
-      <a class="reel g5" href="https://www.instagram.com/reel/DfZ_V0FhPhG/" target="_blank" rel="noopener noreferrer" aria-label="Reel: passando o som com o Frei"><img src="img/reel-5.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></a>
-      <a class="reel g2" href="https://www.instagram.com/reel/DdFkqWPxDVV/" target="_blank" rel="noopener noreferrer" aria-label="Reel: produtor e a banda católica"><img src="img/reel-6.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></a>
-      <a class="reel g1" href="https://www.instagram.com/reel/Dd6qkjfzrVg/" target="_blank" rel="noopener noreferrer" aria-label="Reel: a cozinha para o baixista brilhar"><img src="img/reel-7.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></a>
+      <button type="button" class="reel g1" data-reel="1" aria-label="Reel: baterista puxando o bumbo"><img src="img/reel-1.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></button>
+      <button type="button" class="reel g2" data-reel="2" aria-label="Reel: você usa click?"><img src="img/reel-2.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></button>
+      <button type="button" class="reel g3" data-reel="3" aria-label="Reel: inimigo do click"><img src="img/reel-3.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></button>
+      <button type="button" class="reel g4" data-reel="4" aria-label="Reel: bateria na missa"><img src="img/reel-4.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></button>
+      <button type="button" class="reel g5" data-reel="5" aria-label="Reel: passando o som com o Frei"><img src="img/reel-5.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></button>
+      <button type="button" class="reel g2" data-reel="6" aria-label="Reel: produtor e a banda católica"><img src="img/reel-6.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></button>
+      <button type="button" class="reel g1" data-reel="7" aria-label="Reel: a cozinha para o baixista brilhar"><img src="img/reel-7.jpg" alt="" width="168" height="280" loading="lazy"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span></button>
     </div>
   </section>
 
@@ -1560,7 +1569,7 @@ html { overflow-x: clip; }
     </div>
   </div>
 </div>
-<div class="ytm" id="ytm" role="dialog" aria-modal="true" aria-label="Vídeo do YouTube" hidden><button type="button" class="ytx" id="ytx" aria-label="Fechar vídeo"><svg class="i"><use href="#i-x"/></svg></button><div class="ytf" id="ytf"></div></div>
+<div class="ytm" id="ytm" role="dialog" aria-modal="true" aria-label="Vídeo" hidden><img class="ytp" id="ytp" alt="" aria-hidden="true"><button type="button" class="ytx" id="ytx" aria-label="Fechar vídeo"><svg class="i"><use href="#i-x"/></svg></button><div class="ytf" id="ytf"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="config.js"></script>
@@ -2376,19 +2385,23 @@ var paradas = null;
 
   (function () {
     var m = $("#ytm"), box = $("#ytf"), back = null;
+    function abre(el, foto) { box.innerHTML = ""; $("#ytp").src = "img/" + foto + (innerWidth < 700 ? "-m" : "") + ".webp"; box.appendChild(el); back = document.activeElement; m.hidden = false; document.body.style.overflow = "hidden"; $("#ytx").focus({ preventScroll: true }); }
     function openYt(id) {
-      box.innerHTML = ""; var f = document.createElement("iframe");
+      var f = document.createElement("iframe");
       f.title = "Player do YouTube"; f.setAttribute("allow", "autoplay; encrypted-media; fullscreen; picture-in-picture"); f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
       f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0&modestbranding=1";
-      box.appendChild(f); back = document.activeElement; m.hidden = false; document.body.style.overflow = "hidden"; $("#ytx").focus({ preventScroll: true });
+      box.classList.remove("pe"); m.classList.remove("vr"); abre(f, "f08-rindo-azul");
     }
-    function closeYt() { if (m.hidden) return; box.innerHTML = ""; m.hidden = true; document.body.style.overflow = ""; if (back && back.focus) back.focus({ preventScroll: true }); }
+    function openReel(n) {
+      var v = document.createElement("video"); v.controls = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.poster = "img/reel-" + n + ".jpg"; v.src = "img/reel-" + n + ".mp4";
+      box.classList.add("pe"); m.classList.add("vr"); abre(v, "f01-oculos-luxo"); var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }
+    function closeYt() { if (m.hidden) return; var v = box.querySelector("video"); if (v) { v.pause(); v.removeAttribute("src"); v.load(); } box.innerHTML = ""; m.hidden = true; document.body.style.overflow = ""; if (back && back.focus) back.focus({ preventScroll: true }); }
+    /* as capas são botões, sem endereço: link abria também o app ou o site de fora */
     document.addEventListener("click", function (e) {
-      var a = e.target.closest && e.target.closest("a.yt"); if (a) {
-        var q = (a.getAttribute("href") || "").match(/[?&]v=([\w-]{11})/); if (!q || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault(); openYt(q[1]); return;
-      }
-      if (e.target === m || e.target.closest("#ytx")) closeYt();
+      if (!e.target.closest) return; var a = e.target.closest("[data-yt], [data-reel]");
+      if (a) { if (a.hasAttribute("data-yt")) openYt(a.getAttribute("data-yt")); else openReel(a.getAttribute("data-reel")); return; }
+      if (e.target === m || e.target.id === "ytp" || e.target.closest("#ytx")) closeYt();
     });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeYt(); });
   })();
@@ -2398,7 +2411,7 @@ var paradas = null;
     var yt = $("#ytStrip");
     list.forEach(function (v) {
       if (!v || !/^[\w-]{11}$/.test(v.id || "")) return;
-      var a = document.createElement("a"); a.className = "yt"; a.href = "https://www.youtube.com/watch?v=" + v.id; a.target = "_blank"; a.rel = "noopener noreferrer";
+      var a = document.createElement("button"); a.type = "button"; a.className = "yt"; a.setAttribute("data-yt", v.id);
       a.innerHTML = '<img alt="" loading="lazy" width="270" height="152"><span class="pl"><svg class="i"><use href="#i-play"/></svg></span>';
       var im = a.querySelector("img"), base = "https://i.ytimg.com/vi/" + v.id + "/";
       im.onerror = im.onload = function () { if (this.dataset.fb || (this.complete && this.naturalWidth > 200)) return; this.dataset.fb = "1"; this.src = base + "hqdefault.jpg"; };
