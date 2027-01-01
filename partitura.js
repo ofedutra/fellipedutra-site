@@ -303,7 +303,7 @@
   // Letra ampliada pelo aparelho ou fonte que não carregou: as linhas do pôster encolhem até caber.
   function ajusta() {
     var largo = matchMedia("(min-width: 700px)").matches;
-    [[".l1 .alta", 1, 1], [".l2 .alta", 1, 1], [".o1 .alta", 1, 1], [".o2 .alta", 1, 1]].forEach(function (r) {
+    [[".o1 .alta", 1, 1], [".o2 .alta", 1, 1]].forEach(function (r) {
       var t = document.querySelector(r[0]), linha = t.parentNode, faixa = document.createRange();
       linha.style.fontSize = "";
       var max = linha.parentNode.clientWidth * (largo ? r[2] : r[1]);

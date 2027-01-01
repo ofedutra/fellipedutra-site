@@ -6,7 +6,7 @@
   var raiz = document.documentElement, menos = matchMedia("(prefers-reduced-motion: reduce)");
   // A classe "move" no <html> liga a animação para todo mundo, até com movimento reduzido no aparelho (pedido de Fellipe). Sem ela, a capa respeita o aparelho.
   var calmo = window.calmo = { get matches() { return menos.matches && !raiz.classList.contains("move"); } };
-  var capa = document.querySelector(".capa"), cena = capa.querySelector(".cena"), quadro = cena.querySelector(".quadro"), cartaz = capa.querySelector(".cartaz");
+  var capa = document.querySelector(".capa"), cena = capa.querySelector(".cena"), quadro = cena.querySelector(".quadro"), cartaz = capa.querySelector(".cartaz"), frente = capa.querySelector(".frente"), titulo = capa.querySelector("h1");
   var logo = capa.querySelector(".logo"), faixa = capa.querySelector(".faixa"), pauta = document.getElementById("groove");
   var rato = matchMedia("(hover: hover) and (pointer: fine)");
   var luz = document.createElement("canvas"), trilho = document.createElement("canvas"), F = luz.getContext("2d"), T = trilho.getContext("2d");
@@ -180,7 +180,7 @@
   }
 
   /* ---------- quadro ---------- */
-  var cresce = 0, t0 = 0, raf = 0, visto = true, ultimo = 0, som = 0, posSom = 0, passeio = 13.4, falta = 0, tocava = false, mx = 0, my = 0, ax = 0, ay = 0, rolou = -1, lento = 0, medidos = 0, par = false, pesado = false;
+  var batida = -1, cresce = 0, t0 = 0, raf = 0, visto = true, ultimo = 0, som = 0, posSom = 0, passeio = 13.4, falta = 0, tocava = false, mx = 0, my = 0, ax = 0, ay = 0, rolou = -1, lento = 0, medidos = 0, par = false, pesado = false;
   function desenha(t, dt) {
     var g = window.groove, pos = g && g.agora ? g.agora() : null, toca = pos !== null, vivo = toca && pos >= 0 ? 1 : 0;
     if (toca) {
@@ -196,6 +196,9 @@
     cresce += (nv - cresce) * Math.min(1, dt / 140);
     var bumbo = Math.exp(-db.d * 3.4) * Math.pow(db.v, 1.6), caixa = dc.d < .22 ? (1 - dc.d / .22) * Math.pow(dc.v, 2) : 0;
     F.setTransform(G.e, 0, 0, G.e, 0, 0); F.clearRect(0, 0, G.w, G.h);
+    // a faixa do título leva a pancada de cada tempo
+    var tempo = vivo && !calmo.matches ? Math.floor(pos) : -1;
+    if (tempo !== batida) { batida = tempo; if (tempo >= 0 && titulo.animate) titulo.animate([{ scale: "1 1.05" }, { scale: "1 1" }], { duration: 280, easing: "cubic-bezier(.2,.8,.3,1)" }); }
     var cl = pisca(t, db, dc);
     feixes(calmo.matches ? .5 : (.5 + .5 * Math.sin(t / 1000 * 1.2)) * (1 - som) + cresce * 1.6, cl.b, cl.c);
     if (!calmo.matches) corre(passeio, som, bumbo, caixa);
@@ -206,6 +209,7 @@
   function camadas(p) {
     var H = G.H;
     cena.style.transform = "translate3d(" + (-ax * Math.min(9, G.W * .011)).toFixed(2) + "px," + (-ay * 5 + p * H * .28).toFixed(2) + "px,0) scale(" + ((rato.matches ? 1.025 : 1) + p * .5).toFixed(4) + ")";
+    frente.style.transform = cena.style.transform; // o recorte anda colado na foto
     cartaz.style.transform = p || rato.matches ? "translate3d(" + (-ax * 3).toFixed(2) + "px," + (-p * H * .1).toFixed(2) + "px,0)" : "";
     logo.style.opacity = 1 - vai(.02, .2, p);
   }
