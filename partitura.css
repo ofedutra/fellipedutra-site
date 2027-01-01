@@ -57,7 +57,7 @@ h1, h2, legend, .perg, .grito, .okt, .com, .cobre b { font-family: var(--anton);
 .alta { display: block; position: relative; line-height: .86; margin-left: -.031em; transform: scaleY(var(--y)); transform-origin: 0 0; text-align: left; }
 .chama { position: relative; z-index: 3; width: min(460px, 100vw - 2 * var(--lado)); text-align: center; }
 .btn { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border-radius: 12px; background: #fff; color: #0b0b0c; font: 800 17px/1.2 var(--body); letter-spacing: -.01em; text-align: center; text-decoration: none; }
-.btn:hover { background: var(--lime); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--lime); } }
 /* faixa corrente: o groove passa pelo marcador do play */
 .faixa { position: relative; z-index: 2; flex: none; width: 100%; margin-bottom: 68px; height: calc(144 * var(--s)); }
 .pauta-capa { position: absolute; z-index: 2; left: 50%; top: 0; height: 100%; width: calc(381 * var(--s)); overflow: hidden; translate: -50% 0; color: #fff; }
@@ -72,7 +72,7 @@ h1, h2, legend, .perg, .grito, .okt, .com, .cobre b { font-family: var(--anton);
 .audio .estilos { display: flex; }
 .estilos button { min-height: 44px; padding: 0 24px; font: 400 18px/1 var(--anton); text-transform: uppercase; letter-spacing: .02em; color: rgba(255,255,255,.66); transition: color .2s; }
 .estilos button[aria-pressed=true] { color: var(--lime); }
-@media (hover: hover) { .estilos button[aria-pressed=false]:hover { color: #fff; } }
+@media (hover: hover) and (pointer: fine) { .estilos button[aria-pressed=false]:hover { color: #fff; } }
 
 /* entrada: a cena já está lá e assenta; pontas, título, botão e faixa sobem em sequência curta, saindo do desfoque */
 .cena { animation: assenta 1.4s cubic-bezier(.16,.8,.24,1) backwards; }
@@ -342,9 +342,9 @@ legend, .perg { display: block; width: 100%; padding: 0; font-size: var(--q); li
 .contato .espacos { flex: none; }
 .espacos > label { position: relative; display: block; min-height: var(--vao); }
 .etapa input[type=radio] { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.etapa label > input + span { position: relative; display: flow-root; align-content: center; height: 100%; min-height: var(--vao); padding: 8px 20px; border-radius: 12px; background: #fff; color: #0b0b0c; font-weight: 800; font-size: 18px; line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; transition: background-color .15s, transform .15s, opacity .2s; }
+.etapa label > input + span { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; height: 100%; min-height: var(--vao); padding: 8px 14px; border-radius: 12px; background: #fff; color: #0b0b0c; font-weight: 800; font-size: clamp(15.5px, 4.35vw, 18px); line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; text-wrap: balance; transition: background-color .15s, transform .15s, opacity .2s; }
 .etapa input:checked + span { background: var(--lime); }
-@media (hover: hover) { .etapa label:hover > input + span { background: var(--lime); } }
+@media (hover: hover) and (pointer: fine) { .etapa label:hover > input + span { background: var(--lime); } }
 .etapa label:active > input + span, .envia:active { transform: scale(.98); }
 .etapa input[type=radio]:focus-visible + span, .envia:focus-visible { outline: 3px solid #0b0b0c; outline-offset: -7px; box-shadow: 0 0 0 3px #fff; }
 .etapa input[type=radio]:checked:focus-visible + span { box-shadow: 0 0 0 3px var(--lime); }
@@ -374,7 +374,7 @@ legend, .perg { display: block; width: 100%; padding: 0; font-size: var(--q); li
 .campo.certo input { padding-right: 48px; }
 @keyframes certo { from { opacity: 0; transform: translateY(-16px); } }
 .envia { min-height: var(--vao); padding: 6px 12px; border-radius: 12px; background: var(--lime); color: #0b0b0c; font: 400 25px/1 var(--anton); text-transform: uppercase; letter-spacing: .01em; white-space: nowrap; transition: background-color .15s, transform .15s; }
-.envia:hover { background: #e2ff5c; }
+@media (hover: hover) and (pointer: fine) { .envia:hover { background: #e2ff5c; } }
 .envia:disabled { cursor: default; }
 
 /* rodapé da etapa: uma linha só, sempre da mesma altura */
@@ -446,12 +446,10 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   .fundo img { top: -88px; }
   [data-luz="fim"] .fundo img { transform: none; }
   .palco { padding-top: 12px; }
-  .etapa label > input + span { font-size: 17px; }
   .campo { --pt: 5px; --pi: 19px; }
   .campo input { padding-bottom: 2px; font-size: 16px; }
 }
 @media (max-width: 359px) {
-  .etapa label > input + span { padding: 8px 16px; font-size: 16.5px; }
   .campo { --px: 16px; }
   .campo .erro { padding-right: 6px; font-size: 13px; }
   .no-contato #som { display: none; }
@@ -472,7 +470,7 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   .js .etapa { justify-content: flex-end; }
   .espacos { flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; }
   .espacos > label:nth-child(3):last-child { grid-column: 1 / -1; }
-  .etapa label > input + span { padding-left: 26px; font-size: 22px; }
+  .etapa label > input + span { font-size: 22px; }
   .campo { --px: 26px; --pt: 16px; --pi: 38px; }
   .campo > label, .campo .erro { font-size: 15px; line-height: 20px; }
   .campo input { padding-bottom: 10px; font-size: 21px; }
@@ -489,7 +487,7 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   .fundo img { top: 0; left: -8vw; width: 60%; height: 100%; object-position: 50% 30%; -webkit-mask: linear-gradient(90deg, #000 52%, transparent); mask: linear-gradient(90deg, #000 52%, transparent); }
   .fundo::after { background: linear-gradient(#000, rgba(0,0,0,.35) 60px, transparent 130px), linear-gradient(90deg, transparent 40%, rgba(2,3,0,.46) 62%), linear-gradient(transparent 58%, rgba(0,0,0,.78) 78%, #000 96%); }
   .fumaca { left: 46%; }
-  .etapa label > input + span { padding: 8px 18px 8px 22px; font-size: 19px; }
+  .etapa label > input + span { padding: 8px 18px; font-size: 19px; }
   .campo { --px: 22px; --pt: 12px; --pi: 32px; }
   .campo input { padding-bottom: 8px; }
   .envia { padding: 6px 4px; font-size: clamp(19px, 1.75vw, 24px); }
@@ -517,7 +515,7 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   .palco { padding-top: 4px; }
   .js .etapa.etapa { display: grid; grid-template-columns: minmax(0, 32fr) minmax(0, 68fr); column-gap: 20px; align-items: end; }
   .espacos { grid-template-columns: 1fr 1fr; margin-top: 0; }
-  .etapa label > input + span { padding: 4px 12px 4px 16px; font-size: 16px; }
+  .etapa label > input + span { padding: 4px 12px; font-size: 16px; }
   .campo { --px: 16px; --pt: 5px; --pi: 19px; }
   .campo > label, .campo .erro { font-size: 13px; line-height: 16px; }
   .campo input { padding-bottom: 2px; font-size: 16px; }
