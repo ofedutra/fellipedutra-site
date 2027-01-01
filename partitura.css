@@ -31,7 +31,6 @@ h1, h2, legend, .perg, .grito, .okt, .com, .cobre b { font-family: var(--anton);
 .nt.on .c { fill: currentColor; }
 .cur { fill: var(--lime); opacity: 0; }
 .tocando .cur { opacity: 1; }
-.tempo .nt.on { color: #fff; }
 
 /* tocar / parar */
 .play { display: none; flex: none; width: 48px; height: 48px; border-radius: 50%; border: 2px solid #fff; }
@@ -253,7 +252,7 @@ h1 { padding: 17px 0 32px; font-size: calc(var(--tt) / 3.8726); line-height: .86
 
 /* ===== lista de espera: a tela é o palco (ele de frente), a pauta corre embaixo e cada resposta escreve um tempo.
    --k notação; --q pergunta; --vao altura de cada resposta; --pad margem ===== */
-#lista { --k: 1.05; --e: calc(var(--k) * 1px); --q: 36px; --vao: 58px; --folga: 8px; --pad: var(--lado); position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100vw; min-height: 100vh; min-height: 100svh; margin: 18px 0 0 calc(50% - 50vw); padding: 8px var(--pad) max(10px, env(safe-area-inset-bottom, 0px)); overflow: hidden; overflow: clip; }
+#lista { --k: 1.16; --e: calc(var(--k) * 1px); --q: 36px; --vao: 58px; --folga: 8px; --pad: var(--lado); position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100vw; min-height: 100vh; min-height: 100svh; margin: 18px 0 0 calc(50% - 50vw); padding: 8px var(--pad) max(10px, env(safe-area-inset-bottom, 0px)); overflow: hidden; overflow: clip; }
 
 /* o palco: P&B e verde como a capa, a meia-luz, e cada resposta acende um facho */
 .fundo { position: absolute; z-index: -1; inset: 0; isolation: isolate; overflow: hidden; pointer-events: none; }
@@ -298,29 +297,32 @@ html:not(.js) .fundo { bottom: auto; height: 100vh; }
 .escrita::before { content: ""; position: absolute; z-index: -1; inset: -46px calc(-1 * var(--pad)) -30px; background: linear-gradient(transparent, rgba(0,0,0,.82) 32%, #000 75%); pointer-events: none; }
 
 /* começa vazia e cada resposta escreve um tempo */
-.compasso { position: relative; display: flex; padding-bottom: 22px; }
-.compasso .n { height: calc(94 * var(--e)); }
-.compasso .linhas { position: absolute; left: calc(-1 * var(--pad)); top: calc(46 * var(--e)); width: calc(100% + 2 * var(--pad)); height: calc(40 * var(--e)); }
+.compasso { position: relative; display: flex; }
+.compasso .n { height: calc(126 * var(--e)); }
+.compasso .linhas { position: absolute; left: calc(-1 * var(--pad)); top: calc(62 * var(--e)); width: calc(100% + 2 * var(--pad)); height: calc(40 * var(--e)); }
 .compasso .l { vector-effect: non-scaling-stroke; stroke: rgba(255,255,255,.7); stroke-width: 1px; }
-.clave { position: relative; flex: none; width: calc(44 * var(--e)); }
-.compasso ol { position: relative; flex: 1; display: flex; min-width: 0; padding-right: calc(9 * var(--e)); }
+.clave { position: relative; flex: none; width: calc(44 * var(--e)); margin-right: calc(-6 * var(--e)); }
+.compasso ol { position: relative; flex: 1; display: flex; min-width: 0; padding-right: calc(2 * var(--e)); }
 .compasso li { flex: 1; min-width: 0; }
-.tempo { container-type: inline-size; position: relative; display: block; width: 100%; text-align: left; color: var(--lime); }
+.tempo { container-type: inline-size; position: relative; display: block; width: 100%; text-align: left; color: #fff; }
 .tempo:disabled { cursor: default; }
 .tempo:focus-visible { outline-offset: -2px; }
 .tempo svg { width: calc(84 * var(--e)); }
 /* as semicolcheias se espalham pelo tempo, qualquer que seja a largura do compasso */
-.tempo .m1 { transform: translateX(calc(25cqi / var(--k) - 19.5px)); }
-.tempo .m2 { transform: translateX(calc(50cqi / var(--k) - 39px)); }
-.tempo .m3 { transform: translateX(calc(75cqi / var(--k) - 58.5px)); }
-.tempo .w1 { width: calc(25cqi / var(--k) + 1.6px); }
-.tempo .w2 { width: calc(50cqi / var(--k) + 1.6px); }
-.tempo .w3 { width: calc(75cqi / var(--k) + 1.6px); }
+.tempo .m1 { transform: translateX(calc(23.2cqi / var(--k) - 19.5px)); }
+.tempo .m2 { transform: translateX(calc(46.4cqi / var(--k) - 39px)); }
+.tempo .m3 { transform: translateX(calc(69.6cqi / var(--k) - 58.5px)); }
+.tempo .w1 { width: calc(23.2cqi / var(--k) + 1.6px); }
+.tempo .w2 { width: calc(46.4cqi / var(--k) + 1.6px); }
+.tempo .w3 { width: calc(69.6cqi / var(--k) + 1.6px); }
 .tempo .ab { fill: none; stroke: currentColor; stroke-width: 1.7; }
-.tempo b { position: absolute; z-index: 1; left: calc(12 * var(--e)); top: 100%; translate: -50% 0; font: 400 17px/22px var(--anton); opacity: 0; transition: opacity .2s; }
-.tempo.cheio b { opacity: 1; }
-.js .tempo .g { animation: imprime .34s cubic-bezier(.2,.9,.3,1); }
-@keyframes imprime { from { opacity: 0; transform: translateY(-13px); } }
+/* as notas entram uma a uma, no andamento em que soam (semicolcheia a 92 bpm) */
+.js .tempo .g > g { animation: imprime .2s .09s cubic-bezier(.2,.9,.3,1) backwards; }
+.js .tempo .g > .d1 { animation-delay: .25s; } .js .tempo .g > .d2 { animation-delay: .41s; } .js .tempo .g > .d3 { animation-delay: .57s; }
+.js .tempo .fala { animation: imprime .2s .66s backwards; }
+@keyframes imprime { from { opacity: 0; } }
+.tempo .c { font-size: 14px; }
+.tempo .fala { font: 400 16px var(--mao); fill: var(--lime); } .tempo .fala.ro { fill: var(--rosa); }
 .final { position: relative; flex: none; width: calc(14 * var(--e)); color: #8f9298; }
 .final .dois, .fechado .final .um { display: none; }
 .fechado .final { color: var(--lime); }
@@ -426,7 +428,7 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   .no-contato .fundo::after { background: linear-gradient(#000 46%, rgba(0,0,0,.4) 74%, rgba(0,0,0,.7)); }
 }
 @media (max-width: 699.98px) and (max-height: 720px) {
-  #lista { --k: .82; --q: 32px; --vao: 54px; --folga: 7px; padding-top: 4px; padding-bottom: 6px; }
+  #lista { --k: 1.06; --q: 32px; --vao: 54px; --folga: 7px; padding-top: 4px; padding-bottom: 6px; }
   .escrita { padding-top: 10px; padding-bottom: 5px; }
   .fundo img { top: -128px; height: 100vw; }
   [data-luz="fim"] .fundo img { transform: translateY(34px); }
@@ -436,13 +438,11 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   .oks { margin-top: 14px; font-size: 17px; }
 }
 @media (max-width: 699.98px) and (max-height: 600px) {
-  #lista { --k: .64; --q: 27px; --vao: 48px; --folga: 5px; }
+  #lista { --k: .84; --q: 27px; --vao: 48px; --folga: 5px; }
   #lista h2 { font-size: 20px; }
   #passo { font-size: 20px; }
   .topo { min-height: 40px; }
   .escrita { padding-top: 7px; padding-bottom: 2px; }
-  .compasso { padding-bottom: 18px; }
-  .tempo b { font-size: 14px; line-height: 18px; }
   .fundo img { top: -88px; }
   [data-luz="fim"] .fundo img { transform: none; }
   .palco { padding-top: 12px; }
@@ -457,14 +457,12 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
 
 /* tablet e computador: respostas em pares e a pauta por último */
 @media (min-width: 700px) {
-  #lista { --k: 1.45; --q: 58px; --vao: 92px; --folga: 12px; --pad: max(var(--lado), calc(50vw - 380px)); margin-top: 48px; padding-top: 34px; }
+  #lista { --k: 1.6; --q: 58px; --vao: 92px; --folga: 12px; --pad: max(var(--lado), calc(50vw - 380px)); margin-top: 48px; padding-top: 34px; }
   #lista h2 { font-size: 44px; }
   #passo { font-size: 32px; }
   .fundo img { top: -13vw; height: max(56svh, 100vw); object-position: 40% 0; }
   .fundo::after { background: linear-gradient(#000, rgba(0,0,0,.5) 60px, transparent 150px), linear-gradient(transparent 28%, rgba(0,0,0,.7) 43%, rgba(0,0,0,.94) 53%, #000 62%); }
   .escrita { order: 3; margin: 20px 0 14px; padding-top: 18px; }
-  .compasso { padding-bottom: 32px; }
-  .tempo b { font-size: 24px; line-height: 30px; }
   .ouve p { font-size: 30px; }
   .palco { margin-top: auto; padding-top: 14px; }
   .js .etapa { justify-content: flex-end; }
@@ -494,7 +492,10 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
 }
 @media (min-width: 1100px) { #lista { --pad: calc(50vw - 480px); } }
 @media (min-width: 700px) and (min-aspect-ratio: 11/10) and (max-height: 820px) {
-  #lista { --k: 1.1; --q: clamp(32px, 3.2vw, 44px); --vao: 70px; }
+  #lista { --k: 1.08; --q: clamp(30px, 3vw, 44px); --vao: 70px; }
+  #ok { max-width: 400px; padding: 0 0 20px; --y: .86; }
+  .ouve { margin-top: 4px; }
+  #ouvir { width: 46px; height: 46px; }
   #lista h2 { font-size: 34px; }
   #passo { font-size: 28px; }
   .escrita { margin-top: 12px; padding-top: 12px; }
@@ -509,8 +510,6 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   .topo, #volta, #som { min-height: 36px; height: 36px; }
   .fundo img { opacity: .55; }
   .escrita { order: 3; margin: 4px 0 0; padding-top: 4px; }
-  .compasso { padding-bottom: 19px; }
-  .tempo b { font-size: 14px; line-height: 18px; }
   .ouve p { font-size: 23px; }
   .palco { padding-top: 4px; }
   .js .etapa.etapa { display: grid; grid-template-columns: minmax(0, 32fr) minmax(0, 68fr); column-gap: 20px; align-items: end; }

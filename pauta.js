@@ -312,7 +312,11 @@
       });
     });
     ev.sort(function (a, b) { return a.t - b.t; });
-    meu.ev = ev; meu.total = so == null ? 4 : 1;
+    if (so == null) { // o groove inteiro: duas voltas e a batida que fecha no prato
+      ev = ev.concat(ev.map(function (e) { return { t: e.t + 4, som: e.som, v: e.v, els: e.els }; }));
+      if (ev.length) ev.push({ t: 8, som: "pb", v: [1, 1], els: [] });
+    }
+    meu.ev = ev; meu.total = so == null ? 9 : 1;
   }
   window.meuGroove = {
     prepara: function () { contexto(); prepara("worship"); },
