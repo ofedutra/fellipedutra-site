@@ -192,24 +192,13 @@ h1 > span, .okt > span { display: block; position: relative; white-space: nowrap
 .ex { width: 100%; margin-top: 8px; }
 .ex .l { stroke: rgba(255,255,255,.62); }
 .zero { margin-top: 28px; }
-/* a do meio é uma placa impressa em rosa, com a tinta preta e a leitura em branco */
-.virada { margin: 34px 0 32px; padding: 34px 0 20px; color: #0b0b0c; }
-.virada::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 0; bottom: 0; width: 112vw; translate: -50% 0; rotate: -3deg; background: url(img/ingresso-grao.webp) 0 0 / 120px, var(--pink); background-blend-mode: multiply; }
-.cobre .virada :is(b, p) { color: inherit; }
-.virada p { font-weight: 600; }
-.cobre .virada .play { top: 36px; background: #0b0b0c; border-color: #0b0b0c; color: #fff; }
-.cobre .virada .play.on { background: #fff; border-color: #fff; color: #0b0b0c; }
-.virada .ex .l { stroke: rgba(11,11,12,.72); }
-.virada .nt.on { color: #fff; }
-.virada .cur { fill: #fff; }
+.virada { margin: 30px 0; }
 
 /* a caneta */
 .cx path { fill: none; stroke: var(--lime); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
 .n .cx text { font: 400 20px var(--mao); text-anchor: middle; fill: var(--lime); }
 .cx .ro path { stroke: var(--pink); }
 .n .cx .ro text { fill: var(--rosa); }
-.virada .cx path { stroke: #0b0b0c; }
-.virada .n .cx text { fill: #0b0b0c; }
 .js .cx .k { opacity: 0; transform: translateY(5px) scale(.94); transform-box: fill-box; transform-origin: 0 100%; transition: opacity .22s, transform .34s cubic-bezier(.2,1.5,.4,1); }
 .js .viu .cx .k { opacity: 1; transform: none; }
 .viu .d1 { transition-delay: .18s; } .viu .d2 { transition-delay: .36s; } .viu .d3 { transition-delay: .54s; } .viu .d4 { transition-delay: .72s; }
@@ -239,11 +228,10 @@ h1 > span, .okt > span { display: block; position: relative; white-space: nowrap
   .cobre li { display: grid; grid-template-columns: 54px 5fr 6fr; gap: 22px; align-items: center; }
   .cobre li p { padding: 0; font-size: 17px; }
   .cobre b { font-size: 31px; white-space: normal; }
-  .cobre .play, .cobre .virada .play { position: static; }
+  .cobre .play { position: static; }
   .ex { margin: 0; }
   .zero { margin-top: 70px; }
-  .virada { margin: 56px 0 64px; padding: 40px 34px 34px; }
-  .virada::before { left: 0; width: 100%; translate: none; rotate: -1deg; border-radius: 16px; }
+  .virada { margin: 56px 0; }
   .noite .ex { margin-bottom: 10px; }
   .antes { padding-top: 130px; }
   .antes .grito { font-size: 53px; }
