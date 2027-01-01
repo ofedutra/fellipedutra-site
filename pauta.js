@@ -1,5 +1,5 @@
 /* Toca a notação que já está desenhada no HTML: bateria acústica gravada (partitura-bateria.js) em WebAudio e luz nas notas, no mesmo relógio (AudioContext).
-   Cada <svg data-c> traz os compassos (x do tempo 1, largura de um tempo, y do sistema); cada .nt traz compasso, tempo e peças. */
+   Cada <svg data-c> traz os compassos (x do tempo 1, largura de um tempo, y do sistema e, se preciso, pares tempo,x); cada .nt traz compasso, tempo e peças. */
 (function () {
   "use strict";
   /* ---------- som de reserva: se as gravações não chegarem, cada peça é sintetizada em memória ---------- */
@@ -138,6 +138,15 @@
     ev.sort(function (a, b) { return a.t - b.t; });
     return { ev: ev, trechos: trechos, total: trechos.length * 4, bpm: +svg.dataset.bpm, repete: "repete" in svg.dataset, pagina: "pagina" in svg.dataset, kit: svg.dataset.kit || "worship", ordem: (svg.dataset.ordem || "").split(","), ensaio: svg.dataset.ensaio && svg.dataset.ensaio.split(";").map(function (e) { e = e.split(":"); return { t: +e[0], nome: e[1] }; }), cur: svg.querySelector(".cur") };
   }
+  // x do tempo t. Compasso apertado traz depois do y pares tempo,x das notas que saem do espaçamento regular.
+  function lugar(c, t) {
+    var t0 = 0, x0 = c[0], i = 3;
+    for (; i < c.length; i += 2) {
+      if (t < c[i]) return x0 + (t - t0) * (c[i + 1] - x0) / (c[i] - t0);
+      t0 = c[i]; x0 = c[i + 1];
+    }
+    return x0 + (t - t0) * c[1];
+  }
   Peca.prototype.limpa = function () {
     this.ev.forEach(function (e) { e.els.forEach(function (n) { n.classList.remove("on"); }); });
     (this.trechos || []).forEach(function (k) { if (k.el) k.el.classList.remove("on"); });
@@ -161,7 +170,7 @@
     this.trechos.forEach(function (x, j) { if (x.el && j !== k) x.el.classList.remove("on"); });
     if (this.trechos[k].el) this.trechos[k].el.classList.add("on");
     if (this.pagina && this.pag !== k) this.folha(k); // capa parada: um compasso por vez
-    if (this.cur) this.cur.setAttribute("transform", "translate(" + (c[0] + Math.max(0, t) * c[1]).toFixed(2) + " " + c[2] + ")");
+    if (this.cur) this.cur.setAttribute("transform", "translate(" + lugar(c, Math.max(0, t)).toFixed(2) + " " + c[2] + ")");
   };
   // Mostra só o compasso k da partitura, com a marca de ensaio em cima; null = como a página abriu.
   Peca.prototype.folha = function (k) {
