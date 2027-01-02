@@ -197,6 +197,7 @@
     nota.innerHTML = atual === 0 ? "São 4 toques, o seu contato, e o groove toca." : SPAM;
     volta.hidden = atual === 0 || enviando || fim;
     segue.hidden = atual === CONTATO || !valor(PERGUNTAS[atual]);
+    requestAnimationFrame(tracaFio);
   }
 
   /* Botão voltar do celular = etapa anterior. Cada etapa tem a sua entrada no histórico:
@@ -337,6 +338,48 @@
     if (!window.IntersectionObserver) return l.classList.add("viu");
     new IntersectionObserver(function (v, o) { if (v[0].isIntersecting) { o.disconnect(); l.classList.add("viu"); } }, { threshold: .55 }).observe(l.querySelector(".ex"));
   });
+
+  /* O fio: sai da seta da capa, desce pela margem, troca de lado no fim de cada parte e entra na pauta vazia da lista.
+     A ponta é uma nota que acompanha a leitura, a 70% da altura da tela. */
+  var fio = document.querySelector(".fio"), andado = 0, alvoFio = 0, total = 0, alturas = [], rodando = 0, medida = "";
+  var P = 14; // de quanto em quanto a altura da linha é anotada
+  function tracaFio() {
+    if (!fio) return;
+    var largo = matchMedia("(min-width: 700px)").matches, W = document.documentElement.clientWidth, o = fio.parentNode.getBoundingClientRect();
+    function cx(q) { return document.querySelector(q).getBoundingClientRect(); }
+    var seta = cx("#desce svg"), q = cx(".quem"), c = cx(".cobre"), a = cx(".antes"), l = lista.getBoundingClientRect(), pauta = compasso.querySelector(".linhas").getBoundingClientRect();
+    var E = largo ? Math.max(8, q.left - 28) : 7, D = largo ? Math.min(W - 8, q.right + 28) : W - 7, fimQ = cx(".quem .liga").bottom + 26, fimC = cx(".cobre .liga").bottom + 26;
+    var x = seta.left + seta.width / 2, pts = [[x, seta.bottom + 7], [x, q.top + 6], [E, q.top + 6], [E, fimQ], [D, fimQ], [D, fimC], [E, fimC], [E, largo || fim || atual === CONTATO ? l.top - 14 : pauta.top]];
+    var d = pts.map(function (p, i) {
+      var X = p[0] - o.left, Y = p[1] - o.top;
+      if (!i || i === pts.length - 1) return (i ? "L" : "M") + X.toFixed(1) + " " + Y.toFixed(1);
+      function perto(v) { var dx = v[0] - p[0], dy = v[1] - p[1], n = Math.abs(dx) + Math.abs(dy) || 1, r = Math.min(20, n / 2); return (X + dx / n * r).toFixed(1) + " " + (Y + dy / n * r).toFixed(1); }
+      return "L" + perto(pts[i - 1]) + "Q" + X.toFixed(1) + " " + Y.toFixed(1) + " " + perto(pts[i + 1]);
+    }).join("");
+    if (d === medida) return;
+    medida = d; fio.children[0].setAttribute("d", d); fio.children[1].setAttribute("d", d);
+    total = fio.children[1].getTotalLength(); alturas = [];
+    for (var s = 0; s <= total; s += P) alturas.push(fio.children[1].getPointAtLength(s).y);
+    fio.children[1].style.strokeDasharray = total + " " + total;
+    segueFio();
+  }
+  function segueFio() {
+    var y = innerHeight * .7 - fio.parentNode.getBoundingClientRect().top, a = 0, b = alturas.length;
+    while (a < b) { var m = a + b >> 1; if (alturas[m] <= y) a = m + 1; else b = m; }
+    alvoFio = a === alturas.length ? total : a * P;
+    if (!rodando) rodando = requestAnimationFrame(andaFio);
+  }
+  function andaFio() {
+    var falta = alvoFio - andado; rodando = 0;
+    andado = Math.abs(falta) < 1 ? alvoFio : andado + falta * .16;
+    var p = fio.children[1].getPointAtLength(andado);
+    fio.children[1].style.strokeDashoffset = total - andado;
+    fio.children[2].setAttribute("transform", "translate(" + p.x.toFixed(1) + " " + p.y.toFixed(1) + ") rotate(-20) scale(" + Math.min(1, andado / 24).toFixed(2) + ")");
+    if (andado !== alvoFio) rodando = requestAnimationFrame(andaFio);
+  }
+  addEventListener("scroll", segueFio, { passive: true });
+  if (window.ResizeObserver) { var olhaFio = new ResizeObserver(tracaFio); [document.body, form, compasso].forEach(function (e) { olhaFio.observe(e); }); }
+  addEventListener("load", tracaFio);
 
   // o gancho da capa leva para a próxima parte
   document.getElementById("desce").addEventListener("click", function () { document.querySelector(".quem").scrollIntoView({ block: "start" }); });

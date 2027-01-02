@@ -155,10 +155,14 @@ h1 { padding: 17px 0 32px; font-size: calc(var(--tt) / 3.8726); line-height: .86
 
 @keyframes corre { to { transform: translateX(-100%); } }
 
-/* gancho: a frase à caneta que fecha cada parte e puxa a próxima */
-.gancho { margin-top: 30px; font: 400 27px/1.1 var(--mao); color: #fff; rotate: -2deg; transform-origin: 0 50%; text-wrap: balance; }
+/* o fim de cada parte é o começo da próxima. A linha da capa desce com a pessoa e entrega na pauta da lista (partitura.js) */
+.gancho { font: 400 27px/1.1 var(--mao); color: #fff; rotate: -2deg; }
+.sobre .liga, .cobre .liga { max-width: none; margin-top: 30px; color: #fff; font-weight: 700; font-size: 23px; line-height: 1.3; letter-spacing: -.02em; text-wrap: balance; }
+.fio { position: absolute; z-index: 2; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.fio path { fill: none; stroke: var(--lime); stroke-width: 3; stroke-linecap: round; }
+.fio .trilho { opacity: .2; }
+.fio ellipse { fill: var(--lime); }
 .sobre p:not([class]) + p:not([class]) { margin-top: 14px; }
-.sobre .gancho, .cobre .gancho { max-width: none; color: var(--rosa); font-size: 29px; line-height: 1.1; }
 .chama .gancho { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin: 0; padding: 4px 8px; text-shadow: 0 0 10px #000, 0 1px 2px #000; cursor: pointer; }
 .chama .gancho svg { color: var(--lime); }
 .move .chama .gancho svg { animation: cai 1.3s ease-in-out infinite; }
@@ -186,7 +190,7 @@ h1 { padding: 17px 0 32px; font-size: calc(var(--tt) / 3.8726); line-height: .86
 .antes .grito { margin-bottom: 18px; font-size: min(46px, 11.7vw); }
 
 /* as três lições */
-.cobre { padding-top: 182px; }
+.cobre { padding: 182px 0 30px; }
 .cobre li { position: relative; }
 .cobre li p { padding-right: 66px; color: #e6e7e9; line-height: 1.45; text-wrap: balance; }
 .cobre b { display: block; margin-bottom: 4px; color: var(--lime); font-size: min(31px, 7.8vw); line-height: 1.12; white-space: nowrap; }
@@ -218,6 +222,7 @@ h1 { padding: 17px 0 32px; font-size: calc(var(--tt) / 3.8726); line-height: .86
   .brush { width: 170px; height: 7px; }
   .atras { --l: linear-gradient(90deg, transparent, #000 28%, #000 74%, transparent); left: auto; right: -30px; width: 480px; translate: none; }
   .sobre p { max-width: 58%; font-size: 19px; }
+  .sobre .liga, .cobre .liga { max-width: 58%; margin-top: 40px; font-size: 29px; }
   .grito, .cobre h2 { font-size: 68px; }
   .quem { padding-top: 40px; }
   .f-ciano { --t: -10px; --h: 620px; }
