@@ -518,7 +518,7 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   .palco { padding-top: 4px; }
   .js .etapa.etapa { display: grid; grid-template-columns: minmax(0, 32fr) minmax(0, 68fr); column-gap: 20px; align-items: end; }
   .espacos { grid-template-columns: 1fr 1fr; margin-top: 0; }
-  .cartaz { display: grid; column-gap: 8px; }
+  .cartaz { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; min-width: 0; width: auto; }
   .cartaz i { font-size: 16px; }
   legend { font-size: 18px; }
   .campo { --px: 16px; --pt: 5px; --pi: 19px; }
