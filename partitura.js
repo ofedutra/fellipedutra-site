@@ -3,7 +3,7 @@
   var API = "https://uzctugowowdqbarqgpkw.supabase.co/rest/v1/rpc/entrar_lista_partitura";
   var KEY = "sb_publishable_6lTseMUW47zjoCBnDjcl3A_tM7uIVRo"; // chave pública: só permite enviar, não ler
   var form = document.getElementById("form"), ok = document.getElementById("ok"), btn = form.querySelector("[type=submit]");
-  var PERGUNTAS = ["le", "objetivo", "preco", "turma"];
+  var PERGUNTAS = ["le", "objetivo", "turma", "preco"];
   var enviando = false;
 
   // De onde a pessoa veio: ?o=bio ou ?utm_source=..., senão o site anterior, senão "direto".
@@ -133,10 +133,10 @@
      H chimbal, o aberto, c caixa, g caixa fantasma, b bumbo, t tom, s surdo. Uma voz só, hastes para cima. */
   var NIVEIS = ["rock básico", "bumbo em semicolcheia", "com notas fantasmas", "chimbal em semicolcheia"];
   var FIGURAS = [
-    ["Hb - H -", ["Hc - H -", "Hc - Hb -", "Hc - o -", "Hc - H b"], ["Hb - Hb -", "Hb - H -", "H - Hb -", "Hb - H b"], ["Hc - H -", "Hc - o -", "Hc - c c"]],
-    ["Hb - H b", ["Hc - H -", "Hc - Hb -", "Hc - o -", "Hc - H b"], ["H b Hb -", "Hb - Hb -", "H - Hb b", "Hb - H b"], ["Hc - H -", "Hc - o -", "Hc - c c"]],
-    ["Hb - H b", ["Hc g H -", "Hc g Hb -", "Hc g o -", "Hc g H b"], ["H g Hb -", "Hb g Hb -", "H b Hb g", "H g Hb b"], ["Hc g H g", "Hc g o -", "Hc - t s"]],
-    ["Hb H H Hb", ["Hc H H H", "Hc g H g", "Hc H o -", "Hc g H Hb"], ["H Hb Hb H", "Hb H Hb H", "H g Hb Hb", "H Hb H Hb"], ["Hc g H g", "Hc H o -", "c c t s"]]
+    ["Hb - H -", ["Hc - H -", "Hc - Hb -", "Hc - o -", "Hc - H b"], ["Hb - Hb -", "Hb - H -", "H - Hb -", "Hb - H b"], ["Hc - H -", "Hc - o -", "Hc - c c", "Hc - Hb -"]],
+    ["Hb - H b", ["Hc - H -", "Hc - Hb -", "Hc - o -", "Hc - H b"], ["H b Hb -", "Hb - Hb -", "H - Hb b", "Hb - H b"], ["Hc - H -", "Hc - o -", "Hc - c c", "Hc - Hb -"]],
+    ["Hb - H b", ["Hc g H -", "Hc g Hb -", "Hc g o -", "Hc g H b"], ["H g Hb -", "Hb g Hb -", "H b Hb g", "H g Hb b"], ["Hc g H g", "Hc g o -", "Hc - t s", "Hc g H b"]],
+    ["Hb H H Hb", ["Hc H H H", "Hc g H g", "Hc H o -", "Hc g H Hb"], ["H Hb Hb H", "Hb H Hb H", "H g Hb Hb", "H Hb H Hb"], ["Hc g H g", "Hc H o -", "c c t s", "Hc g H Hb"]]
   ];
   var CABECA = "M.39.5C.74.5 1.18.17 1.18-.17 1.18-.37 1.02-.5.79-.5.35-.5 0-.18 0 .17 0 .38.17.5.39.5Z", ALTURA = { H: -5, o: -5, t: 5, c: 15, g: 15, s: 25, b: 35 };
   function figura(f, tempo, nome) {
