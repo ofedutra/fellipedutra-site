@@ -169,16 +169,15 @@ h1 { padding: 17px 0 32px; font-size: calc(var(--tt) / 3.8726); line-height: .86
 .atras img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--ox, 50%) 0; }
 .atras .pb { filter: grayscale(1) brightness(.42); will-change: opacity; }
 .atras::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 38%, rgba(0,0,0,.5) 66%); }
-.f-ciano { --t: 14px; --h: 545px; }
+.f-ciano { --t: -26px; --h: 545px; }
 .f-ciano img { transform: scale(1.3); transform-origin: 64% 22%; }
 .f-ri { --t: -58px; --h: 530px; }
 .f-azul { --t: -72px; --h: 540px; }
 
 .sobre p { color: #e6e7e9; font-size: 17px; line-height: 1.5; }
-.sobre .sub { color: #fff; font-weight: 600; font-size: 22px; line-height: 1.35; letter-spacing: -.015em; text-wrap: balance; }
 .grito, .cobre h2 { font-size: min(56px, 14.2vw); line-height: 1; letter-spacing: .005em; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
 .grito { display: block; color: #fff; }
-.quem .sub { margin-bottom: 186px; }
+.quem { padding-top: 205px; } /* o rosto fica acima do título */
 .quem .brush { margin-bottom: 18px; }
 .sobre .com { margin-top: 26px; color: #fff; font-size: min(23px, 5.85vw); line-height: 1.3; letter-spacing: .01em; text-wrap: pretty; }
 .com b { display: block; width: fit-content; margin-bottom: 10px; font: 400 25px/1 var(--mao); letter-spacing: 0; text-transform: none; color: var(--lime); rotate: -2.5deg; transform-origin: 0 100%; }
@@ -218,10 +217,9 @@ h1 { padding: 17px 0 32px; font-size: calc(var(--tt) / 3.8726); line-height: .86
   .brush { width: 170px; height: 7px; }
   .atras { --l: linear-gradient(90deg, transparent, #000 28%, #000 74%, transparent); left: auto; right: -30px; width: 480px; translate: none; }
   .sobre p { max-width: 58%; font-size: 19px; }
-  .sobre .sub { max-width: none; font-size: 30px; }
   .grito, .cobre h2 { font-size: 68px; }
-  .quem .sub { margin-bottom: 96px; }
-  .f-ciano { --t: 60px; --h: 620px; }
+  .quem { padding-top: 40px; }
+  .f-ciano { --t: -10px; --h: 620px; }
   .cobre { padding-top: 130px; }
   .cobre h2 { max-width: 62%; }
   .f-ri { --t: -10px; --h: 600px; }
@@ -242,7 +240,6 @@ h1 { padding: 17px 0 32px; font-size: calc(var(--tt) / 3.8726); line-height: .86
   .atras { right: -100px; width: 600px; }
   .grito, .cobre h2 { font-size: 88px; }
   .antes .grito { font-size: 73px; }
-  .quem .sub { margin-bottom: 110px; }
   .f-ciano { --h: 740px; }
   .f-ri { --h: 700px; }
   .f-azul { --h: 720px; }
@@ -252,7 +249,7 @@ h1 { padding: 17px 0 32px; font-size: calc(var(--tt) / 3.8726); line-height: .86
 
 /* ===== lista de espera: a tela é o palco (ele de frente), a pauta corre embaixo e cada resposta escreve um tempo.
    --k notação; --q pergunta; --vao altura de cada resposta; --pad margem ===== */
-#lista { --k: 1.16; --e: calc(var(--k) * 1px); --q: 36px; --vao: 58px; --folga: 8px; --pad: var(--lado); position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100vw; min-height: 100vh; min-height: 100svh; margin: 18px 0 0 calc(50% - 50vw); padding: 8px var(--pad) max(10px, env(safe-area-inset-bottom, 0px)); overflow: hidden; overflow: clip; }
+#lista { --r: min(11.6vw, 50px); --sai: var(--pad); --k: 1.16; --e: calc(var(--k) * 1px); --q: 36px; --vao: 68px; --folga: 8px; --pad: var(--lado); position: relative; isolation: isolate; display: flex; flex-direction: column; width: 100vw; min-height: 100vh; min-height: 100svh; margin: 18px 0 0 calc(50% - 50vw); padding: 8px var(--pad) max(10px, env(safe-area-inset-bottom, 0px)); overflow: hidden; overflow: clip; }
 
 /* o palco: P&B e verde como a capa, a meia-luz, e cada resposta acende um facho */
 .fundo { position: absolute; z-index: -1; inset: 0; isolation: isolate; overflow: hidden; pointer-events: none; }
@@ -336,7 +333,7 @@ html:not(.js) .fundo { bottom: auto; height: 100vh; }
 .js .etapas { display: grid; }
 .etapa { position: relative; min-width: 0; border: 0; }
 .etapa + .etapa { margin-top: 40px; }
-.js .etapa { grid-area: 1 / 1; display: flex; flex-direction: column; margin: 0; visibility: hidden; }
+.js .etapa { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: flex-end; margin: 0; visibility: hidden; }
 .js .etapa.on { visibility: visible; }
 legend, .perg { display: block; width: 100%; padding: 0; font-size: var(--q); line-height: 1.12; overflow-wrap: break-word; text-wrap: balance; outline: none; }
 .js legend { float: left; }
@@ -344,14 +341,22 @@ legend, .perg { display: block; width: 100%; padding: 0; font-size: var(--q); li
 .contato .espacos { flex: none; }
 .espacos > label { position: relative; display: block; min-height: var(--vao); }
 .etapa input[type=radio] { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.etapa label > input + span { position: relative; display: flex; align-items: center; justify-content: center; text-align: center; height: 100%; min-height: var(--vao); padding: 8px 14px; border-radius: 12px; background: #fff; color: #0b0b0c; font-weight: 800; font-size: clamp(15.5px, 4.35vw, 18px); line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; text-wrap: balance; transition: background-color .15s, transform .15s, opacity .2s; }
-.etapa input:checked + span { background: var(--lime); }
-@media (hover: hover) and (pointer: fine) { .etapa label:hover > input + span { background: var(--lime); } }
-.etapa label:active > input + span, .envia:active { transform: scale(.98); }
-.etapa input[type=radio]:focus-visible + span, .envia:focus-visible { outline: 3px solid #0b0b0c; outline-offset: -7px; box-shadow: 0 0 0 3px #fff; }
-.etapa input[type=radio]:checked:focus-visible + span { box-shadow: 0 0 0 3px var(--lime); }
+/* as respostas são linhas de cartaz. A ponta da fita aparece na beira da tela; no toque ela corre por baixo da resposta, como no "na lista." do fim */
+.cartaz { display: flex; flex-direction: column; flex: none; gap: 0; margin-top: 10px; }
+.cartaz > label > span { display: flex; align-items: center; gap: 13px; height: 100%; min-height: var(--vao); transition: opacity .2s; }
+.cartaz b { position: relative; flex: none; padding: .1em 0 .13em; font: 400 var(--r)/1 var(--anton); letter-spacing: 0; text-transform: uppercase; white-space: nowrap; transform-origin: 0 60%; transition: color .12s, rotate .2s; }
+.cartaz b::before { content: ""; position: absolute; z-index: -1; inset: 0 -.28em 0 calc(-1 * var(--sai)); background: url(img/ingresso-grao.webp) 0 0 / 120px var(--lime); background-blend-mode: multiply; clip-path: polygon(0 0, var(--ponta) 0, calc(var(--ponta) - 3px) 100%, 0 100%); transition: clip-path .26s cubic-bezier(.2,.85,.25,1); --ponta: 9px; }
+.cartaz i { font: 400 18px/1.02 var(--mao); color: var(--lime); rotate: -3deg; }
+.cartaz input:checked + span b { color: #0b0b0c; rotate: -1.2deg; }
+.cartaz input:checked + span b::before { clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%); }
+.cartaz label:active b::before { --ponta: 15px; }
+legend { font: 800 20px/1.25 var(--body); letter-spacing: -.02em; text-transform: none; }
+@media (hover: hover) and (pointer: fine) { .cartaz label:hover b::before { --ponta: 17px; } .cartaz label:hover > input:not(:checked) + span b { color: var(--lime); } }
+.cartaz input:focus-visible + span { outline: 3px solid #fff; outline-offset: -2px; border-radius: 4px; }
+.envia:active { transform: scale(.98); }
+.envia:focus-visible { outline: 3px solid #0b0b0c; outline-offset: -7px; box-shadow: 0 0 0 3px #fff; }
 /* escolheu: a resposta fica e as outras apagam até a próxima pergunta */
-.indo .etapa.on input:not(:checked) + span { opacity: .4; }
+.indo .etapa.on input:not(:checked) + span { opacity: .28; }
 .indo #segue { visibility: hidden; }
 .js .etapa.on > :is(legend, .perg), .js .etapa.on .espacos > * { animation: entra .3s cubic-bezier(.2,.8,.3,1) both; }
 .js .etapa.on .espacos > :nth-child(1) { animation-delay: .04s; }
@@ -416,19 +421,18 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
 
 /* celular */
 @media (max-width: 699.98px) {
-  #p-preco legend { font-size: calc(var(--q) * .84); } /* a pergunta mais longa cabe em duas linhas */
   [data-luz="fim"] .fundo img { transform: translateY(24px); }
   /* contato: os campos sobem, para o teclado não cobrir o botão, e a pauta desce com a cena */
   .no-contato .escrita { order: 3; margin: 20px 0 auto; }
   .no-contato .escrita::before { bottom: -70px; background: linear-gradient(transparent, rgba(0,0,0,.8) 30%, rgba(0,0,0,.8) 62%, transparent); }
   .no-contato .palco { padding-top: 12px; }
-  .js .no-contato .etapa:not(.on) { display: none; }
+  .js .no-contato .etapa:not(.on), .js #form:not(.no-contato) .contato { display: none; }
   .no-contato .perg { font-size: min(29px, 7.45vw); }
   .no-contato .fundo img { top: auto; bottom: -40px; height: 56svh; opacity: .8; }
   .no-contato .fundo::after { background: linear-gradient(#000 46%, rgba(0,0,0,.4) 74%, rgba(0,0,0,.7)); }
 }
 @media (max-width: 699.98px) and (max-height: 720px) {
-  #lista { --k: 1.06; --q: 32px; --vao: 54px; --folga: 7px; padding-top: 4px; padding-bottom: 6px; }
+  #lista { --k: 1.06; --q: 32px; --vao: 64px; --folga: 7px; padding-top: 4px; padding-bottom: 6px; }
   .escrita { padding-top: 10px; padding-bottom: 5px; }
   .fundo img { top: -128px; height: 100vw; }
   [data-luz="fim"] .fundo img { transform: translateY(34px); }
@@ -438,7 +442,7 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   .oks { margin-top: 14px; font-size: 17px; }
 }
 @media (max-width: 699.98px) and (max-height: 600px) {
-  #lista { --k: .84; --q: 27px; --vao: 48px; --folga: 5px; }
+  #lista { --r: min(10.6vw, 38px); --k: .84; --q: 27px; --vao: 52px; --folga: 5px; }
   #lista h2 { font-size: 20px; }
   #passo { font-size: 20px; }
   .topo { min-height: 40px; }
@@ -457,7 +461,7 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
 
 /* tablet e computador: respostas em pares e a pauta por último */
 @media (min-width: 700px) {
-  #lista { --k: 1.6; --q: 58px; --vao: 92px; --folga: 12px; --pad: max(var(--lado), calc(50vw - 380px)); margin-top: 48px; padding-top: 34px; }
+  #lista { --r: 62px; --sai: min(26px, var(--pad)); --k: 1.6; --q: 58px; --vao: 84px; --folga: 12px; --pad: max(var(--lado), calc(50vw - 380px)); margin-top: 48px; padding-top: 34px; }
   #lista h2 { font-size: 44px; }
   #passo { font-size: 32px; }
   .fundo img { top: -13vw; height: max(56svh, 100vw); object-position: 40% 0; }
@@ -467,8 +471,9 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   .palco { margin-top: auto; padding-top: 14px; }
   .js .etapa { justify-content: flex-end; }
   .espacos { flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; }
-  .espacos > label:nth-child(3):last-child { grid-column: 1 / -1; }
-  .etapa label > input + span { font-size: 22px; }
+  .cartaz { margin-top: 16px; }
+  .cartaz i { font-size: 23px; }
+  legend { font-size: 27px; }
   .campo { --px: 26px; --pt: 16px; --pi: 38px; }
   .campo > label, .campo .erro { font-size: 15px; line-height: 20px; }
   .campo input { padding-bottom: 10px; font-size: 21px; }
@@ -479,20 +484,19 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
 }
 /* tela deitada: ele à esquerda, a conversa à direita, a pauta atravessa embaixo */
 @media (min-width: 700px) and (min-aspect-ratio: 11/10) {
-  #lista { --q: clamp(34px, 3.6vw, 54px); --vao: 84px; max-height: 1300px; padding-top: clamp(14px, 3.4svh, 40px); }
+  #lista { --r: clamp(44px, 3.7vw, 54px); --q: clamp(34px, 3.6vw, 54px); --vao: 74px; max-height: 1300px; padding-top: clamp(14px, 3.4svh, 40px); }
   .topo, .palco { width: 60%; margin-left: auto; }
   .palco { margin-bottom: auto; padding-top: 8px; }
   .fundo img { top: 0; left: -8vw; width: 60%; height: 100%; object-position: 50% 30%; -webkit-mask: linear-gradient(90deg, #000 52%, transparent); mask: linear-gradient(90deg, #000 52%, transparent); }
   .fundo::after { background: linear-gradient(#000, rgba(0,0,0,.35) 60px, transparent 130px), linear-gradient(90deg, transparent 40%, rgba(2,3,0,.46) 62%), linear-gradient(transparent 58%, rgba(0,0,0,.78) 78%, #000 96%); }
   .fumaca { left: 46%; }
-  .etapa label > input + span { padding: 8px 18px; font-size: 19px; }
   .campo { --px: 22px; --pt: 12px; --pi: 32px; }
   .campo input { padding-bottom: 8px; }
   .envia { padding: 6px 4px; font-size: clamp(19px, 1.75vw, 24px); }
 }
 @media (min-width: 1100px) { #lista { --pad: calc(50vw - 480px); } }
 @media (min-width: 700px) and (min-aspect-ratio: 11/10) and (max-height: 820px) {
-  #lista { --k: 1.08; --q: clamp(30px, 3vw, 44px); --vao: 70px; }
+  #lista { --r: 42px; --k: 1.08; --q: clamp(30px, 3vw, 44px); --vao: 60px; }
   #ok { max-width: 400px; padding: 0 0 20px; --y: .86; }
   .ouve { margin-top: 4px; }
   #ouvir { width: 46px; height: 46px; }
@@ -504,7 +508,7 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
 }
 /* celular deitado: pergunta de um lado, respostas do outro */
 @media (min-width: 560px) and (max-height: 500px) {
-  #lista { --k: .68; --q: 24px; --vao: 48px; --folga: 7px; padding-top: 6px; padding-bottom: 6px; }
+  #lista { --r: 27px; --k: .68; --q: 24px; --vao: 48px; --folga: 7px; padding-top: 6px; padding-bottom: 6px; }
   #lista h2, #passo { font-size: 20px; }
   .topo, .palco { width: 100%; }
   .topo, #volta, #som { min-height: 36px; height: 36px; }
@@ -514,7 +518,7 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   .palco { padding-top: 4px; }
   .js .etapa.etapa { display: grid; grid-template-columns: minmax(0, 32fr) minmax(0, 68fr); column-gap: 20px; align-items: end; }
   .espacos { grid-template-columns: 1fr 1fr; margin-top: 0; }
-  .etapa label > input + span { padding: 4px 12px; font-size: 16px; }
+  legend { font-size: 18px; }
   .campo { --px: 16px; --pt: 5px; --pi: 19px; }
   .campo > label, .campo .erro { font-size: 13px; line-height: 16px; }
   .campo input { padding-bottom: 2px; font-size: 16px; }
