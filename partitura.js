@@ -125,35 +125,36 @@
   var CONTATO = PERGUNTAS.length, GUARDA = "partitura-respostas";
   var atual = 0, retorno = null, espera = 0, setas = false, fim = false, chegou = 0;
 
-  /* Todo tempo mistura colcheia e semicolcheia, qualquer que seja a resposta. A primeira escolhe a levada do chimbal:
-     0 = colcheias com bumbo e caixa fantasma no meio, 1 = galope, 2 = galope ao contrário, 3 = semicolcheias.
-     FIGURAS[levada] = [tempo 1, [tempo 2 por opção], [tempo 3 por opção], [tempo 4 por opção]].
+  /* A batida de sempre (bumbo no 1 e no 3, caixa no 2 e no 4), do básico ao avançado. A primeira resposta escolhe o nível:
+     0 = só colcheias, 1 = entra o bumbo em semicolcheia, 2 = entram as caixas fantasmas, 3 = chimbal em semicolcheias e virada.
+     Dentro do nível, cada opção acrescenta um elemento no tempo dela.
+     FIGURAS[nível] = [tempo 1, [tempo 2 por opção], [tempo 3 por opção], [tempo 4 por opção]].
      Cada figura tem as quatro semicolcheias do tempo separadas por espaço ("-" = nada).
      H chimbal, o aberto, c caixa, g caixa fantasma, b bumbo, t tom, s surdo. Uma voz só, hastes para cima. */
+  var NIVEIS = ["rock básico", "bumbo em semicolcheia", "com notas fantasmas", "chimbal em semicolcheia"];
   var FIGURAS = [
-    ["Hb - H b", ["Hc - H g", "Hc g H b", "Hc b H -", "Hc - o b"], ["H b Hb -", "Hb - H b", "H - Hb b", "H b Hb g"], ["Hc - c s", "Hc g o -", "Hc - H g"]],
-    ["Hb - H Hb", ["Hc - H H", "Hc g H H", "Hc - H Hb", "Hc b o -"], ["H b H Hb", "Hb - Hb H", "H - Hb Hb", "H Hb - Hb"], ["Hc - t s", "Hc g o -", "Hc - H Hb"]],
-    ["Hb H H b", ["Hc H H -", "Hc g H b", "Hc H Hb -", "Hc b o -"], ["H b H g", "Hb H Hb -", "H Hb - Hb", "Hb g Hb b"], ["c c t s", "Hc g o -", "Hc H Hb g"]],
-    ["Hb H H Hb", ["Hc H H g", "Hc g H g", "Hc H Hb H", "Hc g o -"], ["H Hb H g", "Hb H g Hb", "H Hb Hb H", "Hb g H Hb"], ["c c t s", "Hc g o b", "Hc g H Hb"]]
+    ["Hb - H -", ["Hc - H -", "Hc - Hb -", "Hc - o -", "Hc - H b"], ["Hb - Hb -", "Hb - H -", "H - Hb -", "Hb - H b"], ["Hc - H -", "Hc - o -", "Hc - c c"]],
+    ["Hb - H b", ["Hc - H -", "Hc - Hb -", "Hc - o -", "Hc - H b"], ["H b Hb -", "Hb - Hb -", "H - Hb b", "Hb - H b"], ["Hc - H -", "Hc - o -", "Hc - c c"]],
+    ["Hb - H b", ["Hc g H -", "Hc g Hb -", "Hc g o -", "Hc g H b"], ["H g Hb -", "Hb g Hb -", "H b Hb g", "H g Hb b"], ["Hc g H g", "Hc g o -", "Hc - t s"]],
+    ["Hb H H Hb", ["Hc H H H", "Hc g H g", "Hc H o -", "Hc g H Hb"], ["H Hb Hb H", "Hb H Hb H", "H g Hb Hb", "H Hb H Hb"], ["Hc g H g", "Hc H o -", "c c t s"]]
   ];
   var CABECA = "M.39.5C.74.5 1.18.17 1.18-.17 1.18-.37 1.02-.5.79-.5.35-.5 0-.18 0 .17 0 .38.17.5.39.5Z", ALTURA = { H: -5, o: -5, t: 5, c: 15, g: 15, s: 25, b: 35 };
-  function figura(f, tempo, antes) {
-    var X0 = 12, P = 19.5, T = -30, o = "", ks = [], pecas = f.split(" ");
+  function figura(f, tempo, nome) {
+    var X0 = 12, P = 19.5, T = -37, o = "", ks = [], pecas = f.split(" ");
     pecas.forEach(function (ps, k) { if (ps !== "-") ks.push(k); });
     ks.forEach(function (k) {
       var ps = pecas[k], X = X0 + k * P, c = "", base = -5, forca = [];
       ps.split("").forEach(function (p) {
         var prato = p === "H" || p === "o";
-        if (prato) c += '<path class="t" d="M' + (X - 4.6) + ' -9.4l9.2 8.8m0-8.8l-9.2 8.8"/>';
+        if (prato) c += '<path class="t" d="M' + (X - 4.4) + ' -9.2l8.8 8.4m0-8.4l-8.8 8.4"/>';
         else if (p === "g") c += '<path transform="translate(' + (X - 4) + ' 15) scale(7.6)" d="' + CABECA + '"/>';
         else c += '<path transform="translate(' + (X - 5.9) + " " + ALTURA[p] + ') scale(10)" d="' + CABECA + '"/>';
-        if (p === "o") c += '<path class="ab" d="M' + (X + 2.1) + ' -39a3 3 0 1 0 6 0a3 3 0 1 0-6 0z"/>';
+        if (p === "o") c += '<path class="ab" d="M' + (X + 2.1) + ' -44a3 3 0 1 0 6 0a3 3 0 1 0-6 0z"/>';
         if (p === "g") c += '<path class="ab" d="M' + (X - 5.8) + " 10q-3 5 0 10M" + (X + 6.6) + ' 10q3 5 0 10"/>';
         base = Math.max(base, ALTURA[p] - (prato ? 0 : 1.7));
         forca.push(p === "g" ? .42 : prato ? [1, .7, .86, .7][k] : k % 2 && (p === "b" || p === "c") ? .9 : 1);
       });
       c += '<path d="M' + (X + 4.3) + " " + T + "h1.6V" + base + 'h-1.6z"/>';
-      c += '<text class="c" x="' + X + '" y="60">' + [tempo + 1, "e", "&amp;", "a"][k] + "</text>"; // a contagem, embaixo de cada nota
       o += '<g class="m' + k + " d" + k + '"><g class="nt" data-b="0" data-t="' + k / 4 + '" data-s="' + ps.replace("g", "c") + '" data-v="' + forca + '">' + c + "</g></g>";
     });
     function trave(a, b, y, toco) { // toco: meia trave, de uma semicolcheia sozinha ao lado de uma colcheia
@@ -166,9 +167,7 @@
       for (a = i; curta(i + 1);) i++;
       if (i > a) trave(ks[a], ks[i], T + 7.5); else trave(ks[a], ks[a], T + 7.5, a ? -1 : 1);
     }
-    // a caneta diz o que tem de especial no tempo
-    var fala = /t|s/.test(f) ? "virada!" : /o/.test(f) ? "aberto" : /g/.test(f) ? (/g/.test(antes) ? "" : "fantasma") : /b b|b Hb|Hb Hb/.test(f) ? "dobrado" : "";
-    if (fala) o += '<text class="fala' + (fala === "virada!" ? " ro" : "") + '" x="8" y="-47" transform="rotate(-4 8 -47)">' + fala + "</text>";
+    if (nome) o += '<text class="fala" x="7" y="-52" transform="rotate(-2 7 -52)">' + nome + "</text>"; // a caneta diz o nível
     return o;
   }
 
@@ -184,7 +183,7 @@
       var qual = v ? n + "." + o : "";
       if ((t.dataset.fig || "") !== qual) { // troca o desenho inteiro: a entrada anima de novo
         t.dataset.fig = qual; var g = t.querySelector(".g"), novo = g.cloneNode(false);
-        novo.innerHTML = v ? figura(i ? FIGURAS[n][i][o] : FIGURAS[n][0], i, i > 1 && FIGURAS[n][i - 1][[].findIndex.call(etapas[i - 1].querySelectorAll("input"), function (x) { return x.checked; })]) : ""; g.replaceWith(novo);
+        novo.innerHTML = v ? figura(i ? FIGURAS[n][i][o] : FIGURAS[n][0], i, !i && NIVEIS[n]) : ""; g.replaceWith(novo);
       }
       t.disabled = fim || enviando || i > f;
       if (agora) t.setAttribute("aria-current", "step"); else t.removeAttribute("aria-current");

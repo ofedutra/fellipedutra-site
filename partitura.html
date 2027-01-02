@@ -25,7 +25,7 @@
 <link rel="preload" href="img/partitura-foto-m.webp" as="image" media="(max-width: 699.98px)" fetchpriority="high">
 <link rel="preload" href="fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="partitura.css?v=7">
+<link rel="stylesheet" href="partitura.css?v=8">
 </head>
 <body>
 <header class="capa">
@@ -93,7 +93,7 @@
       <svg class="n clave" viewBox="0 -62 44 126" aria-hidden="true" focusable="false"><path d="M3 10h5.6v20H3zM11.4 10H17v20h-5.6z"/><text x="24" y="19.6">4</text><text x="24" y="39.6">4</text></svg>
       <ol>
         <li><button type="button" class="tempo" data-p="0" disabled aria-label="Pergunta 1: Hoje, você lê partitura?"><svg class="n " viewBox="0 -62 84 126" aria-hidden="true" focusable="false"><g class="g"></g></svg></button></li>
-        <li><button type="button" class="tempo" data-p="1" disabled aria-label="Pergunta 2: Seu maior objetivo:"><svg class="n " viewBox="0 -62 84 126" aria-hidden="true" focusable="false"><g class="g"></g></svg></button></li>
+        <li><button type="button" class="tempo" data-p="1" disabled aria-label="Pergunta 2: Qual é o seu maior objetivo?"><svg class="n " viewBox="0 -62 84 126" aria-hidden="true" focusable="false"><g class="g"></g></svg></button></li>
         <li><button type="button" class="tempo" data-p="2" disabled aria-label="Pergunta 3: Quanto você pagaria por um curso completo disso?"><svg class="n " viewBox="0 -62 84 126" aria-hidden="true" focusable="false"><g class="g"></g></svg></button></li>
         <li><button type="button" class="tempo" data-p="3" disabled aria-label="Pergunta 4: Você toparia uma turma ao vivo pelo Meet antes do curso gravado?"><svg class="n " viewBox="0 -62 84 126" aria-hidden="true" focusable="false"><g class="g"></g></svg></button></li>
       </ol>
@@ -107,39 +107,39 @@
       <fieldset class="etapa" id="p-le" aria-describedby="e-le">
         <legend tabindex="-1"><span class="so">Pergunta 1 de 4. </span>Hoje, você lê partitura?</legend>
         <div class="espacos">
-          <label><input type="radio" name="le" value="Não leio nada"><span><span>Não leio nada</span></span></label>
-          <label><input type="radio" name="le" value="Leio um pouco, travando"><span><span>Leio um pouco, travando</span></span></label>
-          <label><input type="radio" name="le" value="Leio bem, quero escrever/transcrever"><span><span>Leio bem, quero escrever/<wbr>transcrever</span></span></label>
-          <label><input type="radio" name="le" value="Leio e escrevo, quero palco/DVD"><span><span>Leio e escrevo, quero palco/<wbr>DVD</span></span></label>
+          <label><input type="radio" name="le" value="Não leio nada"><span><span>Ainda não, começo do zero</span></span></label>
+          <label><input type="radio" name="le" value="Leio um pouco, travando"><span><span>Leio, mas travo</span></span></label>
+          <label><input type="radio" name="le" value="Leio bem, quero escrever/transcrever"><span><span>Leio bem, quero escrever</span></span></label>
+          <label><input type="radio" name="le" value="Leio e escrevo, quero palco/DVD"><span><span>Leio e escrevo, quero usar no palco</span></span></label>
         </div>
         <p class="erro" id="e-le" hidden></p>
       </fieldset>
       <fieldset class="etapa" id="p-objetivo" aria-describedby="e-objetivo">
-        <legend tabindex="-1"><span class="so">Pergunta 2 de 4. </span>Seu maior objetivo:</legend>
+        <legend tabindex="-1"><span class="so">Pergunta 2 de 4. </span>Qual é o seu maior objetivo?</legend>
         <div class="espacos">
-          <label><input type="radio" name="objetivo" value="Ler partitura do zero"><span><span>Ler partitura do zero</span></span></label>
-          <label><input type="radio" name="objetivo" value="Transcrever o que eu ouço"><span><span>Transcrever o que eu ouço</span></span></label>
-          <label><input type="radio" name="objetivo" value="Tocar lendo no palco/igreja"><span><span>Tocar lendo no palco/<wbr>igreja</span></span></label>
-          <label><input type="radio" name="objetivo" value="Dar aula / trabalhar com partitura"><span><span>Dar aula / trabalhar com partitura</span></span></label>
+          <label><input type="radio" name="objetivo" value="Ler partitura do zero"><span><span>Aprender a ler do zero</span></span></label>
+          <label><input type="radio" name="objetivo" value="Transcrever o que eu ouço"><span><span>Escrever o que eu tiro de ouvido</span></span></label>
+          <label><input type="radio" name="objetivo" value="Tocar lendo no palco/igreja"><span><span>Tocar lendo, no palco ou na igreja</span></span></label>
+          <label><input type="radio" name="objetivo" value="Dar aula / trabalhar com partitura"><span><span>Dar aula ou trabalhar com isso</span></span></label>
         </div>
         <p class="erro" id="e-objetivo" hidden></p>
       </fieldset>
       <fieldset class="etapa" id="p-preco" aria-describedby="e-preco">
         <legend tabindex="-1"><span class="so">Pergunta 3 de 4. </span>Quanto você pagaria por um curso completo disso?</legend>
         <div class="espacos">
-          <label><input type="radio" name="preco" value="Até R$ 97"><span><span>Até R$ 97</span></span></label>
-          <label><input type="radio" name="preco" value="R$ 147 a R$ 197"><span><span>R$ 147 a R$ 197</span></span></label>
-          <label><input type="radio" name="preco" value="R$ 247 a R$ 347"><span><span>R$ 247 a R$ 347</span></span></label>
-          <label><input type="radio" name="preco" value="Mais de R$ 347, se for completo"><span><span>Mais de R$ 347, se for completo</span></span></label>
+          <label><input type="radio" name="preco" value="Até R$ 97"><span><span>Até R$&nbsp;97</span></span></label>
+          <label><input type="radio" name="preco" value="R$ 147 a R$ 197"><span><span>De R$&nbsp;147 a R$&nbsp;197</span></span></label>
+          <label><input type="radio" name="preco" value="R$ 247 a R$ 347"><span><span>De R$&nbsp;247 a R$&nbsp;347</span></span></label>
+          <label><input type="radio" name="preco" value="Mais de R$ 347, se for completo"><span><span>Mais de R$&nbsp;347, se for completo</span></span></label>
         </div>
         <p class="erro" id="e-preco" hidden></p>
       </fieldset>
       <fieldset class="etapa" id="p-turma" aria-describedby="e-turma">
         <legend tabindex="-1"><span class="so">Pergunta 4 de 4. </span>Você toparia uma turma ao vivo pelo Meet antes do curso gravado?</legend>
         <div class="espacos">
-          <label><input type="radio" name="turma" value="Sim, quero vaga"><span><span>Sim, quero vaga</span></span></label>
+          <label><input type="radio" name="turma" value="Sim, quero vaga"><span><span>Sim, guarda minha vaga</span></span></label>
           <label><input type="radio" name="turma" value="Prefiro o curso gravado"><span><span>Prefiro o curso gravado</span></span></label>
-          <label><input type="radio" name="turma" value="Tanto faz, quero aprender"><span><span>Tanto faz, quero aprender</span></span></label>
+          <label><input type="radio" name="turma" value="Tanto faz, quero aprender"><span><span>Tanto faz, eu quero é aprender</span></span></label>
         </div>
         <p class="erro" id="e-turma" hidden></p>
       </fieldset>
@@ -166,7 +166,7 @@
 <footer class="creditos">Sons de bateria: <a href="https://github.com/sfzinstruments/wilkinsonaudio.nakeddrums">Naked Drums</a>, de Wilkinson Audio; <a href="https://github.com/sfzinstruments/drumgizmo.drskit">DRSKit</a>, de DrumGizmo e DRSDrums; <a href="https://github.com/sfzinstruments/drumgizmo.muldjordkit">MuldjordKit</a>, de Lars Muldjord. Licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a>, mixados para esta página.</footer>
 <script src="capa.js?v=5"></script>
 <script src="pauta.js?v=7"></script>
-<script src="partitura.js?v=7"></script>
+<script src="partitura.js?v=8"></script>
 <script data-goatcounter="https://fellipedutra.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
