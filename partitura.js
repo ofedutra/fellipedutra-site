@@ -194,7 +194,7 @@
     lista.classList.toggle("no-contato", atual === CONTATO && !fim);
     form.classList.remove("indo");
     passo.textContent = fim ? "" : atual === CONTATO ? "Último passo" : (atual + 1) + " de " + CONTATO;
-    nota.innerHTML = atual === 0 ? "São 4 toques e o seu contato. Só isso." : SPAM;
+    nota.innerHTML = atual === 0 ? "São 4 toques e o seu contato. No fim, seu groove toca." : SPAM;
     volta.hidden = atual === 0 || enviando || fim;
     segue.hidden = atual === CONTATO || !valor(PERGUNTAS[atual]);
   }
@@ -338,10 +338,6 @@
     new IntersectionObserver(function (v, o) { if (v[0].isIntersecting) { o.disconnect(); l.classList.add("viu"); } }, { threshold: .55 }).observe(l.querySelector(".ex"));
   });
 
-  // rola sem criar entrada "#lista" no histórico
-  document.querySelector(".capa .btn").addEventListener("click", function (ev) {
-    ev.preventDefault();
-    leva(base() - lista.getBoundingClientRect().top);
-    etapas[atual].querySelector("legend, .perg").focus({ preventScroll: true });
-  });
+  // o gancho da capa leva para a próxima parte
+  document.getElementById("desce").addEventListener("click", function () { document.querySelector(".quem").scrollIntoView({ block: "start" }); });
 })();

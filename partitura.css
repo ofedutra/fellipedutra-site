@@ -55,8 +55,6 @@ h1, h2, legend, .perg, .grito, .okt, .com, .cobre b { font-family: var(--anton);
 /* linha de Anton na largura toda: a altura da caixa é a altura da maiúscula (.86em) vezes o esticão */
 .alta { display: block; position: relative; line-height: .86; margin-left: -.031em; transform: scaleY(var(--y)); transform-origin: 0 0; text-align: left; }
 .chama { position: relative; z-index: 3; width: min(460px, 100vw - 2 * var(--lado)); text-align: center; }
-.btn { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border-radius: 12px; background: #fff; color: #0b0b0c; font: 800 17px/1.2 var(--body); letter-spacing: -.01em; text-align: center; text-decoration: none; }
-@media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--lime); } }
 /* faixa corrente: o groove passa pelo marcador do play */
 .faixa { position: relative; z-index: 2; flex: none; width: 100%; margin-bottom: 68px; height: calc(144 * var(--s)); }
 .pauta-capa { position: absolute; z-index: 2; left: 50%; top: 0; height: 100%; width: calc(381 * var(--s)); overflow: hidden; translate: -50% 0; color: #fff; }
@@ -75,16 +73,13 @@ h1, h2, legend, .perg, .grito, .okt, .com, .cobre b { font-family: var(--anton);
 
 /* entrada: a cena já está lá e assenta; pontas, título, botão e faixa sobem em sequência curta, saindo do desfoque */
 .cena { animation: assenta 1.4s cubic-bezier(.16,.8,.24,1) backwards; }
-.logo, .btn, .faixa { animation: sobe .8s cubic-bezier(.16,.8,.24,1) backwards; }
-.btn { animation-name: firma; animation-delay: .38s; }
+.logo, .faixa { animation: sobe .8s cubic-bezier(.16,.8,.24,1) backwards; }
 .faixa { animation-delay: .55s; }
 @keyframes assenta { from { scale: 1.14; } }
 @keyframes sobe { from { opacity: 0; transform: translateY(26px); filter: blur(9px); } }
-@keyframes firma { from { opacity: .45; transform: translateY(20px); filter: blur(4px); } }
 
 @media (max-height: 700px) and (max-width: 699.98px) {
   .capa { --s: .76px; padding-top: 8px; padding-bottom: 10px; }
-  .btn { min-height: 50px; }
   .estilos { height: 44px; }
   .faixa { margin-bottom: 58px; }
 }
@@ -99,16 +94,12 @@ h1, h2, legend, .perg, .grito, .okt, .com, .cobre b { font-family: var(--anton);
   .quadro { left: auto; width: 60%; height: 100%; -webkit-mask: linear-gradient(90deg, transparent, #000 26%); mask: linear-gradient(90deg, transparent, #000 26%); }
   .capa::before { height: 100%; background: linear-gradient(90deg, rgba(4,6,0,.6) 30%, transparent 58%); }
   .capa::after { height: calc(144 * var(--s) + 150px); background: linear-gradient(transparent, rgba(0,0,0,.6) 38%, #000 82%); }
-  .chama { width: var(--t); margin: 4.2svh 0 auto; text-align: left; }
-  .btn { width: fit-content; min-width: min(300px, 100%); min-height: max(48px, 7svh); font-size: 18px; }
   .faixa { position: absolute; left: 0; bottom: 68px; margin: 0; }
 }
 @media (min-width: 700px) and (min-aspect-ratio: 11/10) and (max-height: 800px) { .capa { --s: .88px; --t: min(46vw, 92svh); } }
 @media (min-width: 1600px) and (min-height: 900px) { .capa { --s: 1.3px; } }
 @media (min-width: 700px) and (min-aspect-ratio: 11/10) and (max-height: 620px) {
   .capa { --s: .66px; --t: min(45vw, 96svh); min-height: 420px; padding-top: 10px; padding-bottom: calc(144 * var(--s) + 62px); }
-  .chama { margin-top: 12px; }
-  .btn { min-height: 44px; font-size: 15px; }
   .faixa { bottom: 52px; }
   .estilos { height: 44px; }
   .dica .play { width: 44px; height: 44px; }
@@ -148,11 +139,12 @@ h1 { padding: 17px 0 32px; font-size: calc(var(--tt) / 3.8726); line-height: .86
   .cartaz { left: calc(-1 * var(--borda)); width: 100vw; margin: 3svh 0 0; }
   h1 { padding: 2.4svh 0 calc(2svh + 2.2vw); } .tt { margin-left: calc(10vw + var(--borda)); }
   .pra { height: 7.6svh; margin-top: -2vw; font-size: 4.6svh; }
-  .chama { margin: 3.6svh 0 auto; }
+  .cartaz { margin-bottom: auto; }
+  .chama { position: absolute; right: var(--borda); bottom: 14px; width: auto; } /* na linha dos estilos */
   .isca { font-size: clamp(22px, 3.6svh, 36px); }
   .frente .quadro { -webkit-mask: linear-gradient(90deg, transparent, #000 10%), linear-gradient(#000 64%, transparent 80%); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 10%) intersect, linear-gradient(#000 64%, transparent 80%); }
 }
-@media (min-width: 700px) and (min-aspect-ratio: 11/10) and (max-height: 800px) { .capa { --oy: 54%; --y: .8; } .btn { min-height: 48px; } }
+@media (min-width: 700px) and (min-aspect-ratio: 11/10) and (max-height: 800px) { .capa { --oy: 54%; --y: .8; } }
 
 /* ===== a mesma gráfica do portfólio: rótulo à mão, Anton, pincelada, faixas, marca-texto, fotos na cor delas.
    O que é só daqui: a caneta do músico por cima da partitura. Verde dá nome, rosa avisa. ===== */
@@ -162,6 +154,15 @@ h1 { padding: 17px 0 32px; font-size: calc(var(--tt) / 3.8726); line-height: .86
 .junto { white-space: nowrap; }
 
 @keyframes corre { to { transform: translateX(-100%); } }
+
+/* gancho: a frase à caneta que fecha cada parte e puxa a próxima */
+.gancho { margin-top: 30px; font: 400 27px/1.1 var(--mao); color: #fff; rotate: -2deg; transform-origin: 0 50%; text-wrap: balance; }
+.sobre p:not([class]) + p:not([class]) { margin-top: 14px; }
+.sobre .gancho, .cobre .gancho { max-width: none; color: var(--rosa); font-size: 29px; line-height: 1.1; }
+.chama .gancho { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin: 0; padding: 4px 8px; text-shadow: 0 0 10px #000, 0 1px 2px #000; cursor: pointer; }
+.chama .gancho svg { color: var(--lime); }
+.move .chama .gancho svg { animation: cai 1.3s ease-in-out infinite; }
+@keyframes cai { 50% { transform: translateY(6px); } }
 
 /* fotos atrás dos títulos: embaixo na cor delas, por cima a mesma em preto e branco escuro, que some ao rolar (partitura.js) */
 .quem, .cobre, .antes { position: relative; }
@@ -342,17 +343,17 @@ legend, .perg { display: block; width: 100%; padding: 0; font-size: var(--q); li
 .espacos > label { position: relative; display: block; min-height: var(--vao); }
 .etapa input[type=radio] { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 /* as respostas são linhas de cartaz. A ponta da fita aparece na beira da tela; no toque ela corre por baixo da resposta, como no "na lista." do fim */
-.cartaz { display: flex; flex-direction: column; flex: none; gap: 0; margin-top: 10px; }
-.cartaz > label > span { display: flex; align-items: center; gap: 13px; height: 100%; min-height: var(--vao); transition: opacity .2s; }
-.cartaz b { position: relative; flex: none; padding: .1em 0 .13em; font: 400 var(--r)/1 var(--anton); letter-spacing: 0; text-transform: uppercase; white-space: nowrap; transform-origin: 0 60%; transition: color .12s, rotate .2s; }
-.cartaz b::before { content: ""; position: absolute; z-index: -1; inset: 0 -.28em 0 calc(-1 * var(--sai)); background: url(img/ingresso-grao.webp) 0 0 / 120px var(--lime); background-blend-mode: multiply; clip-path: polygon(0 0, var(--ponta) 0, calc(var(--ponta) - 3px) 100%, 0 100%); transition: clip-path .26s cubic-bezier(.2,.85,.25,1); --ponta: 9px; }
-.cartaz i { font: 400 18px/1.02 var(--mao); color: var(--lime); rotate: -3deg; }
-.cartaz input:checked + span b { color: #0b0b0c; rotate: -1.2deg; }
-.cartaz input:checked + span b::before { clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%); }
-.cartaz label:active b::before { --ponta: 15px; }
+.letras { display: flex; flex-direction: column; flex: none; gap: 0; margin-top: 10px; }
+.letras > label > span { display: flex; align-items: center; gap: 13px; height: 100%; min-height: var(--vao); transition: opacity .2s; }
+.letras b { position: relative; flex: none; padding: .1em 0 .13em; font: 400 var(--r)/1 var(--anton); letter-spacing: 0; text-transform: uppercase; white-space: nowrap; transform-origin: 0 60%; transition: color .12s, rotate .2s; }
+.letras b::before { content: ""; position: absolute; z-index: -1; inset: 0 -.28em 0 calc(-1 * var(--sai)); background: url(img/ingresso-grao.webp) 0 0 / 120px var(--lime); background-blend-mode: multiply; clip-path: polygon(0 0, var(--ponta) 0, calc(var(--ponta) - 3px) 100%, 0 100%); transition: clip-path .26s cubic-bezier(.2,.85,.25,1); --ponta: 9px; }
+.letras i { font: 400 18px/1.02 var(--mao); color: var(--lime); rotate: -3deg; }
+.letras input:checked + span b { color: #0b0b0c; rotate: -1.2deg; }
+.letras input:checked + span b::before { clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%); }
+.letras label:active b::before { --ponta: 15px; }
 legend { font: 800 20px/1.25 var(--body); letter-spacing: -.02em; text-transform: none; }
-@media (hover: hover) and (pointer: fine) { .cartaz label:hover b::before { --ponta: 17px; } .cartaz label:hover > input:not(:checked) + span b { color: var(--lime); } }
-.cartaz input:focus-visible + span { outline: 3px solid #fff; outline-offset: -2px; border-radius: 4px; }
+@media (hover: hover) and (pointer: fine) { .letras label:hover b::before { --ponta: 17px; } .letras label:hover > input:not(:checked) + span b { color: var(--lime); } }
+.letras input:focus-visible + span { outline: 3px solid #fff; outline-offset: -2px; border-radius: 4px; }
 .envia:active { transform: scale(.98); }
 .envia:focus-visible { outline: 3px solid #0b0b0c; outline-offset: -7px; box-shadow: 0 0 0 3px #fff; }
 /* escolheu: a resposta fica e as outras apagam até a próxima pergunta */
@@ -471,8 +472,8 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   .palco { margin-top: auto; padding-top: 14px; }
   .js .etapa { justify-content: flex-end; }
   .espacos { flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; }
-  .cartaz { margin-top: 16px; }
-  .cartaz i { font-size: 23px; }
+  .letras { margin-top: 16px; }
+  .letras i { font-size: 23px; }
   legend { font-size: 27px; }
   .campo { --px: 26px; --pt: 16px; --pi: 38px; }
   .campo > label, .campo .erro { font-size: 15px; line-height: 20px; }
@@ -518,8 +519,8 @@ fieldset > .erro { position: absolute; right: 0; top: 100%; line-height: 48px; }
   .palco { padding-top: 4px; }
   .js .etapa.etapa { display: grid; grid-template-columns: minmax(0, 32fr) minmax(0, 68fr); column-gap: 20px; align-items: end; }
   .espacos { grid-template-columns: 1fr 1fr; margin-top: 0; }
-  .cartaz { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; min-width: 0; width: auto; }
-  .cartaz i { font-size: 16px; }
+  .letras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; min-width: 0; width: auto; }
+  .letras i { font-size: 16px; }
   legend { font-size: 18px; }
   .campo { --px: 16px; --pt: 5px; --pi: 19px; }
   .campo > label, .campo .erro { font-size: 13px; line-height: 16px; }
