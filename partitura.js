@@ -194,7 +194,7 @@
     lista.classList.toggle("no-contato", atual === CONTATO && !fim);
     form.classList.remove("indo");
     passo.textContent = fim ? "" : atual === CONTATO ? "Último passo" : (atual + 1) + " de " + CONTATO;
-    nota.innerHTML = atual === 0 ? "São 4 toques e o seu contato. No fim, seu groove toca." : SPAM;
+    nota.innerHTML = atual === 0 ? "São 4 toques, o seu contato, e o groove toca." : SPAM;
     volta.hidden = atual === 0 || enviando || fim;
     segue.hidden = atual === CONTATO || !valor(PERGUNTAS[atual]);
   }
